@@ -157,3 +157,4 @@ Individual platform build commands are documented in:
 The existing website files (`app/`, `components/`, `lib/`, `public/`, root configs, and root
 `package.json`) are not modified by this project. All POS code, dependencies, scripts, environment
 configuration, and documentation are contained inside `restaurant-pos/`.
+"# tvsrt-restaurant-pos" 

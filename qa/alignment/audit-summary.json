@@ -1,0 +1,139 @@
+{
+  "schema": "skyview.ui-alignment.summary/v1",
+  "executedAt": "2026-11-23T04:46:20.517Z",
+  "mode": "full",
+  "visualPass": null,
+  "pass": 608,
+  "fail": 664,
+  "total": 1272,
+  "defectRows": 1263,
+  "consoleErrors": 8,
+  "pageErrors": 0,
+  "failedRequests": 8,
+  "harnessErrors": 0,
+  "documentOverflowVisits": 0,
+  "coverage": {
+    "mode": "full",
+    "manifestRoutes": 158,
+    "selectedManifestRoutes": 158,
+    "uniqueBaseRoutes": 127,
+    "hashVariants": 31,
+    "widths": [
+      320,
+      375,
+      430,
+      768,
+      1024,
+      1366,
+      1440,
+      1920
+    ],
+    "heights": {
+      "320": 844,
+      "375": 844,
+      "430": 844,
+      "768": 900,
+      "1024": 900,
+      "1366": 900,
+      "1440": 900,
+      "1920": 900
+    },
+    "loginVisits": 8,
+    "requestedVisits": 1272,
+    "completedVisits": 1272,
+    "capturedVisits": 1272,
+    "failedVisits": 0,
+    "authRedirectVisits": 0,
+    "routesCovered": 158,
+    "byWidth": {
+      "320": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 338
+      },
+      "375": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 331
+      },
+      "430": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 330
+      },
+      "768": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 47
+      },
+      "1024": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 22
+      },
+      "1366": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 13
+      },
+      "1440": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 12
+      },
+      "1920": {
+        "visited": 158,
+        "base": 127,
+        "hash": 31,
+        "captured": 158,
+        "defects": 170
+      }
+    },
+    "gaps": [],
+    "elapsedMs": 236084
+  },
+  "topDefectTypes": [
+    [
+      "BUTTON_OVERLAP",
+      492
+    ],
+    [
+      "TEXT_CLIPPED",
+      476
+    ],
+    [
+      "GAP_INCONSISTENT",
+      170
+    ],
+    [
+      "LABEL_UNASSOCIATED",
+      64
+    ],
+    [
+      "TOOLBAR_CENTER_MISMATCH",
+      32
+    ],
+    [
+      "CARD_ROW_MISMATCH",
+      16
+    ],
+    [
+      "CONTROL_OUTSIDE_PARENT",
+      13
+    ]
+  ]
+}

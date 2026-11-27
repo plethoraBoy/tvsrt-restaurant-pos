@@ -1,0 +1,304 @@
+{
+  "url": "http://127.0.0.1:3000/en/login",
+  "captures": [
+    {
+      "width": 320,
+      "screenshot": "docs/enterprise/evidence/login-320.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 320,
+        "bodyScrollWidth": 320,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(100, 116, 139)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 146
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 230
+        }
+      }
+    },
+    {
+      "width": 375,
+      "screenshot": "docs/enterprise/evidence/login-375.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 201
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 285
+        }
+      }
+    },
+    {
+      "width": 430,
+      "screenshot": "docs/enterprise/evidence/login-430.png",
+      "consoleErrors": [],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 256
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 340
+        }
+      }
+    },
+    {
+      "width": 768,
+      "screenshot": "docs/enterprise/evidence/login-768.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 282
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 366
+        }
+      }
+    },
+    {
+      "width": 1024,
+      "screenshot": "docs/enterprise/evidence/login-1024.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 264
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 348
+        }
+      }
+    },
+    {
+      "width": 1366,
+      "screenshot": "docs/enterprise/evidence/login-1366.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 1366,
+        "bodyScrollWidth": 1366,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 282
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 366
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "screenshot": "docs/enterprise/evidence/login-1440.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(100, 116, 139)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 282
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 366
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "screenshot": "docs/enterprise/evidence/login-1920.png",
+      "consoleErrors": [
+        "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n"
+      ],
+      "pageErrors": [],
+      "metrics": {
+        "innerWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": false,
+        "remember": {
+          "display": "block",
+          "color": "rgb(71, 85, 105)",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "width": 16
+        },
+        "password": {
+          "display": "inline-block",
+          "color": "rgb(15, 23, 42)",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "width": 282
+        },
+        "passwordType": "password",
+        "submit": {
+          "display": "inline-flex",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "lineHeight": "14px",
+          "width": 366
+        }
+      }
+    }
+  ],
+  "interaction": {
+    "invalidLoginStatuses": [
+      {
+        "status": 401,
+        "url": "http://127.0.0.1:3000/api/auth/login"
+      }
+    ],
+    "alertTexts": [
+      "Email, username, or password is incorrect."
+    ],
+    "passwordTypeBeforeToggle": "password",
+    "passwordTypeAfterToggle": "text",
+    "rememberChecked": true,
+    "rememberStored": "true",
+    "consoleErrors": [
+      "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <InnerLayoutRouter url=\"/en/login\" tree={[...]} params={{locale:\"en\"}} renderTree={{...}} segmentPath={[...]} ...>\n      <SegmentViewNode type=\"page\" pagePath=\"[locale]/l...\">\n        <SegmentTrieNode>\n        <ClientPageRoot Component={function LoginPage} serverProvidedParams={{...}}>\n          <LoginPage params={Promise} searchParams={Promise}>\n            <div className=\"relative m...\">\n              <div>\n              <main className=\"relative m...\">\n                <section>\n                <section role=\"main\" className=\"w-full\">\n                  <div className=\"mx-auto w-...\">\n                    <div>\n                    <header>\n                    <div className=\"rounded-[v...\">\n                      <form onSubmit={function} noValidate={true} className=\"p-6 sm:p-8\">\n                        <div className=\"space-y-5\">\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"identifier\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"identifier\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"identifier\"\n                                    type=\"text\"\n                                    required={true}\n                                    placeholder=\"Email or username\"\n                                    autoComplete=\"username\"\n                                    autoCapitalize=\"none\"\n                                    spellCheck={false}\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                          ...\n                            <div data-size=\"md\" data-invalid={undefined} className=\"ui-input-g...\">\n                              <span>\n                              <div className={\"min-w-0 ...\"}>\n                                <_c2 name=\"password\" onChange={function onChange} onBlur={function onChange} ...>\n                                  <input\n                                    ref={function ref}\n                                    size={undefined}\n                                    data-variant=\"primary\"\n                                    data-size=\"md\"\n                                    data-invalid={undefined}\n                                    data-valid={undefined}\n                                    aria-invalid={undefined}\n                                    className=\"ui-input rounded-[var(--input-radius,var(--radius-md))] border-line px-...\"\n                                    name=\"password\"\n                                    onChange={function onChange}\n                                    onBlur={function onChange}\n                                    id=\"password\"\n                                    type=\"password\"\n                                    required={true}\n                                    minLength={8}\n                                    placeholder=\"••••••••\"\n                                    autoComplete=\"current-password\"\n                                    aria-describedby={undefined}\n-                                   style={{caret-color:\"transparent\"}}\n                                  >\n                              ...\n                          <div className=\"flex flex-...\">\n                            <label htmlFor=\"remember-me\" className=\"inline-fle...\">\n                              <input\n                                id=\"remember-me\"\n                                type=\"checkbox\"\n                                checked={false}\n                                onChange={function onChange}\n                                className=\"size-4 accent-primary\"\n-                               style={{caret-color:\"transparent\"}}\n                              >\n                              ...\n                            ...\n                          ...\n                    ...\n      ...\n",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "pageErrors": []
+  }
+}

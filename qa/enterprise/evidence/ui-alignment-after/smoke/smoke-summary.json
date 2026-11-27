@@ -1,0 +1,52 @@
+{
+  "schema": "skyview.ui-alignment.summary/v1",
+  "executedAt": "2026-11-23T05:43:21.138Z",
+  "phase": "smoke",
+  "outputDirectory": "qa/enterprise/evidence/ui-alignment-after/smoke",
+  "mode": "probe",
+  "visualPass": null,
+  "pass": 2,
+  "fail": 1,
+  "total": 3,
+  "defectRows": 0,
+  "consoleErrors": 1,
+  "pageErrors": 0,
+  "failedRequests": 1,
+  "harnessErrors": 0,
+  "documentOverflowVisits": 0,
+  "coverage": {
+    "mode": "probe",
+    "manifestRoutes": 158,
+    "selectedManifestRoutes": 2,
+    "uniqueBaseRoutes": 127,
+    "hashVariants": 31,
+    "widths": [
+      375
+    ],
+    "heights": {
+      "375": 844
+    },
+    "loginVisits": 1,
+    "requestedVisits": 3,
+    "completedVisits": 3,
+    "capturedVisits": 3,
+    "failedVisits": 0,
+    "authRedirectVisits": 0,
+    "routesCovered": 2,
+    "byWidth": {
+      "375": {
+        "visited": 2,
+        "base": 1,
+        "hash": 1,
+        "captured": 2,
+        "defects": 0
+      }
+    },
+    "gaps": [
+      "--routes=2 limited execution to the first 2 manifest routes",
+      "--max-visits=2 truncated the visit plan"
+    ],
+    "elapsedMs": 4102
+  },
+  "topDefectTypes": []
+}

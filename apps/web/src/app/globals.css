@@ -1,0 +1,516 @@
+@config "../../../restaurant-pos/packages/configuration/src/tailwind-preset.ts";
+@import "tailwindcss";
+@import "@restaurant-pos/ui/tokens.css";
+@import "@restaurant-pos/ui/print.css";
+
+/* Browser-printed reports use the same brand header as generated A4 receipts.
+   The SVG is the trimmed dark logo, so it stays legible on white paper. */
+@media print {
+  body::before {
+    content: "Sky View";
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    min-height: 22mm;
+    margin: 0 0 6mm;
+    padding-left: 32mm;
+    background: url("/brand/svg/logo-dark-trim.svg") left center / 30mm auto no-repeat;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #12333b;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
+
+/* The shared UI package lives outside apps/web, so Tailwind must scan it
+   explicitly. Without this, utilities used only inside packages/ui (for
+   example the sheet close button's right-4/top-4) are never generated. */
+@source "../../../restaurant-pos/packages/ui/src";
+
+/* The shell owns its own scrolling viewport. Containing overscroll here keeps
+   trackpads and touch devices from chaining the dashboard scroll to the page,
+   while `100dvh` avoids the mobile browser-chrome jump caused by `100vh`. */
+.app-shell {
+  height: 100dvh;
+  min-height: 0;
+  overscroll-behavior: none;
+
+  /* The application chrome is deliberately dark in BOTH themes. These aliases
+     shadow the light `--sidebar`/`--foreground` values for the shell only, and
+     fall back to the dark palette (RESTAURANT_PALETTE.dark.foreground) so light
+     mode never leaks a white sidebar. A theme can override any `--sidebar-chrome-*`
+     token without touching the component classes. */
+  --app-chrome-bg: var(--sidebar-chrome-bg, #0b0b0f);
+  --app-chrome-bg-blur: var(--sidebar-chrome-bg-blur, color-mix(in srgb, var(--app-chrome-bg) 95%, transparent));
+  --app-chrome-fg: var(--sidebar-chrome-fg, #f8fafc);
+  --app-chrome-muted: var(--sidebar-chrome-muted, color-mix(in srgb, var(--app-chrome-fg) 72%, transparent));
+  --app-chrome-strong: var(--sidebar-chrome-strong, color-mix(in srgb, var(--app-chrome-fg) 90%, transparent));
+  --app-chrome-line: var(--sidebar-chrome-line, color-mix(in srgb, var(--app-chrome-fg) 16%, transparent));
+  --app-chrome-hover: var(--sidebar-chrome-hover, color-mix(in srgb, var(--app-chrome-fg) 10%, transparent));
+  --app-chrome-active: var(--sidebar-chrome-active, color-mix(in srgb, var(--app-chrome-fg) 16%, transparent));
+  --app-chrome-accent: var(--sidebar-chrome-accent, #2563eb);
+}
+
+.app-shell main {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.topbar-actions {
+  max-width: 100%;
+}
+
+.topbar-breadcrumb {
+  flex-shrink: 1;
+}
+
+/* Theme builder drawer. Radix owns focus, Escape, outside-click and body
+   scroll locking; these rules only control the visual shell and motion.
+   The z-index aliases come from the shared scale in tokens.css and stay
+   below toasts, tooltips and dialogs. Fallbacks keep this file self-safe. */
+.theme-builder-overlay {
+  z-index: var(--z-theme-overlay, calc(var(--z-sheet) - 1));
+  background: var(--overlay);
+}
+
+.theme-builder-overlay[data-state="open"] {
+  animation: themeBuilderOverlayIn 250ms ease;
+}
+
+.theme-builder-overlay[data-state="closed"] {
+  animation: themeBuilderOverlayOut 200ms ease;
+}
+
+.theme-builder-sheet {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  z-index: var(--z-theme-drawer, var(--z-sheet));
+  width: min(var(--theme-drawer-width, 26.25rem), 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  border-right: 0;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: -12px 0 40px rgb(0 0 0 / 12%);
+  transition: width 180ms ease;
+}
+
+.theme-builder-sheet[data-collapsed="true"] {
+  width: 3.5rem;
+}
+
+.theme-builder-sheet[data-state="open"] {
+  animation: themeBuilderIn 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.theme-builder-sheet[data-state="closed"] {
+  animation: themeBuilderOut 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes themeBuilderIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes themeBuilderOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes themeBuilderOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes themeBuilderOverlayOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes loginOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .theme-builder-sheet {
+    width: min(var(--theme-drawer-width, 23.75rem), 23.75rem, 100vw);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-main {
+    padding-bottom: calc(var(--layout-mobile-nav-reserved, 5.5rem) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-shell[data-mobile-nav="drawer"] .app-main {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+.theme-preview-banner,
+.theme-notice,
+.theme-toolbar-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.75rem;
+}
+
+.theme-preview-banner {
+  align-items: center;
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.theme-notice {
+  color: var(--foreground);
+  font-size: 0.75rem;
+}
+
+.theme-notice button,
+.theme-reset-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-notice button {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.theme-reset-button {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.theme-reset-button:hover,
+.theme-notice button:hover {
+  background: var(--card);
+  color: var(--primary);
+}
+
+.theme-control-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.theme-control-row {
+  min-width: 0;
+  padding-block: 0.25rem;
+}
+
+.theme-mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.125rem;
+}
+
+.theme-mode-switch button {
+  min-height: var(--theme-control-min-hit-area, 1.5rem);
+  border-radius: calc(var(--radius-md) - 2px);
+  padding: 0.25rem 0.625rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.theme-mode-switch button.is-active {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm-value);
+}
+
+.theme-preset-card,
+.theme-library-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: 0.75rem;
+}
+
+.theme-comparison {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.theme-comparison-head,
+.theme-comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.6875rem;
+}
+
+.theme-comparison-head {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.theme-comparison-row + .theme-comparison-row {
+  border-top: 1px solid var(--border);
+}
+
+.theme-comparison-row span:first-child {
+  color: var(--muted);
+}
+
+.theme-comparison-row span:not(:first-child) {
+  overflow-wrap: anywhere;
+}
+
+/* Advanced design tokens: palette, radius scale and contrast engine */
+.theme-swatch-row {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+}
+
+.theme-swatch {
+  display: flex;
+  min-width: 3.75rem;
+  flex: 0 0 3.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: var(--radius-md);
+  padding: 0.375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-swatch.is-active {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-swatch-shade {
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.theme-swatch-hex {
+  font-family: ui-monospace, monospace;
+  font-size: 0.5625rem;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.theme-radius-scale {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.theme-radius-scale button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: 0.5rem 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.theme-radius-scale button.is-active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.theme-radius-preview {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid currentColor;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.theme-contrast-summary,
+.theme-contrast-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  padding: 0.75rem;
+}
+
+.theme-range-input {
+  min-height: var(--theme-control-min-hit-area, 1.5rem);
+}
+
+.theme-color-input {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  padding: 0.125rem;
+  cursor: pointer;
+}
+
+.theme-contrast-preview {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: var(--radius-md);
+  padding: 0.875rem;
+}
+
+.theme-contrast-preview-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  padding: 0.375rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.theme-contrast-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.theme-contrast-suggestion {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 0.375rem 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6875rem;
+  cursor: pointer;
+}
+
+/* Explicit readability overlay for image and gradient surfaces. */
+.theme-readable-media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.theme-readable-media::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background: var(--theme-media-overlay-color, #0f172a);
+  opacity: var(--theme-media-overlay-opacity, 0.45);
+}
+
+.theme-readable-media [data-theme-media-content] {
+  position: relative;
+  z-index: 2;
+}
+
+.theme-media-preview {
+  min-height: 6.5rem;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.theme-contrast-list {
+  max-height: 22rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.theme-contrast-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.theme-contrast-row + .theme-contrast-row {
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 47.98rem) {
+  .theme-radius-scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Agent 6 - rendered-layout alignment -------------------------------------
+   These rules only normalise geometry. They use existing design tokens and
+   never introduce absolute positioning or alignment !important overrides. */
+
+/* Summary-card rows (automation / integrations dashboards) reserve the
+   two-line title height so headers in the same grid row share a baseline and
+   their content blocks start at the same Y. Without this, a wrapping label
+   makes one header 64px while its siblings stay 48px. */
+.summary-card-grid [id$="-dashboard"] .ui-card__header {
+  min-height: 4rem;
+}
+
+/* The floor-plan move pad is an intentionally dense four-way cluster. The
+   card also responds to arrow keys, so a 24px target keeps WCAG 2.5.8's
+   smaller-target exception while stopping the four buttons from intersecting
+   when the grid column is narrower than 44px. */
+.tables-dense-controls {
+  --control-min-target-width: 1.5rem;
+}

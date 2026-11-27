@@ -1,0 +1,99 @@
+{
+  "phase": "after",
+  "generatedAt": "2026-11-23T08:23:12.955Z",
+  "scenarios": {
+    "noBridge": {
+      "printerStatus": "unavailable",
+      "printerLabel": "Not detected",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": true,
+      "calls": [],
+      "bridgePresent": false
+    },
+    "ready": {
+      "printerStatus": "online",
+      "printerLabel": "Online",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": false,
+      "calls": []
+    },
+    "offline": {
+      "printerStatus": "offline",
+      "printerLabel": "Offline",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": false,
+      "calls": []
+    },
+    "eventBefore": {
+      "printerStatus": "online",
+      "printerLabel": "Online",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": false,
+      "calls": []
+    },
+    "eventAfter": {
+      "printerStatus": "offline",
+      "printerLabel": "Offline",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": false,
+      "calls": []
+    },
+    "printing": {
+      "printerStatus": "online",
+      "printerLabel": "Online",
+      "onlineWords": 0,
+      "offlineWords": 0,
+      "notDetected": false,
+      "calls": [
+        {
+          "method": "printKitchenTicket",
+          "request": {
+            "orderId": "qa-native-order",
+            "orderNumber": "ORD-QA",
+            "station": "MAIN",
+            "width": "80mm",
+            "connection": "native",
+            "locale": "en",
+            "items": [
+              {
+                "label": "1 x Butter Chicken"
+              }
+            ]
+          }
+        },
+        {
+          "method": "printReceipt",
+          "request": {
+            "orderId": "qa-native-order",
+            "orderNumber": "ORD-QA",
+            "width": "80mm",
+            "connection": "native",
+            "locale": "en",
+            "lines": [
+              {
+                "label": "Butter Chicken",
+                "quantity": 1,
+                "amountMinor": 32000
+              }
+            ],
+            "subtotalMinor": 32000,
+            "taxMinor": 1600,
+            "totalMinor": 33600,
+            "footer": "Thank you for dining with Sky View",
+            "copies": 1
+          }
+        }
+      ],
+      "callMethods": [
+        "printKitchenTicket",
+        "printReceipt"
+      ]
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,17 @@
+{
+  "capturedAt": "2026-11-23T05:33:02.187Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "backendUrl": "http://127.0.0.1:4000",
+  "web": {
+    "url": "http://127.0.0.1:3000/",
+    "status": 307,
+    "location": "/en",
+    "body": "/en",
+    "followedStatus": 200,
+    "followedUrl": "http://127.0.0.1:3000/en"
+  },
+  "health": {
+    "url": "http://127.0.0.1:4000/health",
+    "error": "fetch failed"
+  }
+}

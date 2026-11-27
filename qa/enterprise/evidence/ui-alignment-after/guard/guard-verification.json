@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-11-23T05:45:00Z",
+  "purpose": "Verification of qa/enterprise/ui-alignment-safe.mjs output guard and protected-path immutability. Not final QA evidence.",
+  "originalHarness": {
+    "path": "scripts/ui-alignment-audit.mjs",
+    "status": "unchanged",
+    "verifiedBy": "sha256 comparison against qa/enterprise/evidence/ui-alignment-after/guard/protected-hashes-before.json"
+  },
+  "protectedPaths": {
+    "root": "qa/alignment/before",
+    "filesHashed": 1275,
+    "allByteIdenticalAfterSmoke": true,
+    "alsoChecked": [
+      "docs/ui-alignment/DEFECT_REGISTER.md",
+      "scripts/ui-alignment-audit.mjs"
+    ]
+  },
+  "guardTest": {
+    "command": "node qa/enterprise/ui-alignment-safe.mjs --out=qa/alignment/before --phase=guard-test --mode=probe --routes=1 --max-visits=1 --widths=375",
+    "expected": "Fail fast before browser launch with REFUSED ... protected path",
+    "observed": "Error: REFUSED: OUT_DIR resolves to protected path ...\\qa\\alignment\\before",
+    "exitCode": 1,
+    "writesObserved": false
+  },
+  "smokeTest": {
+    "command": "node qa/enterprise/ui-alignment-safe.mjs --phase=smoke --mode=probe --routes=2 --max-visits=2 --widths=375 --settle-timeout=1500 --nav-timeout=30000",
+    "baseUrl": "http://127.0.0.1:3000",
+    "exitCode": 0,
+    "visits": 3,
+    "capturedVisits": 3,
+    "failedVisits": 0,
+    "defectRows": 0,
+    "harnessErrors": 0,
+    "observations": [
+      "Sign-in succeeded and two representative routes (/, /#live-operations) were captured at 375px.",
+      "One transient 503 on GET /api/settings/theme-config?scope=global was recorded on /; not treated as a final defect because this is a small harness smoke run during active implementation.",
+      "All smoke files were written only under qa/enterprise/evidence/ui-alignment-after/**."
+    ],
+    "evidence": [
+      "qa/enterprise/evidence/ui-alignment-after/smoke-cli.log",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/smoke-report.json",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/smoke-summary.json",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/smoke-defect-register.md",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/login-375.png",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/001-root.png",
+      "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/002-live-operations.png"
+    ]
+  }
+}

@@ -1,0 +1,3683 @@
+{
+  "phase": "before",
+  "executedAt": "2026-11-23T05:03:04.534Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "visits": [
+    {
+      "route": "/reports",
+      "width": 320,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              250.5
+            ],
+            "spread": 104,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 192,
+                  "bottom": 220.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 104,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 228.5,
+                  "right": 164.1,
+                  "bottom": 272.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 250.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              370.5,
+              422.5,
+              474.5
+            ],
+            "spread": 104,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 277,
+                  "bottom": 392.5,
+                  "width": 244,
+                  "height": 44,
+                  "centerX": 155,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 400.5,
+                  "right": 159.3,
+                  "bottom": 444.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 96.1,
+                  "centerY": 422.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 452.5,
+                  "right": 153.7,
+                  "bottom": 496.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 93.4,
+                  "centerY": 474.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 169,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 165
+          }
+        ]
+      },
+      "screenshot": "agent6-reports-320.png"
+    },
+    {
+      "route": "/reports",
+      "width": 375,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              146.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 164.1,
+                  "bottom": 220.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 144.7,
+                  "y": 124.5,
+                  "right": 320.7,
+                  "bottom": 168.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 232.7,
+                  "centerY": 146.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              318.5,
+              370.5,
+              370.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 296.5,
+                  "right": 332,
+                  "bottom": 340.5,
+                  "width": 299,
+                  "height": 44,
+                  "centerX": 182.5,
+                  "centerY": 318.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 159.3,
+                  "bottom": 392.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 96.1,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 167.3,
+                  "y": 348.5,
+                  "right": 288,
+                  "bottom": 392.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 227.6,
+                  "centerY": 370.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/reports",
+      "width": 430,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              146.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 164.1,
+                  "bottom": 220.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 144.7,
+                  "y": 124.5,
+                  "right": 320.7,
+                  "bottom": 168.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 232.7,
+                  "centerY": 146.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              318.5,
+              370.5,
+              307.5
+            ],
+            "spread": 63,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 296.5,
+                  "right": 252.7,
+                  "bottom": 340.5,
+                  "width": 219.7,
+                  "height": 44,
+                  "centerX": 142.9,
+                  "centerY": 318.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 153.7,
+                  "bottom": 392.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 93.4,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 260.7,
+                  "y": 285.5,
+                  "right": 387,
+                  "bottom": 329.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 323.9,
+                  "centerY": 307.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/reports",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              102,
+              154,
+              206
+            ],
+            "spread": 104,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 486,
+                  "y": 80,
+                  "right": 616.8,
+                  "bottom": 124,
+                  "width": 130.9,
+                  "height": 44,
+                  "centerX": 551.4,
+                  "centerY": 102
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 486,
+                  "y": 132,
+                  "right": 681.3,
+                  "bottom": 176,
+                  "width": 195.3,
+                  "height": 44,
+                  "centerX": 583.6,
+                  "centerY": 154
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 486,
+                  "y": 184,
+                  "right": 648.7,
+                  "bottom": 228,
+                  "width": 162.8,
+                  "height": 44,
+                  "centerX": 567.4,
+                  "centerY": 206
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              326,
+              378,
+              315
+            ],
+            "spread": 63,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 381.2,
+                  "y": 304,
+                  "right": 579.7,
+                  "bottom": 348,
+                  "width": 198.5,
+                  "height": 44,
+                  "centerX": 480.4,
+                  "centerY": 326
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 381.2,
+                  "y": 356,
+                  "right": 512,
+                  "bottom": 400,
+                  "width": 130.8,
+                  "height": 44,
+                  "centerX": 446.6,
+                  "centerY": 378
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 587.7,
+                  "y": 293,
+                  "right": 725,
+                  "bottom": 337,
+                  "width": 137.3,
+                  "height": 44,
+                  "centerX": 656.3,
+                  "centerY": 315
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports",
+      "width": 1024,
+      "outcome": "error",
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    },
+    {
+      "route": "/reports",
+      "width": 1366,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 827,
+                  "y": 88,
+                  "right": 957.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 892.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 965.9,
+                  "y": 88,
+                  "right": 1161.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1063.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1169.2,
+                  "y": 88,
+                  "right": 1332,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1250.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports",
+      "width": 1440,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 901,
+                  "y": 88,
+                  "right": 1031.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 966.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1039.9,
+                  "y": 88,
+                  "right": 1235.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1137.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1243.2,
+                  "y": 88,
+                  "right": 1406,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1324.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports",
+      "width": 1920,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1381,
+                  "y": 88,
+                  "right": 1511.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 1446.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1519.9,
+                  "y": 88,
+                  "right": 1715.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1617.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1723.2,
+                  "y": 88,
+                  "right": 1886,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1804.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "div",
+              "id": null,
+              "classes": "topbar-actions.ml-auto.flex.min-w-0.shrink-0",
+              "text": "Search Ctrl K Main branch Sales Reports Mon, 23 Nov, 10:33 am English ",
+              "ariaLabel": null,
+              "dataTestId": null
+            },
+            "gaps": [
+              252.9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "spread": 252.9,
+            "controls": [
+              "button.topbar-search.hidden.h-9.w-56.items-center",
+              "button.btn-ghost.hidden.size-11.shrink-0.px-0[aria-label=\"Quick actions\"]",
+              "button.btn-ghost.size-11.shrink-0.px-0[aria-label=\"Notifications\"]",
+              "button.control-input.size-11.shrink-0.items-center.justify-center[aria-label=\"Dark\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Language: English\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Appearance: System\"]",
+              "button.dropdown__trigger.group.flex.size-11.shrink-0[aria-label=\"Admin User\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 320,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              250.5
+            ],
+            "spread": 104,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 192,
+                  "bottom": 220.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 104,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 228.5,
+                  "right": 164.1,
+                  "bottom": 272.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 250.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              370.5,
+              422.5,
+              474.5
+            ],
+            "spread": 104,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 277,
+                  "bottom": 392.5,
+                  "width": 244,
+                  "height": 44,
+                  "centerX": 155,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 400.5,
+                  "right": 159.3,
+                  "bottom": 444.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 96.1,
+                  "centerY": 422.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 452.5,
+                  "right": 153.7,
+                  "bottom": 496.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 93.4,
+                  "centerY": 474.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 169,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 165
+          }
+        ]
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 375,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              146.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 164.1,
+                  "bottom": 220.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 144.7,
+                  "y": 124.5,
+                  "right": 320.7,
+                  "bottom": 168.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 232.7,
+                  "centerY": 146.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              318.5,
+              370.5,
+              370.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 296.5,
+                  "right": 332,
+                  "bottom": 340.5,
+                  "width": 299,
+                  "height": 44,
+                  "centerX": 182.5,
+                  "centerY": 318.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 159.3,
+                  "bottom": 392.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 96.1,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 167.3,
+                  "y": 348.5,
+                  "right": 288,
+                  "bottom": 392.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 227.6,
+                  "centerY": 370.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 430,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              146.5,
+              198.5,
+              146.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 124.5,
+                  "right": 136.7,
+                  "bottom": 168.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 76.4,
+                  "centerY": 146.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 16,
+                  "y": 176.5,
+                  "right": 164.1,
+                  "bottom": 220.5,
+                  "width": 148.1,
+                  "height": 44,
+                  "centerX": 90,
+                  "centerY": 198.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 144.7,
+                  "y": 124.5,
+                  "right": 320.7,
+                  "bottom": 168.5,
+                  "width": 176,
+                  "height": 44,
+                  "centerX": 232.7,
+                  "centerY": 146.5
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              318.5,
+              370.5,
+              307.5
+            ],
+            "spread": 63,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 33,
+                  "y": 296.5,
+                  "right": 252.7,
+                  "bottom": 340.5,
+                  "width": 219.7,
+                  "height": 44,
+                  "centerX": 142.9,
+                  "centerY": 318.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 348.5,
+                  "right": 153.7,
+                  "bottom": 392.5,
+                  "width": 120.7,
+                  "height": 44,
+                  "centerX": 93.4,
+                  "centerY": 370.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 260.7,
+                  "y": 285.5,
+                  "right": 387,
+                  "bottom": 329.5,
+                  "width": 126.3,
+                  "height": 44,
+                  "centerX": 323.9,
+                  "centerY": 307.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 768,
+      "outcome": "error",
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    },
+    {
+      "route": "/reports#summary",
+      "width": 1024,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              156,
+              108
+            ],
+            "spread": 48,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 566,
+                  "y": 88,
+                  "right": 696.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 631.4,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 566,
+                  "y": 136,
+                  "right": 728.8,
+                  "bottom": 176,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 647.4,
+                  "centerY": 156
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 704.9,
+                  "y": 88,
+                  "right": 900.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 802.5,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              272,
+              261,
+              261
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 252,
+                  "right": 645.2,
+                  "bottom": 292,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 272
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 241,
+                  "right": 790.5,
+                  "bottom": 281,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 261
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 241,
+                  "right": 929.3,
+                  "bottom": 281,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 261
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 1366,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 827,
+                  "y": 88,
+                  "right": 957.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 892.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 965.9,
+                  "y": 88,
+                  "right": 1161.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1063.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1169.2,
+                  "y": 88,
+                  "right": 1332,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1250.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 1440,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 901,
+                  "y": 88,
+                  "right": 1031.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 966.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1039.9,
+                  "y": 88,
+                  "right": 1235.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1137.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1243.2,
+                  "y": 88,
+                  "right": 1406,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1324.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/reports#summary",
+      "width": 1920,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              108,
+              108,
+              108
+            ],
+            "spread": 0,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1381,
+                  "y": 88,
+                  "right": 1511.9,
+                  "bottom": 128,
+                  "width": 130.9,
+                  "height": 40,
+                  "centerX": 1446.5,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1519.9,
+                  "y": 88,
+                  "right": 1715.2,
+                  "bottom": 128,
+                  "width": 195.3,
+                  "height": 40,
+                  "centerX": 1617.6,
+                  "centerY": 108
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 1723.2,
+                  "y": 88,
+                  "right": 1886,
+                  "bottom": 128,
+                  "width": 162.8,
+                  "height": 40,
+                  "centerX": 1804.6,
+                  "centerY": 108
+                }
+              }
+            ]
+          },
+          {
+            "toolbar": "div.toolbar",
+            "controlCount": 3,
+            "centers": [
+              224,
+              213,
+              213
+            ],
+            "spread": 11,
+            "controls": [
+              {
+                "selector": "button.dropdown__trigger.control-input.min-w-0.flex.w-full",
+                "rect": {
+                  "x": 389.2,
+                  "y": 204,
+                  "right": 645.2,
+                  "bottom": 244,
+                  "width": 256,
+                  "height": 40,
+                  "centerX": 517.2,
+                  "centerY": 224
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 653.2,
+                  "y": 193,
+                  "right": 790.5,
+                  "bottom": 233,
+                  "width": 137.3,
+                  "height": 40,
+                  "centerX": 721.9,
+                  "centerY": 213
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 798.5,
+                  "y": 193,
+                  "right": 929.3,
+                  "bottom": 233,
+                  "width": 130.8,
+                  "height": 40,
+                  "centerX": 863.9,
+                  "centerY": 213
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "div",
+              "id": null,
+              "classes": "topbar-actions.ml-auto.flex.min-w-0.shrink-0",
+              "text": "Search Ctrl K Main branch Executive Reports Mon, 23 Nov, 10:34 am Engl",
+              "ariaLabel": null,
+              "dataTestId": null
+            },
+            "gaps": [
+              252.9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "spread": 252.9,
+            "controls": [
+              "button.topbar-search.hidden.h-9.w-56.items-center",
+              "button.btn-ghost.hidden.size-11.shrink-0.px-0[aria-label=\"Quick actions\"]",
+              "button.btn-ghost.size-11.shrink-0.px-0[aria-label=\"Notifications\"]",
+              "button.control-input.size-11.shrink-0.items-center.justify-center[aria-label=\"Dark\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Language: English\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Appearance: System\"]",
+              "button.dropdown__trigger.group.flex.size-11.shrink-0[aria-label=\"Admin User\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 320,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 169,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 165
+          }
+        ]
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 375,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 430,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [
+          {
+            "selector": "button.ui-button.inline-flex.items-center.justify-center.gap-[var(--button-icon-gap)]",
+            "overflow": {
+              "left": 30.4,
+              "right": -100.3,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 354.8,
+              "y": 993.5,
+              "right": 446.8,
+              "bottom": 1037.5,
+              "width": 92,
+              "height": 44,
+              "centerX": 400.8,
+              "centerY": 1015.5
+            },
+            "parent": {
+              "x": 385.2,
+              "y": 993.5,
+              "right": 547.1,
+              "bottom": 1037.5,
+              "width": 161.9,
+              "height": 44,
+              "centerX": 466.1,
+              "centerY": 1015.5
+            }
+          }
+        ],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      },
+      "screenshot": "agent6-audit-768.png"
+    },
+    {
+      "route": "/audit",
+      "width": 1024,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 1366,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 1440,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit",
+      "width": 1920,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "div",
+              "id": null,
+              "classes": "topbar-actions.ml-auto.flex.min-w-0.shrink-0",
+              "text": "Search Ctrl K Main branch Audit Dashboard Mon, 23 Nov, 10:34 am Englis",
+              "ariaLabel": null,
+              "dataTestId": null
+            },
+            "gaps": [
+              252.9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "spread": 252.9,
+            "controls": [
+              "button.topbar-search.hidden.h-9.w-56.items-center",
+              "button.btn-ghost.hidden.size-11.shrink-0.px-0[aria-label=\"Quick actions\"]",
+              "button.btn-ghost.size-11.shrink-0.px-0[aria-label=\"Notifications\"]",
+              "button.control-input.size-11.shrink-0.items-center.justify-center[aria-label=\"Dark\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Language: English\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Appearance: System\"]",
+              "button.dropdown__trigger.group.flex.size-11.shrink-0[aria-label=\"Admin User\"]"
+            ]
+          },
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 430,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [
+          {
+            "selector": "button.ui-button.inline-flex.items-center.justify-center.gap-[var(--button-icon-gap)]",
+            "overflow": {
+              "left": 30.4,
+              "right": -100.3,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 354.8,
+              "y": 993.5,
+              "right": 446.8,
+              "bottom": 1037.5,
+              "width": 92,
+              "height": 44,
+              "centerX": 400.8,
+              "centerY": 1015.5
+            },
+            "parent": {
+              "x": 385.2,
+              "y": 993.5,
+              "right": 547.1,
+              "bottom": 1037.5,
+              "width": 161.9,
+              "height": 44,
+              "centerX": 466.1,
+              "centerY": 1015.5
+            }
+          }
+        ],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 1024,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 1366,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 1440,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/audit#activity",
+      "width": 1920,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [
+          {
+            "parent": {
+              "tag": "div",
+              "id": null,
+              "classes": "topbar-actions.ml-auto.flex.min-w-0.shrink-0",
+              "text": "Search Ctrl K Main branch Activity Explorer Mon, 23 Nov, 10:34 am Engl",
+              "ariaLabel": null,
+              "dataTestId": null
+            },
+            "gaps": [
+              252.9,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "spread": 252.9,
+            "controls": [
+              "button.topbar-search.hidden.h-9.w-56.items-center",
+              "button.btn-ghost.hidden.size-11.shrink-0.px-0[aria-label=\"Quick actions\"]",
+              "button.btn-ghost.size-11.shrink-0.px-0[aria-label=\"Notifications\"]",
+              "button.control-input.size-11.shrink-0.items-center.justify-center[aria-label=\"Dark\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Language: English\"]",
+              "button.dropdown__trigger.min-w-0.items-center.justify-between.gap-2[aria-label=\"Appearance: System\"]",
+              "button.dropdown__trigger.group.flex.size-11.shrink-0[aria-label=\"Admin User\"]"
+            ]
+          },
+          {
+            "parent": {
+              "tag": "nav",
+              "id": null,
+              "classes": "ui-pagination.flex.min-w-0.flex-wrap.items-center",
+              "text": "1 2 20",
+              "ariaLabel": "Table pagination",
+              "dataTestId": null
+            },
+            "gaps": [
+              4,
+              4,
+              40,
+              4
+            ],
+            "spread": 36,
+            "controls": [
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Back\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 1\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 2\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Page 20\"]",
+              "button.ui-button.inline-flex.shrink-0.items-center.justify-center[aria-label=\"Next\"]"
+            ]
+          }
+        ],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/customers",
+      "width": 320,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar.pt-3",
+            "controlCount": 3,
+            "centers": [
+              447.5,
+              499.5,
+              447.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 425.5,
+                  "right": 140.5,
+                  "bottom": 469.5,
+                  "width": 107.5,
+                  "height": 44,
+                  "centerX": 86.7,
+                  "centerY": 447.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 477.5,
+                  "right": 124.2,
+                  "bottom": 521.5,
+                  "width": 91.2,
+                  "height": 44,
+                  "centerX": 78.6,
+                  "centerY": 499.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 148.5,
+                  "y": 425.5,
+                  "right": 251.1,
+                  "bottom": 469.5,
+                  "width": 102.6,
+                  "height": 44,
+                  "centerX": 199.8,
+                  "centerY": 447.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 169,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 165
+          }
+        ]
+      }
+    },
+    {
+      "route": "/customers",
+      "width": 375,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [
+          {
+            "toolbar": "div.toolbar.pt-3",
+            "controlCount": 3,
+            "centers": [
+              447.5,
+              499.5,
+              447.5
+            ],
+            "spread": 52,
+            "controls": [
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 425.5,
+                  "right": 140.5,
+                  "bottom": 469.5,
+                  "width": 107.5,
+                  "height": 44,
+                  "centerX": 86.7,
+                  "centerY": 447.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 33,
+                  "y": 477.5,
+                  "right": 124.2,
+                  "bottom": 521.5,
+                  "width": 91.2,
+                  "height": 44,
+                  "centerX": 78.6,
+                  "centerY": 499.5
+                }
+              },
+              {
+                "selector": "button.ui-button.inline-flex.shrink-0.items-center.justify-center",
+                "rect": {
+                  "x": 148.5,
+                  "y": 425.5,
+                  "right": 251.1,
+                  "bottom": 469.5,
+                  "width": 102.6,
+                  "height": 44,
+                  "centerX": 199.8,
+                  "centerY": 447.5
+                }
+              }
+            ]
+          }
+        ],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 178
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 178
+          }
+        ]
+      },
+      "screenshot": "agent6-customers-375.png"
+    },
+    {
+      "route": "/customers",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/customers",
+      "width": 1024,
+      "outcome": "error",
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    },
+    {
+      "route": "/customers",
+      "width": 1366,
+      "outcome": "error",
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    },
+    {
+      "route": "/automation",
+      "width": 320,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [
+          {
+            "first": "button.user-card__main.pr-9",
+            "second": "button.user-card__logout[aria-label=\"Sign out\"]",
+            "overlapX": 44,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 17,
+                  "y": 297,
+                  "right": 148,
+                  "bottom": 345,
+                  "width": 131,
+                  "height": 48,
+                  "centerX": 82.5,
+                  "centerY": 321
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 162,
+                  "y": 297,
+                  "right": 293,
+                  "bottom": 361,
+                  "width": 131,
+                  "height": 64,
+                  "centerX": 227.5,
+                  "centerY": 329
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 16,
+            "count": 2
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 17,
+                  "y": 345,
+                  "right": 148,
+                  "bottom": 405,
+                  "width": 131,
+                  "height": 60,
+                  "centerX": 82.5,
+                  "centerY": 375
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 162,
+                  "y": 361,
+                  "right": 293,
+                  "bottom": 421,
+                  "width": 131,
+                  "height": 60,
+                  "centerX": 227.5,
+                  "centerY": 391
+                }
+              }
+            ],
+            "topSpread": 16,
+            "heightSpread": 0,
+            "count": 2
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 17,
+                  "y": 475,
+                  "right": 148,
+                  "bottom": 539,
+                  "width": 131,
+                  "height": 64,
+                  "centerX": 82.5,
+                  "centerY": 507
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 162,
+                  "y": 475,
+                  "right": 293,
+                  "bottom": 523,
+                  "width": 131,
+                  "height": 48,
+                  "centerX": 227.5,
+                  "centerY": 499
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 16,
+            "count": 2
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 17,
+                  "y": 539,
+                  "right": 148,
+                  "bottom": 599,
+                  "width": 131,
+                  "height": 60,
+                  "centerX": 82.5,
+                  "centerY": 569
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 162,
+                  "y": 523,
+                  "right": 293,
+                  "bottom": 583,
+                  "width": 131,
+                  "height": 60,
+                  "centerX": 227.5,
+                  "centerY": 553
+                }
+              }
+            ],
+            "topSpread": 16,
+            "heightSpread": 0,
+            "count": 2
+          }
+        ],
+        "gapInconsistent": [],
+        "textClipped": [
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 194,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 169,
+            "clientWidth": 165
+          },
+          {
+            "selector": "span.min-w-0.flex-1.truncate.text-left",
+            "scrollWidth": 203,
+            "clientWidth": 165
+          }
+        ]
+      }
+    },
+    {
+      "route": "/automation",
+      "width": 1024,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 373.2,
+                  "y": 248.5,
+                  "right": 516.6,
+                  "bottom": 296.5,
+                  "width": 143.5,
+                  "height": 48,
+                  "centerX": 444.9,
+                  "centerY": 272.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 530.6,
+                  "y": 248.5,
+                  "right": 674.1,
+                  "bottom": 312.5,
+                  "width": 143.5,
+                  "height": 64,
+                  "centerX": 602.4,
+                  "centerY": 280.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 688.1,
+                  "y": 248.5,
+                  "right": 831.5,
+                  "bottom": 296.5,
+                  "width": 143.5,
+                  "height": 48,
+                  "centerX": 759.8,
+                  "centerY": 272.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 845.5,
+                  "y": 248.5,
+                  "right": 989,
+                  "bottom": 296.5,
+                  "width": 143.5,
+                  "height": 48,
+                  "centerX": 917.3,
+                  "centerY": 272.5
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 16,
+            "count": 4
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 373.2,
+                  "y": 296.5,
+                  "right": 516.6,
+                  "bottom": 352.5,
+                  "width": 143.5,
+                  "height": 56,
+                  "centerX": 444.9,
+                  "centerY": 324.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 530.6,
+                  "y": 312.5,
+                  "right": 674.1,
+                  "bottom": 368.5,
+                  "width": 143.5,
+                  "height": 56,
+                  "centerX": 602.4,
+                  "centerY": 340.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 688.1,
+                  "y": 296.5,
+                  "right": 831.5,
+                  "bottom": 352.5,
+                  "width": 143.5,
+                  "height": 56,
+                  "centerX": 759.8,
+                  "centerY": 324.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 845.5,
+                  "y": 296.5,
+                  "right": 989,
+                  "bottom": 352.5,
+                  "width": 143.5,
+                  "height": 56,
+                  "centerX": 917.3,
+                  "centerY": 324.5
+                }
+              }
+            ],
+            "topSpread": 16,
+            "heightSpread": 0,
+            "count": 4
+          }
+        ],
+        "gapInconsistent": [],
+        "textClipped": []
+      },
+      "screenshot": "agent6-automation-1024.png"
+    },
+    {
+      "route": "/integrations",
+      "width": 320,
+      "outcome": "error",
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    },
+    {
+      "route": "/integrations",
+      "width": 375,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 17,
+                  "y": 442.5,
+                  "right": 175.5,
+                  "bottom": 506.5,
+                  "width": 158.5,
+                  "height": 64,
+                  "centerX": 96.3,
+                  "centerY": 474.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 189.5,
+                  "y": 442.5,
+                  "right": 348,
+                  "bottom": 490.5,
+                  "width": 158.5,
+                  "height": 48,
+                  "centerX": 268.8,
+                  "centerY": 466.5
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 16,
+            "count": 2
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 17,
+                  "y": 506.5,
+                  "right": 175.5,
+                  "bottom": 566.5,
+                  "width": 158.5,
+                  "height": 60,
+                  "centerX": 96.3,
+                  "centerY": 536.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 189.5,
+                  "y": 490.5,
+                  "right": 348,
+                  "bottom": 550.5,
+                  "width": 158.5,
+                  "height": 60,
+                  "centerX": 268.8,
+                  "centerY": 520.5
+                }
+              }
+            ],
+            "topSpread": 16,
+            "heightSpread": 0,
+            "count": 2
+          }
+        ],
+        "gapInconsistent": [],
+        "textClipped": []
+      }
+    },
+    {
+      "route": "/integrations",
+      "width": 1024,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 356.4,
+                  "y": 248.5,
+                  "right": 504.1,
+                  "bottom": 312.5,
+                  "width": 147.6,
+                  "height": 64,
+                  "centerX": 430.3,
+                  "centerY": 280.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 518.1,
+                  "y": 248.5,
+                  "right": 665.7,
+                  "bottom": 312.5,
+                  "width": 147.6,
+                  "height": 64,
+                  "centerX": 591.9,
+                  "centerY": 280.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 679.7,
+                  "y": 248.5,
+                  "right": 827.4,
+                  "bottom": 312.5,
+                  "width": 147.6,
+                  "height": 64,
+                  "centerX": 753.5,
+                  "centerY": 280.5
+                }
+              },
+              {
+                "selector": "div.ui-card__header.flex.min-w-0.flex-col.gap-1",
+                "rect": {
+                  "x": 841.4,
+                  "y": 248.5,
+                  "right": 989,
+                  "bottom": 296.5,
+                  "width": 147.6,
+                  "height": 48,
+                  "centerX": 915.2,
+                  "centerY": 272.5
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 16,
+            "count": 4
+          },
+          {
+            "cards": [
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 356.4,
+                  "y": 312.5,
+                  "right": 504.1,
+                  "bottom": 368.5,
+                  "width": 147.6,
+                  "height": 56,
+                  "centerX": 430.3,
+                  "centerY": 340.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 518.1,
+                  "y": 312.5,
+                  "right": 665.7,
+                  "bottom": 368.5,
+                  "width": 147.6,
+                  "height": 56,
+                  "centerX": 591.9,
+                  "centerY": 340.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 679.7,
+                  "y": 312.5,
+                  "right": 827.4,
+                  "bottom": 368.5,
+                  "width": 147.6,
+                  "height": 56,
+                  "centerX": 753.5,
+                  "centerY": 340.5
+                }
+              },
+              {
+                "selector": "div.ui-card__content.min-w-0.flex.items-end.justify-between",
+                "rect": {
+                  "x": 841.4,
+                  "y": 296.5,
+                  "right": 989,
+                  "bottom": 352.5,
+                  "width": 147.6,
+                  "height": 56,
+                  "centerX": 915.2,
+                  "centerY": 324.5
+                }
+              }
+            ],
+            "topSpread": 16,
+            "heightSpread": 0,
+            "count": 4
+          }
+        ],
+        "gapInconsistent": [],
+        "textClipped": []
+      },
+      "screenshot": "agent6-integrations-1024.png"
+    },
+    {
+      "route": "/tables",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [
+          {
+            "selector": "button.ui-button.inline-flex.items-center.justify-center.gap-[var(--button-icon-gap)]",
+            "overflow": {
+              "left": -300,
+              "right": 27.5,
+              "top": -17,
+              "bottom": -17
+            },
+            "control": {
+              "x": 647.4,
+              "y": 169.5,
+              "right": 769.5,
+              "bottom": 213.5,
+              "width": 122,
+              "height": 44,
+              "centerX": 708.4,
+              "centerY": 191.5
+            },
+            "parent": {
+              "x": 347.4,
+              "y": 152.5,
+              "right": 742,
+              "bottom": 230.5,
+              "width": 394.6,
+              "height": 78,
+              "centerX": 544.7,
+              "centerY": 191.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 490.6,
+              "y": 635.5,
+              "right": 534.6,
+              "bottom": 679.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 512.6,
+              "centerY": 657.5
+            },
+            "parent": {
+              "x": 385.4,
+              "y": 635.5,
+              "right": 521.7,
+              "bottom": 679.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 453.6,
+              "centerY": 657.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 672.9,
+              "y": 635.5,
+              "right": 716.9,
+              "bottom": 679.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 694.9,
+              "centerY": 657.5
+            },
+            "parent": {
+              "x": 567.7,
+              "y": 635.5,
+              "right": 704,
+              "bottom": 679.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 635.9,
+              "centerY": 657.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 490.6,
+              "y": 893.5,
+              "right": 534.6,
+              "bottom": 937.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 512.6,
+              "centerY": 915.5
+            },
+            "parent": {
+              "x": 385.4,
+              "y": 893.5,
+              "right": 521.7,
+              "bottom": 937.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 453.6,
+              "centerY": 915.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 672.9,
+              "y": 893.5,
+              "right": 716.9,
+              "bottom": 937.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 694.9,
+              "centerY": 915.5
+            },
+            "parent": {
+              "x": 567.7,
+              "y": 893.5,
+              "right": 704,
+              "bottom": 937.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 635.9,
+              "centerY": 915.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 490.6,
+              "y": 1151.5,
+              "right": 534.6,
+              "bottom": 1195.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 512.6,
+              "centerY": 1173.5
+            },
+            "parent": {
+              "x": 385.4,
+              "y": 1151.5,
+              "right": 521.7,
+              "bottom": 1195.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 453.6,
+              "centerY": 1173.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 672.9,
+              "y": 1151.5,
+              "right": 716.9,
+              "bottom": 1195.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 694.9,
+              "centerY": 1173.5
+            },
+            "parent": {
+              "x": 567.7,
+              "y": 1151.5,
+              "right": 704,
+              "bottom": 1195.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 635.9,
+              "centerY": 1173.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 490.6,
+              "y": 1409.5,
+              "right": 534.6,
+              "bottom": 1453.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 512.6,
+              "centerY": 1431.5
+            },
+            "parent": {
+              "x": 385.4,
+              "y": 1409.5,
+              "right": 521.7,
+              "bottom": 1453.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 453.6,
+              "centerY": 1431.5
+            }
+          },
+          {
+            "selector": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — down\"]",
+            "overflow": {
+              "left": -105.2,
+              "right": 12.9,
+              "top": 0,
+              "bottom": 0
+            },
+            "control": {
+              "x": 672.9,
+              "y": 1409.5,
+              "right": 716.9,
+              "bottom": 1453.5,
+              "width": 44,
+              "height": 44,
+              "centerX": 694.9,
+              "centerY": 1431.5
+            },
+            "parent": {
+              "x": 567.7,
+              "y": 1409.5,
+              "right": 704,
+              "bottom": 1453.5,
+              "width": 136.3,
+              "height": 44,
+              "centerX": 635.9,
+              "centerY": 1431.5
+            }
+          }
+        ],
+        "buttonOverlap": [
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqh5000zuomccncd6g7j\"][aria-label=\"Table 1 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqh80011uomcqlgeybsa\"][aria-label=\"Table 2 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqha0013uomcxm4brg51\"][aria-label=\"Table 3 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhc0015uomcry2zcjaf\"][aria-label=\"Table 4 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhe0017uomcg4bmrly7\"][aria-label=\"Table 5 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhh0019uomc5o66a5ox\"][aria-label=\"Table 6 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhj001buomcwyjgbcju\"][aria-label=\"Table 7 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-up-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — up\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — left\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-left-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — left\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — right\"]",
+            "overlapX": 8.9,
+            "overlapY": 44
+          },
+          {
+            "first": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-right-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — right\"]",
+            "second": "button.flex.h-8.items-center.justify-center.rounded-[var(--radius-sm)][data-testid=\"table-move-down-cmwsqgqhm001duomc4olm0x7f\"][aria-label=\"Table 8 — down\"]",
+            "overlapX": 9,
+            "overlapY": 44
+          }
+        ],
+        "cardRowMismatch": [],
+        "gapInconsistent": [],
+        "textClipped": []
+      },
+      "screenshot": "agent6-tables-768.png"
+    },
+    {
+      "route": "/kitchen",
+      "width": 768,
+      "outcome": "ok",
+      "findings": {
+        "toolbarCenterMismatch": [],
+        "controlOutsideParent": [],
+        "buttonOverlap": [],
+        "cardRowMismatch": [
+          {
+            "cards": [
+              {
+                "selector": "article.card.flex.flex-col.gap-2.5.p-3[data-testid=\"kitchen-ticket\"][aria-label=\"Order ORD-20261123-094913566-YMAV4, Main kitchen, New\"]",
+                "rect": {
+                  "x": 347.4,
+                  "y": 1209,
+                  "right": 538.7,
+                  "bottom": 1495,
+                  "width": 191.3,
+                  "height": 286,
+                  "centerX": 443.1,
+                  "centerY": 1352
+                }
+              },
+              {
+                "selector": "article.card.flex.flex-col.gap-2.5.p-3[data-testid=\"kitchen-ticket\"][aria-label=\"Order ORD-20261123-093039667-EPVUJ, Main kitchen, Ready\"]",
+                "rect": {
+                  "x": 550.7,
+                  "y": 1209,
+                  "right": 742,
+                  "bottom": 1465,
+                  "width": 191.3,
+                  "height": 256,
+                  "centerX": 646.4,
+                  "centerY": 1337
+                }
+              }
+            ],
+            "topSpread": 0,
+            "heightSpread": 30,
+            "count": 2
+          }
+        ],
+        "gapInconsistent": [],
+        "textClipped": []
+      },
+      "screenshot": "agent6-kitchen-768.png"
+    }
+  ]
+}

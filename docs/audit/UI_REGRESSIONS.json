@@ -1,0 +1,461 @@
+[
+  {
+    "width": 390,
+    "name": "login.validation",
+    "ok": true,
+    "detail": {
+      "messages": [
+        "Enter your email or username",
+        "Password must be at least 8 characters",
+        ""
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "name": "login.noLayoutShift",
+    "ok": true,
+    "detail": {
+      "before": 589.75,
+      "after": 589.75
+    }
+  },
+  {
+    "width": 390,
+    "name": "login.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 390,
+    "name": "login.themeToggleWorks",
+    "ok": true,
+    "detail": {
+      "attr": "dark",
+      "stored": "dark"
+    }
+  },
+  {
+    "width": 390,
+    "name": "shell.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 390,
+    "name": "shell.themeToggleWorks",
+    "ok": true,
+    "detail": "light"
+  },
+  {
+    "width": 390,
+    "name": "pos.staysOpen",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 390,
+    "name": "pos.hasExit",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 390,
+    "name": "pos.noOverflow",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 390,
+    "name": "orders.noOverflow",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 29,
+        "right": 317,
+        "width": 288
+      },
+      "tabsCard": {
+        "x": 16,
+        "right": 374,
+        "width": 358
+      },
+      "viewport": 390
+    }
+  },
+  {
+    "width": 390,
+    "name": "orders.tabsContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 29,
+        "right": 317,
+        "width": 288
+      },
+      "tabsCard": {
+        "x": 16,
+        "right": 374,
+        "width": 358
+      },
+      "viewport": 390
+    }
+  },
+  {
+    "width": 390,
+    "name": "orders.tabsCardContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 29,
+        "right": 317,
+        "width": 288
+      },
+      "tabsCard": {
+        "x": 16,
+        "right": 374,
+        "width": 358
+      },
+      "viewport": 390
+    }
+  },
+  {
+    "width": 390,
+    "name": "console.noErrors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "width": 390,
+    "name": "summary",
+    "ok": true
+  },
+  {
+    "width": 768,
+    "name": "login.validation",
+    "ok": true,
+    "detail": {
+      "messages": [
+        "Enter your email or username",
+        "Password must be at least 8 characters",
+        ""
+      ]
+    }
+  },
+  {
+    "width": 768,
+    "name": "login.noLayoutShift",
+    "ok": true,
+    "detail": {
+      "before": 653.75,
+      "after": 653.75
+    }
+  },
+  {
+    "width": 768,
+    "name": "login.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 768,
+    "name": "login.themeToggleWorks",
+    "ok": true,
+    "detail": {
+      "attr": "dark",
+      "stored": "dark"
+    }
+  },
+  {
+    "width": 768,
+    "name": "shell.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 768,
+    "name": "shell.themeToggleWorks",
+    "ok": true,
+    "detail": "light"
+  },
+  {
+    "width": 768,
+    "name": "pos.staysOpen",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 768,
+    "name": "pos.hasExit",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 768,
+    "name": "pos.noOverflow",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 768,
+    "name": "orders.noOverflow",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 293,
+        "right": 695,
+        "width": 402
+      },
+      "tabsCard": {
+        "x": 280,
+        "right": 752,
+        "width": 472
+      },
+      "viewport": 768
+    }
+  },
+  {
+    "width": 768,
+    "name": "orders.tabsContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 293,
+        "right": 695,
+        "width": 402
+      },
+      "tabsCard": {
+        "x": 280,
+        "right": 752,
+        "width": 472
+      },
+      "viewport": 768
+    }
+  },
+  {
+    "width": 768,
+    "name": "orders.tabsCardContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 293,
+        "right": 695,
+        "width": 402
+      },
+      "tabsCard": {
+        "x": 280,
+        "right": 752,
+        "width": 472
+      },
+      "viewport": 768
+    }
+  },
+  {
+    "width": 768,
+    "name": "console.noErrors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "width": 768,
+    "name": "summary",
+    "ok": true
+  },
+  {
+    "width": 1440,
+    "name": "login.validation",
+    "ok": true,
+    "detail": {
+      "messages": [
+        "Enter your email or username",
+        "Password must be at least 8 characters",
+        ""
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "name": "login.noLayoutShift",
+    "ok": true,
+    "detail": {
+      "before": 613.75,
+      "after": 613.75
+    }
+  },
+  {
+    "width": 1440,
+    "name": "login.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 1440,
+    "name": "login.themeToggleWorks",
+    "ok": true,
+    "detail": {
+      "attr": "dark",
+      "stored": "dark"
+    }
+  },
+  {
+    "width": 1440,
+    "name": "shell.themeToggleVisible",
+    "ok": true,
+    "detail": {
+      "count": 1
+    }
+  },
+  {
+    "width": 1440,
+    "name": "shell.themeToggleWorks",
+    "ok": true,
+    "detail": "light"
+  },
+  {
+    "width": 1440,
+    "name": "pos.staysOpen",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 1440,
+    "name": "pos.hasExit",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 1440,
+    "name": "pos.noOverflow",
+    "ok": true,
+    "detail": {
+      "url": "/en/pos",
+      "layout": "standard",
+      "dashboardExit": true,
+      "overflow": 0
+    }
+  },
+  {
+    "width": 1440,
+    "name": "orders.noOverflow",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 881,
+        "right": 1403,
+        "width": 522
+      },
+      "tabsCard": {
+        "x": 868,
+        "right": 1416,
+        "width": 548
+      },
+      "viewport": 1440
+    }
+  },
+  {
+    "width": 1440,
+    "name": "orders.tabsContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 881,
+        "right": 1403,
+        "width": 522
+      },
+      "tabsCard": {
+        "x": 868,
+        "right": 1416,
+        "width": 548
+      },
+      "viewport": 1440
+    }
+  },
+  {
+    "width": 1440,
+    "name": "orders.tabsCardContained",
+    "ok": true,
+    "detail": {
+      "overflow": 0,
+      "tabs": {
+        "x": 881,
+        "right": 1403,
+        "width": 522
+      },
+      "tabsCard": {
+        "x": 868,
+        "right": 1416,
+        "width": 548
+      },
+      "viewport": 1440
+    }
+  },
+  {
+    "width": 1440,
+    "name": "console.noErrors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "width": 1440,
+    "name": "summary",
+    "ok": true
+  }
+]

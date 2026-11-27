@@ -1,0 +1,11 @@
+{
+  "schema": "skyview.ui-alignment.browser-evidence/v1",
+  "capturedAt": "2026-11-23",
+  "available": false,
+  "reason": "in-app browser disconnected: [browser.disconnected] No desktop browser is connected to this session",
+  "requestedPages": ["/en/login", "dashboard", "POS", "orders", "theme-designer"],
+  "pages": [],
+  "screenshots": [],
+  "consoleErrors": [],
+  "note": "The in-app browser was not available, so no in-app screenshots or browser console records were captured. The Playwright harness (scripts/ui-alignment-audit.mjs) supplies DOM geometry, screenshots and runtime telemetry instead. This is a coverage gap, not a visual approval."
+}

@@ -1,0 +1,2674 @@
+{
+  "errors": [],
+  "widths": {
+    "light": {
+      "320": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "375": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "430": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "768": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1024": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1366": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1440": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1920": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(226, 232, 240)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      }
+    },
+    "dark": {
+      "320": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "375": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "430": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "768": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1024": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1366": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1440": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      },
+      "1920": {
+        "sidebar": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(11, 11, 15)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeLinkText": "Executive Dashboard",
+        "activeParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.07)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.55) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeParentChevron": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "activeGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParent": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalParentChevron": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "90deg",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "normalGuideLine": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "sectionLabel": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "workspaceTagline": null,
+        "userName": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userRole": {
+          "color": "oklab(0.999994 0.0000455677 0.0000200868 / 0.7)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "userCard": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+          "shadow": "none",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "bottomActive": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "firstLink": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+          "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+          "transform": "none",
+          "rotate": "none",
+          "borderLeft": "rgb(51, 65, 85)",
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        "parentRows": 13,
+        "expandedChevrons": 13,
+        "overflow": null,
+        "clipped": [],
+        "tooltipCount": 0
+      }
+    }
+  },
+  "hover": [
+    {
+      "name": "parent",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.12)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "child",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.2)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "userCard",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "brandSwitcher",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "name": "collapseToggle",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "focus": {
+    "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(11, 11, 15) 0px 0px 0px 2px, oklab(0.999994 0.0000455677 0.0000200868 / 0.7) 0px 0px 0px 4px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+    "outline": "3px none rgb(39, 100, 235)"
+  },
+  "collapsed": {
+    "sidebar": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgb(11, 11, 15)",
+      "shadow": "none",
+      "transform": "none",
+      "rotate": "none",
+      "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+      "visibility": "visible",
+      "opacity": "1"
+    },
+    "activeLink": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+      "transform": "none",
+      "rotate": "none",
+      "borderLeft": "rgb(226, 232, 240)",
+      "visibility": "visible",
+      "opacity": "1"
+    },
+    "activeLinkText": "Executive Dashboard",
+    "activeParent": null,
+    "activeParentChevron": null,
+    "activeGuideLine": null,
+    "normalParent": null,
+    "normalParentChevron": null,
+    "normalGuideLine": null,
+    "sectionLabel": null,
+    "workspaceName": null,
+    "workspaceTagline": null,
+    "userName": null,
+    "userRole": null,
+    "userCard": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.08)",
+      "shadow": "none",
+      "transform": "none",
+      "rotate": "none",
+      "borderLeft": "oklab(0.999994 0.0000455678 0.0000200868 / 0.15)",
+      "visibility": "visible",
+      "opacity": "1"
+    },
+    "bottomActive": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+      "transform": "none",
+      "rotate": "none",
+      "borderLeft": "rgb(226, 232, 240)",
+      "visibility": "visible",
+      "opacity": "1"
+    },
+    "firstLink": {
+      "color": "rgb(255, 255, 255)",
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 3px 0px 0px 0px inset",
+      "transform": "none",
+      "rotate": "none",
+      "borderLeft": "rgb(226, 232, 240)",
+      "visibility": "visible",
+      "opacity": "1"
+    },
+    "parentRows": 0,
+    "expandedChevrons": 0,
+    "overflow": null,
+    "clipped": [
+      "Executive Dashboard"
+    ],
+    "tooltipCount": 0
+  },
+  "collapsedTooltip": {
+    "text": "Executive Dashboard",
+    "visible": "visible"
+  },
+  "bottomNav": {
+    "active": {
+      "bg": "oklab(0.999994 0.0000455678 0.0000200868 / 0.16)",
+      "color": "rgb(255, 255, 255)",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(255, 255, 255, 0.9) 0px 3px 0px 0px inset",
+      "transition": "0.15s"
+    },
+    "inactive": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "oklab(0.999994 0.0000455678 0.0000200868 / 0.75)",
+      "shadow": "none",
+      "transition": "0.15s"
+    },
+    "links": 4
+  }
+}

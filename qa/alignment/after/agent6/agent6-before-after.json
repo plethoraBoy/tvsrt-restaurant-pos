@@ -1,0 +1,330 @@
+{
+  "schema": "skyview.ui-alignment.agent6-before-after/v1",
+  "generatedAt": "2026-11-23T05:16:41.235Z",
+  "note": "Mechanical DOM geometry only; no human visual approval. before = fresh probe of the pre-fix tree (Agent 1 before-report is untouched).",
+  "beforeFile": "qa/alignment/after/agent6/before-measurements.json",
+  "afterFiles": [
+    "qa/alignment/after/agent6/after-measurements.json",
+    "qa/alignment/after/agent6/after-measurements-dark.json"
+  ],
+  "cases": [
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 320,
+      "before": [
+        104,
+        104
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 375,
+      "before": [
+        52,
+        52
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 430,
+      "before": [
+        52,
+        63
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 768,
+      "before": [
+        104,
+        63
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 1024,
+      "before": null,
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 1366,
+      "before": [
+        0,
+        11
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 1440,
+      "before": [
+        0,
+        11
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "reports toolbar pair",
+      "route": "/reports",
+      "width": 1920,
+      "before": [
+        0,
+        11
+      ],
+      "afterLight": [
+        0,
+        0
+      ],
+      "afterDark": [
+        0,
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "customers card actions",
+      "route": "/customers",
+      "width": 320,
+      "before": [
+        52
+      ],
+      "afterLight": [
+        0
+      ],
+      "afterDark": [
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "TOOLBAR_CENTER_MISMATCH",
+      "label": "customers card actions",
+      "route": "/customers",
+      "width": 375,
+      "before": [
+        52
+      ],
+      "afterLight": [
+        0
+      ],
+      "afterDark": [
+        0
+      ],
+      "status": "fixed"
+    },
+    {
+      "defectType": "CONTROL_OUTSIDE_PARENT",
+      "label": "audit filter actions",
+      "route": "/audit",
+      "width": 768,
+      "before": 1,
+      "afterLight": 0,
+      "afterDark": null,
+      "status": "fixed"
+    },
+    {
+      "defectType": "CONTROL_OUTSIDE_PARENT",
+      "label": "audit#activity filter actions",
+      "route": "/audit#activity",
+      "width": 768,
+      "before": 1,
+      "afterLight": 0,
+      "afterDark": 0,
+      "status": "fixed"
+    },
+    {
+      "defectType": "CARD_ROW_MISMATCH",
+      "label": "automation summary cards",
+      "route": "/automation",
+      "width": 320,
+      "before": [
+        "top:0/h:16",
+        "top:16/h:0",
+        "top:0/h:16",
+        "top:16/h:0"
+      ],
+      "afterLight": [],
+      "afterDark": [],
+      "status": "fixed"
+    },
+    {
+      "defectType": "CARD_ROW_MISMATCH",
+      "label": "automation summary cards",
+      "route": "/automation",
+      "width": 1024,
+      "before": [
+        "top:0/h:16",
+        "top:16/h:0"
+      ],
+      "afterLight": [],
+      "afterDark": [],
+      "status": "fixed"
+    },
+    {
+      "defectType": "CARD_ROW_MISMATCH",
+      "label": "integration summary cards",
+      "route": "/integrations",
+      "width": 375,
+      "before": [
+        "top:0/h:16",
+        "top:16/h:0"
+      ],
+      "afterLight": [],
+      "afterDark": [],
+      "status": "fixed"
+    },
+    {
+      "defectType": "CARD_ROW_MISMATCH",
+      "label": "integration summary cards",
+      "route": "/integrations",
+      "width": 1024,
+      "before": [
+        "top:0/h:16",
+        "top:16/h:0"
+      ],
+      "afterLight": [],
+      "afterDark": [],
+      "status": "fixed"
+    },
+    {
+      "defectType": "CARD_ROW_MISMATCH",
+      "label": "kitchen tickets",
+      "route": "/kitchen",
+      "width": 768,
+      "before": [
+        "top:0/h:30"
+      ],
+      "afterLight": [],
+      "afterDark": [],
+      "status": "fixed"
+    },
+    {
+      "defectType": "BUTTON_OVERLAP",
+      "label": "tables move pad",
+      "route": "/tables",
+      "width": 768,
+      "before": 24,
+      "afterLight": 0,
+      "afterDark": 0,
+      "status": "fixed"
+    },
+    {
+      "defectType": "CONTROL_OUTSIDE_PARENT",
+      "label": "tables header + move pad",
+      "route": "/tables",
+      "width": 768,
+      "before": 9,
+      "afterLight": 0,
+      "afterDark": 0,
+      "status": "fixed"
+    },
+    {
+      "defectType": "GAP_INCONSISTENT",
+      "label": "audit pagination (deferred)",
+      "route": "/audit",
+      "width": 1366,
+      "before": [
+        [
+          4,
+          4,
+          40,
+          4
+        ]
+      ],
+      "afterLight": [
+        [
+          4,
+          4,
+          40,
+          4
+        ]
+      ],
+      "afterDark": [
+        [
+          4,
+          4,
+          40,
+          4
+        ]
+      ],
+      "status": "deferred"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "runId": "harness-smoke-4",
+  "executedAt": "2026-11-23T05:36:39.165Z",
+  "config": {
+    "baseUrl": "http://127.0.0.1:3000",
+    "backendUrl": "http://127.0.0.1:4000",
+    "widths": [
+      375
+    ],
+    "themes": [
+      "light"
+    ],
+    "groups": [
+      "nav"
+    ],
+    "routes": [
+      "/"
+    ],
+    "shots": "none",
+    "quick": false
+  },
+  "fatal": null,
+  "visits": 6,
+  "successfulVisits": 6,
+  "failedVisits": 0,
+  "successfulSignIns": 1,
+  "anonymousProtectedRoutesRedirectedToLogin": 4,
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "pageErrors": 0,
+  "failedApiResponses": 0,
+  "failedRequests": 7,
+  "overflowXFindings": 0,
+  "clippedTextFindings": 27,
+  "overlapFindings": 0,
+  "outsideParentFindings": 0,
+  "gapSpreadFindings": 0,
+  "missingActiveNav": 0,
+  "themeMismatches": 0,
+  "screenshots": 0,
+  "probeIsInformational": true
+}

@@ -1,0 +1,2570 @@
+{
+  "schema": "skyview.ui-alignment.safe-after-report/v1",
+  "executedAt": "2026-11-23T05:43:21.138Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "phase": "smoke",
+  "outputDirectory": "qa/enterprise/evidence/ui-alignment-after/smoke",
+  "visualPass": null,
+  "note": "Mechanical geometry and runtime evidence only. No visual approval is claimed.",
+  "coverage": {
+    "mode": "probe",
+    "manifestRoutes": 158,
+    "selectedManifestRoutes": 2,
+    "uniqueBaseRoutes": 127,
+    "hashVariants": 31,
+    "widths": [
+      375
+    ],
+    "heights": {
+      "375": 844
+    },
+    "loginVisits": 1,
+    "requestedVisits": 3,
+    "completedVisits": 3,
+    "capturedVisits": 3,
+    "failedVisits": 0,
+    "authRedirectVisits": 0,
+    "routesCovered": 2,
+    "byWidth": {
+      "375": {
+        "visited": 2,
+        "base": 1,
+        "hash": 1,
+        "captured": 2,
+        "defects": 0
+      }
+    },
+    "gaps": [
+      "--routes=2 limited execution to the first 2 manifest routes",
+      "--max-visits=2 truncated the visit plan"
+    ],
+    "elapsedMs": 4102
+  },
+  "signIns": [
+    {
+      "width": 375,
+      "signedIn": true,
+      "attempt": 1
+    }
+  ],
+  "screenshots": [
+    "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/login-375.png",
+    "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/001-root.png",
+    "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/002-live-operations.png"
+  ],
+  "countsByType": {},
+  "countsByRoute": {},
+  "countsByWidth": {},
+  "runtimeErrors": [
+    {
+      "page": "/",
+      "width": 375,
+      "kind": "console",
+      "detail": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "page": "/",
+      "width": 375,
+      "kind": "request",
+      "detail": "503 http://127.0.0.1:3000/api/settings/theme-config?scope=global"
+    }
+  ],
+  "defects": [],
+  "results": [
+    {
+      "route": "/en/login",
+      "width": 375,
+      "probe": {
+        "pathname": "/en/login",
+        "href": "http://127.0.0.1:3000/en/login",
+        "title": "Skyview POS",
+        "h1": null,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "theme": "light",
+        "geometry": {
+          "headings": [
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "mt-2.text-2xl.font-semibold.leading-tight.tracking-tight",
+              "text": "Sign in to your restaurant",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 20,
+                "y": 155.6,
+                "right": 355,
+                "bottom": 185.6,
+                "width": 335,
+                "height": 30,
+                "centerX": 187.5,
+                "centerY": 170.6
+              }
+            }
+          ],
+          "headers": [
+            {
+              "tag": "header",
+              "id": null,
+              "classes": "mb-6",
+              "text": "SIGN IN Sign in to your restaurant Use your staff email or username to",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 20,
+                "y": 129.6,
+                "right": 355,
+                "bottom": 217.6,
+                "width": 335,
+                "height": 88,
+                "centerX": 187.5,
+                "centerY": 173.6
+              }
+            }
+          ],
+          "buttons": [
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "control-input.inline-flex.size-11.shrink-0.items-center",
+              "text": null,
+              "ariaLabel": "Dark",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 315,
+                "y": 16,
+                "right": 359,
+                "bottom": 60,
+                "width": 44,
+                "height": 44,
+                "centerX": 337,
+                "centerY": 38
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.size-11.shrink-0.items-center.justify-center",
+              "text": null,
+              "ariaLabel": "Show password",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 277,
+                "y": 408.6,
+                "right": 321,
+                "bottom": 452.6,
+                "width": 44,
+                "height": 44,
+                "centerX": 299,
+                "centerY": 430.6
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-11.items-center.rounded-full.border",
+              "text": "Forgot password?",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 204.3,
+                "y": 498.6,
+                "right": 330,
+                "bottom": 542.6,
+                "width": 125.7,
+                "height": 44,
+                "centerX": 267.2,
+                "centerY": 520.6
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": "Sign in",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "submit",
+              "rect": {
+                "x": 45,
+                "y": 562.6,
+                "right": 330,
+                "bottom": 606.6,
+                "width": 285,
+                "height": 44,
+                "centerX": 187.5,
+                "centerY": 584.6
+              }
+            }
+          ],
+          "cards": [],
+          "forms": [
+            {
+              "tag": "form",
+              "id": null,
+              "classes": "p-6.sm:p-8",
+              "text": "Email or username* Password* Forgot password? Sign in",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 21,
+                "y": 242.6,
+                "right": 354,
+                "bottom": 630.6,
+                "width": 333,
+                "height": 388,
+                "centerX": 187.5,
+                "centerY": 436.6
+              }
+            }
+          ],
+          "inputs": [
+            {
+              "tag": "input",
+              "id": "identifier",
+              "classes": "ui-input.rounded-[var(--input-radius,var(--radius-md))].border-line.px-[var(--input-padding,0.75rem)].outline-none",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": "identifier",
+              "type": "text",
+              "rect": {
+                "x": 76,
+                "y": 292.6,
+                "right": 329,
+                "bottom": 336.6,
+                "width": 253,
+                "height": 44,
+                "centerX": 202.5,
+                "centerY": 314.6
+              }
+            },
+            {
+              "tag": "input",
+              "id": "password",
+              "classes": "ui-input.rounded-[var(--input-radius,var(--radius-md))].border-line.px-[var(--input-padding,0.75rem)].outline-none",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": "password",
+              "type": "password",
+              "rect": {
+                "x": 76,
+                "y": 408.6,
+                "right": 277,
+                "bottom": 452.6,
+                "width": 201,
+                "height": 44,
+                "centerX": 176.5,
+                "centerY": 430.6
+              }
+            }
+          ],
+          "labels": [
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "ui-field__label.block.text-xs.font-semibold.text-foreground",
+              "text": "Email or username*",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 45,
+                "y": 266.6,
+                "right": 330,
+                "bottom": 282.6,
+                "width": 285,
+                "height": 16,
+                "centerX": 187.5,
+                "centerY": 274.6
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "ui-field__label.block.text-xs.font-semibold.text-foreground",
+              "text": "Password*",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 45,
+                "y": 382.6,
+                "right": 330,
+                "bottom": 398.6,
+                "width": 285,
+                "height": 16,
+                "centerX": 187.5,
+                "centerY": 390.6
+              }
+            }
+          ],
+          "toolbars": [],
+          "counts": {
+            "headings": 1,
+            "headers": 1,
+            "buttons": 4,
+            "cards": 0,
+            "forms": 1,
+            "inputs": 2,
+            "labels": 2,
+            "toolbars": 0
+          }
+        },
+        "findings": []
+      },
+      "screenshot": "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/login-375.png",
+      "outcome": "CAPTURED",
+      "auth": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "route": "/",
+      "baseRoute": "/",
+      "width": 375,
+      "scope": "probe",
+      "keys": [
+        "executiveDashboard"
+      ],
+      "auth": true,
+      "screenshot": "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/001-root.png",
+      "outcome": "CAPTURED",
+      "findings": [],
+      "finalUrl": "http://127.0.0.1:3000/en/",
+      "probe": {
+        "pathname": "/en/",
+        "href": "http://127.0.0.1:3000/en/",
+        "title": "Skyview POS",
+        "h1": "Operations overview",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "theme": "light",
+        "geometry": {
+          "headings": [
+            {
+              "tag": "h1",
+              "id": null,
+              "classes": "page-title.mt-3",
+              "text": "Operations overview",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 16,
+                "y": 117,
+                "right": 266,
+                "bottom": 149.5,
+                "width": 250,
+                "height": 32.5,
+                "centerX": 141,
+                "centerY": 133.3
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Period comparison",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 1293.5,
+                "right": 170.2,
+                "bottom": 1317.5,
+                "width": 133.2,
+                "height": 24,
+                "centerX": 103.6,
+                "centerY": 1305.5
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Low stock",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 1870.4,
+                "right": 107.5,
+                "bottom": 1894.4,
+                "width": 70.5,
+                "height": 24,
+                "centerX": 72.3,
+                "centerY": 1882.4
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Kitchen Display",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 85,
+                "y": 2082.4,
+                "right": 201.7,
+                "bottom": 2106.4,
+                "width": 116.7,
+                "height": 24,
+                "centerX": 143.4,
+                "centerY": 2094.4
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Best sellers",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 2774.7,
+                "right": 115.5,
+                "bottom": 2798.7,
+                "width": 78.5,
+                "height": 24,
+                "centerX": 76.3,
+                "centerY": 2786.7
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Recent transactions",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 3149.7,
+                "right": 175.5,
+                "bottom": 3173.7,
+                "width": 138.5,
+                "height": 24,
+                "centerX": 106.2,
+                "centerY": 3161.7
+              }
+            }
+          ],
+          "headers": [
+            {
+              "tag": "header",
+              "id": null,
+              "classes": "topbar.flex.h-[var(--theme-header-height)].min-h-0.shrink-0",
+              "text": "A",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "right": 375,
+                "bottom": 64,
+                "width": 375,
+                "height": 64,
+                "centerX": 187.5,
+                "centerY": 32
+              }
+            }
+          ],
+          "buttons": [
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.flex.min-w-0.items-center.gap-2.5",
+              "text": "Skyview POS RESTAURANT OS",
+              "ariaLabel": "Select branch: All branches",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -276,
+                "y": 12,
+                "right": -95.3,
+                "bottom": 66,
+                "width": 180.7,
+                "height": 54,
+                "centerX": -185.6,
+                "centerY": 39
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "grid.size-9.shrink-0.place-items-center.rounded-[var(--radius-md)]",
+              "text": null,
+              "ariaLabel": "Close",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -57,
+                "y": 17,
+                "right": -13,
+                "bottom": 61,
+                "width": 44,
+                "height": 44,
+                "centerX": -35,
+                "centerY": 39
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "OVERVIEW",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 91,
+                "right": -9,
+                "bottom": 135,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 113
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "nav-link.gap-2.5.rounded-[var(--radius-md)].px-2.5.py-2",
+              "text": "Alerts & Notifications",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -248,
+                "y": 323,
+                "right": -73.4,
+                "bottom": 367,
+                "width": 174.6,
+                "height": 44,
+                "centerX": -160.7,
+                "centerY": 345
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "SERVICE OPERATIONS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 377,
+                "right": -9,
+                "bottom": 421,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 399
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "KITCHEN OPERATIONS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 939,
+                "right": -9,
+                "bottom": 983,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 961
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "INVENTORY & PROCUREMENT",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 1501,
+                "right": -9,
+                "bottom": 1545,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 1523
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "FINANCE & ACCOUNTING",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 2201,
+                "right": -9,
+                "bottom": 2245,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 2223
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "CUSTOMER & MARKETING",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 2993,
+                "right": -9,
+                "bottom": 3037,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 3015
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "PEOPLE & WORKFORCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 3509,
+                "right": -9,
+                "bottom": 3553,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 3531
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "MULTI-BRANCH MANAGEMENT",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 4025,
+                "right": -9,
+                "bottom": 4069,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 4047
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "REPORTS & BUSINESS INTELLIGENCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 4541,
+                "right": -9,
+                "bottom": 4587.3,
+                "width": 271,
+                "height": 46.3,
+                "centerX": -144.5,
+                "centerY": 4564.1
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "AUDIT & GOVERNANCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 5197.3,
+                "right": -9,
+                "bottom": 5241.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 5219.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "AUTOMATION & WORKFLOWS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 5989.3,
+                "right": -9,
+                "bottom": 6033.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 6011.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "INTEGRATIONS & CONNECTIVITY",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 6643.3,
+                "right": -9,
+                "bottom": 6687.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 6665.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "SYSTEM ADMINISTRATION",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 7205.3,
+                "right": -9,
+                "bottom": 7249.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 7227.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.user-card.flex.w-full.min-w-0",
+              "text": "AU Admin User Super Admin · admin@pos.com",
+              "ariaLabel": "Admin User · Super Admin",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -276,
+                "y": 778,
+                "right": -13,
+                "bottom": 832,
+                "width": 263,
+                "height": 54,
+                "centerX": -144.5,
+                "centerY": 805
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0.md:hidden",
+              "text": null,
+              "ariaLabel": "Open navigation",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 12,
+                "y": 9.5,
+                "right": 56,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 34,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0.xl:hidden",
+              "text": null,
+              "ariaLabel": "Search",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 215,
+                "y": 9.5,
+                "right": 259,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 237,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0",
+              "text": null,
+              "ariaLabel": "Notifications",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 267,
+                "y": 9.5,
+                "right": 311,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 289,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.group.flex.size-11.shrink-0",
+              "text": "A",
+              "ariaLabel": "Admin User",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 319,
+                "y": 9.5,
+                "right": 363,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 341,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Order #",
+              "ariaLabel": "Order # Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 53,
+                "y": 3278.7,
+                "right": 121,
+                "bottom": 3322.7,
+                "width": 68,
+                "height": 44,
+                "centerX": 87,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Table",
+              "ariaLabel": "Table Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 153,
+                "y": 3278.7,
+                "right": 203.9,
+                "bottom": 3322.7,
+                "width": 50.9,
+                "height": 44,
+                "centerX": 178.4,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Total",
+              "ariaLabel": "Total Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 235.9,
+                "y": 3278.7,
+                "right": 284.6,
+                "bottom": 3322.7,
+                "width": 48.8,
+                "height": 44,
+                "centerX": 260.2,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Time",
+              "ariaLabel": "Time Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 409.5,
+                "y": 3278.7,
+                "right": 458.2,
+                "bottom": 3322.7,
+                "width": 48.7,
+                "height": 44,
+                "centerX": 433.9,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": null,
+              "ariaLabel": "Back",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 172,
+                "y": 4284.7,
+                "right": 216,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 194,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": "1",
+              "ariaLabel": "Page 1",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 220,
+                "y": 4284.7,
+                "right": 264,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 242,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": null,
+              "ariaLabel": "Next",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 268,
+                "y": 4284.7,
+                "right": 312,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 290,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.min-h-16.flex-col.items-center.justify-center",
+              "text": "More",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 300,
+                "y": 791,
+                "right": 375,
+                "bottom": 844,
+                "width": 75,
+                "height": 53,
+                "centerX": 337.5,
+                "centerY": 817.5
+              }
+            }
+          ],
+          "cards": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": "card.flex.flex-wrap.items-end.gap-3",
+              "text": "From To Branch All branches Main Branch Category All categories Starte",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 16,
+                "y": 246.5,
+                "right": 349,
+                "bottom": 580.5,
+                "width": 333,
+                "height": 334,
+                "centerX": 182.5,
+                "centerY": 413.5
+              }
+            }
+          ],
+          "forms": [],
+          "inputs": [
+            {
+              "tag": "input",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "date",
+              "rect": {
+                "x": 33,
+                "y": 285.5,
+                "right": 332,
+                "bottom": 329.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 307.5
+              }
+            },
+            {
+              "tag": "input",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "date",
+              "rect": {
+                "x": 33,
+                "y": 363.5,
+                "right": 332,
+                "bottom": 407.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 385.5
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": "All branches Main Branch",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 441.5,
+                "right": 332,
+                "bottom": 485.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 463.5
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": "All categories Starters Main Course Biryani Beverages Desserts",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 519.5,
+                "right": 332,
+                "bottom": 563.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 541.5
+              }
+            },
+            {
+              "tag": "input",
+              "id": "_r_0_",
+              "classes": "rounded-[var(--input-radius,var(--radius-md))].border.border-line.bg-[var(--input-background,var(--card))].px-[var(--input-padding,0.75rem)]",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "search",
+              "rect": {
+                "x": 37,
+                "y": 3210.7,
+                "right": 328,
+                "bottom": 3254.7,
+                "width": 291,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 3232.7
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "rounded-[var(--input-radius,var(--radius-md))].border.border-line.bg-[var(--input-background,var(--card))].px-[var(--input-padding,0.75rem)]",
+              "text": "10 25 50 100",
+              "ariaLabel": "Rows per page",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 248,
+                "y": 4228.7,
+                "right": 312,
+                "bottom": 4272.7,
+                "width": 64,
+                "height": 44,
+                "centerX": 280,
+                "centerY": 4250.7
+              }
+            }
+          ],
+          "labels": [
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-40.flex-1.flex-col.sm:max-w-56",
+              "text": "From",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 263.5,
+                "right": 332,
+                "bottom": 329.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 296.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-40.flex-1.flex-col.sm:max-w-56",
+              "text": "To",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 341.5,
+                "right": 332,
+                "bottom": 407.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 374.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-48.flex-1.flex-col.sm:max-w-64",
+              "text": "Branch All branches Main Branch",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 419.5,
+                "right": 332,
+                "bottom": 485.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 452.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-48.flex-1.flex-col.sm:max-w-64",
+              "text": "Category All categories Starters Main Course Biryani Beverages Dessert",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 497.5,
+                "right": 332,
+                "bottom": 563.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 530.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "sr-only",
+              "text": "Search",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 36,
+                "y": 3209.7,
+                "right": 37,
+                "bottom": 3210.7,
+                "width": 1,
+                "height": 1,
+                "centerX": 36.5,
+                "centerY": 3210.2
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.items-center.gap-2.whitespace-nowrap",
+              "text": "Rows per page 10 25 50 100",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 161.8,
+                "y": 4228.7,
+                "right": 312,
+                "bottom": 4272.7,
+                "width": 150.2,
+                "height": 44,
+                "centerX": 236.9,
+                "centerY": 4250.7
+              }
+            }
+          ],
+          "toolbars": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": "ui-datatable__toolbar.flex.flex-wrap.items-end.justify-between",
+              "text": "Search",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 3210.7,
+                "right": 328,
+                "bottom": 3254.7,
+                "width": 291,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 3232.7
+              }
+            }
+          ],
+          "counts": {
+            "headings": 6,
+            "headers": 1,
+            "buttons": 29,
+            "cards": 1,
+            "forms": 0,
+            "inputs": 6,
+            "labels": 6,
+            "toolbars": 1
+          }
+        },
+        "findings": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [
+        "503 http://127.0.0.1:3000/api/settings/theme-config?scope=global"
+      ]
+    },
+    {
+      "route": "/#live-operations",
+      "baseRoute": "/",
+      "width": 375,
+      "scope": "probe",
+      "keys": [
+        "liveOperations"
+      ],
+      "auth": true,
+      "screenshot": "qa/enterprise/evidence/ui-alignment-after/smoke/screenshots/375/002-live-operations.png",
+      "outcome": "CAPTURED",
+      "findings": [],
+      "finalUrl": "http://127.0.0.1:3000/en/#live-operations",
+      "probe": {
+        "pathname": "/en/",
+        "href": "http://127.0.0.1:3000/en/#live-operations",
+        "title": "Skyview POS",
+        "h1": "Operations overview",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "theme": "light",
+        "geometry": {
+          "headings": [
+            {
+              "tag": "h1",
+              "id": null,
+              "classes": "page-title.mt-3",
+              "text": "Operations overview",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 16,
+                "y": 117,
+                "right": 266,
+                "bottom": 149.5,
+                "width": 250,
+                "height": 32.5,
+                "centerX": 141,
+                "centerY": 133.3
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Period comparison",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 1293.5,
+                "right": 170.2,
+                "bottom": 1317.5,
+                "width": 133.2,
+                "height": 24,
+                "centerX": 103.6,
+                "centerY": 1305.5
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Low stock",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 1870.4,
+                "right": 107.5,
+                "bottom": 1894.4,
+                "width": 70.5,
+                "height": 24,
+                "centerX": 72.3,
+                "centerY": 1882.4
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Kitchen Display",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 85,
+                "y": 2082.4,
+                "right": 201.7,
+                "bottom": 2106.4,
+                "width": 116.7,
+                "height": 24,
+                "centerX": 143.4,
+                "centerY": 2094.4
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Best sellers",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 2774.7,
+                "right": 115.5,
+                "bottom": 2798.7,
+                "width": 78.5,
+                "height": 24,
+                "centerX": 76.3,
+                "centerY": 2786.7
+              }
+            },
+            {
+              "tag": "h2",
+              "id": null,
+              "classes": "section-title",
+              "text": "Recent transactions",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 3149.7,
+                "right": 175.5,
+                "bottom": 3173.7,
+                "width": 138.5,
+                "height": 24,
+                "centerX": 106.2,
+                "centerY": 3161.7
+              }
+            }
+          ],
+          "headers": [
+            {
+              "tag": "header",
+              "id": null,
+              "classes": "topbar.flex.h-[var(--theme-header-height)].min-h-0.shrink-0",
+              "text": "A",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "right": 375,
+                "bottom": 64,
+                "width": 375,
+                "height": 64,
+                "centerX": 187.5,
+                "centerY": 32
+              }
+            }
+          ],
+          "buttons": [
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.flex.min-w-0.items-center.gap-2.5",
+              "text": "Skyview POS RESTAURANT OS",
+              "ariaLabel": "Select branch: All branches",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -276,
+                "y": 12,
+                "right": -95.3,
+                "bottom": 66,
+                "width": 180.7,
+                "height": 54,
+                "centerX": -185.6,
+                "centerY": 39
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "grid.size-9.shrink-0.place-items-center.rounded-[var(--radius-md)]",
+              "text": null,
+              "ariaLabel": "Close",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -57,
+                "y": 17,
+                "right": -13,
+                "bottom": 61,
+                "width": 44,
+                "height": 44,
+                "centerX": -35,
+                "centerY": 39
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "OVERVIEW",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 91,
+                "right": -9,
+                "bottom": 135,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 113
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "nav-link.gap-2.5.rounded-[var(--radius-md)].px-2.5.py-2",
+              "text": "Alerts & Notifications",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -248,
+                "y": 323,
+                "right": -73.4,
+                "bottom": 367,
+                "width": 174.6,
+                "height": 44,
+                "centerX": -160.7,
+                "centerY": 345
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "SERVICE OPERATIONS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 377,
+                "right": -9,
+                "bottom": 421,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 399
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "KITCHEN OPERATIONS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 939,
+                "right": -9,
+                "bottom": 983,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 961
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "INVENTORY & PROCUREMENT",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 1501,
+                "right": -9,
+                "bottom": 1545,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 1523
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "FINANCE & ACCOUNTING",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 2201,
+                "right": -9,
+                "bottom": 2245,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 2223
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "CUSTOMER & MARKETING",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 2993,
+                "right": -9,
+                "bottom": 3037,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 3015
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "PEOPLE & WORKFORCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 3509,
+                "right": -9,
+                "bottom": 3553,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 3531
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "MULTI-BRANCH MANAGEMENT",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 4025,
+                "right": -9,
+                "bottom": 4069,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 4047
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "REPORTS & BUSINESS INTELLIGENCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 4541,
+                "right": -9,
+                "bottom": 4587.3,
+                "width": 271,
+                "height": 46.3,
+                "centerX": -144.5,
+                "centerY": 4564.1
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "AUDIT & GOVERNANCE",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 5197.3,
+                "right": -9,
+                "bottom": 5241.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 5219.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "AUTOMATION & WORKFLOWS",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 5989.3,
+                "right": -9,
+                "bottom": 6033.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 6011.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "INTEGRATIONS & CONNECTIVITY",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 6643.3,
+                "right": -9,
+                "bottom": 6687.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 6665.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.w-full.items-center.gap-2.5.rounded-[var(--radius-md)]",
+              "text": "SYSTEM ADMINISTRATION",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -280,
+                "y": 7205.3,
+                "right": -9,
+                "bottom": 7249.3,
+                "width": 271,
+                "height": 44,
+                "centerX": -144.5,
+                "centerY": 7227.3
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.user-card.flex.w-full.min-w-0",
+              "text": "AU Admin User Super Admin · admin@pos.com",
+              "ariaLabel": "Admin User · Super Admin",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": -276,
+                "y": 778,
+                "right": -13,
+                "bottom": 832,
+                "width": 263,
+                "height": 54,
+                "centerX": -144.5,
+                "centerY": 805
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0.md:hidden",
+              "text": null,
+              "ariaLabel": "Open navigation",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 12,
+                "y": 9.5,
+                "right": 56,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 34,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0.xl:hidden",
+              "text": null,
+              "ariaLabel": "Search",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 215,
+                "y": 9.5,
+                "right": 259,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 237,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "btn-ghost.size-11.shrink-0.px-0",
+              "text": null,
+              "ariaLabel": "Notifications",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 267,
+                "y": 9.5,
+                "right": 311,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 289,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "dropdown__trigger.group.flex.size-11.shrink-0",
+              "text": "A",
+              "ariaLabel": "Admin User",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 319,
+                "y": 9.5,
+                "right": 363,
+                "bottom": 53.5,
+                "width": 44,
+                "height": 44,
+                "centerX": 341,
+                "centerY": 31.5
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Order #",
+              "ariaLabel": "Order # Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 53,
+                "y": 3278.7,
+                "right": 121,
+                "bottom": 3322.7,
+                "width": 68,
+                "height": 44,
+                "centerX": 87,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Table",
+              "ariaLabel": "Table Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 153,
+                "y": 3278.7,
+                "right": 203.9,
+                "bottom": 3322.7,
+                "width": 50.9,
+                "height": 44,
+                "centerX": 178.4,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Total",
+              "ariaLabel": "Total Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 235.9,
+                "y": 3278.7,
+                "right": 284.6,
+                "bottom": 3322.7,
+                "width": 48.8,
+                "height": 44,
+                "centerX": 260.2,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "inline-flex.min-h-6.w-full.items-center.gap-1.5",
+              "text": "Time",
+              "ariaLabel": "Time Sort ascending",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 409.5,
+                "y": 3278.7,
+                "right": 458.2,
+                "bottom": 3322.7,
+                "width": 48.7,
+                "height": 44,
+                "centerX": 433.9,
+                "centerY": 3300.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": null,
+              "ariaLabel": "Back",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 172,
+                "y": 4284.7,
+                "right": 216,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 194,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": "1",
+              "ariaLabel": "Page 1",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 220,
+                "y": 4284.7,
+                "right": 264,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 242,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "ui-button.inline-flex.shrink-0.items-center.justify-center",
+              "text": null,
+              "ariaLabel": "Next",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 268,
+                "y": 4284.7,
+                "right": 312,
+                "bottom": 4328.7,
+                "width": 44,
+                "height": 44,
+                "centerX": 290,
+                "centerY": 4306.7
+              }
+            },
+            {
+              "tag": "button",
+              "id": null,
+              "classes": "flex.min-h-16.flex-col.items-center.justify-center",
+              "text": "More",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "button",
+              "rect": {
+                "x": 300,
+                "y": 791,
+                "right": 375,
+                "bottom": 844,
+                "width": 75,
+                "height": 53,
+                "centerX": 337.5,
+                "centerY": 817.5
+              }
+            }
+          ],
+          "cards": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": "card.flex.flex-wrap.items-end.gap-3",
+              "text": "From To Branch All branches Main Branch Category All categories Starte",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 16,
+                "y": 246.5,
+                "right": 349,
+                "bottom": 580.5,
+                "width": 333,
+                "height": 334,
+                "centerX": 182.5,
+                "centerY": 413.5
+              }
+            }
+          ],
+          "forms": [],
+          "inputs": [
+            {
+              "tag": "input",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "date",
+              "rect": {
+                "x": 33,
+                "y": 285.5,
+                "right": 332,
+                "bottom": 329.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 307.5
+              }
+            },
+            {
+              "tag": "input",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "date",
+              "rect": {
+                "x": 33,
+                "y": 363.5,
+                "right": 332,
+                "bottom": 407.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 385.5
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": "All branches Main Branch",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 441.5,
+                "right": 332,
+                "bottom": 485.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 463.5
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "control-input.w-full.min-w-0",
+              "text": "All categories Starters Main Course Biryani Beverages Desserts",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 519.5,
+                "right": 332,
+                "bottom": 563.5,
+                "width": 299,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 541.5
+              }
+            },
+            {
+              "tag": "input",
+              "id": "_r_0_",
+              "classes": "rounded-[var(--input-radius,var(--radius-md))].border.border-line.bg-[var(--input-background,var(--card))].px-[var(--input-padding,0.75rem)]",
+              "text": null,
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": "search",
+              "rect": {
+                "x": 37,
+                "y": 3210.7,
+                "right": 328,
+                "bottom": 3254.7,
+                "width": 291,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 3232.7
+              }
+            },
+            {
+              "tag": "select",
+              "id": null,
+              "classes": "rounded-[var(--input-radius,var(--radius-md))].border.border-line.bg-[var(--input-background,var(--card))].px-[var(--input-padding,0.75rem)]",
+              "text": "10 25 50 100",
+              "ariaLabel": "Rows per page",
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 248,
+                "y": 4228.7,
+                "right": 312,
+                "bottom": 4272.7,
+                "width": 64,
+                "height": 44,
+                "centerX": 280,
+                "centerY": 4250.7
+              }
+            }
+          ],
+          "labels": [
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-40.flex-1.flex-col.sm:max-w-56",
+              "text": "From",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 263.5,
+                "right": 332,
+                "bottom": 329.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 296.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-40.flex-1.flex-col.sm:max-w-56",
+              "text": "To",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 341.5,
+                "right": 332,
+                "bottom": 407.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 374.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-48.flex-1.flex-col.sm:max-w-64",
+              "text": "Branch All branches Main Branch",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 419.5,
+                "right": 332,
+                "bottom": 485.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 452.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.min-w-48.flex-1.flex-col.sm:max-w-64",
+              "text": "Category All categories Starters Main Course Biryani Beverages Dessert",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 33,
+                "y": 497.5,
+                "right": 332,
+                "bottom": 563.5,
+                "width": 299,
+                "height": 66,
+                "centerX": 182.5,
+                "centerY": 530.5
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "sr-only",
+              "text": "Search",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 36,
+                "y": 3209.7,
+                "right": 37,
+                "bottom": 3210.7,
+                "width": 1,
+                "height": 1,
+                "centerX": 36.5,
+                "centerY": 3210.2
+              }
+            },
+            {
+              "tag": "label",
+              "id": null,
+              "classes": "flex.items-center.gap-2.whitespace-nowrap",
+              "text": "Rows per page 10 25 50 100",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 161.8,
+                "y": 4228.7,
+                "right": 312,
+                "bottom": 4272.7,
+                "width": 150.2,
+                "height": 44,
+                "centerX": 236.9,
+                "centerY": 4250.7
+              }
+            }
+          ],
+          "toolbars": [
+            {
+              "tag": "div",
+              "id": null,
+              "classes": "ui-datatable__toolbar.flex.flex-wrap.items-end.justify-between",
+              "text": "Search",
+              "ariaLabel": null,
+              "dataTestId": null,
+              "role": null,
+              "name": null,
+              "type": null,
+              "rect": {
+                "x": 37,
+                "y": 3210.7,
+                "right": 328,
+                "bottom": 3254.7,
+                "width": 291,
+                "height": 44,
+                "centerX": 182.5,
+                "centerY": 3232.7
+              }
+            }
+          ],
+          "counts": {
+            "headings": 6,
+            "headers": 1,
+            "buttons": 29,
+            "cards": 1,
+            "forms": 0,
+            "inputs": 6,
+            "labels": 6,
+            "toolbars": 1
+          }
+        },
+        "findings": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ]
+}

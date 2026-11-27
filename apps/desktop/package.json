@@ -1,0 +1,43 @@
+{
+  "name": "@restaurant-pos/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure Electron desktop application for Skyview POS with hardware, offline queue, and Next.js integration.",
+  "author": "Sky View",
+  "type": "commonjs",
+  "main": "dist/main/index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "build:win": "yarn run build && yarn run prepare:web && node scripts/build-installer.mjs --win --config electron-builder.yml",
+    "build:mac": "yarn run build && yarn run prepare:web && node scripts/build-installer.mjs --mac --config electron-builder.yml",
+    "build:linux": "yarn run build && yarn run prepare:web && node scripts/build-installer.mjs --linux --config electron-builder.yml",
+    "build:unpacked": "yarn run build && yarn run prepare:web && node scripts/build-installer.mjs --dir --config electron-builder.yml",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@restaurant-pos/api-client": "workspace:*",
+    "@restaurant-pos/brand": "workspace:*",
+    "@restaurant-pos/business-logic": "workspace:*",
+    "@restaurant-pos/configuration": "workspace:*",
+    "@restaurant-pos/shared": "workspace:*",
+    "@restaurant-pos/types": "workspace:*",
+    "@restaurant-pos/validation": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "electron-updater": "^6.3.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "electron": "45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.11"
+  }
+}

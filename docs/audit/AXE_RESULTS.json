@@ -1,0 +1,285 @@
+{
+  "generatedAt": "2026-11-22T02:56:13.259Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "totalViolations": 0,
+  "results": [
+    {
+      "width": 390,
+      "name": "login",
+      "route": "/en/login",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "dashboard",
+      "route": "/en",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "pos",
+      "route": "/en/pos",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "orders",
+      "route": "/en/orders",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "kitchen",
+      "route": "/en/kitchen",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "menu",
+      "route": "/en/menu",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "tables",
+      "route": "/en/tables",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "inventory",
+      "route": "/en/inventory",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "customers",
+      "route": "/en/customers",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "staff",
+      "route": "/en/staff",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "reports",
+      "route": "/en/reports",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "settings",
+      "route": "/en/settings",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 390,
+      "name": "tamil",
+      "route": "/ta",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "login",
+      "route": "/en/login",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "dashboard",
+      "route": "/en",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "pos",
+      "route": "/en/pos",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "orders",
+      "route": "/en/orders",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "kitchen",
+      "route": "/en/kitchen",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "menu",
+      "route": "/en/menu",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "tables",
+      "route": "/en/tables",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "inventory",
+      "route": "/en/inventory",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "customers",
+      "route": "/en/customers",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "staff",
+      "route": "/en/staff",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "reports",
+      "route": "/en/reports",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "settings",
+      "route": "/en/settings",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 768,
+      "name": "tamil",
+      "route": "/ta",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "login",
+      "route": "/en/login",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "dashboard",
+      "route": "/en",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "pos",
+      "route": "/en/pos",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "orders",
+      "route": "/en/orders",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "kitchen",
+      "route": "/en/kitchen",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "menu",
+      "route": "/en/menu",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "tables",
+      "route": "/en/tables",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "inventory",
+      "route": "/en/inventory",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "customers",
+      "route": "/en/customers",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "staff",
+      "route": "/en/staff",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "reports",
+      "route": "/en/reports",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "settings",
+      "route": "/en/settings",
+      "violations": [],
+      "error": null
+    },
+    {
+      "width": 1440,
+      "name": "tamil",
+      "route": "/ta",
+      "violations": [],
+      "error": null
+    }
+  ]
+}

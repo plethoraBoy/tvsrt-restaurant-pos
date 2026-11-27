@@ -1,0 +1,54 @@
+{
+  "phase": "before",
+  "generatedAt": "2026-11-23T06:56:57.894Z",
+  "initial": {
+    "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+    "tileCount": 9,
+    "lineItems": 0,
+    "toastText": [],
+    "totalText": [
+      "₹0.00",
+      "₹0.00",
+      "₹0.00"
+    ]
+  },
+  "addedItem": "BestButter ChickenDelicious Butter Chicken₹320.00",
+  "afterAdd": {
+    "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+    "tileCount": 9,
+    "lineItems": 0,
+    "toastText": [],
+    "totalText": [
+      "₹0.00",
+      "₹0.00",
+      "₹0.00"
+    ]
+  },
+  "afterIncrease": {
+    "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+    "tileCount": 9,
+    "lineItems": 0,
+    "toastText": [],
+    "totalText": [
+      "₹0.00",
+      "₹0.00",
+      "₹0.00"
+    ]
+  },
+  "afterDecrease": {
+    "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+    "tileCount": 9,
+    "lineItems": 0,
+    "toastText": [],
+    "totalText": [
+      "₹0.00",
+      "₹0.00",
+      "₹0.00"
+    ]
+  },
+  "printControls": {
+    "kot": 1,
+    "receipt": 1
+  },
+  "consoleErrors": []
+}

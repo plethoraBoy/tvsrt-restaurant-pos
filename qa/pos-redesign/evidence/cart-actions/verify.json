@@ -1,0 +1,809 @@
+{
+  "generatedAt": "2026-11-23T08:23:58.080Z",
+  "results": [
+    {
+      "mode": "standard",
+      "width": 320,
+      "cart": {
+        "top": 432,
+        "bottom": 828,
+        "height": 396,
+        "width": 278
+      },
+      "region": {
+        "top": 494,
+        "bottom": 653.640625,
+        "height": 159.640625,
+        "width": 276
+      },
+      "firstLine": {
+        "top": 506,
+        "bottom": 626,
+        "height": 120,
+        "width": 252
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹336.00",
+          "top": 663.640625,
+          "bottom": 707.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 767.640625,
+          "bottom": 811.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 879.640625,
+          "bottom": 923.640625,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 879.640625,
+          "bottom": 923.640625,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 375,
+      "cart": {
+        "top": 432,
+        "bottom": 828,
+        "height": 396,
+        "width": 333
+      },
+      "region": {
+        "top": 494,
+        "bottom": 653.640625,
+        "height": 159.640625,
+        "width": 331
+      },
+      "firstLine": {
+        "top": 506,
+        "bottom": 626,
+        "height": 120,
+        "width": 307
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹672.00",
+          "top": 663.640625,
+          "bottom": 707.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 767.640625,
+          "bottom": 811.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 863.640625,
+          "bottom": 907.640625,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 863.640625,
+          "bottom": 907.640625,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 430,
+      "cart": {
+        "top": 432,
+        "bottom": 828,
+        "height": 396,
+        "width": 388
+      },
+      "region": {
+        "top": 494,
+        "bottom": 653.640625,
+        "height": 159.640625,
+        "width": 386
+      },
+      "firstLine": {
+        "top": 506,
+        "bottom": 626,
+        "height": 120,
+        "width": 362
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹1,008.00",
+          "top": 663.640625,
+          "bottom": 707.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 715.640625,
+          "bottom": 759.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 767.640625,
+          "bottom": 811.640625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 863.640625,
+          "bottom": 907.640625,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 863.640625,
+          "bottom": 907.640625,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 768,
+      "cart": {
+        "top": 440,
+        "bottom": 884,
+        "height": 444,
+        "width": 462
+      },
+      "region": {
+        "top": 502,
+        "bottom": 688.53125,
+        "height": 186.53125,
+        "width": 460
+      },
+      "firstLine": {
+        "top": 514,
+        "bottom": 634,
+        "height": 120,
+        "width": 436
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹1,344.00",
+          "top": 698.53125,
+          "bottom": 742.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 750.53125,
+          "bottom": 794.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 750.53125,
+          "bottom": 794.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 802.53125,
+          "bottom": 846.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 898.53125,
+          "bottom": 942.53125,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 898.53125,
+          "bottom": 942.53125,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 1024,
+      "cart": {
+        "top": 457,
+        "bottom": 876,
+        "height": 419,
+        "width": 368
+      },
+      "region": {
+        "top": 519,
+        "bottom": 691.53125,
+        "height": 172.53125,
+        "width": 366
+      },
+      "firstLine": {
+        "top": 531,
+        "bottom": 635,
+        "height": 104,
+        "width": 342
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹1,680.00",
+          "top": 701.53125,
+          "bottom": 745.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 753.53125,
+          "bottom": 793.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 753.53125,
+          "bottom": 793.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 801.53125,
+          "bottom": 841.53125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 893.53125,
+          "bottom": 933.53125,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 893.53125,
+          "bottom": 933.53125,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 1366,
+      "cart": {
+        "top": 191,
+        "bottom": 876,
+        "height": 685,
+        "width": 400
+      },
+      "region": {
+        "top": 253,
+        "bottom": 574.484375,
+        "height": 321.484375,
+        "width": 398
+      },
+      "firstLine": {
+        "top": 265,
+        "bottom": 369,
+        "height": 104,
+        "width": 374
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹2,016.00",
+          "top": 587,
+          "bottom": 631,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 687,
+          "bottom": 727,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 779,
+          "bottom": 819,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print receipt",
+          "top": 779,
+          "bottom": 819,
+          "enabled": false,
+          "withinCart": true,
+          "withinViewport": true
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 1440,
+      "cart": {
+        "top": 191,
+        "bottom": 876,
+        "height": 685,
+        "width": 400
+      },
+      "region": {
+        "top": 253,
+        "bottom": 574.484375,
+        "height": 321.484375,
+        "width": 398
+      },
+      "firstLine": {
+        "top": 265,
+        "bottom": 369,
+        "height": 104,
+        "width": 374
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹2,352.00",
+          "top": 587,
+          "bottom": 631,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 687,
+          "bottom": 727,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 779,
+          "bottom": 819,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print receipt",
+          "top": 779,
+          "bottom": 819,
+          "enabled": false,
+          "withinCart": true,
+          "withinViewport": true
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "standard",
+      "width": 1920,
+      "cart": {
+        "top": 191,
+        "bottom": 876,
+        "height": 685,
+        "width": 400
+      },
+      "region": {
+        "top": 253,
+        "bottom": 574.484375,
+        "height": 321.484375,
+        "width": 398
+      },
+      "firstLine": {
+        "top": 265,
+        "bottom": 369,
+        "height": 104,
+        "width": 374
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹2,688.00",
+          "top": 587,
+          "bottom": 631,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 639,
+          "bottom": 679,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 687,
+          "bottom": 727,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 779,
+          "bottom": 819,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print receipt",
+          "top": 779,
+          "bottom": 819,
+          "enabled": false,
+          "withinCart": true,
+          "withinViewport": true
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "touch",
+      "width": 375,
+      "cart": {
+        "top": 452,
+        "bottom": 828,
+        "height": 376,
+        "width": 333
+      },
+      "region": {
+        "top": 514,
+        "bottom": 662.453125,
+        "height": 148.453125,
+        "width": 331
+      },
+      "firstLine": {
+        "top": 526,
+        "bottom": 654,
+        "height": 128,
+        "width": 307
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹3,024.00",
+          "top": 672.453125,
+          "bottom": 720.453125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 728.453125,
+          "bottom": 772.453125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 728.453125,
+          "bottom": 772.453125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 780.453125,
+          "bottom": 824.453125,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 876.453125,
+          "bottom": 920.453125,
+          "enabled": true,
+          "withinCart": false,
+          "withinViewport": false
+        },
+        {
+          "label": "Print receipt",
+          "top": 876.453125,
+          "bottom": 920.453125,
+          "enabled": false,
+          "withinCart": false,
+          "withinViewport": false
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    },
+    {
+      "mode": "touch",
+      "width": 1440,
+      "cart": {
+        "top": 198,
+        "bottom": 876,
+        "height": 678,
+        "width": 432
+      },
+      "region": {
+        "top": 260,
+        "bottom": 577.5625,
+        "height": 317.5625,
+        "width": 430
+      },
+      "firstLine": {
+        "top": 272,
+        "bottom": 396,
+        "height": 124,
+        "width": 406
+      },
+      "lineFullyInRegion": true,
+      "cartLines": 1,
+      "actions": [
+        {
+          "label": "Place order₹336.00",
+          "top": 587.5625,
+          "bottom": 635.5625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save order",
+          "top": 643.5625,
+          "bottom": 683.5625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Save & print",
+          "top": 643.5625,
+          "bottom": 683.5625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Clear cart",
+          "top": 691.5625,
+          "bottom": 731.5625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print KOT",
+          "top": 783.5625,
+          "bottom": 823.5625,
+          "enabled": true,
+          "withinCart": true,
+          "withinViewport": true
+        },
+        {
+          "label": "Print receipt",
+          "top": 783.5625,
+          "bottom": 823.5625,
+          "enabled": false,
+          "withinCart": true,
+          "withinViewport": true
+        }
+      ],
+      "printSubmenu": true,
+      "horizontalOverflow": 0
+    }
+  ],
+  "checks": [
+    {
+      "key": "standard-320",
+      "passed": true
+    },
+    {
+      "key": "standard-375",
+      "passed": true
+    },
+    {
+      "key": "standard-430",
+      "passed": true
+    },
+    {
+      "key": "standard-768",
+      "passed": true
+    },
+    {
+      "key": "standard-1024",
+      "passed": true
+    },
+    {
+      "key": "standard-1366",
+      "passed": true
+    },
+    {
+      "key": "standard-1440",
+      "passed": true
+    },
+    {
+      "key": "standard-1920",
+      "passed": true
+    },
+    {
+      "key": "touch-375",
+      "passed": true
+    },
+    {
+      "key": "touch-1440",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "consoleErrors": []
+}

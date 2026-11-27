@@ -1,0 +1,182 @@
+{
+  "schema": "skyview.enterprise.browser-qa/v1",
+  "baseUrl": "http://127.0.0.1:3000",
+  "executedAt": "2026-11-23T02:26:49.730Z",
+  "manifest": {
+    "catalogItemCount": 163,
+    "uniqueRoutes": 158,
+    "widths": [
+      390
+    ],
+    "locales": [
+      "en"
+    ],
+    "states": [
+      {
+        "id": "light-sidebar-expanded",
+        "theme": "light",
+        "sidebar": "expanded"
+      },
+      {
+        "id": "light-sidebar-collapsed",
+        "theme": "light",
+        "sidebar": "collapsed"
+      },
+      {
+        "id": "dark-sidebar-expanded",
+        "theme": "dark",
+        "sidebar": "expanded"
+      },
+      {
+        "id": "dark-sidebar-collapsed",
+        "theme": "dark",
+        "sidebar": "collapsed"
+      }
+    ],
+    "roles": [
+      "admin"
+    ],
+    "routesRequested": 1,
+    "routeFilter": null
+  },
+  "execution": {
+    "executed": true,
+    "status": "EXECUTED_MECHANICAL_NEEDS_VISUAL_REVIEW",
+    "visualPass": null,
+    "note": "Mechanical DOM, overflow, console and network evidence only. No visual pass is claimed.",
+    "total": 4,
+    "mechanicalPass": 4,
+    "mechanicalFail": 0,
+    "consoleErrorCount": 0,
+    "overflowCount": 0,
+    "authRedirectCount": 0,
+    "permissionDeniedCount": 0,
+    "screenshotCount": 0,
+    "byRole": {
+      "admin": {
+        "total": 4,
+        "mechanicalPass": 4,
+        "mechanicalFail": 0,
+        "denied": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "locale": "en",
+      "width": 390,
+      "state": "light-sidebar-expanded",
+      "role": "admin",
+      "key": "executiveDashboard",
+      "keys": [
+        "executiveDashboard"
+      ],
+      "route": "/",
+      "section": "overview",
+      "surface": "existing",
+      "finalUrl": "http://127.0.0.1:3000/en",
+      "title": "Skyview POS",
+      "h1": "Operations overview",
+      "workspace": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "resolvedTheme": "light",
+      "bodySnippet": "Skyview POS RESTAURANT OS Branch: Main branch Online OVERVIEW 5 Executive Dashboard Branch Dashboard Live Operations Business Performance Alerts & Notifications SERVICE OPERATIONS 11 POS Terminal Order Management Order Tracking Table Manage",
+      "horizontalOverflow": 0,
+      "denied": false,
+      "authRedirect": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "ignoredFailedRequests": [],
+      "outcome": "RENDERED",
+      "mechanicalPass": true
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "state": "light-sidebar-collapsed",
+      "role": "admin",
+      "key": "executiveDashboard",
+      "keys": [
+        "executiveDashboard"
+      ],
+      "route": "/",
+      "section": "overview",
+      "surface": "existing",
+      "finalUrl": "http://127.0.0.1:3000/en",
+      "title": "Skyview POS",
+      "h1": "Operations overview",
+      "workspace": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "resolvedTheme": "light",
+      "bodySnippet": "Skyview POS Main branch Executive Dashboard AU Sign out A Live operations Operations overview Live performance across your restaurant. 2026-11-23 → 2026-11-23 From To Branch All branches Main Branch Category All categories Starters Main Cou",
+      "horizontalOverflow": 0,
+      "denied": false,
+      "authRedirect": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "ignoredFailedRequests": [],
+      "outcome": "RENDERED",
+      "mechanicalPass": true
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "state": "dark-sidebar-expanded",
+      "role": "admin",
+      "key": "executiveDashboard",
+      "keys": [
+        "executiveDashboard"
+      ],
+      "route": "/",
+      "section": "overview",
+      "surface": "existing",
+      "finalUrl": "http://127.0.0.1:3000/en",
+      "title": "Skyview POS",
+      "h1": "Operations overview",
+      "workspace": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "resolvedTheme": "dark",
+      "bodySnippet": "Skyview POS RESTAURANT OS Branch: Main branch Online OVERVIEW 5 Executive Dashboard Branch Dashboard Live Operations Business Performance Alerts & Notifications SERVICE OPERATIONS 11 POS Terminal Order Management Order Tracking Table Manage",
+      "horizontalOverflow": 0,
+      "denied": false,
+      "authRedirect": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "ignoredFailedRequests": [],
+      "outcome": "RENDERED",
+      "mechanicalPass": true
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "state": "dark-sidebar-collapsed",
+      "role": "admin",
+      "key": "executiveDashboard",
+      "keys": [
+        "executiveDashboard"
+      ],
+      "route": "/",
+      "section": "overview",
+      "surface": "existing",
+      "finalUrl": "http://127.0.0.1:3000/en",
+      "title": "Skyview POS",
+      "h1": "Operations overview",
+      "workspace": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "resolvedTheme": "dark",
+      "bodySnippet": "Skyview POS Main branch Executive Dashboard AU Sign out A Live operations Operations overview Live performance across your restaurant. 2026-11-23 → 2026-11-23 From To Branch All branches Main Branch Category All categories Starters Main Cou",
+      "horizontalOverflow": 0,
+      "denied": false,
+      "authRedirect": false,
+      "consoleErrors": [],
+      "failedRequests": [],
+      "ignoredFailedRequests": [],
+      "outcome": "RENDERED",
+      "mechanicalPass": true
+    }
+  ]
+}

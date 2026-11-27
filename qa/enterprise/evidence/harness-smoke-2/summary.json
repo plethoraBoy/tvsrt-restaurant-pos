@@ -1,0 +1,42 @@
+{
+  "runId": "harness-smoke-2",
+  "executedAt": "2026-11-23T05:35:04.996Z",
+  "config": {
+    "baseUrl": "http://127.0.0.1:3000",
+    "backendUrl": "http://127.0.0.1:4000",
+    "widths": [
+      375
+    ],
+    "themes": [
+      "light"
+    ],
+    "groups": [
+      "nav"
+    ],
+    "routes": [
+      "/"
+    ],
+    "shots": "key",
+    "quick": false
+  },
+  "fatal": "No authenticated session could be established in any viewport/theme combination",
+  "visits": 5,
+  "successfulVisits": 4,
+  "failedVisits": 1,
+  "successfulSignIns": 0,
+  "anonymousProtectedRoutesRedirectedToLogin": 4,
+  "consoleErrors": 1,
+  "consoleWarnings": 0,
+  "pageErrors": 0,
+  "failedApiResponses": 1,
+  "failedRequests": 0,
+  "overflowXFindings": 0,
+  "clippedTextFindings": 0,
+  "overlapFindings": 0,
+  "outsideParentFindings": 0,
+  "gapSpreadFindings": 0,
+  "missingActiveNav": 0,
+  "themeMismatches": 0,
+  "screenshots": 0,
+  "probeIsInformational": true
+}

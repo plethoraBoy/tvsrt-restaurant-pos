@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "step": "added",
+      "cartLines": 1,
+      "itemName": "Butter Chicken"
+    },
+    {
+      "step": "save-order",
+      "cartLines": 0,
+      "heldDrafts": 1,
+      "draftHasItem": true
+    },
+    {
+      "step": "save-and-print",
+      "cartLines": 0,
+      "heldDrafts": 2,
+      "printTitle": "KOT draft",
+      "printHasKot": true,
+      "printHasItem": true
+    }
+  ],
+  "consoleErrors": [],
+  "passed": true
+}

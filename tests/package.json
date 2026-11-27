@@ -1,0 +1,26 @@
+{
+  "name": "@restaurant-pos/tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:workflow": "vitest run tests/workflow.test.ts",
+    "test:kds": "playwright test --config playwright.kds.config.ts",
+    "test:pos": "playwright test --config playwright.pos.config.ts",
+    "test:offline": "playwright test --config playwright.offline.config.ts",
+    "test:ui-regressions": "node ui-regressions.mjs",
+    "test:kds:install": "playwright install chromium",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@restaurant-pos/api-client": "workspace:*",
+    "@restaurant-pos/business-logic": "workspace:*",
+    "@restaurant-pos/configuration": "workspace:*",
+    "@restaurant-pos/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "typescript": "^5.9.3",
+    "vitest": "4.1.11"
+  }
+}

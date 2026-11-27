@@ -1,0 +1,584 @@
+{
+  "baseline": {
+    "capturedAt": "2026-11-23T05:36:31.234Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "backendUrl": "http://127.0.0.1:4000",
+    "web": {
+      "url": "http://127.0.0.1:3000/",
+      "status": 307,
+      "location": "/en",
+      "body": "/en",
+      "attempts": 1,
+      "followedStatus": 200,
+      "followedUrl": "http://127.0.0.1:3000/en"
+    },
+    "health": {
+      "url": "http://127.0.0.1:4000/health",
+      "status": 200,
+      "location": null,
+      "body": "{\"status\":\"ok\"}",
+      "attempts": 1
+    }
+  },
+  "summary": {
+    "runId": "harness-smoke-4",
+    "executedAt": "2026-11-23T05:36:39.165Z",
+    "config": {
+      "baseUrl": "http://127.0.0.1:3000",
+      "backendUrl": "http://127.0.0.1:4000",
+      "widths": [
+        375
+      ],
+      "themes": [
+        "light"
+      ],
+      "groups": [
+        "nav"
+      ],
+      "routes": [
+        "/"
+      ],
+      "shots": "none",
+      "quick": false
+    },
+    "fatal": null,
+    "visits": 6,
+    "successfulVisits": 6,
+    "failedVisits": 0,
+    "successfulSignIns": 1,
+    "anonymousProtectedRoutesRedirectedToLogin": 4,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "pageErrors": 0,
+    "failedApiResponses": 0,
+    "failedRequests": 7,
+    "overflowXFindings": 0,
+    "clippedTextFindings": 27,
+    "overlapFindings": 0,
+    "outsideParentFindings": 0,
+    "gapSpreadFindings": 0,
+    "missingActiveNav": 0,
+    "themeMismatches": 0,
+    "screenshots": 0,
+    "probeIsInformational": true
+  },
+  "records": [
+    {
+      "id": "auth-anon:/login@1440",
+      "group": "auth",
+      "route": "/login",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/pos@1440",
+      "group": "auth",
+      "route": "/pos",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/inventory@1440",
+      "group": "auth",
+      "route": "/inventory",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/theme-designer@1440",
+      "group": "auth",
+      "route": "/theme-designer",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-signin@375/light",
+      "group": "auth",
+      "route": "/login (sign-in)",
+      "width": 375,
+      "theme": "light",
+      "url": "http://127.0.0.1:3000/en",
+      "httpStatus": null,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": []
+    },
+    {
+      "id": "nav:/@375/light",
+      "group": "nav",
+      "route": "/",
+      "width": 375,
+      "theme": "light",
+      "url": "http://127.0.0.1:3000/en/",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [
+        {
+          "url": "http://127.0.0.1:3000/api/categories",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/reports/dashboard?from=2026-11-23&to=2026-11-23",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/reports/sales?from=2026-11-23&to=2026-11-23",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/reports/sales?from=2026-11-22&to=2026-11-22",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/kitchen/tickets",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/auth/me",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/auth/me",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "dom": {
+        "viewport": {
+          "innerWidth": 375,
+          "innerHeight": 844,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 375,
+          "bodyScrollWidth": 375,
+          "overflowX": 0,
+          "overflowY": 2367
+        },
+        "clippedText": [
+          {
+            "selector": "span",
+            "scrollWidth": 84,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 125,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 77,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 147,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 95,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 122,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 117,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 134,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 95,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 85,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 118,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 107,
+            "clientWidth": 61
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 128,
+            "clientWidth": 61
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 99,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 110,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 175,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 133,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 154,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 150,
+            "clientWidth": 79
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 236,
+            "clientWidth": 208
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 232,
+            "clientWidth": 208
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 232,
+            "clientWidth": 208
+          },
+          {
+            "selector": "p",
+            "scrollWidth": 227,
+            "clientWidth": 208
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 132,
+            "clientWidth": 67
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 84,
+            "clientWidth": 67
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 125,
+            "clientWidth": 67
+          },
+          {
+            "selector": "span",
+            "scrollWidth": 147,
+            "clientWidth": 67
+          }
+        ],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 2,
+          "entries": [
+            {
+              "tag": "a",
+              "text": "Executive Dashboard",
+              "ariaLabel": null,
+              "testId": null,
+              "href": "/en"
+            },
+            {
+              "tag": "a",
+              "text": "Executive Dashboard",
+              "ariaLabel": null,
+              "testId": null,
+              "href": "/en"
+            }
+          ]
+        },
+        "breadcrumb": null,
+        "heading": "Operations overview",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": "rgb(11, 11, 15)",
+          "primaryButtonBackgroundColor": null,
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#1d4ed8",
+            "--button-primary-bg": "#1d4ed8",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    }
+  ]
+}

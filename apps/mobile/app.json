@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Skyview POS",
+    "slug": "restaurant-pos-mobile",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "scheme": "skyview-pos",
+    "extra": {
+      "apiBaseUrl": "https://skyview-all-api.onrender.com/api",
+      "socketUrl": "wss://skyview-all-api.onrender.com"
+    },
+    "icon": "./assets/icons/app-icon-512.png",
+    "primaryColor": "#0E7C86",
+    "plugins": [
+      "expo-router",
+      "expo-camera",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icons/notification-icon-white.png",
+          "color": "#0E7C86"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableHermes": true,
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "enableHermes": true
+          }
+        }
+      ],
+      [
+        "./plugins/withSkyViewSplash.js",
+        {
+          "image": "./assets/brand/png/logo-white-512.png",
+          "backgroundColor": "#0B2B33"
+        }
+      ],
+      "./plugins/withCleartextTraffic.js"
+    ],
+    "experiments": {
+      "tsconfigPaths": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.skyview.pos.mobile",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Connect to your restaurant's POS server on the same Wi-Fi network.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.skyview.pos.mobile",
+      "icon": "./assets/icons/app-icon-512.png",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/android-adaptive-foreground.png",
+        "backgroundImage": "./assets/icons/android-adaptive-background.png",
+        "backgroundColor": "#0B2B33",
+        "monochromeImage": "./assets/icons/notification-icon-white.png"
+      },
+      "permissions": ["ACCESS_NETWORK_STATE"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icons/app-icon-32.png"
+    }
+  }
+}

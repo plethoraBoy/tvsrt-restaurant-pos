@@ -1,0 +1,361 @@
+{
+  "baseline": {
+    "capturedAt": "2026-11-23T05:35:44.553Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "backendUrl": "http://127.0.0.1:4000",
+    "web": {
+      "url": "http://127.0.0.1:3000/",
+      "status": 307,
+      "location": "/en",
+      "body": "/en",
+      "attempts": 1,
+      "followedStatus": 200,
+      "followedUrl": "http://127.0.0.1:3000/en"
+    },
+    "health": {
+      "url": "http://127.0.0.1:4000/health",
+      "status": 200,
+      "location": null,
+      "body": "{\"status\":\"ok\"}",
+      "attempts": 1
+    }
+  },
+  "summary": {
+    "runId": "harness-smoke-3",
+    "executedAt": "2026-11-23T05:36:15.734Z",
+    "config": {
+      "baseUrl": "http://127.0.0.1:3000",
+      "backendUrl": "http://127.0.0.1:4000",
+      "widths": [
+        375
+      ],
+      "themes": [
+        "light"
+      ],
+      "groups": [
+        "nav"
+      ],
+      "routes": [
+        "/"
+      ],
+      "shots": "key",
+      "quick": false
+    },
+    "fatal": "No authenticated session could be established in any viewport/theme combination",
+    "visits": 5,
+    "successfulVisits": 4,
+    "failedVisits": 1,
+    "successfulSignIns": 0,
+    "anonymousProtectedRoutesRedirectedToLogin": 4,
+    "consoleErrors": 1,
+    "consoleWarnings": 0,
+    "pageErrors": 0,
+    "failedApiResponses": 1,
+    "failedRequests": 0,
+    "overflowXFindings": 0,
+    "clippedTextFindings": 0,
+    "overlapFindings": 0,
+    "outsideParentFindings": 0,
+    "gapSpreadFindings": 0,
+    "missingActiveNav": 0,
+    "themeMismatches": 0,
+    "screenshots": 0,
+    "probeIsInformational": true
+  },
+  "records": [
+    {
+      "id": "auth-anon:/login@1440",
+      "group": "auth",
+      "route": "/login",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/pos@1440",
+      "group": "auth",
+      "route": "/pos",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/inventory@1440",
+      "group": "auth",
+      "route": "/inventory",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-anon:/theme-designer@1440",
+      "group": "auth",
+      "route": "/theme-designer",
+      "width": 1440,
+      "theme": "light",
+      "anonymous": true,
+      "url": "http://127.0.0.1:3000/en/login",
+      "httpStatus": 200,
+      "outcome": "ok",
+      "console": [],
+      "pageErrors": [],
+      "failedApi": [],
+      "requestFailed": [],
+      "redirectedToLogin": true,
+      "dom": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1
+        },
+        "route": {
+          "pathname": "/en/login",
+          "hash": ""
+        },
+        "scroll": {
+          "documentScrollWidth": 1440,
+          "bodyScrollWidth": 1440,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "clippedText": [],
+        "buttonOverlap": [],
+        "controlOutsideParent": [],
+        "toolbarGapSpread": [],
+        "activeNav": {
+          "count": 0,
+          "entries": []
+        },
+        "breadcrumb": null,
+        "heading": "Restaurant operations, in sync",
+        "theme": {
+          "dataTheme": "light",
+          "colorScheme": "light",
+          "htmlBackgroundColor": "rgba(0, 0, 0, 0)",
+          "htmlColor": "rgb(0, 0, 0)",
+          "bodyBackgroundColor": "rgb(248, 250, 252)",
+          "bodyColor": "rgb(15, 23, 42)",
+          "sidebarBackgroundColor": null,
+          "primaryButtonBackgroundColor": "rgb(37, 99, 235)",
+          "cssVars": {
+            "--background": "rgba(248, 250, 252, 1)",
+            "--foreground": "#0f172a",
+            "--card": "rgba(255, 255, 255, 1)",
+            "--surface": "rgba(241, 245, 249, 1)",
+            "--border": "rgba(226, 232, 240, 1)",
+            "--primary": "#2563eb",
+            "--button-primary-bg": "#2563eb",
+            "--tabs-radius": "999px",
+            "--radius-lg": ".875rem",
+            "--sidebar-width": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "auth-signin@375/light",
+      "group": "auth",
+      "route": "/login (sign-in)",
+      "width": 375,
+      "theme": "light",
+      "url": null,
+      "httpStatus": null,
+      "outcome": "error",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          "location": {
+            "url": "http://127.0.0.1:3000/api/auth/login",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "pageErrors": [],
+      "failedApi": [
+        {
+          "status": 500,
+          "method": "POST",
+          "resourceType": "xhr",
+          "url": "http://127.0.0.1:3000/api/auth/login"
+        }
+      ],
+      "requestFailed": [],
+      "error": "page.waitForFunction: Timeout 25000ms exceeded."
+    }
+  ]
+}

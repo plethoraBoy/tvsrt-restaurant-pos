@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "typeRoots": ["../../node_modules/@types", "../../../node_modules/@types"],
+    "paths": {
+      "@restaurant-pos/configuration": ["../../packages/configuration/src/index.ts"],
+      "@restaurant-pos/types": ["../../packages/types/src/index.ts"],
+      "@restaurant-pos/validation": ["../../packages/validation/src/index.ts"],
+      "@restaurant-pos/business-logic": ["../../packages/business-logic/src/index.ts"],
+      "@restaurant-pos/shared": ["../../packages/shared/src/index.ts"],
+      "@restaurant-pos/api-client": ["../../packages/api-client/src/index.ts"],
+      "zod": ["../../node_modules/zod", "../../../node_modules/zod"],
+      "vitest": ["./src/types/vitest-shim.d.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

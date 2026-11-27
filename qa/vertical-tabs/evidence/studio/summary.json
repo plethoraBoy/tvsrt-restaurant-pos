@@ -1,0 +1,826 @@
+{
+  "generatedAt": "2026-11-23T06:50:53.263Z",
+  "records": [
+    {
+      "width": 320,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -347.2,
+        "width": 278,
+        "height": 1575.6
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 7.8,
+        "width": 212,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 194.8,
+        "width": 198,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 208.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 745.4,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 761.4,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w320-light.png"
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -347.2,
+        "width": 333,
+        "height": 1575.6
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 7.8,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 194.8,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 208.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 745.4,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 761.4,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w375-light.png"
+    },
+    {
+      "width": 430,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -296.2,
+        "width": 388,
+        "height": 1557
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 40.1,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 227.1,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 241.1,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 777.8,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 793.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w430-light.png"
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 280,
+        "y": -215.8,
+        "width": 462,
+        "height": 1457.3
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 287,
+        "y": 68.5,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 294,
+        "y": 255.5,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 295,
+        "y": 269.5,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 302,
+        "y": 758.5,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 306,
+          "y": 774.5,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w768-light.png"
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 702,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 234.5,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 238.5,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1024-light.png"
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 1044,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1366-light.png"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 1118,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1440-light.png"
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "overflowX": 0,
+      "studio": {
+        "x": 337,
+        "y": -344.8,
+        "width": 1500,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 344,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 351,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 352,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 559,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 563,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1920-light.png"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -347.2,
+        "width": 278,
+        "height": 1575.6
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 7.8,
+        "width": 212,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 194.8,
+        "width": 198,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 208.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 745.4,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 761.4,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w320-dark.png"
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -347.2,
+        "width": 333,
+        "height": 1575.6
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 7.8,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 194.8,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 208.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 745.4,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 761.4,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w375-dark.png"
+    },
+    {
+      "width": 430,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 16,
+        "y": -296.2,
+        "width": 388,
+        "height": 1557
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 23,
+        "y": 40.1,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 30,
+        "y": 227.1,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 31,
+        "y": 241.1,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 38,
+        "y": 777.8,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 42,
+          "y": 793.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w430-dark.png"
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 280,
+        "y": -215.8,
+        "width": 462,
+        "height": 1457.3
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 287,
+        "y": 68.5,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 294,
+        "y": 255.5,
+        "width": 210,
+        "height": 44
+      },
+      "marker": {
+        "x": 295,
+        "y": 269.5,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 302,
+        "y": 758.5,
+        "width": 44,
+        "height": 44,
+        "thumb": {
+          "x": 306,
+          "y": 774.5,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w768-dark.png"
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 702,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 234.5,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 238.5,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1024-dark.png"
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 1044,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1366-dark.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 288,
+        "y": -344.8,
+        "width": 1118,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 295,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 302,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 303,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 510,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 514,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1440-dark.png"
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "overflowX": 0,
+      "studio": {
+        "x": 337,
+        "y": -344.8,
+        "width": 1500,
+        "height": 852.7
+      },
+      "verticalFound": true,
+      "tabCount": 11,
+      "list": {
+        "x": 344,
+        "y": -171.2,
+        "width": 224,
+        "height": 238
+      },
+      "selected": "Component styling",
+      "selectedRect": {
+        "x": 351,
+        "y": 23.8,
+        "width": 210,
+        "height": 36
+      },
+      "marker": {
+        "x": 352,
+        "y": 33.8,
+        "width": "3px",
+        "height": 16,
+        "opacity": "1"
+      },
+      "extras": 0,
+      "horizontalRoots": 0,
+      "switch": {
+        "state": "unchecked",
+        "checked": "false",
+        "x": 559,
+        "y": 186.8,
+        "width": 36,
+        "height": 20,
+        "thumb": {
+          "x": 563,
+          "y": 190.8,
+          "width": 12,
+          "height": 12,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      },
+      "screenshot": "screenshots/studio-w1920-dark.png"
+    }
+  ],
+  "allNoOverflow": true,
+  "allVerticalFound": true,
+  "allSimple": true,
+  "allMarkersVisible": true,
+  "switchFound": 16
+}

@@ -1,0 +1,438 @@
+{
+  "generatedAt": "2026-11-23T06:54:52.305Z",
+  "phase": "before",
+  "records": [
+    {
+      "width": 320,
+      "height": 844,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 320,
+        "height": 780
+      },
+      "menuSection": {
+        "x": 16,
+        "y": 228,
+        "width": 278,
+        "height": 369
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w320.png"
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 375,
+        "height": 780
+      },
+      "menuSection": {
+        "x": 16,
+        "y": 228,
+        "width": 333,
+        "height": 369
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w375.png"
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 430,
+        "height": 780
+      },
+      "menuSection": {
+        "x": 16,
+        "y": 228,
+        "width": 388,
+        "height": 369
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w430.png"
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 264,
+        "y": 64,
+        "width": 504,
+        "height": 836
+      },
+      "menuSection": {
+        "x": 280,
+        "y": 236,
+        "width": 462,
+        "height": 473
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w768.png"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 264,
+        "y": 64,
+        "width": 760,
+        "height": 836
+      },
+      "menuSection": {
+        "x": 288,
+        "y": 253,
+        "width": 322,
+        "height": 448
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 622,
+        "y": 253,
+        "width": 368,
+        "height": 623
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w1024.png"
+    },
+    {
+      "width": 1366,
+      "height": 900,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 264,
+        "y": 64,
+        "width": 1102,
+        "height": 836
+      },
+      "menuSection": {
+        "x": 288,
+        "y": 191,
+        "width": 632,
+        "height": 510
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 932,
+        "y": 191,
+        "width": 400,
+        "height": 685
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w1366.png"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 264,
+        "y": 64,
+        "width": 1176,
+        "height": 836
+      },
+      "menuSection": {
+        "x": 288,
+        "y": 191,
+        "width": 706,
+        "height": 510
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 1006,
+        "y": 191,
+        "width": 400,
+        "height": 685
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w1440.png"
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "overflowX": 0,
+      "title": "Skyview POS",
+      "headings": [
+        "Point of Sale",
+        "Butter Chicken",
+        "Chicken 65",
+        "Chicken Biryani",
+        "Cold Coffee",
+        "Dal Makhani",
+        "Gulab Jamun",
+        "Mango Lassi",
+        "Paneer Tikka",
+        "Veg Biryani",
+        "Held orders",
+        "Current order"
+      ],
+      "h1": "Point of Sale",
+      "main": {
+        "x": 264,
+        "y": 64,
+        "width": 1656,
+        "height": 836
+      },
+      "menuSection": {
+        "x": 288,
+        "y": 191,
+        "width": 1186,
+        "height": 510
+      },
+      "menuTileCount": 9,
+      "menuTileLabels": [
+        "BestButter ChickenDelicious Butter Chicken₹320.00",
+        "BestChicken 65Delicious Chicken 65₹220.00",
+        "BestChicken BiryaniDelicious Chicken Biryani₹280.00",
+        "Cold CoffeeDelicious Cold Coffee₹120.00",
+        "Dal MakhaniDelicious Dal Makhani₹200.00",
+        "Gulab JamunDelicious Gulab Jamun₹80.00",
+        "Mango LassiDelicious Mango Lassi₹90.00",
+        "Paneer TikkaDelicious Paneer Tikka₹180.00"
+      ],
+      "cartCard": {
+        "x": 1486,
+        "y": 191,
+        "width": 400,
+        "height": 685
+      },
+      "cartText": "Current order0Order typeDine-inTakeawayPickupDeliveryCounterOnline TableSelect table CustomerAdd items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderHold order Clear cartPrint KOTPrint bill",
+      "cartIndicators": [],
+      "statusText": [],
+      "screenshot": "screenshots/pos-w1920.png"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-11-23T05:23:05.684Z",
+  "widths": [
+    {
+      "width": 320,
+      "screenshot": "theme-designer-320.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile",
+        "Executive Dashboard",
+        "POS Terminal",
+        "Order Management",
+        "Kitchen Display System"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 375,
+      "screenshot": "theme-designer-375.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile",
+        "Executive Dashboard",
+        "POS Terminal",
+        "Order Management",
+        "Kitchen Display System"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 430,
+      "screenshot": "theme-designer-430.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile",
+        "24",
+        "06",
+        "12",
+        "Executive Dashboard",
+        "POS Terminal"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 768,
+      "screenshot": "theme-designer-768.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 1024,
+      "screenshot": "theme-designer-1024.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 1366,
+      "screenshot": "theme-designer-1366.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "SYSTEM ADMINISTRATION",
+        "Theme & Appearance",
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "screenshot": "theme-designer-1440.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "SYSTEM ADMINISTRATION",
+        "Theme & Appearance",
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "theme": "light"
+    },
+    {
+      "width": 1920,
+      "screenshot": "theme-designer-1920.png",
+      "lifecycle": 1,
+      "library": 1,
+      "globalSettings": 0,
+      "oldHeading": false,
+      "floatingBuilder": 0,
+      "presetSelects": 0,
+      "docOverflow": 0,
+      "clippedLabels": [
+        "desktop",
+        "tablet",
+        "mobile"
+      ],
+      "theme": "light"
+    }
+  ],
+  "lifecycle": {
+    "libraryBefore": 0,
+    "appliedStatus": "Theme applied.",
+    "configAfterPreset": "Professional Blue",
+    "savedStatus": "Theme saved.",
+    "afterSave": {
+      "count": 1,
+      "matching": 1
+    },
+    "afterDuplicate": 2,
+    "afterReload": 2,
+    "networkThemeProfileCalls": 0
+  },
+  "errors": [],
+  "aliasUrl": "http://127.0.0.1:3000/en/theme-designer",
+  "darkThemeAttr": "dark",
+  "server": {
+    "themeProfiles": {
+      "status": 200,
+      "body": "{\"items\":[],\"total\":0,\"page\":1,\"pageSize\":20,\"descriptor\":{\"key\":\"themeProfiles\",\"label\":\"Theme Profiles\",\"section\":\"systemAdministration\",\"surface\":\"resource\",\"route\":\"/enterprise/theme-profiles\",\"permission\":\"settings.manage\",\"fields\":[{\"name\":\"name\",\"label\":\"Name\",\"type\":\"text\",\"required\":true},{\"name\":\"code\",\"label\":\"Code\",\"type\":\"text\"},{\"name\":\"payload\",\"label\":\"Configuration (JSON)\",\"type\":\"json\"},{\"name\":\"status\",\"label\":\"Status\",\"type\":\"select\",\"options\":[\"ACTIVE\",\"PENDING\",\"IN_PROGRESS\",\"COMPLETED\",\"CANCELLED\",\"ARCHIVED\"]}],\"columns\":[\"name\",\"code\",\"status\",\"updatedAt\"],\"supportsRestore\":true}}"
+    },
+    "themeConfigGlobal": {
+      "status": 200,
+      "body": "{\"effective\":{\"version\":2,\"themeName\":\"Professional Blue\",\"appearance\":\"system\",\"density\":\"comfortable\",\"components\":{},\"colors\":{\"light\":{\"accent\":\"#dbeafe\",\"primary\":\"#1d4ed8\",\"buttonPrimary\":\"#1d4ed8\",\"buttonPrimaryHover\":\"#1e40af\"},\"dark\":{\"accent\":\"#1e3a8a\",\"primary\":\"#60a5fa\"}}},\"layers\":{\"global\":{\"key\":\"theme:global\",\"scope\":\"global\",\"value\":{\"themeName\":\"Professional Blue\",\"colors\":{\"light\":{\"accent\":\"#dbeafe\",\"primary\":\"#1d4ed8\",\"buttonPrimary\":\"#1d4ed8\",\"buttonPrimaryHover\":\"#1e40af\"},\"dark\":{\"accent\":\"#1e3a8a\",\"primary\":\"#60a5fa\"}}},\"version\":1,\"updatedAt\":\"2026-11-23T05:23:21.736Z\"},\"module\":null,\"page\":null,\"component\":null,\"inherited\":{\"version\":2,\"themeName\":\"Balanced\",\"appearance\":\"system\",\"density\":\"comfortable\",\"components\":{}},\"sources\":{\"version\":\"system\",\"themeName\":\"global\",\"appearance\":\"system\",\"density\":\"system\",\"colors\":\"global\"},\"keys\":{\"global\":\"theme:global\",\"module\":\"\",\"page\":\"\",\"component\":\"\"}}}"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+appId: com.restaurantpos.desktop
+productName: Skyview POS
+copyright: Copyright © 2026 Sky View
+
+# 512px source is converted by electron-builder for macOS/Linux; Windows uses
+# the supplied multi-size ICO explicitly below.
+icon: assets/app-icon-512.png
+
+directories:
+  output: dist-installers
+
+files:
+  - dist/**/*
+  - package.json
+
+extraResources:
+  - from: resources/web
+    to: web
+    filter:
+      - "**/*"
+  # Bundled local gateway for mobile LAN clients; the desktop manager runs
+  # `backend-dist/gateway.js` on 127.0.0.1:4000 and Next proxies `/api` to it.
+  # `scripts/bundle-backend-runtime.mjs` stages compiled code + production-only
+  # node_modules + generated Prisma client; secrets stay in the user's env file.
+  - from: resources/backend-runtime
+    to: backend-dist
+    filter:
+      - "**/*"
+  - from: resources/error.html
+    to: error.html
+  - from: assets
+    to: assets
+    filter:
+      - "**/*"
+
+asar: true
+
+# better-sqlite3 13 ships N-API prebuilds that work on both Node and Electron.
+# electron-builder's native rebuild needs Visual Studio C++ tooling, which is not
+# required here, so use the bundled prebuilt binary and unpack it from asar.
+npmRebuild: false
+asarUnpack:
+  # Unpack the whole package so its prebuild loader can find the platform
+  # .node file from its own directory (esbuild keeps it external).
+  - "**/node_modules/better-sqlite3/**"
+
+win:
+  icon: assets/app-icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+  artifactName: Skyview-POS-Setup-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Skyview POS
+  installerIcon: assets/app-icon.ico
+  uninstallerIcon: assets/app-icon.ico
+  deleteAppDataOnUninstall: false
+
+mac:
+  category: public.app-category.business
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - universal
+  artifactName: Skyview-POS-${version}-${arch}.${ext}
+
+linux:
+  category: Office
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+  artifactName: Skyview-POS-${version}-${arch}.${ext}
+
+publish:
+  - provider: github
+    owner: plethoraBoy
+    repo: tsvrt-web

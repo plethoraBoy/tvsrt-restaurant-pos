@@ -1,0 +1,159 @@
+{
+  "phase": "after",
+  "generatedAt": "2026-11-23T08:23:03.342Z",
+  "initial": {
+    "cartText": "Current order0Add items to start an orderOrder notes Discount Service charge Delivery chargeSubtotal₹0.00Tax₹0.00Grand total₹0.00Place orderSave orderSave & print Clear cartPrinting and billingNot detectedPrint KOTPrint receiptBilling and receiptsPrinter devices",
+    "tileCount": 9,
+    "lineItems": 0,
+    "toastText": [],
+    "totalText": [
+      "₹0.00",
+      "₹0.00",
+      "₹0.00"
+    ],
+    "syncState": "online",
+    "printerStatus": "unavailable",
+    "printSubmenu": true,
+    "printLinks": [
+      {
+        "label": "Billing and receipts",
+        "href": "/en/invoices"
+      },
+      {
+        "label": "Printer devices",
+        "href": "/en/enterprise/device-management"
+      }
+    ]
+  },
+  "addedItem": "BestButter ChickenDelicious Butter Chicken₹320.00",
+  "afterAdd": {
+    "cartText": "Current order1Butter Chicken1₹320.00Order notes Discount Service charge Delivery chargeSubtotal₹320.00Tax₹16.00Grand total₹336.00Place order₹336.00Save orderSave & print Clear cartPrinting and billingNot detectedPrint KOTPrint receiptBilling and receiptsPrinter devices",
+    "tileCount": 9,
+    "lineItems": 1,
+    "toastText": [
+      "Butter Chicken added to the order"
+    ],
+    "totalText": [
+      "₹16.00",
+      "₹336.00",
+      "₹336.00"
+    ],
+    "syncState": "online",
+    "printerStatus": "unavailable",
+    "printSubmenu": true,
+    "printLinks": [
+      {
+        "label": "Billing and receipts",
+        "href": "/en/invoices"
+      },
+      {
+        "label": "Printer devices",
+        "href": "/en/enterprise/device-management"
+      }
+    ]
+  },
+  "afterIncrease": {
+    "cartText": "Current order2Butter Chicken2₹640.00Order notes Discount Service charge Delivery chargeSubtotal₹640.00Tax₹32.00Grand total₹672.00Place order₹672.00Save orderSave & print Clear cartPrinting and billingNot detectedPrint KOTPrint receiptBilling and receiptsPrinter devices",
+    "tileCount": 9,
+    "lineItems": 1,
+    "toastText": [
+      "Butter Chicken added to the order"
+    ],
+    "totalText": [
+      "₹32.00",
+      "₹672.00",
+      "₹672.00"
+    ],
+    "syncState": "online",
+    "printerStatus": "unavailable",
+    "printSubmenu": true,
+    "printLinks": [
+      {
+        "label": "Billing and receipts",
+        "href": "/en/invoices"
+      },
+      {
+        "label": "Printer devices",
+        "href": "/en/enterprise/device-management"
+      }
+    ]
+  },
+  "afterDecrease": {
+    "cartText": "Current order1Butter Chicken1₹320.00Order notes Discount Service charge Delivery chargeSubtotal₹320.00Tax₹16.00Grand total₹336.00Place order₹336.00Save orderSave & print Clear cartPrinting and billingNot detectedPrint KOTPrint receiptBilling and receiptsPrinter devices",
+    "tileCount": 9,
+    "lineItems": 1,
+    "toastText": [
+      "Butter Chicken added to the order"
+    ],
+    "totalText": [
+      "₹16.00",
+      "₹336.00",
+      "₹336.00"
+    ],
+    "syncState": "online",
+    "printerStatus": "unavailable",
+    "printSubmenu": true,
+    "printLinks": [
+      {
+        "label": "Billing and receipts",
+        "href": "/en/invoices"
+      },
+      {
+        "label": "Printer devices",
+        "href": "/en/enterprise/device-management"
+      }
+    ]
+  },
+  "customizer": {
+    "dialogVisible": true,
+    "cartAfterOpen": 1
+  },
+  "printControls": {
+    "kot": 1,
+    "receipt": 1
+  },
+  "mobileAfterAdd": {
+    "cartText": "Current order2Butter Chicken2₹640.00Order notes Discount Service charge Delivery chargeSubtotal₹640.00Tax₹32.00Grand total₹672.00Place order₹672.00Save orderSave & print Clear cartPrinting and billingNot detectedPrint KOTPrint receiptBilling and receiptsPrinter devices",
+    "tileCount": 9,
+    "lineItems": 1,
+    "toastText": [
+      "Butter Chicken added to the order"
+    ],
+    "totalText": [
+      "₹32.00",
+      "₹672.00",
+      "₹672.00"
+    ],
+    "syncState": "online",
+    "printerStatus": "unavailable",
+    "printSubmenu": true,
+    "printLinks": [
+      {
+        "label": "Billing and receipts",
+        "href": "/en/invoices"
+      },
+      {
+        "label": "Printer devices",
+        "href": "/en/enterprise/device-management"
+      }
+    ],
+    "cartVisible": true,
+    "width": 375
+  },
+  "checks": {
+    "menuTilesRendered": true,
+    "addCreatesLine": true,
+    "totalUpdatesOnAdd": true,
+    "addShowsToast": true,
+    "increaseUpdatesQuantity": true,
+    "customizerGuarded": true,
+    "printSubmenuPresent": true,
+    "printControlsPresent": true,
+    "printSubmenuLinks": true,
+    "syncStateReported": true,
+    "mobileCartVisibleAfterAdd": true,
+    "noConsoleErrors": true
+  },
+  "passed": true,
+  "consoleErrors": []
+}

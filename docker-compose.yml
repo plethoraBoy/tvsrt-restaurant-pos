@@ -1,0 +1,25 @@
+# Local development database for Skyview POS.
+# Start with: docker compose up -d db
+# Then: corepack yarn prisma:generate && corepack yarn workspace @restaurant-pos/backend exec prisma db push && corepack yarn prisma:seed
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: skyview-pos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pos
+      POSTGRES_PASSWORD: pos
+      POSTGRES_DB: restaurant_pos
+    ports:
+      - "5432:5432"
+    volumes:
+      - skyview-pos-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pos -d restaurant_pos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  skyview-pos-data:

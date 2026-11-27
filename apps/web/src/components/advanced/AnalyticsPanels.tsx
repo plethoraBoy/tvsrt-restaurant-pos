@@ -1,0 +1,255 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  Badge,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableContent,
+  TableHeader,
+  TableRow,
+} from "@restaurant-pos/ui";
+import api from "@/lib/api";
+import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
+import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
+import { usePermissions } from "@/hooks/usePermissions";
+import {
+  normalizeAnalytics,
+  normalizeReorderAlert,
+  reorderAlertsToRows,
+  toPercent,
+} from "./analyticsHelpers";
+import type { ReorderAlertRecord } from "./types";
+import { dateText, toNumber, toText } from "./utils";
+import AccessDenied from "./AccessDenied";
+
+function Panel({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="panel">
+      <div className="panel-header">
+        <h2 className="section-title">{title}</h2>
+      </div>
+      <div className="panel-body">{children}</div>
+    </section>
+  );
+}
+
+export default function AnalyticsPanels() {
+  const t = useTranslations("business");
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const { can } = usePermissions();
+  const canView = can("reports.view");
+
+  const analyticsQuery = useQuery({
+    queryKey: queryKeys.reports.analytics(),
+    queryFn: async () => normalizeAnalytics((await api.get("/reports/analytics")).data, locale),
+    enabled: canView,
+    ...queryOptionsFor("reports"),
+  });
+  const alertsQuery = useQuery({
+    queryKey: queryKeys.inventory.reorderAlerts(),
+    queryFn: async () =>
+      (await api.get("/inventory/reorder/alerts")).data as unknown,
+    enabled: canView,
+    ...queryOptionsFor("inventory"),
+  });
+
+  if (!canView) return <AccessDenied />;
+
+  const data = analyticsQuery.data;
+  const alerts = Array.isArray(alertsQuery.data)
+    ? alertsQuery.data
+        .map((row) => normalizeReorderAlert(row, locale))
+        .filter((row): row is ReorderAlertRecord => row !== null)
+    : [];
+  const alertRows = reorderAlertsToRows(alerts, locale);
+  const loading = analyticsQuery.isLoading || alertsQuery.isLoading;
+  const error = analyticsQuery.isError || alertsQuery.isError;
+
+  return (
+    <div className="space-y-4">
+      {loading ? <LoadingState label={tCommon("states.loading")} /> : null}
+      {error ? <ErrorState label={tCommon("states.error")} /> : null}
+
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="stat-card">
+          <div className="eyebrow">{t("analytics.clv")}</div>
+          <div className="metric-value tabular-nums">{data?.clv.length ?? 0}</div>
+        </div>
+        <div className="stat-card">
+          <div className="eyebrow">{t("analytics.retention")}</div>
+          <div className="metric-value tabular-nums">{data?.retention.length ?? 0}</div>
+        </div>
+        <div className="stat-card">
+          <div className="eyebrow">{t("analytics.reorder")}</div>
+          <div className="metric-value tabular-nums">{data?.reorder.length ?? 0}</div>
+        </div>
+        <div className="stat-card">
+          <div className="eyebrow">
+            {tCommon("wastageImpact")}
+          </div>
+          <div className="metric-value tabular-nums">
+            {toNumber(data?.wastage.totalCost).toFixed(2)}
+          </div>
+        </div>
+      </section>
+
+      <Panel title={t("analytics.clv")}>
+        {!data?.clv.length ? (
+          <EmptyState label={tCommon("states.empty")} />
+        ) : (
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.customer")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.visits")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.spent")}</TableColumn>
+                  <TableColumn className="text-right">{t("analytics.clv")}</TableColumn>
+                  <TableColumn>{t("common.lastVisit")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.clv.map((row, index) => (
+                  <TableRow key={row.customerId ?? `${row.customer ?? "customer"}-${index}`}>
+                    <TableCell>{toText(row.customer) || row.customerId || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{toNumber(row.visits)}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.spent).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">
+                      {toNumber(row.lifetimeValue).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="tabular-nums">{dateText(row.lastVisit) || "—"}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
+        )}
+      </Panel>
+
+      <Panel title={t("analytics.retention")}>
+        {!data?.retention.length ? (
+          <EmptyState label={tCommon("states.empty")} />
+        ) : (
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.date")}</TableColumn>
+                  <TableColumn className="text-right">
+                    {tCommon("rate")}
+                  </TableColumn>
+                  <TableColumn className="text-right">{t("common.customer")}</TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.retention.map((row, index) => (
+                  <TableRow key={`${row.period ?? "period"}-${index}`}>
+                    <TableCell>{toText(row.period) || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      <Badge tone="info">{toPercent(row.retained).toFixed(1)}%</Badge>
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.customers)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
+        )}
+      </Panel>
+
+      <Panel title={t("analytics.reorder")}>
+        {!data?.reorder.length ? (
+          <EmptyState label={tCommon("states.empty")} />
+        ) : (
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.ingredient")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
+                  <TableColumn className="text-right">
+                    {tCommon("suggested")}
+                  </TableColumn>
+                  <TableColumn className="text-right">
+                    {tCommon("daysToStockout")}
+                  </TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.reorder.map((row, index) => (
+                  <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
+                    <TableCell>
+                      {toText(row.ingredient) || toText(row.ingredientId) || "—"}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.currentStock).toFixed(2)} {toText(row.unit)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.reorderPoint).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">
+                      {toNumber(row.suggestedQty).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {row.daysToStockout === undefined || row.daysToStockout === null
+                        ? "—"
+                        : toNumber(row.daysToStockout)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
+        )}
+      </Panel>
+
+      <Panel title={tCommon("reorderAlerts")}>
+        {!alertRows.length ? (
+          <EmptyState label={tCommon("states.empty")} />
+        ) : (
+          <Table>
+            <TableContent>
+              <TableHeader>
+                <TableRow>
+                  <TableColumn>{t("common.ingredient")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.quantity")}</TableColumn>
+                  <TableColumn className="text-right">{t("common.reorderPoint")}</TableColumn>
+                  <TableColumn className="text-right">
+                    {tCommon("suggested")}
+                  </TableColumn>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {alertRows.map((row, index) => (
+                  <TableRow key={row.ingredientId ?? `${row.ingredient ?? "ingredient"}-${index}`}>
+                    <TableCell>{toText(row.ingredient) || toText(row.ingredientId) || "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.currentStock).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {toNumber(row.reorderPoint).toFixed(2)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums font-semibold">
+                      {toNumber(row.suggestedQty).toFixed(2)}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </TableContent>
+          </Table>
+        )}
+      </Panel>
+    </div>
+  );
+}

@@ -1,0 +1,220 @@
+{
+  "records": [
+    {
+      "width": 320,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 837,
+          "w": 276,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 837,
+          "w": 276,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 375,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 817,
+          "w": 331,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 817,
+          "w": 331,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 430,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 754,
+          "w": 386,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 17,
+          "y": 754,
+          "w": 386,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 768,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 321,
+          "y": 754,
+          "w": 420,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 321,
+          "y": 754,
+          "w": 420,
+          "h": 67
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 1024,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 557,
+          "w": 660,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 557,
+          "w": 660,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 1366,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 521,
+          "w": 1002,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 521,
+          "w": 1002,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 1440,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 521,
+          "w": 1076,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 329,
+          "y": 521,
+          "w": 1076,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    },
+    {
+      "width": 1920,
+      "horizontal": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 358,
+          "y": 521,
+          "w": 1498,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      },
+      "vertical": {
+        "categoryTabs": "horizontal",
+        "categoryTabCount": 11,
+        "navRect": {
+          "x": 358,
+          "y": 521,
+          "w": 1498,
+          "h": 59
+        },
+        "overflowX": 0,
+        "toggleLabel": null
+      }
+    }
+  ]
+}

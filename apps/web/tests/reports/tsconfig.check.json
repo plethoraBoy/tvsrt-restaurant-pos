@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "noEmit": true
+  },
+  "include": [
+    "../../src/app/[locale]/(app)/page.tsx",
+    "../../src/app/[locale]/(app)/reports/page.tsx",
+    "../../src/lib/reports/**/*.ts",
+    "./**/*.ts"
+  ],
+  "exclude": ["../../node_modules"]
+}

@@ -1,0 +1,1 @@
+{"visit":"auth-signin@375/light","type":"error","text":"Failed to load resource: the server responded with a status of 500 (Internal Server Error)","location":{"url":"http://127.0.0.1:3000/api/auth/login","line":0,"column":0,"lineNumber":0,"columnNumber":0}}

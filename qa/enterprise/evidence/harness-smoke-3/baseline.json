@@ -1,0 +1,21 @@
+{
+  "capturedAt": "2026-11-23T05:35:44.553Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "backendUrl": "http://127.0.0.1:4000",
+  "web": {
+    "url": "http://127.0.0.1:3000/",
+    "status": 307,
+    "location": "/en",
+    "body": "/en",
+    "attempts": 1,
+    "followedStatus": 200,
+    "followedUrl": "http://127.0.0.1:3000/en"
+  },
+  "health": {
+    "url": "http://127.0.0.1:4000/health",
+    "status": 200,
+    "location": null,
+    "body": "{\"status\":\"ok\"}",
+    "attempts": 1
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "generatedAt": "2026-11-23T06:59:49.301Z",
+  "records": [
+    {
+      "width": 320,
+      "theme": "light",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w320-light.png"
+    },
+    {
+      "width": 375,
+      "theme": "light",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w375-light.png"
+    },
+    {
+      "width": 430,
+      "theme": "light",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w430-light.png"
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w768-light.png"
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 320,
+        "width": 167,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 327,
+          "width": 153,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 335,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1024-light.png"
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1366-light.png"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1440-light.png"
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1920-light.png"
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w320-dark.png"
+    },
+    {
+      "width": 375,
+      "theme": "dark",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w375-dark.png"
+    },
+    {
+      "width": 430,
+      "theme": "dark",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w430-dark.png"
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "mode": "horizontal",
+      "found": false,
+      "overflowX": 0,
+      "screenshot": "screenshots/vertical-tabs-w768-dark.png"
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 320,
+        "width": 167,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 327,
+          "width": 153,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 335,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1024-dark.png"
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1366-dark.png"
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1440-dark.png"
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "mode": "vertical",
+      "found": true,
+      "tabCount": 6,
+      "overflowX": 0,
+      "list": {
+        "x": 301,
+        "y": 258,
+        "width": 199,
+        "height": 226
+      },
+      "selected": {
+        "text": "All",
+        "rect": {
+          "x": 308,
+          "y": 265,
+          "width": 185,
+          "height": 32
+        }
+      },
+      "marker": {
+        "rect": {
+          "x": 309,
+          "y": 273,
+          "width": 3,
+          "height": 16
+        },
+        "opacity": "1",
+        "width": "3px"
+      },
+      "otherMarkerOpacity": "0",
+      "markers": 6,
+      "extras": 0,
+      "screenshot": "screenshots/vertical-tabs-w1920-dark.png"
+    }
+  ],
+  "verticalRecords": 8,
+  "allVerticalMarkers": true,
+  "allVerticalSimple": true,
+  "allSelectedMarkersVisible": true,
+  "allNoOverflow": true
+}

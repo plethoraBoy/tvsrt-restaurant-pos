@@ -20,7 +20,7 @@ export function AppHeader({ title, subtitle, actions, topInset = 0 }: AppHeaderP
       className="shrink-0 border-b border-border bg-surface-raised"
       style={{ paddingTop: topInset }}
     >
-      <View className="w-full max-w-[1100px] self-center flex-row items-center justify-between gap-3 px-4 py-2 md:px-6">
+      <View className="w-full max-w-content self-center flex-row items-center justify-between gap-3 px-4 py-2 md:px-6">
         <View className="min-w-0 flex-1 gap-0.5">
           <Text className="text-title font-bold text-foreground" numberOfLines={1}>
             {title}
@@ -88,7 +88,7 @@ export function AppFooterNav<T extends string>({
       className="shrink-0 border-t border-border bg-surface"
       style={{ paddingBottom: Math.max(bottomInset, 8) }}
     >
-      <View className="relative h-16 w-full max-w-[1100px] flex-row self-center">
+      <View className="relative h-16 w-full max-w-content flex-row self-center">
         <Animated.View
           pointerEvents="none"
           className="absolute bottom-1 h-1 rounded-full bg-primary"

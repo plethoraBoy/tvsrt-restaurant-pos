@@ -67,6 +67,9 @@ module.exports = {
         sand: "#f1f5f9",
         terracotta: "#dc2626",
       },
+      maxWidth: {
+        content: "1100px",
+      },
       // 8pt spacing scale (4px half-steps for optical alignment).
       spacing: {
         1: "4px",

@@ -168,7 +168,7 @@ export function ShiftScreenContent() {
           <RefreshControl refreshing={shiftsQuery.isFetching} onRefresh={() => void shiftsQuery.refetch()} />
         }
         ListHeaderComponent={
-          <View className="mx-auto w-full max-w-[1100px] gap-3 px-4 pb-4 pt-3 md:px-6">
+          <View className="mx-auto w-full max-w-content gap-3 px-4 pb-4 pt-3 md:px-6">
             <View className="gap-0.5">
               <Text className="text-section font-extrabold text-foreground">Shift & cash count</Text>
               <Text className="text-caption text-muted-foreground">Till balance, variance and shift history</Text>
@@ -283,7 +283,7 @@ export function ShiftScreenContent() {
         ListEmptyComponent={
           shiftsQuery.isLoading ? (
             <View
-              className="mx-auto w-full max-w-[1100px] gap-2 px-4 md:px-6"
+              className="mx-auto w-full max-w-content gap-2 px-4 md:px-6"
               accessibilityRole="progressbar"
               accessibilityLabel="Loading shifts"
             >

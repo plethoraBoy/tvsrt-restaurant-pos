@@ -156,7 +156,7 @@ export default function AppShellLayout() {
         </View>
       ) : null}
 
-      <View className="min-h-0 w-full max-w-[1100px] flex-1 self-center">
+      <View className="min-h-0 w-full max-w-content flex-1 self-center">
         {network.restricted ? (
           <View className="flex-1 items-center justify-center px-4">
             <EmptyState

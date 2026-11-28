@@ -260,7 +260,7 @@ export function ProductsScreenContent() {
       {active === "lookup" ? (
         <ScrollView
           className="min-h-0 flex-1"
-          contentContainerClassName="mx-auto w-full max-w-[1100px] gap-4 px-4 pb-8 pt-1 md:px-6"
+          contentContainerClassName="mx-auto w-full max-w-content gap-4 px-4 pb-8 pt-1 md:px-6"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

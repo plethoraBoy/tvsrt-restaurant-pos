@@ -81,7 +81,7 @@ export function SettingsScreenContent() {
   return (
     <ScrollView
       className="flex-1 bg-background"
-      contentContainerClassName="mx-auto w-full max-w-[1100px] gap-4 px-4 pb-8 pt-3 md:px-6"
+      contentContainerClassName="mx-auto w-full max-w-content gap-4 px-4 pb-8 pt-3 md:px-6"
       showsVerticalScrollIndicator={false}
     >
       <View className="gap-0.5">

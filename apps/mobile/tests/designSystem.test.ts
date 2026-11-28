@@ -100,8 +100,8 @@ describe("design-system configuration", () => {
 
   it("remaps list and third-party component style props", () => {
     const lists = read("src/components/design-system/lists.ts");
-    expect(lists).toContain("remapProps(FlatList");
-    expect(lists).toContain("contentContainerClassName");
+    expect(lists).toContain("remapProps(FlashList");
+    expect(lists).toContain("ListEmptyComponentClassName");
     expect(lists).toContain("remapProps(FlashList");
     expect(lists).toContain("cssInterop(BottomSheetView");
     expect(lists).toContain("cssInterop(BottomSheetTextInput");

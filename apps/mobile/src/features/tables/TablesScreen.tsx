@@ -3,7 +3,6 @@ import type { FlashListProps } from "@shopify/flash-list";
 import { TABLE_STATUSES, type DiningTable, type TableStatus } from "@restaurant-pos/types";
 import { useCallback, useMemo, useState, type ReactElement } from "react";
 import { RefreshControl, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Badge,
   BottomSheet,
@@ -61,7 +60,6 @@ const FloorList = StyledFlashList as <T>(
 export function TablesScreen() {
   const palette = useResolvedPalette();
   const { locale } = useLocale();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   const {
@@ -188,7 +186,7 @@ export function TablesScreen() {
   );
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingBottom: Math.max(insets.bottom, 8) }}>
+    <View className="flex-1 bg-background">
       <FloorList<FloorSection>
         data={sections}
         keyExtractor={(section: FloorSection) => section.id}

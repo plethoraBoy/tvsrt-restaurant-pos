@@ -9,6 +9,7 @@ export * from "./NumericKeypad";
 export * from "./SearchBar";
 export * from "./ProductCard";
 export * from "./CartItemRow";
+export * from "./SummaryRow";
 export * from "./BottomSheet";
 export * from "./Chip";
 export * from "./Badge";

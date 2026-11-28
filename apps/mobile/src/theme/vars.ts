@@ -7,7 +7,6 @@ import { COLOR_TOKENS, type SemanticColors, type ThemeMode } from "./tokens";
  * subtree. The names match the CSS variables in global.css / tailwind.config.
  */
 export function themeVariablesFor(palette: SemanticColors) {
-  const isLight = palette === COLOR_TOKENS.light;
   return vars({
     "--background": palette.background,
     "--foreground": palette.foreground,
@@ -18,7 +17,7 @@ export function themeVariablesFor(palette: SemanticColors) {
     "--primary": palette.primary,
     "--primary-foreground": palette.primaryForeground,
     "--primary-hover": palette.primaryHover,
-    "--primary-light": isLight ? "#e6f4f5" : "#123b3a",
+    "--primary-light": palette.primaryLight,
     "--secondary": palette.secondary,
     "--muted": palette.muted,
     "--muted-foreground": palette.mutedForeground,

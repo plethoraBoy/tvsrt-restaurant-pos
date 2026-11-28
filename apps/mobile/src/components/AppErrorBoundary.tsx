@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BRAND } from "@/components/BrandLogo";
 import { captureMobileException } from "@/lib/monitoring";
@@ -51,13 +51,14 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, State> 
               </>
             ) : null}
           </View>
-          <Text
-            className="min-h-primary items-center justify-center rounded-xl bg-primary px-6 py-3 text-center text-label font-bold text-primary-foreground"
+          <Pressable
+            className="min-h-primary items-center justify-center rounded-xl bg-primary px-6 py-3"
             onPress={this.reset}
             accessibilityRole="button"
+            accessibilityLabel="Try again"
           >
-            Try again
-          </Text>
+            <Text className="text-center text-label font-bold text-primary-foreground">Try again</Text>
+          </Pressable>
         </ScrollView>
       </SafeAreaView>
     );

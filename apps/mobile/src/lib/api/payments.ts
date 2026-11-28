@@ -13,6 +13,12 @@ import { recordPaymentSchema, type RecordPaymentInput } from "@restaurant-pos/va
 export const CHECKOUT_PAYMENT_METHODS = ["CASH", "CARD", "UPI"] as const;
 export type CheckoutPaymentMethod = (typeof CHECKOUT_PAYMENT_METHODS)[number];
 
+export const PAYMENT_METHOD_LABELS: Record<CheckoutPaymentMethod, string> = {
+  CASH: "Cash",
+  CARD: "Card",
+  UPI: "UPI",
+};
+
 export function createPaymentIdempotencyKey(idFactory: () => string = createUuid): string {
   return idFactory();
 }

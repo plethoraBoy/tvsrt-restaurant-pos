@@ -4,7 +4,7 @@ import type { PosCartLine } from "@restaurant-pos/pos-core";
 import { FlashList, type ListRenderItem } from "@shopify/flash-list";
 import { memo, useCallback } from "react";
 import { Text, View } from "react-native";
-import { Badge, Button, CartItemRow, EmptyState } from "@/components/design-system";
+import { Badge, Button, CartItemRow, EmptyState, SummaryRow } from "@/components/design-system";
 import { formatMoney } from "@/lib/money";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
 import { lineDiscountMinor, lineGrossMinor, type LineDiscountMap, type SellTotals } from "../cart";
@@ -155,25 +155,25 @@ export const CartPanel = memo(function CartPanel({
       />
 
       <View className="gap-1 rounded-2xl border border-border bg-surface p-3">
-        <Row label="Subtotal" value={formatMoney(totals.subtotalMinor, locale)} />
+        <SummaryRow dense label="Subtotal" value={formatMoney(totals.subtotalMinor, locale)} />
         {totals.discountMinor > 0 ? (
-          <Row label="Discounts" value={`- ${formatMoney(totals.discountMinor, locale)}`} tone="success" />
+          <SummaryRow dense label="Discounts" value={`- ${formatMoney(totals.discountMinor, locale)}`} tone="success" />
         ) : null}
         {totals.serverProvided && totals.cgstMinor > 0 ? (
-          <Row label="CGST" value={formatMoney(totals.cgstMinor, locale)} />
+          <SummaryRow dense label="CGST" value={formatMoney(totals.cgstMinor, locale)} />
         ) : null}
         {totals.serverProvided && totals.sgstMinor > 0 ? (
-          <Row label="SGST" value={formatMoney(totals.sgstMinor, locale)} />
+          <SummaryRow dense label="SGST" value={formatMoney(totals.sgstMinor, locale)} />
         ) : null}
         {totals.serverProvided && totals.igstMinor > 0 ? (
-          <Row label="IGST" value={formatMoney(totals.igstMinor, locale)} />
+          <SummaryRow dense label="IGST" value={formatMoney(totals.igstMinor, locale)} />
         ) : null}
-        <Row
+        <SummaryRow dense
           label="Tax"
           value={totals.serverProvided ? formatMoney(totals.taxMinor, locale) : "Calculated at checkout"}
         />
         <View className="my-1 h-px bg-border" />
-        <Row label="Total" value={formatMoney(totals.totalMinor, locale)} bold />
+        <SummaryRow dense label="Total" value={formatMoney(totals.totalMinor, locale)} bold />
       </View>
 
       <View
@@ -226,31 +226,3 @@ export const CartPanel = memo(function CartPanel({
     </View>
   );
 });
-
-function Row({
-  label,
-  value,
-  bold = false,
-  tone = "default",
-}: {
-  label: string;
-  value: string;
-  bold?: boolean;
-  tone?: "default" | "success";
-}) {
-  return (
-    <View
-      className="min-h-6 flex-row items-center justify-between gap-3"
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={`${label}: ${value}`}
-    >
-      <Text className={`text-label ${bold ? "font-bold text-foreground" : "text-muted-foreground"}`}>{label}</Text>
-      <Text
-        className={`text-label tabular-nums ${tone === "success" ? "text-success" : "font-semibold text-foreground"}`}
-      >
-        {value}
-      </Text>
-    </View>
-  );
-}

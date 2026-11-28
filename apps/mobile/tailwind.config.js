@@ -15,64 +15,7 @@ try {
   containerQueries = null;
 }
 
-/** @type {(helpers: { addBase: (styles: Record<string, unknown>) => void }) => void} */
-const cssVariables = ({ addBase }) => {
-  addBase({
-    ":root": {
-      "--background": "#f4f6fa",
-      "--foreground": "#0f172a",
-      "--surface": "#ffffff",
-      "--surface-raised": "#ffffff",
-      "--card": "#ffffff",
-      "--card-foreground": "#0f172a",
-      "--primary": "#0e7c86",
-      "--primary-foreground": "#ffffff",
-      "--primary-hover": "#0b626b",
-      "--primary-light": "#e6f4f5",
-      "--secondary": "#eef2f7",
-      "--muted": "#eef2f7",
-      "--muted-foreground": "#64748b",
-      "--border": "#e2e8f0",
-      "--input": "#e2e8f0",
-      "--ring": "#0e7c86",
-      "--success": "#15803d",
-      "--warning": "#b45309",
-      "--danger": "#b91c1c",
-      "--destructive": "#b91c1c",
-      "--info": "#1d4ed8",
-      "--radius-sm": "8px",
-      "--radius-md": "12px",
-      "--radius-lg": "16px",
-      "--radius-xl": "20px",
-      "--shadow-sm": "0 1px 2px rgba(2, 6, 23, 0.08)",
-      "--shadow-md": "0 4px 12px rgba(2, 6, 23, 0.16)",
-      "--shadow-lg": "0 12px 32px rgba(2, 6, 23, 0.24)",
-    },
-    ".dark": {
-      "--background": "#0a1018",
-      "--foreground": "#f8fafc",
-      "--surface": "#111b29",
-      "--surface-raised": "#17243a",
-      "--card": "#111b29",
-      "--card-foreground": "#f8fafc",
-      "--primary": "#5eead4",
-      "--primary-foreground": "#042f2e",
-      "--primary-hover": "#99f6e4",
-      "--primary-light": "#123b3a",
-      "--secondary": "#17243a",
-      "--muted": "#17243a",
-      "--muted-foreground": "#94a3b8",
-      "--border": "#25344a",
-      "--input": "#25344a",
-      "--ring": "#5eead4",
-      "--success": "#4ade80",
-      "--warning": "#fbbf24",
-      "--danger": "#f87171",
-      "--destructive": "#f87171",
-      "--info": "#60a5fa",
-    },
-  });
-};
+// CSS variables live once in global.css. Tailwind only consumes var() names.
 
 module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
@@ -123,6 +66,9 @@ module.exports = {
         gold: "#d97706",
         sand: "#f1f5f9",
         terracotta: "#dc2626",
+      },
+      maxWidth: {
+        content: "1100px",
       },
       // 8pt spacing scale (4px half-steps for optical alignment).
       spacing: {
@@ -204,8 +150,5 @@ module.exports = {
       },
     },
   },
-  plugins: [
-    ...(containerQueries ? [containerQueries] : []),
-    cssVariables,
-  ],
+  plugins: [...(containerQueries ? [containerQueries] : [])],
 };

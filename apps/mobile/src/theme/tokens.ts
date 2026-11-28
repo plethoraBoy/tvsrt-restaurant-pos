@@ -17,6 +17,7 @@ export interface SemanticColors {
   primary: string;
   primaryForeground: string;
   primaryHover: string;
+  primaryLight: string;
   secondary: string;
   muted: string;
   mutedForeground: string;
@@ -41,6 +42,7 @@ export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
     primary: "#0e7c86",
     primaryForeground: "#ffffff",
     primaryHover: "#0b626b",
+    primaryLight: "#e6f4f5",
     secondary: "#eef2f7",
     muted: "#eef2f7",
     mutedForeground: "#64748b",
@@ -62,6 +64,7 @@ export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
     primary: "#5eead4",
     primaryForeground: "#042f2e",
     primaryHover: "#99f6e4",
+    primaryLight: "#123b3a",
     secondary: "#17243a",
     muted: "#17243a",
     mutedForeground: "#94a3b8",

@@ -2,7 +2,6 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { FlashListProps } from "@shopify/flash-list";
 import { useCallback, useMemo, useState, type ReactElement } from "react";
 import { RefreshControl, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Badge,
   BottomSheet,
@@ -63,7 +62,6 @@ const TicketList = StyledFlashList as <T>(
 export function KitchenScreen() {
   const palette = useResolvedPalette();
   const { locale } = useLocale();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   const {
@@ -164,7 +162,7 @@ export function KitchenScreen() {
   const selectedMinutes = selected ? elapsedMinutes(selected.createdAt, now) : 0;
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingBottom: Math.max(insets.bottom, 8) }}>
+    <View className="flex-1 bg-background">
       <TicketList<KitchenTicket>
         data={rows}
         keyExtractor={(ticket: KitchenTicket) => ticket.id}
@@ -191,9 +189,6 @@ export function KitchenScreen() {
                 </Text>
               </View>
             ) : null}
-            <Text className="text-caption text-muted-foreground">
-              Audio alerts are NOT VERIFIED in this build; check the board for updates.
-            </Text>
             {tickets.isLoading ? (
               <View className="gap-3" accessibilityRole="progressbar" accessibilityLabel="Loading kitchen tickets">
                 {[0, 1, 2].map((index) => (

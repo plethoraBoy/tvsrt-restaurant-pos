@@ -8,6 +8,7 @@ import {
   Button,
   EmptyState,
   SkeletonLine,
+  SummaryRow,
   StatusBadge,
   haptic,
   useToast,
@@ -15,7 +16,7 @@ import {
 import { sqliteQueueDatabase } from "@/features/offline/db";
 import { buildOfflineSaleRows, enqueueOfflineSale } from "@/features/offline/queue";
 import { classifyFailure } from "@/features/offline/worker";
-import { calculateSellTotals, parseMoneyInputToMinor } from "@/features/sell/cart";
+import { calculateSellTotals, formatMinorForInput, parseMoneyInputToMinor } from "@/features/sell/cart";
 import { useSellUiStore } from "@/features/sell/store";
 import { friendlyApiMessage } from "@/lib/api/errors";
 import { posApi } from "@/lib/api/client";
@@ -28,6 +29,7 @@ import {
 import {
   buildPaymentInput,
   changeDueMinor,
+  PAYMENT_METHOD_LABELS,
   postPayment,
   quickCashAmounts,
   type CheckoutPaymentMethod,
@@ -57,16 +59,6 @@ interface CheckoutResult {
 
 const STEPS = ["Method", "Amount", "Review", "Confirm"] as const;
 type StepIndex = 0 | 1 | 2 | 3;
-
-const METHOD_LABELS: Record<CheckoutPaymentMethod, string> = {
-  CASH: "Cash",
-  CARD: "Card",
-  UPI: "UPI",
-};
-
-function minorToInput(minor: number): string {
-  return minor > 0 ? (minor / 100).toFixed(2) : "";
-}
 
 /** Checkout: four explicit steps, idempotent payment, reliable offline queue. */
 export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
@@ -106,7 +98,7 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
   });
 
   const [method, setMethod] = useState<CheckoutPaymentMethod>("CASH");
-  const [tenderText, setTenderText] = useState(() => minorToInput(totals.totalMinor));
+  const [tenderText, setTenderText] = useState(() => formatMinorForInput(totals.totalMinor));
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [step, setStep] = useState<StepIndex>(0);
@@ -173,11 +165,17 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
     setBusy(true);
     try {
       const identity = createOrderIdentity();
-      const branchId =
-        branchesQuery.data?.find((branch) => branch.id === usePreferencesStore.getState().branchId)?.id ??
-        branchesQuery.data?.[0]?.id ??
-        usePreferencesStore.getState().branchId ??
-        "default";
+      const preferredBranchId = usePreferencesStore.getState().branchId;
+      const branch =
+        branchesQuery.data?.find((candidate) => candidate.id === preferredBranchId) ??
+        branchesQuery.data?.[0];
+      if (!branch) {
+        haptic("error");
+        toast.error("No branch is available. Sync branches before taking payment.");
+        setBusy(false);
+        return;
+      }
+      const branchId = branch.id;
 
       const orderInput = buildCreateOrderInput({
         lines,
@@ -300,15 +298,11 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
         </View>
       ) : null}
 
-      <View
-        className="flex-row items-start gap-2 px-4 pt-3"
-        accessibilityRole="tablist"
-        accessibilityLabel="Checkout steps"
-      >
+      <View className="flex-row items-start gap-2 px-4 pt-3">
         {STEPS.map((label, index) => (
-          <View key={label} className="min-w-0 flex-1 gap-1" accessibilityRole="tab" accessibilityState={{ selected: index === step }}>
+          <View key={label} className="min-w-0 flex-1 gap-1">
             <Badge
-              label={index < step ? "✓" : index + 1}
+              label={index < step ? "Done" : index + 1}
               tone={index === step ? "primary" : index < step ? "success" : "neutral"}
               dot={index === step}
               accessibilityLabel={`Step ${index + 1}: ${label}${index === step ? ", current" : ""}`}
@@ -419,28 +413,28 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
                       </View>
                     ))}
                     <View className="my-1 h-px bg-border" />
-                    <Row label="Subtotal" value={formatMoney(totals.subtotalMinor, locale)} />
-                    <Row
+                    <SummaryRow label="Subtotal" value={formatMoney(totals.subtotalMinor, locale)} />
+                    <SummaryRow
                       label="Line discounts"
                       value={`- ${formatMoney(totals.discountMinor - Math.min(charges.orderDiscountMinor, totals.discountMinor), locale)}`}
                     />
-                    <Row
+                    <SummaryRow
                       label="Bill discount"
                       value={`- ${formatMoney(Math.min(charges.orderDiscountMinor, totals.discountMinor), locale)}`}
                     />
                     {totals.serverProvided ? (
                       <>
-                        <Row label="CGST" value={formatMoney(totals.cgstMinor, locale)} />
-                        <Row label="SGST" value={formatMoney(totals.sgstMinor, locale)} />
-                        <Row label="IGST" value={formatMoney(totals.igstMinor, locale)} />
+                        <SummaryRow label="CGST" value={formatMoney(totals.cgstMinor, locale)} />
+                        <SummaryRow label="SGST" value={formatMoney(totals.sgstMinor, locale)} />
+                        <SummaryRow label="IGST" value={formatMoney(totals.igstMinor, locale)} />
                       </>
                     ) : null}
-                    <Row
+                    <SummaryRow
                       label={totals.serverProvided ? "Tax (server)" : "Tax (calculated at checkout)"}
                       value={formatMoney(totals.taxMinor, locale)}
                     />
                     <View className="my-1 h-px bg-border" />
-                    <Row label="Total" value={formatMoney(totals.totalMinor, locale)} bold />
+                    <SummaryRow label="Total" value={formatMoney(totals.totalMinor, locale)} bold />
                   </View>
 
                   <View className="gap-2 rounded-2xl border border-border bg-surface p-4">
@@ -481,15 +475,15 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
                   <Text className="text-title font-bold text-foreground" accessibilityRole="header">
                     4 · Confirm sale
                   </Text>
-                  <Row label="Method" value={METHOD_LABELS[method]} />
+                  <SummaryRow label="Method" value={PAYMENT_METHOD_LABELS[method]} />
                   {method === "CASH" ? (
                     <>
-                      <Row label="Cash received" value={formatMoney(tenderedMinor, locale)} />
-                      <Row label="Change" value={formatMoney(Math.max(0, changeMinor), locale)} />
+                      <SummaryRow label="Cash received" value={formatMoney(tenderedMinor, locale)} />
+                      <SummaryRow label="Change" value={formatMoney(Math.max(0, changeMinor), locale)} />
                     </>
                   ) : null}
                   <View className="my-1 h-px bg-border" />
-                  <Row label="Total to collect" value={formatMoney(totals.totalMinor, locale)} bold />
+                  <SummaryRow label="Total to collect" value={formatMoney(totals.totalMinor, locale)} bold />
                   <View className="mt-2 flex-row items-start gap-2" accessibilityRole="text">
                     <MaterialCommunityIcons name="shield-check-outline" size={18} color={palette.mutedForeground} />
                     <Text className="min-w-0 flex-1 text-caption text-muted-foreground">
@@ -535,19 +529,5 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
         </>
       )}
     </KeyboardAvoidingView>
-  );
-}
-
-function Row({ label, value, bold = false }: { label: string; value: string; bold?: boolean }) {
-  return (
-    <View
-      className="min-h-12 flex-row items-center justify-between gap-3"
-      accessible
-      accessibilityRole="text"
-      accessibilityLabel={`${label}: ${value}`}
-    >
-      <Text className={`text-label ${bold ? "font-bold text-foreground" : "text-muted-foreground"}`}>{label}</Text>
-      <Text className={`text-label tabular-nums ${bold ? "font-bold text-foreground" : "text-foreground"}`}>{value}</Text>
-    </View>
   );
 }

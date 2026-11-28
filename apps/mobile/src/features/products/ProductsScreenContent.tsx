@@ -171,7 +171,7 @@ export function ProductsScreenContent() {
             }
             ListHeaderComponent={
               <Text className="mb-2 text-caption text-muted-foreground">
-                Prices from /menu-items · {products.length} items
+                {products.length} items
               </Text>
             }
             ListEmptyComponent={
@@ -218,7 +218,7 @@ export function ProductsScreenContent() {
             ListHeaderComponent={
               <View className="mb-2 gap-1">
                 <Text className="text-caption text-muted-foreground">
-                  Live ingredient stock from /ingredients/inventory · {stockRows.length} records
+                  {stockRows.length} ingredient records
                 </Text>
                 {lowStock.length ? (
                   <Badge
@@ -260,7 +260,7 @@ export function ProductsScreenContent() {
       {active === "lookup" ? (
         <ScrollView
           className="min-h-0 flex-1"
-          contentContainerClassName="mx-auto w-full max-w-[1100px] gap-4 px-4 pb-8 pt-1 md:px-6"
+          contentContainerClassName="mx-auto w-full max-w-content gap-4 px-4 pb-8 pt-1 md:px-6"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

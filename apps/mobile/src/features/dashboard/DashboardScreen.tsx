@@ -3,7 +3,6 @@ import { formatDateTime } from "@restaurant-pos/shared";
 import { useRouter } from "expo-router";
 import { useMemo, type ComponentProps } from "react";
 import { RefreshControl, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Badge,
   Button,
@@ -85,7 +84,6 @@ function KpiCard({
 export function DashboardScreen() {
   const palette = useResolvedPalette();
   const { locale } = useLocale();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   const router = useRouter();
@@ -159,7 +157,6 @@ export function DashboardScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background"
-      style={{ paddingBottom: Math.max(insets.bottom, 8) }}
       contentContainerClassName="gap-4 p-4 md:p-6"
       refreshControl={
         <RefreshControl

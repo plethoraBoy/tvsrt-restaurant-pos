@@ -1,39 +1,21 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { Redirect, usePathname, useRouter } from "expo-router";
-import { useCallback, useMemo, useState, type ComponentProps, type ReactNode } from "react";
+import { Redirect, Slot, usePathname, useRouter } from "expo-router";
+import { useCallback, useMemo, type ComponentProps } from "react";
 import { Text, View } from "react-native";
-import {
-  AppFooterNav,
-  AppHeader,
-  ConfirmationDialog,
-  EmptyState,
-  LoadingState,
-  StatusBadge,
-} from "@/components/design-system";
+import { AppFooterNav, AppHeader, EmptyState, LoadingState, StatusBadge } from "@/components/design-system";
 import { useNetworkMode } from "@/features/network/useNetworkMode";
 import { decisionTarget, decideRoute, type SessionStatus } from "@/features/auth/guard";
-import { CartScreen } from "@/features/cart/CartScreen";
-import { CustomersScreen } from "@/features/customers/CustomersScreen";
-import { DashboardScreen } from "@/features/dashboard/DashboardScreen";
-import { InventoryScreen } from "@/features/inventory/InventoryScreen";
-import { KitchenScreen } from "@/features/kitchen/KitchenScreen";
-import { OrdersScreenContent } from "@/features/orders/OrdersScreenContent";
-import { ProfileScreen } from "@/features/profile/ProfileScreen";
-import { ProductsScreenContent } from "@/features/products/ProductsScreenContent";
-import { ReportsScreenContent } from "@/features/reports/ReportsScreenContent";
 import { canUseScreen, type ScreenKey } from "@/features/settings/screenAccess";
-import { SettingsScreenContent } from "@/features/settings/SettingsScreenContent";
-import { ShiftScreenContent } from "@/features/shift/ShiftScreenContent";
-import { TablesScreen } from "@/features/tables/TablesScreen";
 import { useClampedSafeAreaInsets } from "@/hooks/useClampedSafeArea";
 import { useAccess } from "@/providers/AccessProvider";
+import { useLocale } from "@/providers/LocaleProvider";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
 import { useSessionStore } from "@/store/session";
-import PosScreen from "./pos";
 
 interface TabDefinition {
   key: ScreenKey;
   label: string;
+  translationKey?: string;
   /** URL for the tab. Tab changes are router navigations, not local state. */
   route: string;
   icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -45,6 +27,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "home",
     label: "Home",
+    translationKey: "nav.dashboard",
     route: "/dashboard",
     icon: "home-outline",
     title: "Dashboard",
@@ -53,6 +36,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "tables",
     label: "Tables",
+    translationKey: "nav.tables",
     route: "/tables",
     icon: "table-furniture",
     title: "Tables",
@@ -61,6 +45,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "products",
     label: "Products",
+    translationKey: "nav.menu",
     route: "/products",
     icon: "view-grid-outline",
     title: "Products & stock",
@@ -77,6 +62,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "settings",
     label: "Settings",
+    translationKey: "nav.settings",
     route: "/settings",
     icon: "tune-variant",
     title: "Settings",
@@ -87,13 +73,16 @@ const TABS: readonly TabDefinition[] = [
 const SECONDARY_TITLES: Record<string, string> = {
   "/pos": "Sell",
   "/cart": "Cart",
-  "/orders": "Orders",
-  "/kitchen": "Kitchen",
-  "/customers": "Customers",
-  "/inventory": "Inventory",
-  "/reports": "Reports",
-  "/shift": "Shift",
   "/checkout": "Checkout",
+};
+
+const SECONDARY_TITLE_KEYS: Record<string, string> = {
+  "/orders": "nav.orders",
+  "/kitchen": "nav.kitchen",
+  "/customers": "nav.customers",
+  "/inventory": "nav.inventory",
+  "/reports": "nav.reports",
+  "/shift": "nav.shifts",
 };
 
 function tabForRoute(pathname: string): TabDefinition | undefined {
@@ -104,6 +93,7 @@ function tabForRoute(pathname: string): TabDefinition | undefined {
 export default function AppShellLayout() {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useLocale();
   const palette = useResolvedPalette();
   const safeArea = useClampedSafeAreaInsets();
   const network = useNetworkMode();
@@ -117,8 +107,6 @@ export default function AppShellLayout() {
   const permissions = sessionPermissions ?? legacyPermissions;
   const accessIsReady = Boolean(sessionPermissions) || accessReady;
   const serverUrl = useSessionStore((state) => state.serverUrl);
-  const signOut = useSessionStore((state) => state.signOut);
-  const [signOutOpen, setSignOutOpen] = useState(false);
 
   // Navigation is derived from backend grants only; unknown roles fail closed.
   const visibleTabs = useMemo(() => TABS.filter((tab) => canUseScreen(permissions, tab.key)), [permissions]);
@@ -137,65 +125,22 @@ export default function AppShellLayout() {
     [pathname, router],
   );
 
-  const handleSignOut = useCallback(async () => {
-    await signOut();
-    router.replace("/login");
-  }, [router, signOut]);
-
   const decision = decideRoute({ status: status as SessionStatus, configured, authenticated });
   if (decision === "loading" || !accessIsReady) {
     return <LoadingState label="Loading POS" />;
   }
   if (decision !== "app") return <Redirect href={decisionTarget(decision) as never} />;
 
-  // Secondary routes are reached from Profile; the footer keeps Home selected.
-  const secondaryScreens: Record<string, ReactNode> = {
-    "/pos": <PosScreen />,
-    "/cart": <CartScreen />,
-    "/orders": <OrdersScreenContent />,
-    "/kitchen": <KitchenScreen />,
-    "/customers": <CustomersScreen />,
-    "/inventory": <InventoryScreen />,
-    "/reports": <ReportsScreenContent />,
-    "/shift": <ShiftScreenContent />,
-    "/checkout": <PosScreen />,
-  };
-
-  const renderScreen = (key: ScreenKey | undefined) => {
-    if (!routedTab) {
-      const secondary = secondaryScreens[pathname];
-      if (secondary) return secondary;
-    }
-    switch (key) {
-      case "home":
-        return <DashboardScreen />;
-      case "tables":
-        return <TablesScreen />;
-      case "cart":
-        return <CartScreen />;
-      case "products":
-        return <ProductsScreenContent />;
-      case "profile":
-        return <ProfileScreen />;
-      case "settings":
-        return <SettingsScreenContent />;
-      default:
-        return (
-          <View className="w-full max-w-[1100px] self-center">
-            <EmptyState
-              title="No screens available"
-              description="Your account has no authorized modules. Ask an administrator to review your role."
-              icon={<MaterialCommunityIcons name="lock-outline" size={40} color={palette.mutedForeground} />}
-            />
-          </View>
-        );
-    }
-  };
-
   return (
     <View className="flex-1 bg-background">
       <AppHeader
-        title={SECONDARY_TITLES[pathname] ?? effectiveTab?.title ?? "Skyview POS"}
+        title={
+          SECONDARY_TITLE_KEYS[pathname]
+            ? t(SECONDARY_TITLE_KEYS[pathname])
+            : SECONDARY_TITLES[pathname] ??
+              (effectiveTab?.translationKey ? t(effectiveTab.translationKey) : effectiveTab?.title) ??
+              "Skyview POS"
+        }
         subtitle={serverUrl ?? "Not connected"}
         topInset={safeArea.top}
         actions={
@@ -227,7 +172,7 @@ export default function AppShellLayout() {
         </View>
       ) : null}
 
-      <View className="min-h-0 w-full max-w-[1100px] flex-1 self-center">
+      <View className="min-h-0 w-full max-w-content flex-1 self-center">
         {network.restricted ? (
           <View className="flex-1 items-center justify-center px-4">
             <EmptyState
@@ -238,15 +183,21 @@ export default function AppShellLayout() {
               onAction={network.status === "session-expired" ? () => router.replace("/login") : undefined}
             />
           </View>
+        ) : visibleTabs.length === 0 ? (
+          <EmptyState
+            title="No screens available"
+            description="Your account has no authorized modules. Ask an administrator to review your role."
+            icon={<MaterialCommunityIcons name="lock-outline" size={40} color={palette.mutedForeground} />}
+          />
         ) : (
-          renderScreen(effectiveTab?.key)
+          <Slot />
         )}
       </View>
 
       <AppFooterNav
         items={visibleTabs.map((tab) => ({
           key: tab.key,
-          label: tab.label,
+          label: tab.translationKey ? t(tab.translationKey) : tab.label,
           icon: (
             <MaterialCommunityIcons
               name={tab.icon}
@@ -258,19 +209,6 @@ export default function AppShellLayout() {
         value={effectiveTab?.key}
         onChange={handleTabChange}
         bottomInset={safeArea.bottom}
-      />
-
-      <ConfirmationDialog
-        visible={signOutOpen}
-        title="Sign out?"
-        description="You will need your PIN to sign back in."
-        confirmLabel="Sign out"
-        tone="danger"
-        onCancel={() => setSignOutOpen(false)}
-        onConfirm={() => {
-          setSignOutOpen(false);
-          void handleSignOut();
-        }}
       />
     </View>
   );

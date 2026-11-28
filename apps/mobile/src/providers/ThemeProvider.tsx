@@ -1,17 +1,14 @@
 import type { AppearanceMode, ResolvedTheme } from "@restaurant-pos/configuration";
-import { useColorScheme } from "react-native";
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useColorScheme } from "react-native";
 import * as SystemUI from "expo-system-ui";
-import { paletteFor, THEME_RADII, THEME_SPACING, type ThemeColors } from "@/lib/theme";
 import { usePreferencesStore } from "@/stores/preferences";
+import { COLOR_TOKENS } from "@/theme/tokens";
 
 interface ThemeContextValue {
   appearance: AppearanceMode;
   resolvedTheme: ResolvedTheme;
   isDark: boolean;
-  colors: ThemeColors;
-  radii: typeof THEME_RADII;
-  spacing: typeof THEME_SPACING;
   setAppearance: (appearance: AppearanceMode) => Promise<void>;
 }
 
@@ -26,22 +23,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      void SystemUI.setBackgroundColorAsync(paletteFor(resolvedTheme).background);
+      void SystemUI.setBackgroundColorAsync(COLOR_TOKENS[resolvedTheme].background);
     } catch {
       // SystemUI is unavailable on web; ignore.
     }
   }, [resolvedTheme]);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({
-      appearance,
-      resolvedTheme,
-      isDark,
-      colors: paletteFor(resolvedTheme),
-      radii: THEME_RADII,
-      spacing: THEME_SPACING,
-      setAppearance,
-    }),
+    () => ({ appearance, resolvedTheme, isDark, setAppearance }),
     [appearance, resolvedTheme, isDark, setAppearance],
   );
 

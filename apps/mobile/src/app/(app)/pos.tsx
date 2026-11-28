@@ -25,6 +25,7 @@ import {
   CartSummaryBar,
   calculateSellTotals,
   cartPresentationForWidth,
+  formatMinorForInput,
   parseMoneyInputToMinor,
   productColumnsForWidth,
   toCartLine,
@@ -52,10 +53,6 @@ const ALL_CATEGORY = "all";
 const SHEET_SNAPS = { cart: ["92%"], scan: ["85%"], detail: ["55%"], discount: ["58%"] };
 
 type DiscountTarget = { kind: "line"; key: string } | { kind: "bill" };
-
-function minorToInput(minor: number): string {
-  return minor > 0 ? (minor / 100).toFixed(2) : "";
-}
 
 /** Product-grid skeleton: same tile shape as the real grid, virtualized. */
 const SkeletonGrid = memo(function SkeletonGrid({ columns }: { columns: 2 | 3 | 4 }) {
@@ -190,13 +187,13 @@ function SellScreen() {
   const openLineDiscount = useCallback(
     (key: string) => {
       setDiscountTarget({ kind: "line", key });
-      setDiscountDraft(minorToInput(lineDiscounts[key] ?? 0));
+      setDiscountDraft(formatMinorForInput(lineDiscounts[key] ?? 0));
     },
     [lineDiscounts],
   );
   const openBillDiscount = useCallback(() => {
     setDiscountTarget({ kind: "bill" });
-    setDiscountDraft(minorToInput(cart.charges.orderDiscountMinor));
+    setDiscountDraft(formatMinorForInput(cart.charges.orderDiscountMinor));
   }, [cart.charges.orderDiscountMinor]);
   const applyDiscount = useCallback(() => {
     if (!discountTarget) return;

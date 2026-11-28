@@ -3,15 +3,9 @@ import type { Locale } from "@restaurant-pos/configuration";
 import { memo, useCallback, useMemo } from "react";
 import { Text, View } from "react-native";
 import { Chip, Input, NumericKeypad, Tabs, type TabOption } from "@/components/design-system";
-import { CHECKOUT_PAYMENT_METHODS, type CheckoutPaymentMethod } from "@/lib/api/payments";
+import { CHECKOUT_PAYMENT_METHODS, PAYMENT_METHOD_LABELS, type CheckoutPaymentMethod } from "@/lib/api/payments";
 import { formatMoney } from "@/lib/money";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
-
-const METHOD_LABELS: Record<CheckoutPaymentMethod, string> = {
-  CASH: "Cash",
-  CARD: "Card",
-  UPI: "UPI",
-};
 
 const METHOD_ICONS: Record<CheckoutPaymentMethod, "cash" | "credit-card" | "qrcode"> = {
   CASH: "cash",
@@ -57,7 +51,7 @@ export const PaymentPanel = memo(function PaymentPanel({
     () =>
       CHECKOUT_PAYMENT_METHODS.map((value) => ({
         key: value,
-        label: METHOD_LABELS[value],
+        label: PAYMENT_METHOD_LABELS[value],
         icon: <MaterialCommunityIcons name={METHOD_ICONS[value]} size={18} color={palette.foreground} />,
       })),
     [palette.foreground],
@@ -119,7 +113,7 @@ export const PaymentPanel = memo(function PaymentPanel({
         <View
           className="min-h-12 flex-row items-center gap-2 rounded-xl border border-border bg-surface px-3"
           accessibilityRole="text"
-          accessibilityLabel={`Pay ${formatMoney(amountMinor, locale)} by ${METHOD_LABELS[method]}`}
+          accessibilityLabel={`Pay ${formatMoney(amountMinor, locale)} by ${PAYMENT_METHOD_LABELS[method]}`}
         >
           <MaterialCommunityIcons
             name={method === "CARD" ? "credit-card-outline" : "qrcode"}

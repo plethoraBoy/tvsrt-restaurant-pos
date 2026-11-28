@@ -304,31 +304,23 @@ describe("new screen role gating", () => {
 });
 
 describe("new screen wiring", () => {
-  it("wires the five-item footer and keeps secondary screens reachable", () => {
+  it("wires the five-item footer and renders routes through the navigator outlet", () => {
     const layout = read("src/app/(app)/_layout.tsx");
-    const footerRoutes: Record<string, string> = {
-      "/dashboard": "DashboardScreen",
-      "/tables": "TablesScreen",
-      "/products": "ProductsScreenContent",
-      "/profile": "ProfileScreen",
-      "/settings": "SettingsScreenContent",
-    };
-    for (const [route, component] of Object.entries(footerRoutes)) {
-      expect(layout).toContain(component);
+    for (const route of ["/dashboard", "/tables", "/products", "/profile", "/settings"]) {
       expect(layout).toContain(`route: "${route}"`);
     }
     for (const route of [
-      "/pos",
-      "/cart",
-      "/orders",
-      "/kitchen",
-      "/customers",
-      "/inventory",
-      "/reports",
-      "/shift",
-      "/checkout",
+      "pos",
+      "cart",
+      "orders",
+      "kitchen",
+      "customers",
+      "inventory",
+      "reports",
+      "shift",
+      "checkout",
     ]) {
-      expect(layout).toContain(`"${route}":`);
+      expect(read(`src/app/(app)/${route}.tsx`)).toContain("export default function");
     }
     expect(layout).toContain("usePathname()");
     expect(layout).toContain("router.navigate(next.route as never)");
@@ -338,7 +330,8 @@ describe("new screen wiring", () => {
     expect(layout).toContain("sessionPermissions ?? legacyPermissions");
     expect(layout).toContain("<AppFooterNav");
     expect(read("src/components/design-system/AppShell.tsx")).toContain('label = "Main navigation"');
-    expect(layout).toContain("renderScreen(effectiveTab?.key)");
+    expect(layout).toContain("<Slot />");
+    expect(layout).toContain("tab.translationKey ? t(tab.translationKey) : tab.label");
   });
 
   it("renders each route from its feature and uses the design-system primitives", () => {
@@ -361,5 +354,9 @@ describe("new screen wiring", () => {
     expect(settings).toContain("DESKTOP_PRINTER");
     expect(settings).toContain("useServerProbe");
     expect(settings).toContain("Sign out");
+  });
+
+  it("shows cash amounts without developer minor-unit notes", () => {
+    expect(read("src/features/shift/ShiftScreenContent.tsx")).not.toContain("} minor units");
   });
 });

@@ -21,7 +21,7 @@ function findWorkspaceRoot(start: string): string {
 }
 
 const workspaceRoot = process.env.WORKSPACE_ROOT ?? findWorkspaceRoot(process.cwd());
-export const backendUrl = process.env.BACKEND_CONTROL_URL ?? "http://localhost:4000";
+export const backendUrl = process.env.BACKEND_CONTROL_URL ?? "https://skyview-all-api.onrender.com";
 export const backendPort = (() => {
   try {
     return new URL(backendUrl).port || "4000";

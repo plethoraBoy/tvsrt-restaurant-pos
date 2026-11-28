@@ -50,7 +50,7 @@ describe("root provider wiring", () => {
     const profile = fs.readFileSync(path.join(root, "src", "features", "profile", "ProfileScreen.tsx"), "utf8");
     expect(shell).toContain("<StatusBadge");
     expect(shell).not.toContain('label="Sign out"');
-    expect(shell).toContain("SECONDARY_TITLES[pathname]");
+    expect(shell).toContain("SECONDARY_TITLE_KEYS[pathname]");
     expect(profile).toContain("<ConfirmationDialog");
     expect(profile).toContain('confirmLabel="Sign out"');
   });

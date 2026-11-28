@@ -15,12 +15,14 @@ import { useConnection } from "@/features/connection/useConnection";
 import { friendlyApiMessage } from "@/lib/api/errors";
 import { lanUrlHint, normalizeLanUrl, parsePairingPayload } from "@/lib/api/url";
 import { safeBottomInset, safeTopInset } from "@/lib/safeArea";
+import { useLocale } from "@/providers/LocaleProvider";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
 import { useSessionStore } from "@/store/session";
 
 export default function ConnectScreen() {
   const router = useRouter();
   const toast = useToast();
+  const { t } = useLocale();
   const insets = useSafeAreaInsets();
   const palette = useResolvedPalette();
   const connection = useConnection();
@@ -42,12 +44,12 @@ export default function ConnectScreen() {
         setAddress(parsed.serverUrl);
         setPairingToken(parsed.token ?? "");
         setAddressError(null);
-        toast.success("QR code captured. Review the details, then connect.");
+        toast.success(t("mobile.connect.qrCaptured"));
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "That QR code could not be read.");
+        toast.error(error instanceof Error ? error.message : t("mobile.connect.qrUnreadable"));
       }
     },
-    [toast],
+    [t, toast],
   );
 
   const connect = useCallback(() => {
@@ -56,7 +58,7 @@ export default function ConnectScreen() {
       serverUrl = normalizeLanUrl(address);
       setAddressError(null);
     } catch (error) {
-      const message = error instanceof Error ? error.message : "That server address is not valid.";
+      const message = error instanceof Error ? error.message : t("mobile.connect.invalidAddress");
       setAddressError(message);
       haptic("error");
       toast.error(message);
@@ -69,7 +71,7 @@ export default function ConnectScreen() {
         onError: (error) => toast.error(error instanceof Error ? error.message : friendlyApiMessage(error)),
       },
     );
-  }, [address, connection, pairingToken, router, toast]);
+  }, [address, connection, pairingToken, router, t, toast]);
 
   const cameraAvailable = Platform.OS !== "web" && permission?.granted;
   const showCameraRequest = Platform.OS !== "web" && permission && !permission.granted;
@@ -93,12 +95,12 @@ export default function ConnectScreen() {
               <View className="h-10 w-10 items-center justify-center rounded-lg bg-primary-light">
                 <MaterialCommunityIcons name="lan-connect" size={20} color={palette.primary} />
               </View>
-              <Text className="text-caption font-semibold uppercase tracking-wide text-primary">Step 1 of 2</Text>
+              <Text className="text-caption font-semibold uppercase tracking-wide text-primary">
+                {t("mobile.connect.step")}
+              </Text>
             </View>
-            <Text className="text-display font-extrabold text-foreground">Connect to your register</Text>
-            <Text className="text-body text-muted-foreground">
-              Scan the QR code on the desktop app, or enter its local network address.
-            </Text>
+            <Text className="text-display font-extrabold text-foreground">{t("mobile.connect.title")}</Text>
+            <Text className="text-body text-muted-foreground">{t("mobile.connect.subtitle")}</Text>
             <View className="mt-2">
               <ConnectionBadge online={status === "online"} />
             </View>
@@ -117,13 +119,11 @@ export default function ConnectScreen() {
                   <View className="min-h-40 items-center justify-center gap-3 px-4 py-6">
                     <MaterialCommunityIcons name="qrcode-scan" size={40} color={palette.mutedForeground} />
                     <Text className="text-center text-label text-muted-foreground">
-                      {showCameraRequest
-                        ? "Camera access is off. Scanning is optional — manual entry works too."
-                        : "Camera is unavailable here. Enter the address below."}
+                      {showCameraRequest ? t("mobile.connect.cameraOff") : t("mobile.connect.cameraUnavailable")}
                     </Text>
                     {showCameraRequest ? (
                       <Button
-                        label="Enable camera"
+                        label={t("mobile.connect.enableCamera")}
                         variant="secondary"
                         size="sm"
                         onPress={() => void requestPermission()}
@@ -137,38 +137,38 @@ export default function ConnectScreen() {
             <View className="md:flex-1">
               <View className="gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
                 <Input
-                  label="Server address"
+                  label={t("mobile.connect.serverAddress")}
                   value={address}
                   onChangeText={setAddress}
-                  placeholder="192.168.1.20:3000"
+                  placeholder={t("mobile.connect.serverAddressPlaceholder")}
                   autoCapitalize="none"
                   autoCorrect={false}
                   keyboardType="url"
                   returnKeyType="go"
                   onSubmitEditing={connect}
                   error={addressError}
-                  helperText={`Saved as ${lanUrlHint(address)}`}
+                  helperText={t("mobile.connect.savedAs", { hint: lanUrlHint(address) })}
                   startElement={
                     <MaterialCommunityIcons name="server-network" size={20} color={palette.mutedForeground} />
                   }
                   testID="server-address"
                 />
                 <Input
-                  label="Pairing token"
+                  label={t("mobile.connect.pairingToken")}
                   value={pairingToken}
                   onChangeText={setPairingToken}
-                  placeholder="Shared secret (if required)"
+                  placeholder={t("mobile.connect.pairingTokenPlaceholder")}
                   autoCapitalize="none"
                   autoCorrect={false}
                   secureTextEntry
-                  helperText="Optional. Leave blank if the server has no POS_PAIRING_TOKEN."
+                  helperText={t("mobile.connect.pairingTokenHint")}
                   startElement={
                     <MaterialCommunityIcons name="key-outline" size={20} color={palette.mutedForeground} />
                   }
                   testID="pairing-token"
                 />
                 <Button
-                  label="Connect"
+                  label={t("mobile.connect.connect")}
                   size="lg"
                   block
                   onPress={connect}
@@ -181,10 +181,7 @@ export default function ConnectScreen() {
 
           <View className="flex-row items-start gap-2">
             <MaterialCommunityIcons name="information-outline" size={16} color={palette.mutedForeground} />
-            <Text className="min-w-0 flex-1 text-caption text-muted-foreground">
-              mDNS discovery is not enabled in this build. Use the QR code or type the address. Both devices must be on
-              the same Wi-Fi network.
-            </Text>
+            <Text className="min-w-0 flex-1 text-caption text-muted-foreground">{t("mobile.connect.mdnsNote")}</Text>
           </View>
         </View>
       </ScrollView>

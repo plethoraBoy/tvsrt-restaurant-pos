@@ -19,64 +19,50 @@ interface TabDefinition {
   /** URL for the tab. Tab changes are router navigations, not local state. */
   route: string;
   icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
-  title: string;
-  description: string;
 }
 
 const TABS: readonly TabDefinition[] = [
   {
     key: "home",
-    label: "Home",
+    label: "nav.dashboard",
     translationKey: "nav.dashboard",
     route: "/dashboard",
     icon: "home-outline",
-    title: "Dashboard",
-    description: "Today's sales, orders and kitchen activity.",
   },
   {
     key: "tables",
-    label: "Tables",
+    label: "nav.tables",
     translationKey: "nav.tables",
     route: "/tables",
     icon: "table-furniture",
-    title: "Tables",
-    description: "Floor map, table states and transfers.",
   },
   {
     key: "products",
-    label: "Products",
+    label: "nav.menu",
     translationKey: "nav.menu",
     route: "/products",
     icon: "view-grid-outline",
-    title: "Products & stock",
-    description: "Prices, ingredient stock and SKU lookup.",
   },
   {
     key: "profile",
-    label: "Profile",
+    label: "mobile.shell.tabs.profile.label",
+    translationKey: "mobile.shell.tabs.profile.label",
     route: "/profile",
     icon: "account-outline",
-    title: "Profile",
-    description: "Your account and POS modules.",
   },
   {
     key: "settings",
-    label: "Settings",
+    label: "nav.settings",
     translationKey: "nav.settings",
     route: "/settings",
     icon: "tune-variant",
-    title: "Settings",
-    description: "Server, printer, theme and account.",
   },
 ];
 
-const SECONDARY_TITLES: Record<string, string> = {
-  "/pos": "Sell",
-  "/cart": "Cart",
-  "/checkout": "Checkout",
-};
-
 const SECONDARY_TITLE_KEYS: Record<string, string> = {
+  "/pos": "mobile.shell.titles.pos",
+  "/cart": "mobile.shell.titles.cart",
+  "/checkout": "mobile.shell.titles.checkout",
   "/orders": "nav.orders",
   "/kitchen": "nav.kitchen",
   "/customers": "nav.customers",
@@ -127,21 +113,15 @@ export default function AppShellLayout() {
 
   const decision = decideRoute({ status: status as SessionStatus, configured, authenticated });
   if (decision === "loading" || !accessIsReady) {
-    return <LoadingState label="Loading POS" />;
+    return <LoadingState label={t("mobile.shell.loading")} />;
   }
   if (decision !== "app") return <Redirect href={decisionTarget(decision) as never} />;
 
   return (
     <View className="flex-1 bg-background">
       <AppHeader
-        title={
-          SECONDARY_TITLE_KEYS[pathname]
-            ? t(SECONDARY_TITLE_KEYS[pathname])
-            : SECONDARY_TITLES[pathname] ??
-              (effectiveTab?.translationKey ? t(effectiveTab.translationKey) : effectiveTab?.title) ??
-              "Skyview POS"
-        }
-        subtitle={serverUrl ?? "Not connected"}
+        title={t(SECONDARY_TITLE_KEYS[pathname] ?? effectiveTab?.translationKey ?? "mobile.shell.fallbackTitle")}
+        subtitle={serverUrl ?? t("mobile.shell.notConnected")}
         topInset={safeArea.top}
         actions={
           <StatusBadge
@@ -179,14 +159,14 @@ export default function AppShellLayout() {
               title={network.label}
               description={network.detail}
               icon={<MaterialCommunityIcons name="lan-disconnect" size={40} color={palette.warning} />}
-              actionLabel={network.status === "session-expired" ? "Sign in again" : undefined}
+              actionLabel={network.status === "session-expired" ? t("mobile.shell.signInAgain") : undefined}
               onAction={network.status === "session-expired" ? () => router.replace("/login") : undefined}
             />
           </View>
         ) : visibleTabs.length === 0 ? (
           <EmptyState
-            title="No screens available"
-            description="Your account has no authorized modules. Ask an administrator to review your role."
+            title={t("mobile.shell.noScreens.title")}
+            description={t("mobile.shell.noScreens.description")}
             icon={<MaterialCommunityIcons name="lock-outline" size={40} color={palette.mutedForeground} />}
           />
         ) : (

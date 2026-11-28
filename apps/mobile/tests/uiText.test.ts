@@ -18,6 +18,48 @@ const NAV_KEYS = [
   "app.shell.notifications",
 ] as const;
 
+const MOBILE_KEYS = [
+  "mobile.connect.qrCaptured",
+  "mobile.connect.qrUnreadable",
+  "mobile.connect.invalidAddress",
+  "mobile.connect.step",
+  "mobile.connect.title",
+  "mobile.connect.subtitle",
+  "mobile.connect.cameraOff",
+  "mobile.connect.cameraUnavailable",
+  "mobile.connect.enableCamera",
+  "mobile.connect.serverAddress",
+  "mobile.connect.serverAddressPlaceholder",
+  "mobile.connect.savedAs",
+  "mobile.connect.pairingToken",
+  "mobile.connect.pairingTokenPlaceholder",
+  "mobile.connect.pairingTokenHint",
+  "mobile.connect.connect",
+  "mobile.connect.mdnsNote",
+  "mobile.login.signedIn",
+  "mobile.login.step",
+  "mobile.login.title",
+  "mobile.login.noServer",
+  "mobile.login.recentUsers",
+  "mobile.login.username",
+  "mobile.login.usernamePlaceholder",
+  "mobile.login.pin",
+  "mobile.login.pinLength",
+  "mobile.login.noPin",
+  "mobile.login.keypad",
+  "mobile.login.signIn",
+  "mobile.shell.loading",
+  "mobile.shell.fallbackTitle",
+  "mobile.shell.notConnected",
+  "mobile.shell.signInAgain",
+  "mobile.shell.noScreens.title",
+  "mobile.shell.noScreens.description",
+  "mobile.shell.titles.pos",
+  "mobile.shell.titles.cart",
+  "mobile.shell.titles.checkout",
+  "mobile.shell.tabs.profile.label",
+] as const;
+
 const LOCALIZED_UI_KEYS = [
   ...NAV_KEYS,
   "common.states.offline",
@@ -83,6 +125,16 @@ describe("mobile UI text", () => {
       const ta = translate("ta", key);
       expect(ta, `${key} should be localized`).not.toBe(en);
       expect(ta, `${key} should not be empty`).not.toBe(key);
+    }
+  });
+
+  it("ships every mobile onboarding and shell key in both catalogs", () => {
+    for (const key of MOBILE_KEYS) {
+      const en = translate("en", key);
+      const ta = translate("ta", key);
+      expect(en, `${key} should exist in English`).not.toBe(key);
+      expect(ta, `${key} should exist in Tamil`).not.toBe(key);
+      expect(ta, `${key} should differ from English`).not.toBe(en);
     }
   });
 });

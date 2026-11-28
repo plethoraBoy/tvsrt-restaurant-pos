@@ -1,4 +1,4 @@
-/** Ingredient stock, expiry batches and the ported offline adjustment flow. */
+/** Source: apps/web/src/app/[locale]/(app)/inventory/page.tsx and packages/validation/src/index.ts. */
 
 import { createOfflineOperation } from "@restaurant-pos/business-logic";
 import { API_ROUTES } from "@restaurant-pos/configuration";

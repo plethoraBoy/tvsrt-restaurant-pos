@@ -1,4 +1,5 @@
 /**
+ * Source: packages/pos-core/src/order.ts and packages/business-logic/src/money.ts.
  * Sell cart maths. Every amount is an integer minor unit; no float ever
  * reaches the store or the UI.
  */

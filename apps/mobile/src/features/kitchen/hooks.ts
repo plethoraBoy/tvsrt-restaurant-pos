@@ -1,4 +1,4 @@
-/** Kitchen ticket board logic ported from the deleted legacy kitchen route. */
+/** Source: apps/web/src/app/[locale]/(app)/kitchen/page.tsx and packages/business-logic/src/order.ts. */
 
 import { createOfflineOperation } from "@restaurant-pos/business-logic";
 import { KITCHEN_STATIONS, type KitchenStation } from "@restaurant-pos/types";
@@ -60,8 +60,8 @@ export function stationLabel(station?: string | null): string {
  * permission check, terminal-error notification, offline queue with the
  * UPDATE_KITCHEN_STATUS operation and a persisted notification.
  *
- * Audio alerts are NOT VERIFIED/BLOCKED: no sound library may be added in this
- * rebuild, so only in-app notification records are produced here.
+ * Audio alerts are intentionally out of this build; only in-app notification
+ * records are produced here.
  */
 export function useKitchenScreenData() {
   const { locale } = useLocale();

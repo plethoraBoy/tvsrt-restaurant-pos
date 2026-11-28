@@ -34,6 +34,7 @@
           }
         }
       ],
+      "./plugins/withAndroidBuildFixes.js",
       [
         "./plugins/withSkyViewSplash.js",
         {

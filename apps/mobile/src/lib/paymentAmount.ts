@@ -1,4 +1,7 @@
-/** Pure helpers that keep mobile payment capture within the outstanding balance. */
+/**
+ * Source: apps/web/src/lib/pos/checkout.ts.
+ * Pure helpers that keep mobile payment capture within the outstanding balance.
+ */
 
 type PaymentRecord = Record<string, unknown>;
 

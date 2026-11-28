@@ -54,6 +54,7 @@ module.exports = {
         danger: "var(--danger, #b91c1c)",
         destructive: "var(--destructive, #b91c1c)",
         info: "var(--info, #1d4ed8)",
+        overlay: "var(--overlay, rgba(0, 0, 0, 0.6))",
         input: "var(--input, #e2e8f0)",
         ring: "var(--ring, #0e7c86)",
         card: "var(--card, #ffffff)",
@@ -67,8 +68,13 @@ module.exports = {
         sand: "#f1f5f9",
         terracotta: "#dc2626",
       },
+      width: {
+        "cart-panel": "var(--cart-panel-width, 34%)",
+      },
       maxWidth: {
         content: "1100px",
+        onboarding: "var(--onboarding-max-width, 720px)",
+        "cart-panel": "var(--cart-panel-max-width, 440px)",
       },
       // 8pt spacing scale (4px half-steps for optical alignment).
       spacing: {
@@ -138,6 +144,7 @@ module.exports = {
       minWidth: {
         touch: "48px",
         hit: "48px",
+        "cart-panel": "var(--cart-panel-min-width, 320px)",
       },
       opacity: {
         disabled: "0.5",

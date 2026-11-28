@@ -7,6 +7,7 @@ import {
   COLOR_TOKENS,
   DESIGN_TOKENS,
   ELEVATION,
+  LAYOUT,
   MOTION,
   RADII,
   SPACING,
@@ -42,6 +43,8 @@ describe("design-system tokens", () => {
     }
     expect(COLOR_TOKENS.light.primary).not.toBe(COLOR_TOKENS.dark.primary);
     expect(COLOR_TOKENS.light.background).not.toBe(COLOR_TOKENS.light.surface);
+    expect(COLOR_TOKENS.light.overlay).toBe("rgba(0, 0, 0, 0.6)");
+    expect(COLOR_TOKENS.dark.overlay).toBe(COLOR_TOKENS.light.overlay);
   });
 
   it("uses an 8pt spacing/radius scale with 48dp minimum touch targets", () => {
@@ -50,6 +53,10 @@ describe("design-system tokens", () => {
     expect(TOUCH_TARGET.min).toBe(48);
     expect(TOUCH_TARGET.keypadKey).toBeGreaterThanOrEqual(48);
     expect(SPACING[6] - SPACING[4]).toBe(8);
+    expect(LAYOUT.cartPanelMinWidth).toBe(320);
+    expect(LAYOUT.cartPanelWidth).toBe("34%");
+    expect(LAYOUT.cartPanelMaxWidth).toBe(440);
+    expect(DESIGN_TOKENS.layout).toBe(LAYOUT);
   });
 
   it("has a single system typeface and tabular prices", () => {
@@ -116,6 +123,34 @@ describe("design-system configuration", () => {
     expect(read("src/components/design-system/BottomSheet.tsx")).toContain("pb-safe");
     expect(read("src/components/design-system/Toast.tsx")).toContain("bottom-safe");
   });
+
+  it("keeps onboarding width in the shared token layers", () => {
+    expect(read("tailwind.config.js")).toContain('onboarding: "var(--onboarding-max-width, 720px)"');
+    expect(read("global.css")).toContain("--onboarding-max-width: 720px;");
+    for (const file of [
+      "src/app/(onboarding)/connect.tsx",
+      "src/app/(onboarding)/login.tsx",
+    ]) {
+      expect(read(file)).not.toContain("max-w-[720px]");
+      expect(read(file)).toContain("max-w-onboarding");
+    }
+  });
+
+  it("keeps overlay and cart sizes in the shared token layers", () => {
+    const tailwind = read("tailwind.config.js");
+    const css = read("global.css");
+    const vars = read("src/theme/vars.ts");
+
+    expect(tailwind).toContain('overlay: "var(--overlay, rgba(0, 0, 0, 0.6))"');
+    expect(tailwind).toContain('"cart-panel": "var(--cart-panel-width, 34%)"');
+    expect(tailwind).toContain('"cart-panel": "var(--cart-panel-min-width, 320px)"');
+    expect(tailwind).toContain('"cart-panel": "var(--cart-panel-max-width, 440px)"');
+    expect(css).toContain("--overlay: rgba(0, 0, 0, 0.6);");
+    expect(css).toContain("--cart-panel-width: 34%;");
+    expect(css).toContain("--cart-panel-min-width: 320px;");
+    expect(css).toContain("--cart-panel-max-width: 440px;");
+    expect(vars).toContain('"--overlay": palette.overlay');
+  });
 });
 
 describe("Android-safe accessibility roles", () => {
@@ -133,36 +168,6 @@ describe("Android-safe accessibility roles", () => {
 });
 
 describe("design-system component exports", () => {
-  const expected = [
-    "Button",
-    "Input",
-    "NumericKeypad",
-    "SearchBar",
-    "ProductCard",
-    "CartItemRow",
-    "BottomSheet",
-    "Chip",
-    "Tabs",
-    "Badge",
-    "Toast",
-    "ToastProvider",
-    "useToast",
-    "EmptyState",
-    "Skeleton",
-    "SkeletonCard",
-    "SkeletonRow",
-    "ConnectionBadge",
-    "StatusBadge",
-    "ConfirmationDialog",
-    "AppHeader",
-    "AppFooterNav",
-    "AppCard",
-    "LoadingState",
-    "ErrorState",
-    "AppInput",
-    "PressableScale",
-  ] as const;
-
   it("re-exports every public module from the barrel", () => {
     const barrel = read("src/components/design-system/index.ts");
     for (const module of [
@@ -262,5 +267,13 @@ describe("design-system component exports", () => {
     expect(dialog).toContain('accessibilityRole="button"');
     expect(dialog).toContain('variant="outline"');
     expect(dialog).toContain('variant={tone}');
+    expect(dialog).toContain("bg-overlay");
+    expect(dialog).not.toContain("bg-black/");
+  });
+
+  it("relies on the single global toast provider", () => {
+    for (const route of ["src/app/(app)/checkout.tsx", "src/app/(app)/pos.tsx"]) {
+      expect(read(route)).not.toContain("ToastProvider");
+    }
   });
 });

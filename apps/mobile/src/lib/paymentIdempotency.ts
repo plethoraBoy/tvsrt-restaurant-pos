@@ -1,3 +1,4 @@
+/** Source: packages/validation/src/index.ts and apps/web/src/lib/pos/checkout.ts. */
 import { createUuid } from "@restaurant-pos/business-logic";
 import { recordPaymentSchema } from "@restaurant-pos/validation";
 

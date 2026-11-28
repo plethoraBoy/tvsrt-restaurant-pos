@@ -3239,5 +3239,60 @@
       "dataRetention": "Monitor Data Retention configuration and operational controls.",
       "systemLogs": "Monitor System Logs configuration and operational controls."
     }
+  },
+  "mobile": {
+    "connect": {
+      "qrCaptured": "QR code captured. Review the details, then connect.",
+      "qrUnreadable": "That QR code could not be read.",
+      "invalidAddress": "That server address is not valid.",
+      "step": "Step 1 of 2",
+      "title": "Connect to your register",
+      "subtitle": "Scan the QR code on the desktop app, or enter its local network address.",
+      "cameraOff": "Camera access is off. Scanning is optional — manual entry works too.",
+      "cameraUnavailable": "Camera is unavailable here. Enter the address below.",
+      "enableCamera": "Enable camera",
+      "serverAddress": "Server address",
+      "serverAddressPlaceholder": "192.168.1.20:3000",
+      "savedAs": "Saved as {hint}",
+      "pairingToken": "Pairing token",
+      "pairingTokenPlaceholder": "Shared secret (if required)",
+      "pairingTokenHint": "Optional. Leave blank if the server has no POS_PAIRING_TOKEN.",
+      "connect": "Connect",
+      "mdnsNote": "mDNS discovery is not enabled in this build. Use the QR code or type the address. Both devices must be on the same Wi-Fi network."
+    },
+    "login": {
+      "signedIn": "Signed in. Welcome back.",
+      "step": "Step 2 of 2",
+      "title": "Who's on shift?",
+      "noServer": "No server configured",
+      "recentUsers": "Recent users",
+      "username": "Username or user ID",
+      "usernamePlaceholder": "cashier",
+      "pin": "PIN",
+      "pinLength": "PIN length {length}",
+      "noPin": "No PIN entered",
+      "keypad": "PIN keypad",
+      "signIn": "Sign in"
+    },
+    "shell": {
+      "loading": "Loading POS",
+      "fallbackTitle": "Skyview POS",
+      "notConnected": "Not connected",
+      "signInAgain": "Sign in again",
+      "noScreens": {
+        "title": "No screens available",
+        "description": "Your account has no authorized modules. Ask an administrator to review your role."
+      },
+      "titles": {
+        "pos": "Sell",
+        "cart": "Cart",
+        "checkout": "Checkout"
+      },
+      "tabs": {
+        "profile": {
+          "label": "Profile"
+        }
+      }
+    }
   }
 }

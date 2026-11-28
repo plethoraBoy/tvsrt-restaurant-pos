@@ -29,9 +29,17 @@
   --danger: #b91c1c;
   --destructive: #b91c1c;
   --info: #1d4ed8;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  /* Onboarding column and tablet cart pane bounds. */
+  --onboarding-max-width: 720px;
+  --cart-panel-min-width: 320px;
+  --cart-panel-width: 34%;
+  --cart-panel-max-width: 440px;
 
   /* One typeface: the platform system face. No .ttf/.otf assets ship with the app. */
   --font-sans: system-ui;
+  --font-tamil: system-ui;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -65,6 +73,7 @@
   --danger: #f87171;
   --destructive: #f87171;
   --info: #60a5fa;
+  --overlay: rgba(0, 0, 0, 0.6);
 }
 
 /* Safe-area utilities (pt-safe / pb-safe) read these env() values on web. */

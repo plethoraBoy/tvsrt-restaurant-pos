@@ -1,4 +1,4 @@
-/** Floor/table queries and the ported optimistic + offline status controller. */
+/** Source: apps/web/src/app/[locale]/(app)/tables/page.tsx and packages/validation/src/index.ts. */
 
 import { createOfflineOperation } from "@restaurant-pos/business-logic";
 import { API_ROUTES } from "@restaurant-pos/configuration";

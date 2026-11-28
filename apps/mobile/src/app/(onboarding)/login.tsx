@@ -14,6 +14,7 @@ import {
 } from "@/components/design-system";
 import { friendlyApiMessage } from "@/lib/api/errors";
 import { safeBottomInset, safeTopInset } from "@/lib/safeArea";
+import { useLocale } from "@/providers/LocaleProvider";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
 import { useSessionStore } from "@/store/session";
 import { usePinLogin } from "@/features/auth/usePinLogin";
@@ -21,6 +22,7 @@ import { usePinLogin } from "@/features/auth/usePinLogin";
 export default function LoginScreen() {
   const router = useRouter();
   const toast = useToast();
+  const { t } = useLocale();
   const insets = useSafeAreaInsets();
   const palette = useResolvedPalette();
   const login = usePinLogin();
@@ -43,7 +45,7 @@ export default function LoginScreen() {
       { username, pin },
       {
         onSuccess: () => {
-          toast.success("Signed in. Welcome back.");
+          toast.success(t("mobile.login.signedIn"));
           router.replace("/pos");
         },
         onError: (reason) => {
@@ -53,7 +55,7 @@ export default function LoginScreen() {
         },
       },
     );
-  }, [login, pin, router, toast, username]);
+  }, [login, pin, router, t, toast, username]);
 
   const canSubmit = Boolean(username.trim()) && pin.length >= 4 && !login.isPending;
 
@@ -65,7 +67,7 @@ export default function LoginScreen() {
     >
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
         <View
-          className="w-full max-w-[720px] self-center gap-5 px-4 md:px-6"
+          className="w-full max-w-onboarding self-center gap-5 px-4 md:px-6"
           style={{
             paddingTop: safeTopInset(insets.top) + 16,
             paddingBottom: safeBottomInset(insets.bottom) + 24,
@@ -76,11 +78,13 @@ export default function LoginScreen() {
               <View className="h-10 w-10 items-center justify-center rounded-lg bg-primary-light">
                 <MaterialCommunityIcons name="account-lock-outline" size={20} color={palette.primary} />
               </View>
-              <Text className="text-caption font-semibold uppercase tracking-wide text-primary">Step 2 of 2</Text>
+              <Text className="text-caption font-semibold uppercase tracking-wide text-primary">
+                {t("mobile.login.step")}
+              </Text>
             </View>
-            <Text className="text-display font-extrabold text-foreground">{"Who's on shift?"}</Text>
+            <Text className="text-display font-extrabold text-foreground">{t("mobile.login.title")}</Text>
             <Text className="text-body text-muted-foreground" numberOfLines={1}>
-              {serverUrl ?? "No server configured"}
+              {serverUrl ?? t("mobile.login.noServer")}
             </Text>
             <View className="mt-2">
               <ConnectionBadge online={connectionStatus === "online"} />
@@ -91,7 +95,7 @@ export default function LoginScreen() {
             <View className="gap-4 md:flex-1">
               {recentUsers.length ? (
                 <View className="gap-2 rounded-lg border border-border bg-surface p-4 shadow-sm">
-                  <Text className="text-label font-semibold text-foreground">Recent users</Text>
+                  <Text className="text-label font-semibold text-foreground">{t("mobile.login.recentUsers")}</Text>
                   <View className="flex-row flex-wrap gap-2">
                     {recentUsers.map((user) => {
                       const label = user.username || user.name || user.id;
@@ -116,13 +120,13 @@ export default function LoginScreen() {
               ) : null}
 
               <Input
-                label="Username or user ID"
+                label={t("mobile.login.username")}
                 value={username}
                 onChangeText={(value) => {
                   setUsername(value);
                   setError(null);
                 }}
-                placeholder="cashier"
+                placeholder={t("mobile.login.usernamePlaceholder")}
                 autoCapitalize="none"
                 autoCorrect={false}
                 startElement={
@@ -133,11 +137,13 @@ export default function LoginScreen() {
             </View>
 
             <View className="gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm md:flex-1">
-              <Text className="text-label font-semibold text-foreground">PIN</Text>
+              <Text className="text-label font-semibold text-foreground">{t("mobile.login.pin")}</Text>
               <View
                 accessible
                 accessibilityRole="text"
-                accessibilityLabel={pin ? `PIN length ${pin.length}` : "No PIN entered"}
+                accessibilityLabel={
+                  pin ? t("mobile.login.pinLength", { length: pin.length }) : t("mobile.login.noPin")
+                }
                 className="min-h-14 flex-row items-center justify-center gap-3 rounded-xl border border-border bg-background px-6"
               >
                 <Text className="text-price-lg font-bold tabular-nums tracking-widest text-foreground">
@@ -154,7 +160,7 @@ export default function LoginScreen() {
                   }}
                   decimal={false}
                   maxLength={8}
-                  label="PIN keypad"
+                  label={t("mobile.login.keypad")}
                   onConfirm={canSubmit ? submit : undefined}
                 />
               </View>
@@ -166,7 +172,7 @@ export default function LoginScreen() {
               ) : null}
 
               <Button
-                label="Sign in"
+                label={t("mobile.login.signIn")}
                 size="lg"
                 block
                 onPress={submit}

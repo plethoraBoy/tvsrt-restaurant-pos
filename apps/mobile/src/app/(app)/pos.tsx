@@ -16,7 +16,6 @@ import {
   SearchBar,
   SkeletonCard,
   StatusBadge,
-  ToastProvider,
   useToast,
 } from "@/components/design-system";
 import {
@@ -72,7 +71,7 @@ const SkeletonGrid = memo(function SkeletonGrid({ columns }: { columns: 2 | 3 | 
   );
 });
 
-/** The Sell screen itself; wrapped in the design-system toast provider below. */
+/** The Sell screen itself; toasts come from the root provider. */
 function SellScreen() {
   const toast = useToast();
   const { locale } = useLocale();
@@ -465,7 +464,7 @@ function SellScreen() {
 
         {presentation === "panel" ? (
           <View
-            className="min-w-[320px] w-[34%] max-w-[440px] shrink-0 border-l border-border bg-surface px-4 py-3"
+            className="min-w-cart-panel w-cart-panel max-w-cart-panel shrink-0 border-l border-border bg-surface px-4 py-3"
             accessibilityRole="complementary"
             accessibilityLabel="Cart panel"
           >
@@ -585,9 +584,5 @@ function SellScreen() {
 }
 
 export default function PosScreen() {
-  return (
-    <ToastProvider>
-      <SellScreen />
-    </ToastProvider>
-  );
+  return <SellScreen />;
 }

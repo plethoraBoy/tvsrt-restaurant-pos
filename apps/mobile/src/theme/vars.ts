@@ -29,6 +29,7 @@ export function themeVariablesFor(palette: SemanticColors) {
     "--danger": palette.danger,
     "--destructive": palette.danger,
     "--info": palette.info,
+    "--overlay": palette.overlay,
   });
 }
 

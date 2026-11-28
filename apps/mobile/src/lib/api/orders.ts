@@ -1,4 +1,5 @@
 /**
+ * Source: apps/web/src/lib/pos/checkout.ts and packages/pos-core/src/order.ts.
  * Order helpers for the new checkout flow.
  *
  * The mapping is deliberately pure (integer minor units, shared validation

@@ -1,3 +1,4 @@
+/** Source: apps/web/src/lib/pos/checkout.ts; presentation is native-only. */
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { API_ROUTES } from "@restaurant-pos/configuration";
 import { useQuery } from "@tanstack/react-query";

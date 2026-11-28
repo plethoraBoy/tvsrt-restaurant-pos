@@ -15,6 +15,18 @@ describe("mobile touch targets", () => {
     expect(primitives).toContain("hitSlop = 4");
   });
 
+  it("uses tokenized field and tablet cart dimensions", () => {
+    const input = read("src/components/design-system/Input.tsx");
+    expect(input).toContain("min-h-primary");
+    expect(input).not.toContain("min-h-[52px]");
+
+    const pos = read("src/app/(app)/pos.tsx");
+    expect(pos).toContain("min-w-cart-panel w-cart-panel max-w-cart-panel");
+    expect(pos).not.toContain("min-w-[320px]");
+    expect(pos).not.toContain("w-[34%]");
+    expect(pos).not.toContain("max-w-[440px]");
+  });
+
   it("new design-system keypad keys are at least 56x56", () => {
     const keypad = read("src/components/design-system/NumericKeypad.tsx");
     expect(keypad).toContain("min-h-14 min-w-14");
@@ -37,7 +49,7 @@ describe("mobile touch targets", () => {
 
   it("enables Hermes for Android and iOS", () => {
     const app = JSON.parse(read("app.json")) as {
-      expo: { plugins: Array<string | [string, Record<string, { enableHermes?: boolean }>]> };
+      expo: { plugins: (string | [string, Record<string, { enableHermes?: boolean }>])[] };
     };
     const plugin = app.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === "expo-build-properties");
     expect(plugin).toBeDefined();

@@ -28,6 +28,7 @@ export interface SemanticColors {
   warning: string;
   danger: string;
   info: string;
+  overlay: string;
 }
 
 /** Night Service palette — one accent, functional semantic colours. */
@@ -53,6 +54,7 @@ export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
     warning: "#b45309",
     danger: "#b91c1c",
     info: "#1d4ed8",
+    overlay: "rgba(0, 0, 0, 0.6)",
   },
   dark: {
     background: "#0a1018",
@@ -75,6 +77,7 @@ export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
     warning: "#fbbf24",
     danger: "#f87171",
     info: "#60a5fa",
+    overlay: "rgba(0, 0, 0, 0.6)",
   },
 };
 
@@ -159,6 +162,13 @@ export const TOUCH_TARGET = {
   iconButton: 48,
 } as const;
 
+/** Tablet cart pane bounds for the persistent product/cart split. */
+export const LAYOUT = {
+  cartPanelMinWidth: 320,
+  cartPanelWidth: "34%",
+  cartPanelMaxWidth: 440,
+} as const;
+
 /** Motion durations in milliseconds. */
 export const MOTION = {
   pressIn: 90,
@@ -177,5 +187,6 @@ export const DESIGN_TOKENS = {
   typography: TYPOGRAPHY,
   breakpoints: BREAKPOINTS,
   touchTarget: TOUCH_TARGET,
+  layout: LAYOUT,
   motion: MOTION,
 } as const;

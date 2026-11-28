@@ -39,7 +39,7 @@ export function Input({
       ) : null}
       <View
         className={[
-          "min-h-[52px] flex-row items-center gap-2 rounded-xl border bg-surface px-3",
+          "min-h-primary flex-row items-center gap-2 rounded-xl border bg-surface px-3",
           "hover:border-ring focus:border-ring",
           hasError ? "border-danger" : "border-border",
           !editable ? "opacity-disabled" : "",
@@ -49,7 +49,7 @@ export function Input({
         {startElement}
         <TextInput
           {...rest}
-          className={["min-h-[52px] flex-1 text-body text-foreground", multiline ? "py-2" : ""].join(" ")}
+          className={["min-h-primary flex-1 text-body text-foreground", multiline ? "py-2" : ""].join(" ")}
           placeholderClassName="text-muted-foreground"
           placeholderTextColor={palette.mutedForeground}
           editable={editable}

@@ -36,7 +36,7 @@ export function ConfirmationDialog({
       statusBarTranslucent
       onRequestClose={onCancel}
     >
-      <View className="flex-1 items-center justify-center bg-black/60 px-4">
+      <View className="flex-1 items-center justify-center bg-overlay px-4">
         <Pressable
           onPress={onCancel}
           disabled={busy}

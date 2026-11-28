@@ -29,6 +29,12 @@
   --danger: #b91c1c;
   --destructive: #b91c1c;
   --info: #1d4ed8;
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  /* Tablet cart pane bounds. */
+  --cart-panel-min-width: 320px;
+  --cart-panel-width: 34%;
+  --cart-panel-max-width: 440px;
 
   /* One typeface: the platform system face. No .ttf/.otf assets ship with the app. */
   --font-sans: system-ui;
@@ -65,6 +71,7 @@
   --danger: #f87171;
   --destructive: #f87171;
   --info: #60a5fa;
+  --overlay: rgba(0, 0, 0, 0.6);
 }
 
 /* Safe-area utilities (pt-safe / pb-safe) read these env() values on web. */

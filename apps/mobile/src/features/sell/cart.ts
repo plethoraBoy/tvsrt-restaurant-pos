@@ -112,6 +112,11 @@ export function parseMoneyInputToMinor(text: string): number {
   return Math.max(0, Math.round(rupees) * 100 + Math.round(paise));
 }
 
+/** Format integer paise for a rupee input field; zero stays empty. */
+export function formatMinorForInput(minor: number): string {
+  return minor > 0 ? (minor / 100).toFixed(2) : "";
+}
+
 /** Build a cart line from a catalog product, preserving integer minor units. */
 export function toCartLine(product: SellProduct, variant: SellVariant | null | undefined, quantity = 1): PosCartLine {
   return {

@@ -133,36 +133,6 @@ describe("Android-safe accessibility roles", () => {
 });
 
 describe("design-system component exports", () => {
-  const expected = [
-    "Button",
-    "Input",
-    "NumericKeypad",
-    "SearchBar",
-    "ProductCard",
-    "CartItemRow",
-    "BottomSheet",
-    "Chip",
-    "Tabs",
-    "Badge",
-    "Toast",
-    "ToastProvider",
-    "useToast",
-    "EmptyState",
-    "Skeleton",
-    "SkeletonCard",
-    "SkeletonRow",
-    "ConnectionBadge",
-    "StatusBadge",
-    "ConfirmationDialog",
-    "AppHeader",
-    "AppFooterNav",
-    "AppCard",
-    "LoadingState",
-    "ErrorState",
-    "AppInput",
-    "PressableScale",
-  ] as const;
-
   it("re-exports every public module from the barrel", () => {
     const barrel = read("src/components/design-system/index.ts");
     for (const module of [

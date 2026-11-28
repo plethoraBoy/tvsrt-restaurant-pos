@@ -37,7 +37,7 @@ describe("mobile touch targets", () => {
 
   it("enables Hermes for Android and iOS", () => {
     const app = JSON.parse(read("app.json")) as {
-      expo: { plugins: Array<string | [string, Record<string, { enableHermes?: boolean }>]> };
+      expo: { plugins: (string | [string, Record<string, { enableHermes?: boolean }>])[] };
     };
     const plugin = app.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === "expo-build-properties");
     expect(plugin).toBeDefined();

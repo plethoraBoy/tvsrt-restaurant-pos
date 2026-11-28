@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readText, writeText } from "@/lib/storage.native";
+import { getLastStorageFailure, resetStorageFailures, subscribeStorageFailures } from "@/lib/storageErrors";
 
 const kv = vi.hoisted(() => ({
   getItem: vi.fn<() => Promise<string | null>>(),
@@ -7,9 +9,6 @@ const kv = vi.hoisted(() => ({
 }));
 
 vi.mock("expo-sqlite/kv-store", () => ({ default: kv }));
-
-import { readText, writeText } from "@/lib/storage.native";
-import { getLastStorageFailure, resetStorageFailures, subscribeStorageFailures } from "@/lib/storageErrors";
 
 describe("native storage failures", () => {
   beforeEach(() => {

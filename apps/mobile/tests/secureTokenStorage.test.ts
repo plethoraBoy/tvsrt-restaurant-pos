@@ -1,13 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-const secureStore = vi.hoisted(() => ({
-  getItemAsync: vi.fn(),
-  setItemAsync: vi.fn(),
-  deleteItemAsync: vi.fn(),
-}));
-
-vi.mock("expo-secure-store", () => secureStore);
-
 import {
   clearTokensAsync,
   hasTokens,
@@ -16,6 +7,14 @@ import {
   resetTokenHydration,
   secureTokenStorage,
 } from "@/lib/secureTokenStorage";
+
+const secureStore = vi.hoisted(() => ({
+  getItemAsync: vi.fn(),
+  setItemAsync: vi.fn(),
+  deleteItemAsync: vi.fn(),
+}));
+
+vi.mock("expo-secure-store", () => secureStore);
 
 const tokenA = { accessToken: "A", refreshToken: "refresh-A" };
 const tokenB = { accessToken: "B", refreshToken: "refresh-B" };

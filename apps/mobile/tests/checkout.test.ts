@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 import type { PosCartLine } from "@restaurant-pos/pos-core";
 import type { CreateOrderInput, RecordPaymentInput } from "@restaurant-pos/validation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -29,6 +28,8 @@ import {
   postPayment,
   quickCashAmounts,
 } from "@/lib/api/payments";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const { posApiMock } = vi.hoisted(() => ({
   posApiMock: {

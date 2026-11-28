@@ -10,9 +10,9 @@ const plugin = require("../plugins/withCleartextTraffic.js") as {
     mods: {
       android: {
         manifest: (input: {
-          modResults: { manifest: { application: Array<{ $?: Record<string, string> }> } };
+          modResults: { manifest: { application: { $?: Record<string, string> }[] } };
         }) => Promise<{
-          modResults: { manifest: { application: Array<{ $?: Record<string, string> }> } };
+          modResults: { manifest: { application: { $?: Record<string, string> }[] } };
         }>;
         dangerous: (input: {
           modRequest: { platformProjectRoot: string };

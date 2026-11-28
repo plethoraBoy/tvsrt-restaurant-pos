@@ -39,6 +39,7 @@
 
   /* One typeface: the platform system face. No .ttf/.otf assets ship with the app. */
   --font-sans: system-ui;
+  --font-tamil: system-ui;
 
   --radius-sm: 8px;
   --radius-md: 12px;

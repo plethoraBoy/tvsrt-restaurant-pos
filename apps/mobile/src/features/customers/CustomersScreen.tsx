@@ -3,7 +3,6 @@ import type { FlashListProps } from "@shopify/flash-list";
 import type { CustomerRecord } from "@/hooks/useApiQueries";
 import { useCallback, useMemo, useState, type ReactElement } from "react";
 import { RefreshControl, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   AppInput,
   Badge,
@@ -106,7 +105,6 @@ function CustomerDetail({
 /** Searchable customer directory with sheets for create/edit, loyalty and feedback. */
 export function CustomersScreen() {
   const palette = useResolvedPalette();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   const [search, setSearch] = useState("");
@@ -224,7 +222,7 @@ export function CustomersScreen() {
   const busy = create.isPending || update.isPending || loyalty.isPending || feedback.isPending;
 
   return (
-    <View className="flex-1 flex-col bg-background md:flex-row" style={{ paddingBottom: Math.max(insets.bottom, 8) }}>
+    <View className="flex-1 flex-col bg-background md:flex-row">
       <View className="min-h-0 flex-1">
         <CustomerList<CustomerRecord>
           data={rows}

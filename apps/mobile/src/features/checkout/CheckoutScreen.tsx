@@ -173,11 +173,17 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
     setBusy(true);
     try {
       const identity = createOrderIdentity();
-      const branchId =
-        branchesQuery.data?.find((branch) => branch.id === usePreferencesStore.getState().branchId)?.id ??
-        branchesQuery.data?.[0]?.id ??
-        usePreferencesStore.getState().branchId ??
-        "default";
+      const preferredBranchId = usePreferencesStore.getState().branchId;
+      const branch =
+        branchesQuery.data?.find((candidate) => candidate.id === preferredBranchId) ??
+        branchesQuery.data?.[0];
+      if (!branch) {
+        haptic("error");
+        toast.error("No branch is available. Sync branches before taking payment.");
+        setBusy(false);
+        return;
+      }
+      const branchId = branch.id;
 
       const orderInput = buildCreateOrderInput({
         lines,
@@ -300,15 +306,11 @@ export function CheckoutScreen({ onBack }: CheckoutScreenProps) {
         </View>
       ) : null}
 
-      <View
-        className="flex-row items-start gap-2 px-4 pt-3"
-        accessibilityRole="tablist"
-        accessibilityLabel="Checkout steps"
-      >
+      <View className="flex-row items-start gap-2 px-4 pt-3">
         {STEPS.map((label, index) => (
-          <View key={label} className="min-w-0 flex-1 gap-1" accessibilityRole="tab" accessibilityState={{ selected: index === step }}>
+          <View key={label} className="min-w-0 flex-1 gap-1">
             <Badge
-              label={index < step ? "✓" : index + 1}
+              label={index < step ? "Done" : index + 1}
               tone={index === step ? "primary" : index < step ? "success" : "neutral"}
               dot={index === step}
               accessibilityLabel={`Step ${index + 1}: ${label}${index === step ? ", current" : ""}`}

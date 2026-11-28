@@ -2,7 +2,6 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import type { FlashListProps } from "@shopify/flash-list";
 import { useCallback, useMemo, useState, type ReactElement } from "react";
 import { RefreshControl, ScrollView, Text, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   AppInput,
   Badge,
@@ -49,7 +48,6 @@ const InventoryList = StyledFlashList as <T>(
 export function InventoryScreen() {
   const palette = useResolvedPalette();
   const { locale } = useLocale();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   const [tab, setTab] = useState<Tab>("stock");
@@ -142,7 +140,7 @@ export function InventoryScreen() {
   const stockOrBatches = tab === "stock" ? stock : batches;
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingBottom: Math.max(insets.bottom, 8) }}>
+    <View className="flex-1 bg-background">
       <InventoryList<StockRow | ExpiringBatch>
         data={tab === "stock" ? rows : batchRows}
         keyExtractor={(item: StockRow | ExpiringBatch) => item.id}

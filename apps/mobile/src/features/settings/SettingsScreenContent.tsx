@@ -7,6 +7,7 @@ import {
   Badge,
   Button,
   Chip,
+  ConfirmationDialog,
   ConnectionBadge,
   Toast,
   haptic,
@@ -46,6 +47,7 @@ export function SettingsScreenContent() {
   const forgetConnection = useSessionStore((state) => state.forgetConnection);
   const { appearance, locale, setAppearance, setLocale } = usePreferencesStore();
   const [notice, setNotice] = useState<{ message: string; tone: ToastTone } | null>(null);
+  const [signOutOpen, setSignOutOpen] = useState(false);
 
   const notify = (message: string, tone: ToastTone = "info") => setNotice({ message, tone });
 
@@ -170,15 +172,8 @@ export function SettingsScreenContent() {
                     {DESKTOP_PRINTER.status}
                   </Text>
                 </View>
-                <Badge label="Placeholder" tone="neutral" />
               </View>
               <Text className="text-body text-muted-foreground">{DESKTOP_PRINTER.description}</Text>
-              <Button
-                label="Print via desktop"
-                size="sm"
-                variant="outline"
-                onPress={() => notify("Printing is handled by the desktop terminal.", "info")}
-              />
             </AppCard>
           </Section>
         </View>
@@ -215,9 +210,6 @@ export function SettingsScreenContent() {
                   />
                 ))}
               </AppCard>
-              <Text className="text-caption text-muted-foreground">
-                Tamil is available when the shared locale catalog is loaded.
-              </Text>
             </View>
           </Section>
 
@@ -237,11 +229,23 @@ export function SettingsScreenContent() {
               <Button
                 label="Sign out"
                 variant="danger"
-                onPress={() => void handleSignOut()}
+                onPress={() => setSignOutOpen(true)}
                 iconLeft={<MaterialCommunityIcons name="logout" size={18} color={palette.primaryForeground} />}
               />
             </AppCard>
           </Section>
+          <ConfirmationDialog
+            visible={signOutOpen}
+            title="Sign out?"
+            description="You will need your PIN to sign back in."
+            confirmLabel="Sign out"
+            tone="danger"
+            onCancel={() => setSignOutOpen(false)}
+            onConfirm={() => {
+              setSignOutOpen(false);
+              void handleSignOut();
+            }}
+          />
         </View>
       </View>
     </ScrollView>

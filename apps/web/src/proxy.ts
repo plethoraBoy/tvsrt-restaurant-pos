@@ -3,12 +3,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 
 const intlMiddleware = createMiddleware(routing);
-// Keep in sync with next.config.ts: production socket traffic goes to the
-// deployed Render API, local dev stays on the local gateway.
-const defaultBackendOrigin =
-  process.env.NODE_ENV === "production"
-    ? "https://skyview-all-api.onrender.com"
-    : "http://localhost:4000";
+// Keep in sync with next.config.ts: socket traffic goes to the deployed Render
+// API unless BACKEND_ORIGIN explicitly targets another gateway.
+const defaultBackendOrigin = "https://skyview-all-api.onrender.com";
 const backendOrigin = (process.env.BACKEND_ORIGIN ?? defaultBackendOrigin).replace(/\/+$/, "");
 
 function isSocketPath(pathname: string) {

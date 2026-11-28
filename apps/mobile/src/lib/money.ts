@@ -1,3 +1,4 @@
+/** Source: packages/business-logic/src/money.ts and packages/shared/src/i18n.ts. */
 import type { Locale } from "@restaurant-pos/configuration";
 import type { MoneyMinor } from "@restaurant-pos/types";
 import { formatCurrency, formatNumber, resolveLocale } from "@restaurant-pos/shared";

@@ -124,6 +124,18 @@ describe("design-system configuration", () => {
     expect(read("src/components/design-system/Toast.tsx")).toContain("bottom-safe");
   });
 
+  it("keeps onboarding width in the shared token layers", () => {
+    expect(read("tailwind.config.js")).toContain('onboarding: "var(--onboarding-max-width, 720px)"');
+    expect(read("global.css")).toContain("--onboarding-max-width: 720px;");
+    for (const file of [
+      "src/app/(onboarding)/connect.tsx",
+      "src/app/(onboarding)/login.tsx",
+    ]) {
+      expect(read(file)).not.toContain("max-w-[720px]");
+      expect(read(file)).toContain("max-w-onboarding");
+    }
+  });
+
   it("keeps overlay and cart sizes in the shared token layers", () => {
     const tailwind = read("tailwind.config.js");
     const css = read("global.css");

@@ -1,4 +1,5 @@
 /**
+ * Source: apps/web/src/lib/offlineBilling.ts and packages/business-logic/src/sync.ts.
  * Pure queue policy: build rows for one offline sale, enqueue them atomically
  * and deduplicate on the client-generated id. No native imports here.
  */

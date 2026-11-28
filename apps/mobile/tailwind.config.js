@@ -73,6 +73,7 @@ module.exports = {
       },
       maxWidth: {
         content: "1100px",
+        onboarding: "var(--onboarding-max-width, 720px)",
         "cart-panel": "var(--cart-panel-max-width, 440px)",
       },
       // 8pt spacing scale (4px half-steps for optical alignment).

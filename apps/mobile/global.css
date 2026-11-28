@@ -31,7 +31,8 @@
   --info: #1d4ed8;
   --overlay: rgba(0, 0, 0, 0.6);
 
-  /* Tablet cart pane bounds. */
+  /* Onboarding column and tablet cart pane bounds. */
+  --onboarding-max-width: 720px;
   --cart-panel-min-width: 320px;
   --cart-panel-width: 34%;
   --cart-panel-max-width: 440px;

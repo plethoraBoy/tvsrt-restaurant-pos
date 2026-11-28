@@ -162,8 +162,9 @@ export const TOUCH_TARGET = {
   iconButton: 48,
 } as const;
 
-/** Tablet cart pane bounds for the persistent product/cart split. */
+/** Onboarding column and tablet cart pane bounds. */
 export const LAYOUT = {
+  onboardingMaxWidth: 720,
   cartPanelMinWidth: 320,
   cartPanelWidth: "34%",
   cartPanelMaxWidth: 440,

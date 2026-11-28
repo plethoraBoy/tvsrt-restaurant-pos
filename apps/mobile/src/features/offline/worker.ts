@@ -1,4 +1,5 @@
 /**
+ * Source: apps/web/src/lib/syncEngine.ts and packages/business-logic/src/sync.ts.
  * Reconnect worker for queued sales.
  *
  * Orders are flushed strictly before their payments, oldest first. A retryable

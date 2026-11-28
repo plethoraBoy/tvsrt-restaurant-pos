@@ -1,4 +1,4 @@
-/** Customer search, validated create/update and real loyalty/feedback endpoints. */
+/** Source: apps/web/src/app/[locale]/(app)/customers/page.tsx and packages/validation/src/index.ts. */
 
 import { API_ROUTES } from "@restaurant-pos/configuration";
 import { customerSchema } from "@restaurant-pos/validation";

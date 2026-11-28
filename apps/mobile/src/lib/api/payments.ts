@@ -1,4 +1,5 @@
 /**
+ * Source: apps/web/src/lib/pos/checkout.ts and packages/validation/src/index.ts.
  * Payment helpers for the new checkout flow.
  *
  * All amounts are integer minor units. The pure helpers (change, quick cash,

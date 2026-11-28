@@ -67,7 +67,7 @@ export default function LoginScreen() {
     >
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1 }}>
         <View
-          className="w-full max-w-[720px] self-center gap-5 px-4 md:px-6"
+          className="w-full max-w-onboarding self-center gap-5 px-4 md:px-6"
           style={{
             paddingTop: safeTopInset(insets.top) + 16,
             paddingBottom: safeBottomInset(insets.bottom) + 24,

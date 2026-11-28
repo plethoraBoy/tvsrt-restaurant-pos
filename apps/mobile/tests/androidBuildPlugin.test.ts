@@ -19,19 +19,30 @@ describe("android build config plugin", () => {
     expect(appConfig.expo.plugins).toContain("./plugins/withAndroidBuildFixes.js");
   });
 
-  it("makes the Hermes command relative so Windows paths with spaces work", () => {
-    const source = 'react {\n    hermesCommand = "/workspace with spaces/hermesc"\n}\n';
+  it("makes native commands buildable on Windows paths with spaces", () => {
+    const source = [
+      "react {",
+      '    hermesCommand = "/workspace with spaces/hermesc"',
+      "}",
+      "",
+      "android {",
+      "}",
+      "",
+    ].join("\n");
     const patched = plugin.patchAppBuildGradle(source);
 
     expect(patched).toContain("hermesCommand = new File(projectRoot).toPath().relativize(hermescDir.toPath())");
+    expect(patched).toContain("externalNativeBuild");
+    expect(patched).toContain('version "3.31.6"');
     expect(plugin.patchAppBuildGradle(patched)).toBe(patched);
   });
 
-  it("pins CMake for every native Android library module", () => {
+  it("pins CMake for native Android libraries without delaying app configuration", () => {
     const source = 'apply plugin: "com.facebook.react.rootproject"\n';
     const patched = plugin.patchRootBuildGradle(source);
 
     expect(patched).toContain('plugins.withId("com.android.library")');
+    expect(patched).not.toContain("com.android.application");
     expect(patched).toContain('version "3.31.6"');
     expect(plugin.patchRootBuildGradle(patched)).toBe(patched);
   });

@@ -3,23 +3,47 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { withDangerousMod } = require("@expo/config-plugins");
 
-const ROOT_CMAKE_MARKER = "// Pin CMake for every native library; 3.22 cannot compile NDK 27 probes on Windows.";
+const ROOT_CMAKE_MARKER = "// Pin CMake for native libraries; 3.22 cannot compile NDK 27 probes on Windows.";
+const APP_CMAKE_MARKER = "// Pin CMake for the app; 3.22 hits a 260-character object-path limit on Windows.";
+const APP_CMAKE_BLOCK = [
+  `    ${APP_CMAKE_MARKER}`,
+  "    externalNativeBuild {",
+  "      cmake {",
+  '        version "3.31.6"',
+  "      }",
+  "    }",
+  "",
+].join("\n");
 
 function patchAppBuildGradle(source) {
-  if (source.includes("RN's Windows Gradle task")) {
-    return source;
-  }
-  if (!/^[ \t]*hermesCommand\s*=.*$/m.test(source)) {
-    throw new Error("withAndroidBuildFixes: cannot find hermesCommand in app/build.gradle.");
+  let patched = source;
+  if (!patched.includes("RN's Windows Gradle task")) {
+    if (!/^[ \t]*hermesCommand\s*=.*$/m.test(patched)) {
+      throw new Error("withAndroidBuildFixes: cannot find hermesCommand in app/build.gradle.");
+    }
+
+    const replacement = [
+      `    def hermescDir = new File(["node", "--print", "require.resolve('hermes-compiler/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim()).getParentFile()`,
+      "    // RN's Windows Gradle task runs `cmd /c` without quoting this path; keep it relative and space-free.",
+      '    hermesCommand = new File(projectRoot).toPath().relativize(hermescDir.toPath()).toString() + "/hermesc/%OS-BIN%/hermesc"',
+    ].join("\n");
+    patched = patched.replace(/^[ \t]*hermesCommand\s*=.*$/m, replacement);
   }
 
-  const replacement = [
-    `    def hermescDir = new File(["node", "--print", "require.resolve('hermes-compiler/package.json', { paths: [require.resolve('react-native/package.json')] })"].execute(null, rootDir).text.trim()).getParentFile()`,
-    "    // RN's Windows Gradle task runs `cmd /c` without quoting this path; keep it relative and space-free.",
-    '    hermesCommand = new File(projectRoot).toPath().relativize(hermescDir.toPath()).toString() + "/hermesc/%OS-BIN%/hermesc"',
-  ].join("\n");
+  if (!patched.includes(APP_CMAKE_MARKER)) {
+    const newline = patched.includes("\r\n") ? "\r\n" : "\n";
+    const androidBlock = patched.match(/^([ \t]*)android\s*\{\r?\n/m);
+    if (!androidBlock) {
+      throw new Error("withAndroidBuildFixes: cannot find android block in app/build.gradle.");
+    }
+    const block = APP_CMAKE_BLOCK.split("\n").join(newline);
+    patched = patched.replace(
+      /^([ \t]*)android\s*\{\r?\n/m,
+      `${androidBlock[1]}android {${newline}${block}`,
+    );
+  }
 
-  return source.replace(/^[ \t]*hermesCommand\s*=.*$/m, replacement);
+  return patched;
 }
 
 function patchRootBuildGradle(source) {
@@ -83,6 +107,7 @@ module.exports = function withAndroidBuildFixes(config) {
 };
 
 module.exports.ROOT_CMAKE_MARKER = ROOT_CMAKE_MARKER;
+module.exports.APP_CMAKE_MARKER = APP_CMAKE_MARKER;
 module.exports.patchAppBuildGradle = patchAppBuildGradle;
 module.exports.patchRootBuildGradle = patchRootBuildGradle;
 module.exports.patchWorkletsCMake = patchWorkletsCMake;

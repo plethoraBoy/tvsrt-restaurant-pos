@@ -8,12 +8,14 @@ import { decisionTarget, decideRoute, type SessionStatus } from "@/features/auth
 import { canUseScreen, type ScreenKey } from "@/features/settings/screenAccess";
 import { useClampedSafeAreaInsets } from "@/hooks/useClampedSafeArea";
 import { useAccess } from "@/providers/AccessProvider";
+import { useLocale } from "@/providers/LocaleProvider";
 import { useResolvedPalette } from "@/theme/useResolvedPalette";
 import { useSessionStore } from "@/store/session";
 
 interface TabDefinition {
   key: ScreenKey;
   label: string;
+  translationKey?: string;
   /** URL for the tab. Tab changes are router navigations, not local state. */
   route: string;
   icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
@@ -25,6 +27,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "home",
     label: "Home",
+    translationKey: "nav.dashboard",
     route: "/dashboard",
     icon: "home-outline",
     title: "Dashboard",
@@ -33,6 +36,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "tables",
     label: "Tables",
+    translationKey: "nav.tables",
     route: "/tables",
     icon: "table-furniture",
     title: "Tables",
@@ -41,6 +45,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "products",
     label: "Products",
+    translationKey: "nav.menu",
     route: "/products",
     icon: "view-grid-outline",
     title: "Products & stock",
@@ -57,6 +62,7 @@ const TABS: readonly TabDefinition[] = [
   {
     key: "settings",
     label: "Settings",
+    translationKey: "nav.settings",
     route: "/settings",
     icon: "tune-variant",
     title: "Settings",
@@ -67,13 +73,16 @@ const TABS: readonly TabDefinition[] = [
 const SECONDARY_TITLES: Record<string, string> = {
   "/pos": "Sell",
   "/cart": "Cart",
-  "/orders": "Orders",
-  "/kitchen": "Kitchen",
-  "/customers": "Customers",
-  "/inventory": "Inventory",
-  "/reports": "Reports",
-  "/shift": "Shift",
   "/checkout": "Checkout",
+};
+
+const SECONDARY_TITLE_KEYS: Record<string, string> = {
+  "/orders": "nav.orders",
+  "/kitchen": "nav.kitchen",
+  "/customers": "nav.customers",
+  "/inventory": "nav.inventory",
+  "/reports": "nav.reports",
+  "/shift": "nav.shifts",
 };
 
 function tabForRoute(pathname: string): TabDefinition | undefined {
@@ -84,6 +93,7 @@ function tabForRoute(pathname: string): TabDefinition | undefined {
 export default function AppShellLayout() {
   const router = useRouter();
   const pathname = usePathname();
+  const { t } = useLocale();
   const palette = useResolvedPalette();
   const safeArea = useClampedSafeAreaInsets();
   const network = useNetworkMode();
@@ -124,7 +134,13 @@ export default function AppShellLayout() {
   return (
     <View className="flex-1 bg-background">
       <AppHeader
-        title={SECONDARY_TITLES[pathname] ?? effectiveTab?.title ?? "Skyview POS"}
+        title={
+          SECONDARY_TITLE_KEYS[pathname]
+            ? t(SECONDARY_TITLE_KEYS[pathname])
+            : SECONDARY_TITLES[pathname] ??
+              (effectiveTab?.translationKey ? t(effectiveTab.translationKey) : effectiveTab?.title) ??
+              "Skyview POS"
+        }
         subtitle={serverUrl ?? "Not connected"}
         topInset={safeArea.top}
         actions={
@@ -181,7 +197,7 @@ export default function AppShellLayout() {
       <AppFooterNav
         items={visibleTabs.map((tab) => ({
           key: tab.key,
-          label: tab.label,
+          label: tab.translationKey ? t(tab.translationKey) : tab.label,
           icon: (
             <MaterialCommunityIcons
               name={tab.icon}

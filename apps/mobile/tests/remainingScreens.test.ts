@@ -331,6 +331,7 @@ describe("new screen wiring", () => {
     expect(layout).toContain("<AppFooterNav");
     expect(read("src/components/design-system/AppShell.tsx")).toContain('label = "Main navigation"');
     expect(layout).toContain("<Slot />");
+    expect(layout).toContain("tab.translationKey ? t(tab.translationKey) : tab.label");
   });
 
   it("renders each route from its feature and uses the design-system primitives", () => {

@@ -7,7 +7,7 @@ Status values:
 - **done and tested** — implemented in mobile and covered by an executed mobile check.
 - **platform excluded** — web capability intentionally absent from the role-scoped Android client; listed for completeness and covered by the shell/guard checks that keep unsupported surfaces inaccessible.
 
-Verification baseline for this matrix: `node node_modules/typescript/bin/tsc --noEmit` exit 0, `node node_modules/eslint/bin/eslint.js . --max-warnings=0` exit 0, `node node_modules/vitest/vitest.mjs run --config tests/vitest.config.ts` 32 files / 194 tests passed. Every row named below is exercised by those checks unless a more specific command is recorded in `docs/mobile-verification.md`.
+Verification baseline for this matrix: `node node_modules/typescript/bin/tsc --noEmit` exit 0, `node node_modules/eslint/bin/eslint.js . --max-warnings=0` exit 0, `node node_modules/vitest/vitest.mjs run --config tests/vitest.config.ts` 34 files / 203 tests passed. Every row named below is exercised by those checks unless a more specific command is recorded in `docs/mobile-verification.md`.
 
 ## 1. Session, onboarding and navigation
 
@@ -76,7 +76,7 @@ Verification baseline for this matrix: `node node_modules/typescript/bin/tsc --n
 | C10 | Virtualized lists | `DESIGN.md` dense data views | `src/components/design-system/lists.ts`, `FlashList` in rebuilt screens | no `ScrollView + map`; thin route adapters; explicit empty/loading/error states | `tests/flatlistPerformance.test.ts` | done and tested |
 | C11 | Accessibility | `DESIGN.md` WCAG AA and hit areas | `AppHeader`, `AppFooterNav`, `Input`, `Button`, `ConfirmationDialog`, `NumericKeypad` | visible labels, accessible names on icon buttons, 44px hit areas, safe-area insets, alert roles | `tests/designSystem.test.ts`, `tests/touchTargets.test.ts`, `tests/safeArea.test.ts` | done and tested |
 | C12 | Error boundary and boot safety | `apps/web/src/app/[locale]/(app)/layout.tsx` route guard | `src/components/AppErrorBoundary.tsx`, `src/lib/bootSafety.ts` | boot failure reported, protected route never renders half-initialized state | `tests/mobileShell.test.ts`, `tests/authBootstrap.test.ts` | done and tested |
-| C13 | Build/release configuration | web deployment config | `app.json`, `eas.json`, `scripts/build-apk.mjs`, `android/**`, `plugins/**` | Hermes on, cleartext debug only, release R8 settings, signed artifact path documented | `tests/touchTargets.test.ts`, `tests/cleartextPlugin.test.ts`, `tests/shadowRootPolicy.test.ts` | done and tested |
+| C13 | Build/release configuration | web deployment config | `app.json`, `eas.json`, `scripts/build-apk.mjs`, `android/**`, `plugins/**` | Hermes on, cleartext debug only, release R8 settings, signed artifact path documented | `tests/touchTargets.test.ts`, `tests/cleartextPlugin.test.ts`, `tests/androidBuildPlugin.test.ts`, `tests/shadowRootPolicy.test.ts` | done and tested |
 | C14 | Desktop hardware bridge | Electron IPC hardware adapters in `packages/hardware` | not implemented on Android | printer/cash-drawer bridge is desktop-only per `DESIGN.md` | no mobile route; static scope check in shell tests | platform excluded |
 
 ## 5. Totals and exclusions

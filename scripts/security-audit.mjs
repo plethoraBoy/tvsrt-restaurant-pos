@@ -4,8 +4,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const level = process.env.AUDIT_LEVEL || "high";
-const result = spawnSync("yarn", ["npm", "audit", "--all", "--recursive", "--severity", level], {
+// Bun scans the lockfile directly; it has no npm-style --severity filter.
+const result = spawnSync("bun", ["pm", "scan"], {
   cwd: root,
   stdio: "inherit",
   shell: process.platform === "win32",

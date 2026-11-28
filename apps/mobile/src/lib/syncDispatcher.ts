@@ -35,7 +35,11 @@ export async function dispatchOfflineOperation(
     }
     case "UPDATE_KITCHEN_STATUS": {
       const payload = operation.payload as KitchenStatusPayload;
-      await api.patch(`${API_ROUTES.kitchen}/${payload.ticketId}`, { status: payload.status });
+      await api.patch(
+        `${API_ROUTES.kitchen}/${payload.ticketId}`,
+        { status: payload.status },
+        { headers: { "Idempotency-Key": operation.idempotencyKey } },
+      );
       return;
     }
     case "UPDATE_TABLE": {

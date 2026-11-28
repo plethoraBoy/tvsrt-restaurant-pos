@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { setApiBaseUrl } from "@/lib/api";
+import { allowedBackendUrl, isProductionRuntime } from "@/lib/backendPolicy";
 import { configureApi, setPosUnauthorizedHandler } from "@/lib/api/client";
 import {
   clearConnection,
@@ -74,13 +75,16 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
 
   configureConnection: async ({ serverUrl, pairingToken }) => {
-    await writeConnection({ serverUrl, pairingToken });
-    configureApi({ serverUrl, pairingToken });
+    const devFlag = (globalThis as typeof globalThis & { __DEV__?: boolean }).__DEV__;
+    const allowed = allowedBackendUrl(serverUrl, isProductionRuntime(devFlag));
+    if (!allowed) throw new Error("Release builds require an HTTPS backend URL.");
+    await writeConnection({ serverUrl: allowed, pairingToken });
+    configureApi({ serverUrl: allowed, pairingToken });
     // Legacy feature hooks use `lib/api`; align it with the new paired client.
-    setApiBaseUrl(serverUrl);
+    setApiBaseUrl(allowed);
     set({
       configured: true,
-      serverUrl,
+      serverUrl: allowed,
       pairingToken,
       connectionStatus: "unknown",
       // A new backend origin invalidates any previous session.

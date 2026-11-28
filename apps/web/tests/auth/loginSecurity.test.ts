@@ -37,6 +37,9 @@ describe("E1 web login and session helpers", () => {
       resolveLandingRoute({ role: "Unknown Role", permissions: ["kitchen.view"] }),
     ).toBe("/kitchen");
     expect(resolveLandingRoute({ role: "Cashier", permissions: [] })).toBeNull();
+    expect(
+      resolveLandingRoute({ role: "Auditor", permissions: ["audit.view"] }),
+    ).toBe("/");
   });
 
   it("stores the remember-me preference", () => {

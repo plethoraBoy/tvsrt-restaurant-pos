@@ -57,19 +57,19 @@ const healthy: HealthResponse = { ok: true, status: 200 };
 const unhealthy: HealthResponse = { ok: false, status: 503 };
 
 describe("backend process command and environment mapping", () => {
-  it("runs the workspace dev script from the repo root in unpackaged builds", () => {
+  it("runs the sibling backend dev script with Bun in unpackaged builds", () => {
     const command = resolveBackendCommand({
       isPackaged: false,
       resourcesPath: "/resources",
       repoRoot: "/repo"
     });
-    expect(command.command).toBe("corepack");
-    expect(command.args).toEqual(["yarn", "workspace", "@restaurant-pos/backend", "dev"]);
+    expect(command.command).toBe("bun");
+    expect(command.args).toEqual(["run", "--cwd", path.resolve("/repo", "..", "tvsrt-backend"), "dev"]);
     expect(command.cwd).toBe("/repo");
-    expect(command.windowsShell).toBe(process.platform === "win32");
+    expect(command.windowsShell).toBe(false);
 
     const details = JSON.stringify(backendLogDetails(command, 4000, false));
-    expect(details).toContain("corepack");
+    expect(details).toContain("bun");
     expect(details).toContain("4000");
   });
 
@@ -140,7 +140,7 @@ describe("backend process status mapping", () => {
     expect(manager.status()).toBe("running");
     expect(statuses).toEqual(["starting", "running"]);
     expect(spawnCalls).toHaveLength(1);
-    expect(spawnCalls[0]?.command).toBe("corepack");
+    expect(spawnCalls[0]?.command).toBe("bun");
     expect(spawnCalls[0]?.options.env.PORT).toBe("4000");
     expect(spawnCalls[0]?.options.env.HOSTNAME).toBe("0.0.0.0");
     expect(spawnCalls[0]?.options.stdio).toBe("ignore");

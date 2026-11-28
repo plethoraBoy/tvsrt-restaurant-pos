@@ -1,0 +1,16 @@
+{
+  "name": "@restaurant-pos/root",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:web": "bun run --filter @restaurant-pos/web build",
+    "dev:web": "bun run --filter @restaurant-pos/web dev",
+    "typecheck:web": "bun run --filter @restaurant-pos/web typecheck",
+    "test:web": "bun run --filter @restaurant-pos/web test"
+  }
+}

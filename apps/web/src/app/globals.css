@@ -1,4 +1,4 @@
-@config "../../../restaurant-pos/packages/configuration/src/tailwind-preset.ts";
+@config "../../../../packages/configuration/src/tailwind-preset.ts";
 @import "tailwindcss";
 @import "@restaurant-pos/ui/tokens.css";
 @import "@restaurant-pos/ui/print.css";
@@ -27,7 +27,7 @@
 /* The shared UI package lives outside apps/web, so Tailwind must scan it
    explicitly. Without this, utilities used only inside packages/ui (for
    example the sheet close button's right-4/top-4) are never generated. */
-@source "../../../restaurant-pos/packages/ui/src";
+@source "../../../../packages/ui/src";
 
 /* The shell owns its own scrolling viewport. Containing overscroll here keeps
    trackpads and touch devices from chaining the dashboard scroll to the page,

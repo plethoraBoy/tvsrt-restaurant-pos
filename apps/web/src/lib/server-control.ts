@@ -29,7 +29,8 @@ export const backendPort = (() => {
     return "4000";
   }
 })();
-export const startCommand = "corepack yarn workspace @restaurant-pos/backend dev";
+export const startCommand =
+  process.env.BACKEND_START_COMMAND ?? "bun run --cwd ../tvsrt-backend dev";
 export const logFilePath = path.join(workspaceRoot, "backend", ".logs", "backend-dev.log");
 
 interface ManagedServer {

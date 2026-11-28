@@ -116,8 +116,14 @@ describe("bundled web server host and port", () => {
     expect(env.PORT).toBe("3000");
     expect(env.ELECTRON_RUN_AS_NODE).toBe("1");
     expect(env.POS_API_BASE_URL).toBe("http://127.0.0.1:4000/api");
+    expect(env.BACKEND_ORIGIN).toBe("http://127.0.0.1:4000");
     expect(env.POS_PAIRING_TOKEN).toBe("pos-secret");
     expect(env.PATH).toBe("/bin");
+  });
+
+  it("points the bundled web server at the deployed API origin", () => {
+    const env = buildWebServerEnv({}, "https://skyview-all-api.onrender.com/api", 3000);
+    expect(env.BACKEND_ORIGIN).toBe("https://skyview-all-api.onrender.com");
   });
 });
 

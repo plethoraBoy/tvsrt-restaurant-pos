@@ -361,7 +361,8 @@ function resolveReleaseSigner(javaHome) {
       keyPassword: process.env.SKYVIEW_UPLOAD_KEY_PASSWORD ?? "",
     };
   }
-  return createEphemeralSigner(javaHome);
+  if (process.env.SKYVIEW_ALLOW_EPHEMERAL_SIGNER === "1") return createEphemeralSigner(javaHome);
+  fail(`Release builds require all of: ${names.join(", ")}. Set SKYVIEW_ALLOW_EPHEMERAL_SIGNER=1 only for local validation.`);
 }
 
 function copyR8Mapping() {

@@ -92,4 +92,4 @@ linux:
 publish:
   - provider: github
     owner: plethoraBoy
-    repo: tsvrt-web
+    repo: tvsrt-restaurant-pos

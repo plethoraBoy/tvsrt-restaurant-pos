@@ -122,12 +122,15 @@ export function resolveWebPort(env: NodeJS.ProcessEnv): number {
 
 /** Environment handed to the bundled Next standalone server. */
 export function buildWebServerEnv(env: NodeJS.ProcessEnv, apiBaseUrl: string, port: number): NodeJS.ProcessEnv {
+  // The bundled Next server rewrites /api and /api/health through BACKEND_ORIGIN.
+  const backendOrigin = apiBaseUrl.replace(/\/api\/?$/, "");
   return {
     ...withoutNodeIpcEnv(env),
     ELECTRON_RUN_AS_NODE: "1",
     HOSTNAME: "0.0.0.0",
     PORT: String(port),
-    POS_API_BASE_URL: apiBaseUrl
+    POS_API_BASE_URL: apiBaseUrl,
+    BACKEND_ORIGIN: env.BACKEND_ORIGIN ?? backendOrigin
   };
 }
 

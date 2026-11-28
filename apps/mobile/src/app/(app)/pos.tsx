@@ -33,7 +33,6 @@ import {
   useSellUiStore,
 } from "@/features/sell";
 import { CheckoutScreen } from "@/features/checkout";
-import { OfflineQueueBridge } from "@/features/offline";
 import {
   filterProducts,
   findVariantBySku,
@@ -591,7 +590,6 @@ function SellScreen() {
 export default function PosScreen() {
   return (
     <ToastProvider>
-      <OfflineQueueBridge />
       <SellScreen />
     </ToastProvider>
   );

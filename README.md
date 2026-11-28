@@ -53,38 +53,25 @@ Workspaces are declared in the root `package.json` and dependencies are pinned i
 
 ## Prerequisites
 
-- Node.js >= 20.19
-- Yarn 4.18.1 (the repo declares `packageManager: yarn@4.18.1`)
+- Bun 1.4.5 (the repo declares `packageManager: bun@1.4.5`)
 - PostgreSQL 15+ for production (SQLite is allowed for local development/testing)
 - Optional Redis for cache/background jobs
-
-Enable Yarn 4.18.1 with Corepack if it is not installed globally:
-
-```bash
-corepack enable
-corepack prepare yarn@4.18.1 --activate
-```
 
 ## Install
 
 ```bash
 cd restaurant-pos
 cp .env.example .env
-yarn install
-yarn prisma:generate
-yarn prisma:migrate
-yarn prisma:seed
+bun install --frozen-lockfile
 ```
 
 ## Development
 
 ```bash
-yarn dev            # backend + web, in parallel
-yarn dev:web
-yarn dev:backend
-yarn dev:mobile
-yarn dev:desktop
+bun run dev:web     # web app on :3000 by default
 ```
+
+The backend lives in the sibling `tvsrt-backend` repository and is started separately. Desktop and Android workspaces are not part of the root Bun workspace; see their READMEs.
 
 Default URLs:
 
@@ -103,24 +90,22 @@ Seed data is for development/demo only. Never use these credentials in productio
 ## Testing and builds
 
 ```bash
-yarn test           # shared packages, web, desktop, and backend suites
-yarn typecheck
-yarn build
-yarn i18n:audit     # EN/TA catalog parity and static web key usage
-yarn security:audit # dependency audit (AUDIT_LEVEL=high recommended)
+bun run test:web
+bun run typecheck:web
+bun run build:web
 ```
 
 The end-to-end workflow test is gated by a live API URL:
 
 ```bash
 # with the backend running on port 4000
-POS_E2E_BASE_URL=http://127.0.0.1:4000 yarn test:workflow
+POS_E2E_BASE_URL=http://127.0.0.1:4000 bun run --cwd tests test:workflow
 ```
 
 Production web start uses the prepared standalone server:
 
 ```bash
-yarn workspace @restaurant-pos/web start
+bun run --filter @restaurant-pos/web start
 ```
 
 Individual platform build commands are documented in:

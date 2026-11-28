@@ -2,9 +2,8 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-// The Yarn workspace root is restaurant-pos/, but pos-web is a sibling, so the
-// common file-tracing root is the repository root containing both.
-const workspaceRoot = fileURLToPath(new URL("../", import.meta.url));
+// The workspace root is the repository root, which owns apps/ and packages/.
+const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
 
 // Server-side rewrite targets. NEXT_PUBLIC_API_BASE_URL is a browser-relative
 // path ("/api") and cannot be used as a rewrite destination, so deployments
@@ -116,6 +115,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // The browser connectivity probe uses /api/health; the backend exposes /health.
+        { source: "/api/health", destination: `${backendOrigin}/health`, locale: false },
         // Socket.IO negotiates on the bare "/socket.io" path. It must be
         // proxied before Next.js resolves its own 404/route tree. The core
         // service is the socket host; set BACKEND_ORIGIN to its URL.

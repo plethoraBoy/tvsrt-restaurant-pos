@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/prepare-standalone.mjs",
-    "start": "node .next/standalone/pos-web/server.js",
+    "start": "node .next/standalone/apps/web/server.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --config tests/vitest.config.ts"

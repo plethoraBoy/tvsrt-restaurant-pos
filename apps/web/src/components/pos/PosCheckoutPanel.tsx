@@ -157,7 +157,7 @@ export default function PosCheckoutPanel({
       <button
         type="button"
         disabled={!canPay}
-        onClick={() => onPay(method, tenderMinor)}
+        onClick={() => onPay(method, method === "CASH" ? tenderMinor : totalMinor)}
         data-pos-record-payment
         className={cn(
           "btn-secondary flex min-h-11 w-full items-center justify-center gap-2 px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",

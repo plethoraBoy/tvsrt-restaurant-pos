@@ -12,15 +12,13 @@
  * and POS_MANAGED_BACKEND=1 at runtime (process env or userData backend.env)
  * so the desktop also spawns and manages the local gateway.
  *
- * It runs the vendored Yarn release with the current Node executable instead
- * of spawning `corepack.cmd`, which Node cannot spawn directly on Windows.
+ * Each step invokes Bun directly, which works on Windows without a cmd shim.
  */
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const yarnRelease = path.join(root, ".yarn", "releases", "yarn-4.18.1.cjs");
 /** Packaged desktop talks to the deployed API by default. */
 const prodBackendOrigin = "https://skyview-all-api.onrender.com";
 const localBackendOrigin = "http://127.0.0.1:4000";
@@ -44,10 +42,10 @@ const env = {
 const steps = [
   // Must run before packaging: the runtime bundler stages compiled code plus
   // production node_modules, which electron-builder copies as backend-dist.
-  [process.execPath, [yarnRelease, "workspace", "@restaurant-pos/backend", "build"]],
+  ["bun", ["run", "--cwd", path.join(root, "..", "tvsrt-backend"), "build"]],
   [process.execPath, [path.join(root, "scripts", "bundle-backend-runtime.mjs")]],
-  [process.execPath, [yarnRelease, "workspace", "@restaurant-pos/web", "build"]],
-  [process.execPath, [yarnRelease, "workspace", "@restaurant-pos/desktop", "build:win"]],
+  ["bun", ["run", "build:web"]],
+  ["bun", ["run", "--cwd", path.join(root, "apps", "desktop"), "build:win"]],
 ];
 
 for (const [executable, args] of steps) {

@@ -48,7 +48,7 @@ function installRendererCsp(): void {
     "connect-src 'self' http://127.0.0.1:3000 http://127.0.0.1:4000 ws://127.0.0.1:4000 https://skyview-all-api.onrender.com wss://skyview-all-api.onrender.com",
   ].join("; ");
   webRequest.onHeadersReceived(
-    { urls: ["http://localhost:3000/*", "http://127.0.0.1:3000/*", "file:///*"] },
+    { urls: ["http://localhost:*/*", "http://127.0.0.1:*/*", "file:///*"] },
     (details, callback) => {
       const headers = { ...(details.responseHeaders ?? {}) };
       const key = Object.keys(headers).find((name) => name.toLowerCase() === "content-security-policy");
@@ -233,10 +233,17 @@ if (!hasLock) {
     });
     const preventDefault = (event as { preventDefault?: () => void } | undefined)?.preventDefault;
     preventDefault?.call(event);
-    // Flush queued offline writes before disposal, then continue the real quit.
-    void (services?.sync.flush() ?? Promise.resolve())
+    // Flush queued offline writes before disposal, but never hold the terminal
+    // hostage when the backend is unreachable.
+    const flush = services?.sync.flush() ?? Promise.resolve();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const deadline = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, 5_000);
+    });
+    void Promise.race([flush, deadline])
       .catch((error) => logAppEvent("quit-flush-failed", { error: String(error) }))
       .finally(() => {
+        if (timer) clearTimeout(timer);
         services?.dispose();
         resolution?.dispose();
         electron.app.quit();

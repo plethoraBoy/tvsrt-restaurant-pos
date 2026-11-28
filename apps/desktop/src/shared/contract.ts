@@ -104,7 +104,16 @@ export const openExternalSchema = z.object({
   url: z.string().url().max(2048)
 });
 
-export const cacheKeySchema = z.enum(["menu", "floors", "orders", "settings"]);
+export const cacheKeySchema = z.enum([
+  "menu",
+  "floors",
+  "orders",
+  "settings",
+  "categories",
+  "customers",
+  "tax",
+  "users",
+]);
 export const cacheGetSchema = z.object({ key: cacheKeySchema });
 export const cacheSetSchema = z.object({ key: cacheKeySchema, value: z.unknown() });
 

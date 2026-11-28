@@ -90,11 +90,12 @@ export function resolveBackendCommand(options: {
       windowsShell: false
     };
   }
+  const cwd = options.repoRoot ?? defaultRepoRoot();
   return {
-    command: "corepack",
-    args: ["yarn", "workspace", "@restaurant-pos/backend", "dev"],
-    cwd: options.repoRoot ?? defaultRepoRoot(),
-    windowsShell: process.platform === "win32"
+    command: "bun",
+    args: ["run", "--cwd", path.resolve(cwd, "..", "tvsrt-backend"), "dev"],
+    cwd,
+    windowsShell: false
   };
 }
 

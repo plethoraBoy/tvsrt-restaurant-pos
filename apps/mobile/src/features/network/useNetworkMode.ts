@@ -27,7 +27,7 @@ export function useNetworkMode(): NetworkMode {
   const mode = operatingModeForRole(role);
   const status = resolveNetworkModeStatus({
     mode,
-    internetConnected: Boolean(isConnected),
+    internetConnected: isConnected !== false,
     authenticated,
     serverOnline: connectionStatus === "online",
     pairingInvalid: connectionStatus === "pairing-invalid",

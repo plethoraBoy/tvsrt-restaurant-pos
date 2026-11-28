@@ -14,7 +14,7 @@
     "resolveJsonModule": true,
     "noEmit": true,
     "baseUrl": ".",
-    "typeRoots": ["../../node_modules/@types", "../../../node_modules/@types"],
+    "typeRoots": ["./node_modules/@types", "../../node_modules/@types", "../../../node_modules/@types"],
     "paths": {
       "@restaurant-pos/configuration": ["../../packages/configuration/src/index.ts"],
       "@restaurant-pos/types": ["../../packages/types/src/index.ts"],

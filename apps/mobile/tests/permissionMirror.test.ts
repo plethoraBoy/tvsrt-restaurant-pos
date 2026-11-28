@@ -19,7 +19,8 @@ describe("PIN session integration", () => {
     expect(session).toContain('from "@/lib/api"');
     expect(session).toContain('from "@/lib/api/client"');
     expect(session).toContain("setApiBaseUrl(connection.serverUrl)");
-    expect(session).toContain("setApiBaseUrl(serverUrl)");
+    expect(session).toContain("setApiBaseUrl(allowed)");
+    expect(session).toContain("allowedBackendUrl(serverUrl");
   });
 
   it("shows the account role and session grants in Settings", () => {

@@ -4,8 +4,8 @@
  *
  * The packaged desktop cannot boot `backend/dist/gateway.js` from the monorepo
  * because Node module resolution needs backend's production dependency tree.
- * This script stages a temporary one-workspace Yarn project, reuses the repo's
- * exact `yarn.lock` resolutions, installs only backend's production deps, then
+ * This script stages a temporary one-workspace Bun project, reuses backend's
+ * exact `bun.lock` resolutions, installs only production deps, then
  * copies the compiled gateway into that folder. The result is copied by
  * electron-builder into `resources/backend-dist`.
  *
@@ -18,8 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const yarnRelease = path.join(root, "..", ".yarn", "releases", "yarn-4.18.1.cjs");
-const backendRoot = path.join(root, "..", "backend");
+const backendRoot = path.join(root, "..", "tvsrt-backend");
 const staging = path.join(root, "apps", "desktop", "resources", "backend-runtime");
 
 function run(command, args, cwd) {
@@ -33,7 +32,6 @@ const prismaCli = backendPkg.devDependencies?.prisma;
 if (!prismaCli) throw new Error("backend package.json is missing the prisma CLI devDependency");
 
 await rm(staging, { recursive: true, force: true });
-await mkdir(path.join(staging, ".yarn", "releases"), { recursive: true });
 await mkdir(path.join(staging, "backend", "prisma"), { recursive: true });
 
 await writeFile(
@@ -56,16 +54,14 @@ await writeFile(
     2,
   ),
 );
-await cp(yarnRelease, path.join(staging, ".yarn", "releases", path.basename(yarnRelease)));
-await cp(path.join(root, "..", ".yarnrc.yml"), path.join(staging, ".yarnrc.yml"));
-await cp(path.join(root, "..", "yarn.lock"), path.join(staging, "yarn.lock"));
+await cp(path.join(backendRoot, "bun.lock"), path.join(staging, "bun.lock"));
 await cp(
   path.join(backendRoot, "prisma", "schema.prisma"),
   path.join(staging, "backend", "prisma", "schema.prisma"),
 );
 
-// Production-only closure from the same lockfile as the rest of the monorepo.
-run(process.execPath, [path.join(staging, ".yarn", "releases", path.basename(yarnRelease)), "workspaces", "focus", backendPkg.name, "--production"], staging);
+// Production-only closure from backend's lockfile.
+run("bun", ["install", "--production", "--frozen-lockfile"], staging);
 
 // Dummy URLs are only used by Prisma generation; no connection is made and no
 // value is written into the installer. Real secrets come from the runtime env file.
@@ -88,7 +84,7 @@ for (const entry of await readdir(path.join(backendRoot, "dist"), { withFileType
 }
 
 // Drop build-only inputs; keep runtime code + node_modules (incl. generated client).
-for (const leftover of ["backend", ".yarn", "yarn.lock", "package.json"]) {
+for (const leftover of ["backend", "bun.lock", "package.json"]) {
   await rm(path.join(staging, leftover), { recursive: true, force: true });
 }
 

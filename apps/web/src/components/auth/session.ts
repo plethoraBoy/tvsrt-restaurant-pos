@@ -57,7 +57,9 @@ export function resolveLandingRoute(user: Pick<AuthUser, "role" | "permissions">
     const required = ROUTE_PERMISSION[route];
     if (!required || permissions.has(required)) return route;
   }
-  return null;
+  // Any authenticated user with permissions gets a landing route. The shell
+  // still enforces per-page permissions if this route is not usable.
+  return "/";
 }
 
 export function getRememberMe(): boolean {

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { projectRoot } from "./esbuild-options.mjs";
 
-const webRoot = path.join(projectRoot, "..", "..", "pos-web");
+const webRoot = path.join(projectRoot, "..", "web");
 const destination = path.join(projectRoot, "resources", "web");
 const standaloneRoot = path.join(webRoot, ".next", "standalone");
 const staticAssetsRoot = path.join(webRoot, ".next", "static");

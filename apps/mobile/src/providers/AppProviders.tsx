@@ -8,6 +8,7 @@ import { getApiBaseUrl, setApiBaseUrl } from "@/lib/api";
 import { hydrateDeviceId } from "@/lib/api/deviceHeaders";
 import { discoverBackendUrl, resolveInitialBackendUrl } from "@/lib/backendDiscovery";
 import { installUnhandledRejectionReporter, reportBootFailure } from "@/lib/bootSafety";
+import { OfflineQueueBridge } from "@/features/offline";
 import { RealtimeProvider } from "@/features/realtime/RealtimeProvider";
 import { queryClient } from "@/lib/queryClient";
 import { translate } from "@/lib/i18n";
@@ -150,6 +151,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <AccessProvider>
                   <ToastProvider>
                     <SyncProvider>
+                      <OfflineQueueBridge />
                       <RealtimeProvider>{children}</RealtimeProvider>
                     </SyncProvider>
                   </ToastProvider>

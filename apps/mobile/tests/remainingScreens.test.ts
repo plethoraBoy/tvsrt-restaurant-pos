@@ -354,4 +354,8 @@ describe("new screen wiring", () => {
     expect(settings).toContain("useServerProbe");
     expect(settings).toContain("Sign out");
   });
+
+  it("shows cash amounts without developer minor-unit notes", () => {
+    expect(read("src/features/shift/ShiftScreenContent.tsx")).not.toContain("} minor units");
+  });
 });

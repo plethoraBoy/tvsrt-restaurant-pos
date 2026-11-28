@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 import type { PosCartLine } from "@restaurant-pos/pos-core";
 import type { CreateOrderInput, RecordPaymentInput } from "@restaurant-pos/validation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -277,5 +282,13 @@ describe("offline queue dedupe and replay order", () => {
     expect(retryDelayMs(2)).toBe(4_000);
     expect(retryDelayMs(3)).toBe(8_000);
     expect(retryDelayMs(20)).toBe(60_000);
+  });
+});
+
+describe("checkout branch guard", () => {
+  it("refuses to submit a sale with a placeholder branch", () => {
+    const source = readFileSync(path.join(root, "src/features/checkout/CheckoutScreen.tsx"), "utf8");
+    expect(source).toContain("No branch is available. Sync branches before taking payment.");
+    expect(source).not.toContain('"default"');
   });
 });

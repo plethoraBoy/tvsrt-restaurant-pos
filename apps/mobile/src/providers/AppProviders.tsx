@@ -1,7 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import * as Network from "expo-network";
 import { useEffect, useState, type ReactNode } from "react";
-import { AppState, Text, View } from "react-native";
+import { AppState, Text, useColorScheme, View } from "react-native";
 import { BRAND, BrandLogo } from "@/components/BrandLogo";
 import { ToastProvider } from "@/components/design-system";
 import { getApiBaseUrl, setApiBaseUrl } from "@/lib/api";
@@ -27,9 +27,15 @@ import { SyncProvider } from "./SyncProvider";
 import { ThemeProvider } from "./ThemeProvider";
 
 function Splash() {
+  const scheme = useColorScheme();
   return (
     <View className="flex-1 items-center justify-center gap-4 bg-background">
-      <BrandLogo variant="symbol" theme="dark" width={84} accessibilityLabel={BRAND.restaurantName} />
+      <BrandLogo
+        variant="symbol"
+        theme={scheme === "dark" ? "dark" : "light"}
+        width={84}
+        accessibilityLabel={BRAND.restaurantName}
+      />
       <Text className="text-body font-semibold text-foreground">{translate("en", "app.name")}</Text>
     </View>
   );

@@ -194,7 +194,7 @@ export function ShiftScreenContent() {
                     Expected till (float + cash sales)
                   </Text>
                   <Text className="shrink-0 text-label font-bold tabular-nums text-foreground">
-                    {formatMoney(expectedMinor, locale)} · {expectedMinor} minor units
+                    {formatMoney(expectedMinor, locale)}
                   </Text>
                 </View>
                 {recordedVariance !== null ? (
@@ -203,7 +203,7 @@ export function ShiftScreenContent() {
                       Recorded variance
                     </Text>
                     <Text className="shrink-0 text-label font-semibold tabular-nums text-foreground">
-                      {formatMoney(recordedVariance, locale)} · {recordedVariance} minor units
+                      {formatMoney(recordedVariance, locale)}
                     </Text>
                   </View>
                 ) : null}
@@ -228,7 +228,7 @@ export function ShiftScreenContent() {
                           Variance if closed now
                         </Text>
                         <Text className="shrink-0 text-label font-bold tabular-nums text-foreground">
-                          {formatMoney(liveVariance, locale)} · {liveVariance} minor units
+                          {formatMoney(liveVariance, locale)}
                         </Text>
                       </View>
                     ) : null}

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const require = createRequire(import.meta.url);
 const plugin = require("../plugins/withAndroidBuildFixes.js") as {
   patchAppBuildGradle: (source: string) => string;
+  patchRootBuildGradle: (source: string) => string;
   patchWorkletsCMake: (source: string) => string;
 };
 
@@ -24,6 +25,15 @@ describe("android build config plugin", () => {
 
     expect(patched).toContain("hermesCommand = new File(projectRoot).toPath().relativize(hermescDir.toPath())");
     expect(plugin.patchAppBuildGradle(patched)).toBe(patched);
+  });
+
+  it("pins CMake for every native Android library module", () => {
+    const source = 'apply plugin: "com.facebook.react.rootproject"\n';
+    const patched = plugin.patchRootBuildGradle(source);
+
+    expect(patched).toContain('plugins.withId("com.android.library")');
+    expect(patched).toContain('version "3.31.6"');
+    expect(plugin.patchRootBuildGradle(patched)).toBe(patched);
   });
 
   it("removes CONFIGURE_DEPENDS from Worklets source globs", () => {

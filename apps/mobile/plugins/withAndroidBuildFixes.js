@@ -3,7 +3,7 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { withDangerousMod } = require("@expo/config-plugins");
 
-const CMAKE_MARKER = "CONFIGURE_DEPENDS";
+const ROOT_CMAKE_MARKER = "// Pin CMake for every native library; 3.22 cannot compile NDK 27 probes on Windows.";
 
 function patchAppBuildGradle(source) {
   if (source.includes("RN's Windows Gradle task")) {
@@ -22,6 +22,29 @@ function patchAppBuildGradle(source) {
   return source.replace(/^[ \t]*hermesCommand\s*=.*$/m, replacement);
 }
 
+function patchRootBuildGradle(source) {
+  if (source.includes(ROOT_CMAKE_MARKER)) {
+    return source;
+  }
+
+  const block = [
+    ROOT_CMAKE_MARKER,
+    "subprojects {",
+    '  plugins.withId("com.android.library") {',
+    "    android {",
+    "      externalNativeBuild {",
+    "        cmake {",
+    '          version "3.31.6"',
+    "        }",
+    "      }",
+    "    }",
+    "  }",
+    "}",
+  ].join("\n");
+
+  return `${source.trimEnd()}\n\n${block}\n`;
+}
+
 function patchWorkletsCMake(source) {
   // CMake 3.22 loops reconfiguring these globs on a Windows path with spaces.
   return source.replace(/ CONFIGURE_DEPENDS/g, "");
@@ -37,14 +60,18 @@ module.exports = function withAndroidBuildFixes(config) {
   return withDangerousMod(config, [
     "android",
     async (modConfig) => {
-      const appBuildGradle = path.join(
-        modConfig.modRequest.platformProjectRoot,
-        "app",
-        "build.gradle",
-      );
+      const platformRoot = modConfig.modRequest.platformProjectRoot;
+      const appBuildGradle = path.join(platformRoot, "app", "build.gradle");
+      const rootBuildGradle = path.join(platformRoot, "build.gradle");
+
       fs.writeFileSync(
         appBuildGradle,
         patchAppBuildGradle(fs.readFileSync(appBuildGradle, "utf8")),
+        "utf8",
+      );
+      fs.writeFileSync(
+        rootBuildGradle,
+        patchRootBuildGradle(fs.readFileSync(rootBuildGradle, "utf8")),
         "utf8",
       );
 
@@ -55,7 +82,8 @@ module.exports = function withAndroidBuildFixes(config) {
   ]);
 };
 
-module.exports.CMAKE_MARKER = CMAKE_MARKER;
+module.exports.ROOT_CMAKE_MARKER = ROOT_CMAKE_MARKER;
 module.exports.patchAppBuildGradle = patchAppBuildGradle;
+module.exports.patchRootBuildGradle = patchRootBuildGradle;
 module.exports.patchWorkletsCMake = patchWorkletsCMake;
 module.exports.workletsCMakePath = workletsCMakePath;

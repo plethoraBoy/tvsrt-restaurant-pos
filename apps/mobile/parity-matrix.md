@@ -7,7 +7,7 @@ Status values:
 - **done and tested** — implemented in mobile and covered by an executed mobile check.
 - **platform excluded** — web capability intentionally absent from the role-scoped Android client; listed for completeness and covered by the shell/guard checks that keep unsupported surfaces inaccessible.
 
-Verification baseline for this matrix: `node node_modules/typescript/bin/tsc --noEmit` exit 0, `node node_modules/eslint/bin/eslint.js . --max-warnings=0` exit 0, `node node_modules/vitest/vitest.mjs run --config tests/vitest.config.ts` 34 files / 203 tests passed. Every row named below is exercised by those checks unless a more specific command is recorded in `docs/mobile-verification.md`.
+Verification baseline for this matrix: `node node_modules/typescript/bin/tsc --noEmit` exit 0, `node node_modules/eslint/bin/eslint.js . --max-warnings=0` exit 0, `node node_modules/vitest/vitest.mjs run --config tests/vitest.config.ts` 34 files / 204 tests passed. Every row named below is exercised by those checks unless a more specific command is recorded in `docs/mobile-verification.md`.
 
 ## 1. Session, onboarding and navigation
 

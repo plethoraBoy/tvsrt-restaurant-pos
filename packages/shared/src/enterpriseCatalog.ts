@@ -13,19 +13,19 @@
  */
 
 export const ENTERPRISE_SECTIONS = [
-  { id: "overview", label: "OVERVIEW", labelKey: "app.groups.overview" },
-  { id: "serviceOperations", label: "SERVICE OPERATIONS", labelKey: "app.groups.serviceOperations" },
-  { id: "kitchenOperations", label: "KITCHEN OPERATIONS", labelKey: "app.groups.kitchen" },
-  { id: "inventoryProcurement", label: "INVENTORY & PROCUREMENT", labelKey: "app.groups.inventory" },
-  { id: "financeAccounting", label: "FINANCE & ACCOUNTING", labelKey: "app.groups.finance" },
-  { id: "customerMarketing", label: "CUSTOMER & MARKETING", labelKey: "app.groups.customers" },
-  { id: "workforce", label: "PEOPLE & WORKFORCE", labelKey: "app.groups.workforce" },
-  { id: "multiBranch", label: "MULTI-BRANCH MANAGEMENT", labelKey: "app.groups.multiBranch" },
-  { id: "reportsBi", label: "REPORTS & BUSINESS INTELLIGENCE", labelKey: "app.groups.reportsBi" },
-  { id: "auditGovernance", label: "AUDIT & GOVERNANCE", labelKey: "app.groups.auditGovernance" },
-  { id: "automationWorkflows", label: "AUTOMATION & WORKFLOWS", labelKey: "app.groups.automation" },
-  { id: "integrationsConnectivity", label: "INTEGRATIONS & CONNECTIVITY", labelKey: "app.groups.integrations" },
-  { id: "systemAdministration", label: "SYSTEM ADMINISTRATION", labelKey: "app.groups.system" },
+  { id: "overview", label: "Overview", labelKey: "app.groups.overview" },
+  { id: "serviceOperations", label: "Service operations", labelKey: "app.groups.serviceOperations" },
+  { id: "kitchenOperations", label: "Kitchen operations", labelKey: "app.groups.kitchen" },
+  { id: "inventoryProcurement", label: "Inventory & procurement", labelKey: "app.groups.inventory" },
+  { id: "financeAccounting", label: "Finance & accounting", labelKey: "app.groups.finance" },
+  { id: "customerMarketing", label: "Customer & marketing", labelKey: "app.groups.customers" },
+  { id: "workforce", label: "People & workforce", labelKey: "app.groups.workforce" },
+  { id: "multiBranch", label: "Multi-branch management", labelKey: "app.groups.multiBranch" },
+  { id: "reportsBi", label: "Reports & business intelligence", labelKey: "app.groups.reportsBi" },
+  { id: "auditGovernance", label: "Audit & governance", labelKey: "app.groups.auditGovernance" },
+  { id: "automationWorkflows", label: "Automation & workflows", labelKey: "app.groups.automation" },
+  { id: "integrationsConnectivity", label: "Integrations & connectivity", labelKey: "app.groups.integrations" },
+  { id: "systemAdministration", label: "System administration", labelKey: "app.groups.system" },
 ] as const;
 
 export type EnterpriseSectionId = (typeof ENTERPRISE_SECTIONS)[number]["id"];

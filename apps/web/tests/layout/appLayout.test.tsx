@@ -321,6 +321,20 @@ describe("AppLayout navigation chrome", () => {
     expect(container.querySelector(".deck-context")).toBeNull();
   });
 
+  it("shows only the selected section in the sidebar panel", () => {
+    renderLayout();
+    const sidebar = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
+    expect(within(sidebar).getByRole("link", { name: "nav.orderManagement" })).toBeTruthy();
+
+    const kitchen = screen.getByRole("button", { name: "app.groups.kitchen" });
+    fireEvent.click(kitchen);
+
+    expect(kitchen).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("app.groups.kitchen")).toBeTruthy();
+    expect(within(sidebar).queryByRole("link", { name: "nav.orderManagement" })).toBeNull();
+    expect(within(sidebar).getAllByRole("link").length).toBeGreaterThan(0);
+  });
+
   it("renders only one theme designer nav entry", () => {
     renderLayout({ openNav: true });
     const themeLinks = screen

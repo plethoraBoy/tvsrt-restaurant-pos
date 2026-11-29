@@ -236,7 +236,16 @@ export default function BackendPage() {
 
       let result: CallResult;
       try {
-        const response = await fetch(url, init);
+        let response: Response;
+        for (let attempt = 0; ; attempt += 1) {
+          response = await fetch(url, init);
+          const retryable =
+            endpoint.method === "GET"
+            && (response.status === 502 || response.status === 503 || response.status === 504)
+            && attempt === 0;
+          if (!retryable) break;
+          await new Promise((resolve) => setTimeout(resolve, 600));
+        }
         const text = await response.text();
         let parsed: unknown;
         let preview = text;

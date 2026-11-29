@@ -153,7 +153,7 @@ export function buildRequestUrl(endpoint: ApiEndpoint, values: Record<string, st
 
 /** Used when the backend Swagger document is unavailable (for example, while it is stopped). */
 export const FALLBACK_ENDPOINTS: ApiEndpoint[] = [
-  { id: "GET /health", method: "GET", path: "/health", group: "health", summary: "Health check", parameters: [], hasBody: false, safe: true },
+  { id: "GET /api/health", method: "GET", path: "/api/health", group: "health", summary: "Health check", parameters: [], hasBody: false, safe: true },
   { id: "GET /api/auth/me", method: "GET", path: "/api/auth/me", group: "auth", summary: "Current user", parameters: [], hasBody: false, safe: true },
   { id: "GET /api/users", method: "GET", path: "/api/users", group: "users", summary: "List staff", parameters: [], hasBody: false, safe: true },
   { id: "GET /api/users/roles", method: "GET", path: "/api/users/roles", group: "users", summary: "List roles", parameters: [], hasBody: false, safe: true },
@@ -177,7 +177,7 @@ export const FALLBACK_ENDPOINTS: ApiEndpoint[] = [
 
 /** Catalog keys for the fallback summaries, so the API tester reads in the active UI language. */
 export const FALLBACK_SUMMARY_KEYS: Record<string, string> = {
-  "GET /health": "apiCatalog.summaries.health",
+  "GET /api/health": "apiCatalog.summaries.health",
   "GET /api/auth/me": "apiCatalog.summaries.authMe",
   "GET /api/users": "apiCatalog.summaries.users",
   "GET /api/users/roles": "apiCatalog.summaries.userRoles",

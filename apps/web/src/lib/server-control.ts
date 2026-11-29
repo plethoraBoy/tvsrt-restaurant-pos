@@ -21,6 +21,9 @@ function findWorkspaceRoot(start: string): string {
 }
 
 const workspaceRoot = process.env.WORKSPACE_ROOT ?? findWorkspaceRoot(process.cwd());
+// The API is a Rust/Axum crate in the sibling repository, not a Node package.
+export const backendDir =
+  process.env.BACKEND_DIR ?? path.resolve(workspaceRoot, "../../../tvsrt-backend/rust-backend");
 export const backendUrl = process.env.BACKEND_CONTROL_URL ?? "https://skyview-all-api.onrender.com";
 export const backendPort = (() => {
   try {
@@ -29,8 +32,7 @@ export const backendPort = (() => {
     return "4000";
   }
 })();
-export const startCommand =
-  process.env.BACKEND_START_COMMAND ?? "bun run --cwd ../tvsrt-backend dev";
+export const startCommand = process.env.BACKEND_START_COMMAND ?? "cargo run";
 export const logFilePath = path.join(workspaceRoot, "backend", ".logs", "backend-dev.log");
 
 interface ManagedServer {
@@ -117,7 +119,7 @@ export async function startBackend(): Promise<BackendActionResult> {
       mkdirSync(path.dirname(logFilePath), { recursive: true });
       const logFd = openSync(logFilePath, "a");
       const child = spawn(startCommand, {
-        cwd: workspaceRoot,
+        cwd: backendDir,
         shell: true,
         detached: true,
         windowsHide: true,

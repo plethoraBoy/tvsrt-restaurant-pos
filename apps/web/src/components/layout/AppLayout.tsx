@@ -6,7 +6,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
   Check,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsUpDown,
@@ -214,14 +213,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => typeof window !== "undefined" && window.localStorage.getItem("sv-sidebar-collapsed") === "true",
   );
-  const [expandedNavSections, setExpandedNavSections] = useState<string[]>(() => {
+  const [selectedSectionId, setSelectedSectionId] = useState<string>(() => {
     const active = findActiveNavEntry(
       navigationSections.flatMap((section) => section.items),
       pathname,
       hash,
     );
     const section = navigationSections.find((entry) => entry.items.some((item) => item.id === active?.id));
-    return [section?.id ?? navigationSections[0].id];
+    return section?.id ?? navigationSections[0].id;
   });
   const terminalMode = useSyncExternalStore(subscribeTerminal, isDesktopTerminalRequest, getServerTerminalSnapshot);
   const shortcutHint = useSyncExternalStore(subscribeNoop, getShortcutHint, getServerShortcutHint);
@@ -236,12 +235,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     window.localStorage.setItem("sv-sidebar-collapsed", String(sidebarCollapsed));
   }, [sidebarCollapsed]);
 
-  const toggleNavSection = (id: string) => {
-    setExpandedNavSections((current) => (current.includes(id) ? [] : [id]));
-  };
-
   const selectNavSection = (id: string) => {
-    setExpandedNavSections((current) => (current.length === 1 && current[0] === id ? current : [id]));
+    setSelectedSectionId(id);
   };
 
   const visibleSections = useMemo<VisibleNavSection[]>(() => {
@@ -299,6 +294,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
     return sections;
   }, [t, themeBuilderConfig, can]);
+
+  const selectedSection = visibleSections.find((section) => section.id === selectedSectionId) ?? visibleSections[0];
 
   const navItems = useMemo(() => visibleSections.flatMap((section) => section.items), [visibleSections]);
 
@@ -440,19 +437,19 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
             {visibleSections.map((section) => {
               const SectionIcon = section.icon;
-              const expanded = expandedNavSections.includes(section.id);
+              const selected = section.id === selectedSection?.id;
               return (
                 <button
                   key={section.id}
                   type="button"
                   className={cn(
                     "sv-rail-button grid size-10 flex-none place-items-center rounded-[var(--radius-md)] border border-transparent text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
-                    expanded &&
+                    selected &&
                       "sv-rail-button--active border-[color:var(--deck-line)] bg-[var(--sidebar-hover)] text-[var(--primary)]",
                   )}
                   onClick={() => selectNavSection(section.id)}
                   aria-label={section.label}
-                  aria-pressed={expanded}
+                  aria-pressed={selected}
                   title={section.label}
                 >
                   <SectionIcon size={18} aria-hidden />
@@ -475,7 +472,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
           <div className="sv-sidebar__panel flex min-w-0 flex-1 flex-col group-data-[sidebar-collapsed=true]:hidden">
             <div className="sv-sidebar__brand flex h-14 min-h-14 items-center gap-2 overflow-hidden border-b border-[color:var(--deck-line)] px-3 text-[var(--deck-ink)]">
-              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{t("app.name")}</span>
+              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">
+                {selectedSection?.label ?? t("app.name")}
+              </span>
               <button
                 type="button"
                 data-sidebar-toggle
@@ -495,65 +494,38 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               className="sv-sidebar__nav min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-2 [scrollbar-width:thin]"
               aria-label={t("app.shell.primaryNavigation")}
             >
-              {visibleSections.map((section) => {
-                const SectionIcon = section.icon;
-                const expanded = expandedNavSections.includes(section.id);
-                return (
-                  <section key={section.id} className="sv-nav-section mt-1 first:mt-0">
-                    <button
-                      type="button"
-                      className="sv-nav-section__header flex h-9 w-full items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none"
-                      onClick={() => toggleNavSection(section.id)}
-                      aria-expanded={expanded}
-                      aria-controls={`nav-items-${section.id}`}
-                      title={section.label}
-                    >
-                      <SectionIcon size={16} aria-hidden />
-                      <span className="min-w-0 flex-1 truncate text-left">{section.label}</span>
-                      <ChevronDown
-                        size={14}
-                        aria-hidden
+              {selectedSection ? (
+                <div className="sv-nav-section__items flex flex-col gap-0.5">
+                  {selectedSection.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = isActive(item);
+                    return (
+                      <Link
+                        key={`${item.id}-${item.to}`}
+                        href={item.to ?? "/"}
+                        onClick={() => {
+                          if (item.id) recordVisit(item.id);
+                        }}
                         className={cn(
-                          "transition-transform duration-150 ease-out motion-reduce:transition-none",
-                          expanded && "rotate-180",
+                          "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
+                          active &&
+                            "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
                         )}
-                      />
-                    </button>
-                    {expanded ? (
-                      <div id={`nav-items-${section.id}`} className="sv-nav-section__items mt-0.5 flex flex-col gap-0.5">
-                        {section.items.map((item) => {
-                          const Icon = item.icon;
-                          const active = isActive(item);
-                          return (
-                            <Link
-                              key={`${item.id}-${item.to}`}
-                              href={item.to ?? "/"}
-                              onClick={() => {
-                                if (item.id) recordVisit(item.id);
-                              }}
-                              className={cn(
-                                "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
-                                active &&
-                                  "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
-                              )}
-                              data-active={active ? "true" : undefined}
-                              aria-current={active ? "page" : undefined}
-                              data-nav-entry={item.id}
-                              data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
-                            >
-                              <Icon size={16} aria-hidden />
-                              <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                              {navBadges[item.id] ? (
-                                <span className="sv-nav-badge">{navBadges[item.id]}</span>
-                              ) : null}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </section>
-                );
-              })}
+                        data-active={active ? "true" : undefined}
+                        aria-current={active ? "page" : undefined}
+                        data-nav-entry={item.id}
+                        data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
+                      >
+                        <Icon size={16} aria-hidden />
+                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                        {navBadges[item.id] ? (
+                          <span className="sv-nav-badge">{navBadges[item.id]}</span>
+                        ) : null}
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : null}
             </nav>
           </div>
         </aside>

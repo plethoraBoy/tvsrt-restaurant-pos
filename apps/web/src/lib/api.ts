@@ -2,7 +2,11 @@ import axios, { type InternalAxiosRequestConfig } from "axios";
 import { refreshSocketAuth } from "./socket";
 import { useAuthStore } from "../store/authStore";
 
-const api = axios.create({ baseURL: "/api" });
+// Single backend entry point. In development this defaults to the API gateway;
+// production deployments set NEXT_PUBLIC_API_BASE_URL explicitly.
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api",
+});
 
 interface DesktopApiBridge {
   api?: {

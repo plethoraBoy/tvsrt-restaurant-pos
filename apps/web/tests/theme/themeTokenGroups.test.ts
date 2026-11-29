@@ -94,9 +94,12 @@ describe("theme component token groups", () => {
     expect(style.getPropertyValue("--theme-font-size-h1")).toBe("42px");
     expect(style.getPropertyValue("--font-size-caption")).toContain("--theme-font-size-small");
     expect(style.getPropertyValue("--theme-table-radius")).toBe("14px");
-    expect(style.getPropertyValue("--table-radius")).toContain("--theme-table-radius");
-    expect(style.getPropertyValue("--dropdown-background")).toContain("--theme-dropdown-bg");
-    expect(style.getPropertyValue("--toast-animation")).toContain("--theme-toast-animation");
+    // Component variables without an explicit override stay in the stylesheet,
+    // where they already chain to these global tokens; painting defaults inline
+    // used to shadow the global controls.
+    expect(style.getPropertyValue("--table-radius")).toBe("");
+    expect(style.getPropertyValue("--dropdown-background")).toBe("");
+    expect(style.getPropertyValue("--toast-animation")).toBe("");
     expect(style.getPropertyValue("--theme-toast-animation")).toBe("studioFadeIn");
     expect(style.getPropertyValue("--theme-button-success-text")).toBe("var(--toast-success-text)");
   });
@@ -112,6 +115,18 @@ describe("theme component token groups", () => {
     expect(primary).toBe(config.colors.dark.buttonPrimary);
     expect(calculateContrastRatio(contrast, primary)).toBeGreaterThanOrEqual(4.5);
     expect(calculateContrastRatio(contrast, config.colors.dark.buttonPrimary)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("paints explicit component overrides after global alias tokens", () => {
+    const config = structuredClone(DEFAULT_THEME_BUILDER_CONFIG);
+    config.components = {
+      button: { light: { radius: 18 }, dark: {} },
+    };
+    act(() => applyThemeBuilder(config, "light"));
+
+    const style = document.documentElement.style;
+    expect(style.getPropertyValue("--button-primary-radius")).toBe("18px");
+    expect(style.getPropertyValue("--primary")).toBe(config.colors.light.primary);
   });
 
   it("does not emit dead variables that no shared component consumes", () => {

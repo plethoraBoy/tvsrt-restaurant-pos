@@ -161,14 +161,32 @@ export interface EmptyStateProps {
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  /** `danger` renders an error state with a retry affordance. */
+  tone?: "neutral" | "danger";
+  /** Compact variant for bento cards and inline panels. */
+  compact?: boolean;
 }
 
-export function EmptyState({ title, label, description, action, className }: EmptyStateProps) {
+export function EmptyState({
+  title,
+  label,
+  description,
+  action,
+  className,
+  tone = "neutral",
+  compact = false,
+}: EmptyStateProps) {
+  if (tone === "danger") {
+    return (
+      <ErrorState title={title ?? label} description={description} action={action} className={className} />
+    );
+  }
   return (
     <div
       role="status"
       className={cn(
-        "ui-empty-state flex flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed border-line p-4 text-center sm:p-10",
+        "ui-empty-state flex flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed border-line text-center",
+        compact ? "p-4" : "p-4 sm:p-10",
         className
       )}
     >

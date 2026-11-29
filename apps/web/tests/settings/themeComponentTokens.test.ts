@@ -30,7 +30,8 @@ beforeEach(() => {
 
 describe("component registry", () => {
   it("registers only shared components with the required families and states", () => {
-    expect(COMPONENTS).toHaveLength(26);
+    expect(COMPONENTS).toHaveLength(36);
+    expect(new Set(COMPONENTS.map((component) => component.category)).size).toBeGreaterThanOrEqual(5);
     expect(new Set(COMPONENTS.map((component) => component.id)).size).toBe(COMPONENTS.length);
 
     const button = getComponentDefinition("button");
@@ -167,7 +168,7 @@ describe("component theme overrides", () => {
     const light = collectResolvedComponentVariables(config.components, "light");
     const dark = collectResolvedComponentVariables(config.components, "dark");
     expect(light["--button-primary-radius"]).toBe("18px");
-    expect(dark["--button-primary-radius"]).toBe("10px");
+    expect(dark["--button-primary-radius"]).toBe("var(--theme-button-radius, var(--radius-md))");
     expect(dark["--button-height"]).toBe("48px");
   });
 

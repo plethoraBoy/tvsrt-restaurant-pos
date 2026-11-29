@@ -63,11 +63,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
             top: 0,
             left: 0,
             right: 0,
-            zIndex: 9999,
-            padding: "6px 12px",
-            background: "#7c2d12",
-            color: "#fff",
-            font: "12px system-ui, sans-serif",
+            zIndex: "var(--z-toast, 60)",
+            padding: "var(--theme-card-padding, 12px)",
+            background: "var(--danger-bg)",
+            color: "var(--danger)",
+            font: "var(--theme-font-size-body, 14px) var(--font-body, system-ui, sans-serif)",
             textAlign: "center",
           }}
         >

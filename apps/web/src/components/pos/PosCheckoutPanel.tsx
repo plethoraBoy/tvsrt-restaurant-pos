@@ -2,6 +2,7 @@
 
 import { formatMinor, minorToRupeeInput, parseRupeesToMinor } from "@restaurant-pos/pos-core";
 import { Banknote, CreditCard, RotateCcw, Smartphone, Split } from "lucide-react";
+import { Numpad } from "@restaurant-pos/ui";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -131,11 +132,25 @@ export default function PosCheckoutPanel({
               {t("pos.checkout.shortTender", { defaultValue: "Tender is less than the total" })}
             </p>
           )}
-          <p className="text-micro text-muted">
-            {t("pos.checkout.tenderNotSaved", {
-              defaultValue: "Change is display-only; tender and change are not saved (no schema field).",
-            })}
-          </p>
+          <Numpad
+            value={tender}
+            onChange={setTender}
+            label={t("pos.checkout.tender", { defaultValue: "Cash tender" })}
+            quickValues={[
+              { label: t("pos.checkout.exact", { defaultValue: "Exact" }), value: minorToRupeeInput(totalMinor) },
+              ...[100, 200, 500, 1000]
+                .filter((rupees) => rupees * 100 >= totalMinor)
+                .slice(0, 3)
+                .map((rupees) => ({ label: `₹${rupees}`, value: String(rupees) })),
+            ]}
+          />
+          {changeMinor > 0 ? (
+            <p className="text-micro text-muted">
+              {t("pos.checkout.changeHint", {
+                defaultValue: "Return the change shown above to the customer.",
+              })}
+            </p>
+          ) : null}
         </div>
       )}
 

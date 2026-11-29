@@ -108,7 +108,8 @@ export default function PosMenuGrid({
 
   const countLabel = (id: string | undefined) => {
     const count = !id ? (categoryCounts?.all ?? items.length) : (categoryCounts?.byCategory[id] ?? 0);
-    return `${count}`;
+    // An empty catalogue must read "All", never "All0".
+    return count > 0 ? String(count) : null;
   };
 
   return (
@@ -129,8 +130,9 @@ export default function PosMenuGrid({
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={t("pos.searchPlaceholder", { defaultValue: "Search menu" })}
             aria-label={t("pos.searchPlaceholder", { defaultValue: "Search menu" })}
+            title={t("pos.searchPlaceholder", { defaultValue: "Search menu" })}
             className={cn(
-              "min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted",
+              "min-w-[5rem] flex-1 bg-transparent text-foreground outline-none placeholder:text-muted",
               largeControls ? "h-12 text-sm" : "h-10 text-sm",
             )}
           />
@@ -156,9 +158,10 @@ export default function PosMenuGrid({
                 autoComplete="off"
                 value={barcode}
                 onChange={(event) => setBarcode(event.target.value)}
-                placeholder={t("pos.barcode.placeholder", { defaultValue: "Scan or enter SKU / barcode" })}
+                placeholder={t("pos.barcode.placeholderShort", { defaultValue: "Scan or enter code" })}
                 aria-label={t("pos.barcode.placeholder", { defaultValue: "Scan or enter SKU / barcode" })}
-                className="h-10 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
+                title={t("pos.barcode.placeholder", { defaultValue: "Scan or enter SKU / barcode" })}
+                className="h-10 min-w-[5rem] flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
               />
             </div>
             <button
@@ -187,8 +190,10 @@ export default function PosMenuGrid({
                 value=""
                 className={cn("shrink-0 justify-between", largeControls ? "h-12 px-4 text-sm" : "h-8 px-3 text-xs")}
               >
-                <span>{t("pos.all", { defaultValue: "All" })}</span>
-                <span className="tabular-nums text-muted" aria-hidden>{countLabel(undefined)}</span>
+                <span className="truncate">{t("pos.all", { defaultValue: "All" })}</span>
+                {countLabel(undefined) ? (
+                  <span className="tabular-nums text-muted" aria-hidden>{countLabel(undefined)}</span>
+                ) : null}
               </VerticalTabsTrigger>
               {categories.map((category) => {
                 const count = categoryCounts?.byCategory[category.id] ?? 0;
@@ -227,8 +232,10 @@ export default function PosMenuGrid({
                 value=""
                 className={cn("shrink-0 justify-start", largeControls ? "h-12 px-4 text-sm" : "h-8 px-3 text-xs")}
               >
-                {t("pos.all", { defaultValue: "All" })}
-                <span className="ml-1 tabular-nums text-muted" aria-hidden>{countLabel(undefined)}</span>
+                <span className="truncate">{t("pos.all", { defaultValue: "All" })}</span>
+                {countLabel(undefined) ? (
+                  <span className="ml-1 tabular-nums text-muted" aria-hidden>{countLabel(undefined)}</span>
+                ) : null}
               </TabsTrigger>
               {categories.map((category) => {
                 const count = categoryCounts?.byCategory[category.id] ?? 0;

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { THEME_MODES, useThemeModeAuthority, type Theme } from "@/store/themeStore";
 
 export default function ThemeSwitcher({
-  className = "control-input w-full min-w-0 sm:w-44",
+  className,
   iconOnly = false,
 }: {
   className?: string;
@@ -33,7 +33,7 @@ export default function ThemeSwitcher({
         className={cn(
           "inline-flex items-center justify-center gap-2",
           iconOnly
-            ? "btn-ghost size-11 shrink-0 px-0"
+            ? "sv-icon-button shrink-0"
             : "control-input w-full min-w-0 justify-between sm:w-44",
           className,
         )}

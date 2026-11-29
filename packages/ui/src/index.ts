@@ -31,3 +31,4 @@ export * from "./color-extra";
 export * from "./scroll-shadow";
 export * from "./brand";
 export * from "./quantity-stepper";
+export * from "./numpad";

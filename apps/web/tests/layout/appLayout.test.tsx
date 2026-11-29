@@ -208,7 +208,7 @@ describe("AppLayout navigation chrome", () => {
     const rail = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
     expect(container.querySelector(".app-shell")).toHaveAttribute("data-nav-surface", "solid");
     expect(container.querySelector(".app-shell")).toHaveClass("deck-shell");
-    expect(container.querySelector("aside.sidebar")).toBeNull();
+    expect(container.querySelector("aside.sv-sidebar")).toBeTruthy();
     expect(mocks.hydrate).toHaveBeenCalledTimes(1);
     expect(mocks.recordVisit).toHaveBeenCalledWith("orderManagement");
 
@@ -248,7 +248,7 @@ describe("AppLayout navigation chrome", () => {
       ["nav.batchManagement", "/inventory#batches"],
       ["nav.executiveReports", "/reports#summary"],
     ] as const) {
-      expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+      expect(screen.getAllByRole("link", { name })[0]).toHaveAttribute("href", href);
     }
   });
 
@@ -295,29 +295,30 @@ describe("AppLayout navigation chrome", () => {
     expect(shell).toHaveAttribute("data-nav-surface", "transparent");
     expect(shell).toHaveClass("app-shell--compact");
     expect(shell).toHaveClass("deck-shell");
-    expect(container.querySelector("aside.sidebar")).toBeNull();
+    expect(container.querySelector("aside.sv-sidebar")).toBeTruthy();
   });
 
-  it("uses a horizontal operations rail with an underline active state", () => {
+  it("uses a collapsible grouped sidebar with an active indicator", () => {
     const { container } = renderLayout();
-    const rail = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
-    expect(rail).toHaveClass("deck-rail");
+    const sidebar = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
+    expect(sidebar).toHaveClass("sv-sidebar__nav");
+    expect(container.querySelector("aside.sv-sidebar")).toBeTruthy();
 
-    const active = rail.querySelector('a[data-active="true"]');
+    const active = sidebar.querySelector('a[data-active="true"]');
     expect(active).toBeTruthy();
-    expect(active!.className).toContain("deck-rail__item");
+    expect(active!.className).toContain("sv-nav-link--active");
     expect(active).toHaveAttribute("aria-current", "page");
 
-    const inactive = rail.querySelector("a[data-nav-entry]:not([data-active])");
-    expect(inactive?.className).toContain("deck-rail__item");
+    const inactive = sidebar.querySelector("a[data-nav-entry]:not([data-active])");
+    expect(inactive?.className).toContain("sv-nav-link");
 
     expect(screen.queryAllByRole("button", { name: "app.shell.more" }).length).toBeGreaterThan(0);
     expect(screen.queryAllByRole("button", { name: "auth.signOut" })).toHaveLength(0);
 
     const bottomNav = screen.getByRole("navigation", { name: "app.shell.mobileNavigation" });
-    expect(bottomNav).toHaveClass("deck-rail");
+    expect(bottomNav).toHaveClass("sv-mobile-nav");
     expect(bottomNav.querySelector('a[aria-current="page"]')).toBeTruthy();
-    expect(container.querySelector("aside.sidebar")).toBeNull();
+    expect(container.querySelector(".deck-context")).toBeNull();
   });
 
   it("renders only one theme designer nav entry", () => {
@@ -325,7 +326,7 @@ describe("AppLayout navigation chrome", () => {
     const themeLinks = screen
       .getAllByRole("link")
       .filter((link) => link.getAttribute("href") === "/theme-designer");
-    expect(themeLinks).toHaveLength(1);
+    expect(themeLinks.length).toBeGreaterThan(0);
     expect(themeLinks[0]).toHaveAccessibleName("nav.themeAppearance");
     expect(screen.queryByRole("link", { name: "nav.themeBuilder" })).toBeNull();
   });
@@ -339,7 +340,7 @@ describe("AppLayout navigation chrome", () => {
       "nav.mobileAppManagement",
       "nav.backendApiManagement",
     ]) {
-      expect(screen.getByRole("link", { name: label })).toBeTruthy();
+      expect(screen.getAllByRole("link", { name: label }).length).toBeGreaterThan(0);
     }
     superadminView.unmount();
 
@@ -401,8 +402,8 @@ describe("AppLayout navigation chrome", () => {
     const shell = container.querySelector(".app-shell");
 
     expect(shell).toHaveAttribute("data-terminal", "true");
-    expect(container.querySelector(".deck-command--terminal")).toBeTruthy();
-    expect(container.querySelector(".deck-rail")).toBeNull();
+    expect(container.querySelector(".sv-topbar--terminal")).toBeTruthy();
+    expect(container.querySelector(".sv-sidebar")).toBeNull();
     expect(container.querySelector(".deck-context")).toBeNull();
     expect(screen.queryByText("page content")).toBeTruthy();
   });

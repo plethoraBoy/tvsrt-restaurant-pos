@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
@@ -13,6 +13,8 @@ import {
   LogOut,
   MapPin,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Zap,
 } from "lucide-react";
@@ -38,11 +40,13 @@ import type { BranchRecord } from "@/components/business/types";
 import api from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { isDesktopTerminalRequest } from "@/lib/desktopTerminal";
+import { isActiveTicket, parseKitchenTickets } from "@/lib/kitchen/tickets";
 import { connectSocket } from "@/lib/socket";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/store/authStore";
 import { usePermissions } from "@/hooks/usePermissions";
 import { usePosHardwareStatus } from "@/hooks/usePosHardwareStatus";
+import { useConnectivity } from "@/hooks/useConnectivity";
 import { useHash } from "@/hooks/useHash";
 import { useNavigationStore } from "@/store/navigationStore";
 import { useThemeModeAuthority } from "@/store/themeStore";
@@ -73,37 +77,6 @@ type VisibleNavSection = Omit<NavSection, "items"> & {
   label: string;
   items: VisibleNavItem[];
 };
-
-let clockTimestamp = 0;
-let clockInterval: number | undefined;
-const clockListeners = new Set<() => void>();
-
-function subscribeClock(listener: () => void) {
-  clockListeners.add(listener);
-  if (typeof window !== "undefined" && clockInterval === undefined) {
-    clockTimestamp = Date.now();
-    clockInterval = window.setInterval(() => {
-      clockTimestamp = Date.now();
-      clockListeners.forEach((tick) => tick());
-    }, 60_000);
-  }
-
-  return () => {
-    clockListeners.delete(listener);
-    if (typeof window !== "undefined" && clockListeners.size === 0 && clockInterval !== undefined) {
-      window.clearInterval(clockInterval);
-      clockInterval = undefined;
-    }
-  };
-}
-
-function useClock() {
-  return useSyncExternalStore(
-    subscribeClock,
-    () => clockTimestamp,
-    () => 0,
-  );
-}
 
 function subscribeNoop() {
   return () => {};
@@ -217,14 +190,12 @@ function WorkspaceSwitcher() {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
-  const locale = useLocale();
   const user = useAuthStore((state) => state.user);
   const { can } = usePermissions();
   const queryClient = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();
   const hash = useHash();
-  const now = useClock();
   const hardware = usePosHardwareStatus();
   const { preference: themePreference, resolvedMode } = useThemeModeAuthority();
   const themeBuilderConfig = useThemeBuilderStore((state) => state.config);
@@ -239,12 +210,30 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => typeof window !== "undefined" && window.localStorage.getItem("sv-sidebar-collapsed") === "true",
+  );
+  const [expandedNavSections, setExpandedNavSections] = useState<string[]>(() =>
+    navigationSections.map((section) => section.id),
+  );
   const terminalMode = useSyncExternalStore(subscribeTerminal, isDesktopTerminalRequest, getServerTerminalSnapshot);
   const shortcutHint = useSyncExternalStore(subscribeNoop, getShortcutHint, getServerShortcutHint);
+  const connectivity = useConnectivity();
+  const online = connectivity.state === "online" || connectivity.state === "syncing";
 
   useEffect(() => {
     hydrateNavigation();
   }, [hydrateNavigation]);
+
+  useEffect(() => {
+    window.localStorage.setItem("sv-sidebar-collapsed", String(sidebarCollapsed));
+  }, [sidebarCollapsed]);
+
+  const toggleNavSection = (id: string) => {
+    setExpandedNavSections((current) =>
+      current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id],
+    );
+  };
 
   const visibleSections = useMemo<VisibleNavSection[]>(() => {
     const preferences = new Map(themeBuilderConfig.navigation.map((pref) => [pref.key, pref]));
@@ -304,6 +293,33 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   const navItems = useMemo(() => visibleSections.flatMap((section) => section.items), [visibleSections]);
 
+  // Live counts for the navigation badges come from the same endpoints the
+  // destination screens use. A failed request simply leaves the badge empty.
+  const liveCounts = useQuery({
+    queryKey: ["shell", "live-counts", user?.branchId ?? ""],
+    queryFn: async () => {
+      const [orders, tickets] = await Promise.all([
+        api.get<Array<{ status?: string }>>("/orders").catch(() => ({ data: [] })),
+        api.get("/kitchen/tickets").catch(() => ({ data: [] })),
+      ]);
+      const active = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED"];
+      return {
+        orders: orders.data.filter((order) => active.includes(order.status ?? "")).length,
+        kitchen: parseKitchenTickets(tickets.data).filter(isActiveTicket).length,
+      };
+    },
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
+  const navBadges = useMemo<Record<string, number>>(
+    () => ({
+      orderManagement: liveCounts.data?.orders ?? 0,
+      kitchenDisplaySystem: liveCounts.data?.kitchen ?? 0,
+    }),
+    [liveCounts.data],
+  );
+  const notificationCount = navBadges.orderManagement + navBadges.kitchenDisplaySystem;
+
   const activeEntry = useMemo(
     () => findActiveNavEntry(navItems, pathname, hash),
     [navItems, pathname, hash],
@@ -345,17 +361,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     [navItems],
   );
 
-  const formattedDate = useMemo(() => {
-    if (!now) return "";
-    return new Intl.DateTimeFormat(locale === "ta" ? "ta-IN" : "en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(new Date(now));
-  }, [now, locale]);
-
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -372,45 +377,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     router.replace("/login");
   };
 
-  const railIds: NavKey[] = [
-    "executiveDashboard",
-    "posTerminal",
-    "orderManagement",
-    "tableManagement",
-    "kitchenDisplaySystem",
-    "inventoryDashboard",
-    "salesReports",
-    "staffManagement",
-    "auditDashboard",
-    "applicationSettings",
-  ];
-  const railEntries = railIds
-    .map((id) => navItems.find((item) => item.id === id))
-    .filter((entry): entry is VisibleNavItem => Boolean(entry?.to));
-
-  const renderRailItem = (item: VisibleNavItem) => {
-    const Icon = item.icon;
-    const active = isActive(item);
-    return (
-      <Link
-        key={`${item.id}-${item.to}`}
-        href={item.to ?? "/"}
-        onClick={() => {
-          setMobileOpen(false);
-          if (item.id) recordVisit(item.id);
-        }}
-        className="deck-rail__item"
-        data-active={active ? "true" : undefined}
-        aria-current={active ? "page" : undefined}
-        data-nav-entry={item.id}
-        data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
-      >
-        <Icon size={15} aria-hidden />
-        <span>{item.label}</span>
-      </Link>
-    );
-  };
-
   const renderDrawerItem = (item: VisibleNavItem) => {
     const Icon = item.icon;
     const active = isActive(item);
@@ -423,14 +389,19 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           if (item.id) recordVisit(item.id);
         }}
         className={cn(
-          "flex min-h-10 items-center gap-2 rounded-[3px] px-2 text-[13px] text-muted hover:bg-surface hover:text-foreground",
-          active && "bg-primary/10 font-semibold text-primary",
+          "flex min-h-11 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] text-muted outline-none transition-colors hover:bg-[var(--sidebar-hover)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+          active && "bg-[var(--sidebar-active)] font-semibold text-[var(--primary)]",
         )}
         data-active={active ? "true" : undefined}
         data-nav-entry={item.id}
       >
-        <Icon size={15} aria-hidden />
-        <span className="truncate">{item.label}</span>
+        <Icon size={16} aria-hidden />
+        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+        {navBadges[item.id] ? (
+          <span className="sv-nav-badge" aria-label={`${navBadges[item.id]} ${t("app.shell.live")}`}>
+            {navBadges[item.id]}
+          </span>
+        ) : null}
       </Link>
     );
   };
@@ -438,7 +409,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "app-shell deck-shell flex min-h-0 flex-col overflow-hidden",
+        "app-shell deck-shell sv-app-shell flex min-h-0 overflow-hidden",
         `app-shell--${layout}`,
         `app-shell--nav-${surface}`,
       )}
@@ -448,170 +419,257 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       data-theme-preference={themePreference}
       data-theme-mode={resolvedMode}
       data-terminal={terminalMode ? "true" : undefined}
+      data-sidebar-collapsed={sidebarCollapsed ? "true" : undefined}
     >
-      <header className={cn("deck-command", terminalMode && "deck-command--terminal")}>
-        <div className="deck-command__brand">
-          <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
-          <span className="hidden text-[13px] font-semibold tracking-[0.01em] sm:block">
-            {t("app.name")}
-          </span>
-        </div>
-        <WorkspaceSwitcher />
-        <div className="hidden items-center gap-4 xl:flex">
-          <span className="deck-command__meta">{formattedDate}</span>
-          <span className="deck-command__meta">
-            <span className="size-1.5 rounded-full bg-[var(--deck-command-accent)]" aria-hidden />
-            {t("app.shell.tagline")}
-          </span>
-          {terminalMode ? (
-            <span className="deck-command__meta" title={hardware.message}>
-              <span
-                className={cn(
-                  "size-1.5 rounded-full",
-                  hardware.printer === "online"
-                    ? "bg-[var(--deck-success)]"
-                    : "bg-[var(--deck-warning)]",
-                )}
-                aria-hidden
-              />
-              {t("hardware.printer")} ·{" "}
-              {t(hardware.printer === "online" ? "hardware.connected" : "hardware.disconnected")}
-            </span>
-          ) : null}
-        </div>
-
-        <div className="deck-command__actions">
-          {!terminalMode ? (
-            <>
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="grid size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
-                aria-label={t("common.actions.search")}
-                title={`${t("common.actions.search")} · ${shortcutHint}`}
-              >
-                <Search size={17} aria-hidden />
-              </button>
-              <button
-                type="button"
-                onClick={() => setQuickOpen(true)}
-                className="hidden size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white sm:grid"
-                aria-label={t("app.shell.quickActions")}
-              >
-                <Zap size={17} aria-hidden />
-              </button>
-              <button
-                type="button"
-                onClick={() => setNotificationsOpen(true)}
-                className="grid size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
-                aria-label={t("app.shell.notifications")}
-              >
-                <Bell size={17} aria-hidden />
-              </button>
-              <div className="hidden sm:block">
-                <ThemeSwitcher iconOnly />
-              </div>
-              <div className="hidden sm:block">
-                <LocaleSwitcher iconOnly />
-              </div>
-            </>
-          ) : null}
-          <Dropdown placement="bottom-end">
-            <DropdownTrigger
-              aria-label={user?.name ?? t("app.name")}
-              className="grid size-9 place-items-center rounded-[3px] border border-white/20 text-[11px] font-semibold outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
-            >
-              {(user?.name ?? "?").slice(0, 1).toUpperCase()}
-            </DropdownTrigger>
-            <DropdownContent label={user?.name ?? t("app.name")} className="w-56">
-              <div className="border-b border-line px-2 pb-2">
-                <p className="truncate text-sm font-semibold">{user?.name}</p>
-                <p className="truncate text-xs text-muted">{user?.email}</p>
-              </div>
-              {!terminalMode ? (
-                <>
-                  <div className="mt-2 flex items-center gap-2 sm:hidden">
-                    <ThemeToggle />
-                    <span className="text-xs font-medium text-muted">{t("appearance.label")}</span>
-                  </div>
-                  <div className="mt-2 sm:hidden">
-                    <DropdownSeparator />
-                  </div>
-                  <div className="mt-2 flex gap-2 xl:hidden">
-                    <LocaleSwitcher className="w-full text-xs" />
-                    <ThemeSwitcher className="w-full text-xs" />
-                  </div>
-                  <div className="mt-2 xl:hidden">
-                    <DropdownSeparator />
-                  </div>
-                </>
-              ) : null}
-              <DropdownItem variant="danger" icon={<LogOut size={14} aria-hidden />} onSelect={handleLogout}>
-                {t("auth.signOut")}
-              </DropdownItem>
-            </DropdownContent>
-          </Dropdown>
-        </div>
-      </header>
-
       {!terminalMode ? (
-        <nav className="deck-rail" aria-label={t("app.shell.primaryNavigation")}>
-          {railEntries.map(renderRailItem)}
-          <button
-            type="button"
-            className="deck-rail__item ml-auto"
-            onClick={() => setMobileOpen(true)}
-            aria-label={t("app.shell.more")}
-          >
-            <Menu size={15} aria-hidden />
-            <span>{t("app.shell.more")}</span>
-          </button>
-        </nav>
-      ) : null}
-
-      {!terminalMode ? (
-        <div className="deck-context">
-        <nav aria-label={t("app.shell.breadcrumb")} className="deck-context__crumbs">
-          {breadcrumb.map((crumb, index) => {
-            const last = index === breadcrumb.length - 1;
-            const label = crumb.label ?? (crumb.labelKey ? t(crumb.labelKey) : "");
-            return (
-              <span key={`${label}-${index}`} className="flex min-w-0 items-center gap-1">
-                {index > 0 ? <ChevronRight size={12} aria-hidden /> : null}
-                {crumb.href && !last ? (
-                  <Link href={crumb.href} className="truncate hover:text-foreground">
-                    {label}
-                  </Link>
-                ) : (
-                  <span className={cn("truncate", last && "deck-context__current")} aria-current={last ? "page" : undefined}>
-                    {label}
-                  </span>
-                )}
+        <aside className="sv-sidebar">
+          <div className="sv-sidebar__brand">
+            <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
+            {!sidebarCollapsed ? (
+              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold tracking-[-0.01em]">
+                {t("app.name")}
               </span>
-            );
-          })}
-        </nav>
-        <div className="deck-context__actions">
-          <span className="hidden font-medium text-foreground sm:block">{currentLabel}</span>
+            ) : null}
+            <button
+              type="button"
+              data-sidebar-toggle
+              className="sv-sidebar__toggle"
+              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+              aria-label={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
+              aria-pressed={sidebarCollapsed}
+              aria-controls="app-sidebar-nav"
+              title={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
+            >
+              {sidebarCollapsed ? <PanelLeftOpen size={17} aria-hidden /> : <PanelLeftClose size={17} aria-hidden />}
+            </button>
+          </div>
+
+          <nav id="app-sidebar-nav" className="sv-sidebar__nav" aria-label={t("app.shell.primaryNavigation")}>
+            {visibleSections.map((section) => {
+              const SectionIcon = section.icon;
+              const expanded = expandedNavSections.includes(section.id);
+              return (
+                <section key={section.id} className="sv-nav-section">
+                  <button
+                    type="button"
+                    className="sv-nav-section__header"
+                    onClick={() => toggleNavSection(section.id)}
+                    aria-expanded={expanded}
+                    title={sidebarCollapsed ? section.label : undefined}
+                  >
+                    <SectionIcon size={14} aria-hidden />
+                    {!sidebarCollapsed ? (
+                      <>
+                        <span className="min-w-0 flex-1 truncate text-left">{section.label}</span>
+                        <ChevronRight
+                          size={13}
+                          aria-hidden
+                          className={cn("transition-transform duration-150", expanded && "rotate-90")}
+                        />
+                      </>
+                    ) : null}
+                  </button>
+                  {expanded || sidebarCollapsed ? (
+                    <div className="sv-nav-section__items">
+                      {section.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = isActive(item);
+                        return (
+                          <Link
+                            key={`${item.id}-${item.to}`}
+                            href={item.to ?? "/"}
+                            onClick={() => {
+                              if (item.id) recordVisit(item.id);
+                            }}
+                            className={cn("sv-nav-link", active && "sv-nav-link--active")}
+                            data-active={active ? "true" : undefined}
+                            aria-current={active ? "page" : undefined}
+                            aria-label={sidebarCollapsed ? item.label : undefined}
+                            title={sidebarCollapsed ? item.label : undefined}
+                            data-nav-entry={item.id}
+                            data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
+                          >
+                            <Icon size={16} aria-hidden />
+                            {!sidebarCollapsed ? (
+                              <>
+                                <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                                {navBadges[item.id] ? (
+                                  <span className="sv-nav-badge">{navBadges[item.id]}</span>
+                                ) : null}
+                              </>
+                            ) : navBadges[item.id] ? (
+                              <span className="sv-nav-badge sv-nav-badge--dot" />
+                            ) : null}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </section>
+              );
+            })}
+          </nav>
+
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
-            className="rounded-[3px] border border-line px-2 py-1 outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary/30"
+            data-sidebar-toggle
+            className="sv-sidebar__collapse"
+            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+            aria-label={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
+            aria-pressed={sidebarCollapsed}
+            aria-controls="app-sidebar-nav"
+            title={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
           >
-            {t("common.actions.search")} <span className="ml-1 text-muted">{shortcutHint}</span>
+            <PanelLeftClose size={16} aria-hidden className={cn(sidebarCollapsed && "rotate-180")} />
+            {!sidebarCollapsed ? <span>{t("app.shell.collapseSidebar")}</span> : null}
           </button>
-        </div>
-      </div>
+        </aside>
       ) : null}
 
-      <main id="main-content" className="deck-main">
-        {children}
-      </main>
+      <div className="sv-workspace">
+        <header className={cn("sv-topbar", terminalMode && "sv-topbar--terminal")}>
+          <div className="sv-topbar__start">
+            {!terminalMode ? (
+              <button
+                type="button"
+                data-mobile-nav-toggle
+                className="sv-icon-button sv-mobile-nav-toggle"
+                onClick={() => setMobileOpen(true)}
+                aria-label={t("app.shell.openNavigation")}
+                title={t("app.shell.openNavigation")}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-sidebar"
+              >
+                <Menu size={19} aria-hidden />
+              </button>
+            ) : null}
+            <nav aria-label={t("app.shell.breadcrumb")} className="sv-breadcrumb hidden min-w-0 items-center gap-1.5 lg:flex">
+              {breadcrumb.slice(-2).map((crumb, index, entries) => {
+                const last = index === entries.length - 1;
+                const label = crumb.label ?? (crumb.labelKey ? t(crumb.labelKey) : "");
+                return (
+                  <span key={`${label}-${index}`} className="flex min-w-0 items-center gap-1.5">
+                    {index > 0 ? <ChevronRight size={12} aria-hidden className="opacity-60" /> : null}
+                    {crumb.href && !last ? (
+                      <Link href={crumb.href} className="truncate text-muted hover:text-foreground">
+                        {label}
+                      </Link>
+                    ) : (
+                      <span className={cn("truncate", last && "font-semibold text-foreground")} aria-current={last ? "page" : undefined}>
+                        {label}
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
+            <span className="truncate text-sm font-semibold text-foreground lg:hidden">{currentLabel}</span>
+          </div>
+
+          <div className="sv-topbar__end">
+            <WorkspaceSwitcher />
+            {!terminalMode ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="sv-search-button"
+                  aria-label={t("common.actions.search")}
+                  title={`${t("common.actions.search")} · ${shortcutHint}`}
+                >
+                  <Search size={15} aria-hidden />
+                  <span className="hidden truncate xl:inline">{t("common.actions.search")}</span>
+                  <kbd className="sv-kbd hidden xl:inline-flex">{shortcutHint}</kbd>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setQuickOpen(true)}
+                  className="sv-icon-button hidden sm:grid"
+                  aria-label={t("app.shell.quickActions")}
+                  title={t("app.shell.quickActions")}
+                >
+                  <Zap size={17} aria-hidden />
+                </button>
+                <span
+                  className="sv-sync-status hidden sm:inline-flex"
+                  data-connectivity={online ? "online" : "offline"}
+                  title={online ? t("app.shell.tagline") : t("app.shell.offline")}
+                >
+                  <span className="size-1.5 rounded-full bg-current" aria-hidden />
+                  <span className="hidden truncate xl:inline">
+                    {online ? t("app.shell.tagline") : t("app.shell.offline")}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setNotificationsOpen(true)}
+                  className="sv-icon-button relative"
+                  aria-label={t("app.shell.notifications")}
+                  title={t("app.shell.notifications")}
+                >
+                  <Bell size={17} aria-hidden />
+                  {notificationCount > 0 ? <span className="sv-notification-dot" /> : null}
+                </button>
+                <div className="hidden sm:block">
+                  <ThemeSwitcher iconOnly />
+                </div>
+                <div className="hidden sm:block">
+                  <LocaleSwitcher iconOnly />
+                </div>
+              </>
+            ) : (
+              <span className="sv-sync-status" data-connectivity={hardware.printer === "online" ? "online" : "offline"} title={hardware.message}>
+                <span className="size-1.5 rounded-full bg-current" aria-hidden />
+                <span className="truncate">{t("hardware.printer")}</span>
+              </span>
+            )}
+            <Dropdown placement="bottom-end">
+              <DropdownTrigger
+                aria-label={user?.name ?? t("app.name")}
+                className="sv-avatar-button"
+              >
+                {(user?.name ?? "?").slice(0, 1).toUpperCase()}
+              </DropdownTrigger>
+              <DropdownContent label={user?.name ?? t("app.name")} className="w-56">
+                <div className="border-b border-line px-2 pb-2">
+                  <p className="truncate text-sm font-semibold">{user?.name}</p>
+                  <p className="truncate text-xs text-muted">{user?.email}</p>
+                </div>
+                {!terminalMode ? (
+                  <>
+                    <div className="mt-2 flex items-center gap-2 sm:hidden">
+                      <ThemeToggle />
+                      <span className="text-xs font-medium text-muted">{t("appearance.label")}</span>
+                    </div>
+                    <div className="mt-2 sm:hidden">
+                      <DropdownSeparator />
+                    </div>
+                    <div className="mt-2 flex gap-2 xl:hidden">
+                      <LocaleSwitcher className="w-full text-xs" />
+                      <ThemeSwitcher className="w-full text-xs" />
+                    </div>
+                    <div className="mt-2 xl:hidden">
+                      <DropdownSeparator />
+                    </div>
+                  </>
+                ) : null}
+                <DropdownItem variant="danger" icon={<LogOut size={14} aria-hidden />} onSelect={handleLogout}>
+                  {t("auth.signOut")}
+                </DropdownItem>
+              </DropdownContent>
+            </Dropdown>
+          </div>
+        </header>
+
+        <main id="main-content" className="deck-main">
+          {children}
+        </main>
+      </div>
 
       {!terminalMode && mobileMode === "bottom" ? (
         <nav
           aria-label={t("app.shell.mobileNavigation")}
-          className="deck-rail fixed inset-x-0 bottom-0 z-30 border-t border-[var(--deck-line)] bg-[var(--deck-surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="sv-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-[var(--deck-line)] bg-[var(--deck-surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
           style={{ gridTemplateColumns: `repeat(${mobileEntries.length + 1}, minmax(0, 1fr))` }}
         >
           {mobileEntries.map((entry) => {
@@ -623,22 +681,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 href={entry.to ?? "/"}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
-                className="deck-rail__item justify-center"
+                className="sv-mobile-nav__item"
                 data-active={active ? "true" : undefined}
               >
                 <Icon size={18} aria-hidden />
-                <span className="max-w-[72px] truncate">{entry.label}</span>
+                <span className="sv-mobile-nav__label">{entry.label}</span>
               </Link>
             );
           })}
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="deck-rail__item justify-center"
+            className="sv-mobile-nav__item"
             aria-label={t("app.shell.more")}
           >
             <Menu size={18} aria-hidden />
-            <span>{t("app.shell.more")}</span>
+            <span className="sv-mobile-nav__label">{t("app.shell.more")}</span>
           </button>
         </nav>
       ) : null}
@@ -646,9 +704,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {!terminalMode ? (
         <>
           <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
-        <DialogContent closeLabel={t("common.actions.close")} className="deck-sheet p-0 sm:max-w-md">
+        <DialogContent
+          closeLabel={t("common.actions.close")}
+          className="deck-sheet sv-mobile-sidebar p-0 sm:max-w-md"
+          id="mobile-sidebar"
+          data-testid="mobile-nav-drawer"
+        >
           <DialogHeader>
-            <DialogTitle className="text-base">{t("app.shell.more")}</DialogTitle>
+            <DialogTitle className="text-base">{t("app.shell.primaryNavigation")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 pb-4">
             {visibleSections.map((section) => (

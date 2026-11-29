@@ -12,6 +12,12 @@ export const DEFAULT_LOCALE: Locale = "en";
 
 import { RESTAURANT_PALETTE } from "./palette";
 export { DESIGN_TOKENS, RESTAURANT_PALETTE } from "./palette";
+export {
+  DENSITY_MODES,
+  SKYVIEW_THEMES,
+  SKYVIEW_TOKENS,
+  type DensityMode,
+} from "./tokens";
 
 /** Values used by the no-flash boot script before the theme store hydrates. */
 export const THEME_SCRIPT_FALLBACKS = {

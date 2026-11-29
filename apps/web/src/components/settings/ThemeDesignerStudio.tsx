@@ -58,6 +58,7 @@ import {
   ErrorState,
   Field,
   Input,
+  Numpad,
   Pagination,
   Progress,
   ProgressBar,
@@ -895,6 +896,85 @@ function ComponentPreview({
             { label: "Details" },
           ]}
         />
+      );
+    case "statCard":
+      return (
+        <div className="stat-card w-full max-w-xs">
+          <p className="text-xs text-muted">Gross sales</p>
+          <p className="metric-value">₹1,84,250.00</p>
+        </div>
+      );
+    case "dataTable":
+      return (
+        <div className="w-full max-w-md overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableColumn>Order</TableColumn>
+                <TableColumn>Total</TableColumn>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>#1024</TableCell>
+                <TableCell className="tabular-nums">₹590.00</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      );
+    case "emptyState":
+      return <EmptyState className="w-full" title="No orders" description="New orders appear here." compact />;
+    case "numpad":
+      return <Numpad value="250" onChange={() => undefined} label="Amount" className="w-full max-w-xs" />;
+    case "stepper":
+      return (
+        <div className="flex items-center gap-2">
+          <button type="button" className="btn-secondary size-11" aria-label="Decrease">−</button>
+          <span className="tabular-nums">2</span>
+          <button type="button" className="btn-secondary size-11" aria-label="Increase">+</button>
+        </div>
+      );
+    case "commandPalette":
+      return (
+        <div className="w-full max-w-sm rounded-[var(--radius-lg)] border border-line bg-card p-3">
+          <p className="text-xs text-muted">Search screens and actions…</p>
+          <p className="mt-2 text-sm font-semibold">⌘K · Command palette</p>
+        </div>
+      );
+    case "appShell":
+      return (
+        <div className="grid w-full max-w-md gap-2" style={{ gridTemplateColumns: "120px minmax(0,1fr)" }}>
+          <div className="rounded-[var(--sv-radius)] bg-[var(--sv-sidebar-bg)] p-3 text-xs text-[var(--sv-sidebar-fg)]">Sidebar</div>
+          <div className="grid gap-2">
+            <div className="h-10 rounded-[var(--sv-radius)] bg-[var(--sv-topbar-bg)] p-2 text-xs">Top bar</div>
+            <div className="h-10 rounded-[var(--sv-radius)] bg-[var(--sv-nav-active-bg)] p-2 text-xs text-[var(--sv-nav-active-fg)]">Active item</div>
+          </div>
+        </div>
+      );
+    case "bentoCard":
+      return (
+        <div className="w-full max-w-sm rounded-[var(--sv-bento-radius)] border border-[var(--sv-bento-border)] bg-[var(--sv-bento-bg)] p-4">
+          <p className="text-xs text-muted">Gross sales</p>
+          <p className="metric-value">₹1,84,250.00</p>
+        </div>
+      );
+    case "posSurface":
+      return (
+        <div className="w-full max-w-md rounded-[var(--pos-radius)] bg-[var(--pos-header-bg)] p-4 text-[var(--pos-header-fg)]">
+          <p className="text-sm font-semibold">Point of Sale</p>
+          <p className="text-xs opacity-80">Touch-first order entry</p>
+        </div>
+      );
+    case "deckSurface":
+      return (
+        <div className="w-full max-w-md overflow-hidden rounded-[var(--deck-panel-radius)] border border-[var(--deck-panel-border)] bg-[var(--deck-panel-bg)]">
+          <div className="border-b border-[var(--deck-table-border)] bg-[var(--deck-table-header-bg)] p-2 text-xs">Orders</div>
+          <div className="flex items-center justify-between p-3">
+            <span className="text-sm">Gross sales</span>
+            <span className="font-semibold tabular-nums" style={{ fontSize: "var(--deck-metric-size)" }}>₹1,84,250</span>
+          </div>
+        </div>
       );
     default:
       return <p className="text-xs text-muted">Preview unavailable.</p>;

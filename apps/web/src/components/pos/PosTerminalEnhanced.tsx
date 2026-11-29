@@ -820,8 +820,8 @@ export default function PosTerminalEnhanced() {
   };
 
   return (
-    <PosTouchLayoutFrame className="deck-wrap overflow-x-hidden pb-24 md:pb-0">
-      <header className="deck-head pos-header gap-2 p-4 sm:gap-4">
+    <PosTouchLayoutFrame className="sv-pos-shell deck-wrap overflow-x-hidden pb-24 md:pb-0">
+      <header className="sv-pos-header deck-head pos-header gap-2 p-4 sm:gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active text-sidebar-foreground">
             <UtensilsCrossed size={18} aria-hidden />
@@ -852,18 +852,22 @@ export default function PosTerminalEnhanced() {
                 </span>
               </span>
             </div>
-            <p className="mt-0.5 truncate text-xs text-sidebar-muted">{t("app.tagline")}</p>
+            <p className="mt-0.5 truncate text-xs text-sidebar-muted">
+              {syncState === "offline"
+                ? t("pos.sync.offlineDetail", { defaultValue: "Orders are saved locally and sync when connected" })
+                : t("app.tagline")}
+            </p>
           </div>
         </div>
 
         <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-          <div className="hidden min-w-[var(--layout-pos-badge-min-width-sm)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
+          <div className="pos-header__stat hidden min-w-[var(--layout-pos-badge-min-width-sm)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
             <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">{activeCount}</strong>
             <span className="text-micro font-semibold uppercase tracking-wide text-sidebar-muted">
               {t("common.labels.items")}
             </span>
           </div>
-          <div className="hidden min-w-[var(--layout-pos-badge-min-width-lg)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
+          <div className="pos-header__stat hidden min-w-[var(--layout-pos-badge-min-width-lg)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
             <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">
               {formatMinor(totals?.totalMinor ?? 0, locale)}
             </strong>
@@ -897,9 +901,9 @@ export default function PosTerminalEnhanced() {
             type="button"
             aria-label={mobileViewLabel}
             title={mobileViewLabel}
-            className="btn-secondary size-11 shrink-0 px-0 sm:h-10 sm:w-auto sm:px-3 border-sidebar-border bg-sidebar-active text-sidebar-foreground hover:bg-sidebar-active/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 lg:hidden"
+            className="btn-secondary size-11 shrink-0 px-0 sm:h-10 sm:w-auto sm:px-3 border-sidebar-border bg-sidebar-active text-sidebar-foreground hover:bg-sidebar-active/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 xl:hidden"
             onClick={() => {
-              if (window.innerWidth < 768) setCartSheetOpen(true);
+              if (window.innerWidth < 1280) setCartSheetOpen(true);
               else setMobileView((view) => (view === "menu" ? "cart" : "menu"));
             }}
           >
@@ -920,16 +924,8 @@ export default function PosTerminalEnhanced() {
         </div>
       </header>
 
-      <div
-        className={cn(
-          "grid min-h-0 min-w-0 flex-1 gap-2 overflow-x-hidden",
-          "grid-cols-1 lg:grid-cols-[minmax(0,1fr)_var(--layout-pos-cart-width-sm)] lg:grid-rows-[auto_minmax(0,1fr)]",
-          largeControls
-            ? "lg:grid-cols-[minmax(0,1fr)_var(--layout-pos-cart-width-lg)]"
-            : "xl:grid-cols-[minmax(0,1fr)_var(--layout-pos-cart-width-md)]",
-        )}
-      >
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+      <div className="sv-pos-workspace grid min-h-0 min-w-0 flex-1 gap-2 overflow-x-hidden">
+        <div className="sv-pos-setup min-w-0">
           <PosOrderSetupCard
             className="deck-panel h-auto"
             floors={floors.data ?? []}
@@ -940,8 +936,8 @@ export default function PosTerminalEnhanced() {
         </div>
         <div
           className={cn(
-            "flex min-h-0 min-w-0 flex-col lg:col-start-1 lg:row-start-2",
-            mobileView === "cart" ? "hidden lg:flex" : "flex",
+            "sv-pos-menu flex min-h-0 min-w-0 flex-col",
+            mobileView === "cart" ? "hidden md:flex" : "flex",
           )}
         >
           <PosMenuGrid
@@ -967,15 +963,15 @@ export default function PosTerminalEnhanced() {
         <PosCartPanel
           {...cartPanelProps}
           className={cn(
-            "deck-panel min-h-0 max-md:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1",
-            mobileView === "menu" ? "hidden lg:flex" : "flex",
+            "sv-pos-cart deck-panel min-h-0",
+            mobileView === "menu" ? "hidden md:flex" : "flex",
           )}
         />
       </div>
 
       {/* Below 768px the cart is a bottom sheet; the sticky bar keeps the total
           and pay action reachable while the menu fills the viewport. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+      <div className="sv-pos-paybar fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-card p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] xl:hidden">
         <button
           type="button"
           onClick={() => setCartSheetOpen(true)}
@@ -1004,7 +1000,7 @@ export default function PosTerminalEnhanced() {
         <SheetContent
           side="bottom"
           closeLabel={t("common.actions.close")}
-          className="max-h-[88dvh] overflow-hidden p-2 md:hidden"
+          className="max-h-[88dvh] overflow-hidden p-2 xl:hidden"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{t("pos.cart.title")}</SheetTitle>

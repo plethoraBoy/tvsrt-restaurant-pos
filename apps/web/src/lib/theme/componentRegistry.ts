@@ -1,3 +1,5 @@
+import { SKYVIEW_TOKENS } from "@restaurant-pos/configuration";
+
 /**
  * Registry of shared, reusable components exposed by the Component Preview
  * Studio. Only components that exist in `@restaurant-pos/ui` belong here;
@@ -29,6 +31,7 @@ export type ComponentPropertySection =
   | "borders"
   | "shadows"
   | "interaction"
+  | "responsive"
   | "advanced";
 
 export type ComponentPropertyType = "color" | "number" | "boolean" | "select";
@@ -99,6 +102,19 @@ const animationCss = (value: ComponentThemeValue): string => {
  * until the user explicitly overrides them for that one component.
  */
 const COMPONENT_VARIABLE_FALLBACKS: Record<string, string> = {
+  // Dimension variables must stay chained to the global theme controls, never
+  // become literal pixel values written on <html>.
+  "--button-primary-radius": "var(--theme-button-radius, var(--radius-md))",
+  "--button-height": "var(--theme-button-height, var(--theme-control-height))",
+  "--input-radius": "var(--theme-input-radius, var(--radius-md))",
+  "--input-height": "var(--theme-input-height, var(--theme-control-height))",
+  "--card-radius": "var(--theme-card-radius, var(--radius-lg))",
+  "--select-radius": "var(--theme-select-radius, var(--radius-md))",
+  "--table-radius": "var(--theme-table-radius, var(--radius-md))",
+  "--textarea-min-height": "var(--theme-textarea-min-height, 6rem)",
+  "--tooltip-radius": "var(--theme-tooltip-radius, var(--radius-md))",
+  "--dropdown-radius": "var(--theme-popup-radius, var(--radius-lg))",
+
   "--button-primary-bg": "var(--theme-button-primary, var(--primary))",
   "--button-primary-text": "var(--theme-button-primary-text, var(--primary-contrast))",
   "--button-primary-border": "var(--theme-button-primary, var(--primary))",
@@ -215,6 +231,66 @@ const COMPONENT_VARIABLE_FALLBACKS: Record<string, string> = {
   "--tabs-border": "var(--border)",
   "--breadcrumbs-text": "var(--muted)",
   "--breadcrumbs-current": "var(--foreground)",
+
+  /* Responsive variables — every shared component reads these. */
+  "--responsive-touch-target": "44px",
+  "--responsive-touch-target-touch": "48px",
+  "--button-mobile-min-height": "var(--responsive-touch-target, 44px)",
+  "--button-mobile-label": "wrap",
+  "--card-mobile-padding": "var(--theme-card-padding, 1.25rem)",
+  "--card-mobile-radius": "var(--radius-lg)",
+  "--stat-card-mobile-padding": "var(--theme-card-padding, 1.25rem)",
+  "--input-mobile-font-size": "16px",
+  "--badge-mobile-max-width": "100%",
+  "--table-mobile-overflow": "auto",
+  "--data-table-mobile-scroll": "auto",
+  "--tabs-mobile-scroll": "auto",
+  "--toast-mobile-inset": "0.5rem",
+  "--modal-mobile-inset": "0.5rem",
+  "--dialog-mobile-width": "calc(100vw - 1rem)",
+  "--sheet-mobile-width": "100vw",
+  "--numpad-mobile-key-height": "var(--responsive-touch-target-touch, 48px)",
+  "--stepper-mobile-target": "var(--responsive-touch-target, 44px)",
+  "--empty-state-mobile-padding": "1rem",
+  "--skeleton-mobile-radius": "var(--radius-md)",
+  "--command-palette-mobile-width": "calc(100vw - 1rem)",
+  "--stat-card-metric-size": "var(--font-size-metric)",
+  "--empty-state-icon-size": "40px",
+  "--empty-state-title-size": "14px",
+  "--numpad-gap": "6px",
+  "--numpad-key-radius": "var(--radius-md)",
+  "--stepper-size": "36px",
+  "--command-palette-radius": "var(--radius-lg)",
+
+  /* App shell, bento surfaces and POS surfaces are first-class components. */
+  "--sv-sidebar-bg": "var(--card)",
+  "--sv-sidebar-fg": "var(--foreground)",
+  "--sv-nav-active-bg": "var(--primary-light)",
+  "--sv-nav-active-fg": "var(--primary)",
+  "--sv-topbar-bg": "var(--card)",
+  "--sv-topbar-height": "56px",
+  "--sv-mobile-nav-height": "56px",
+  "--sv-radius": "var(--radius-lg)",
+  "--sv-bento-bg": "var(--card)",
+  "--sv-bento-border": "var(--border)",
+  "--sv-bento-radius": "var(--radius-lg)",
+  "--sv-bento-gap": "16px",
+  "--pos-header-bg": "var(--teal-950)",
+  "--pos-header-fg": "var(--teal-50)",
+  "--pos-cart-width": "320px",
+  "--pos-cart-width-lg": "380px",
+  "--pos-grid-gap": "12px",
+  "--pos-radius": "var(--radius-lg)",
+
+  /* Legacy deck surfaces used by the older admin/report pages. */
+  "--deck-panel-bg": "var(--card)",
+  "--deck-panel-border": "var(--border)",
+  "--deck-panel-radius": "var(--radius-md)",
+  "--deck-table-header-bg": "var(--surface)",
+  "--deck-table-border": "var(--border)",
+  "--deck-title-size": "24px",
+  "--deck-eyebrow-color": "var(--primary)",
+  "--deck-metric-size": "28px",
 };
 
 const numberProp = (
@@ -297,6 +373,23 @@ const booleanProp = (
   toCss: toCss ?? ((value) => (value ? "1" : "0")),
 });
 
+const responsiveNumberProp = (
+  key: string,
+  label: string,
+  cssVar: string,
+  defaultValue: number,
+): ComponentPropertyDefinition =>
+  numberProp(key, label, "responsive", cssVar, defaultValue, 32, 72);
+
+const responsiveChoiceProp = (
+  key: string,
+  label: string,
+  cssVar: string,
+  defaultValue: string,
+  options: ComponentPropertyOption[],
+): ComponentPropertyDefinition =>
+  choiceProp(key, label, "responsive", { cssVar }, defaultValue, options);
+
 export const COMPONENT_CATEGORIES: Array<{
   id: ComponentCategoryId;
   label: string;
@@ -323,16 +416,21 @@ export const COMPONENTS = [
       numberProp("width", "Width", "dimensions", "--button-width", 0, 0, 480),
       numberProp("paddingX", "Horizontal padding", "spacing", "--button-padding-x", 16, 4, 32),
       numberProp("fontSize", "Font size", "typography", "--button-font-size", 14, 10, 20),
-      colorProp("background", "Background", "--button-primary-bg", "#2563eb", "#60a5fa"),
-      colorProp("textColor", "Text color", "--button-primary-text", "#ffffff", "#0f172a"),
-      colorProp("borderColor", "Border color", "--button-primary-border", "#2563eb", "#60a5fa", "borders"),
+      colorProp("background", "Background", "--button-primary-bg", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300]),
+      colorProp("textColor", "Text color", "--button-primary-text", "#ffffff", SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("borderColor", "Border color", "--button-primary-border", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "borders"),
       choiceProp("shadow", "Shadow", "shadows", { cssVar: "--button-primary-shadow" }, "none", SHADOW_OPTIONS, shadowCss),
-      colorProp("hoverBackground", "Hover background", "--button-primary-hover-bg", "#1d4ed8", "#93c5fd", "interaction"),
-      colorProp("focusRing", "Focus ring", "--button-primary-focus-ring", "#2563eb", "#60a5fa", "interaction"),
-      colorProp("activeBackground", "Active background", "--button-primary-active-bg", "#1e40af", "#bfdbfe", "interaction"),
-      colorProp("disabledBackground", "Disabled background", "--button-primary-disabled-bg", "#e2e8f0", "#334155", "interaction"),
+      colorProp("hoverBackground", "Hover background", "--button-primary-hover-bg", SKYVIEW_TOKENS.color.teal[700], SKYVIEW_TOKENS.color.teal[200], "interaction"),
+      colorProp("focusRing", "Focus ring", "--button-primary-focus-ring", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("activeBackground", "Active background", "--button-primary-active-bg", SKYVIEW_TOKENS.color.teal[800], SKYVIEW_TOKENS.color.teal[200], "interaction"),
+      colorProp("disabledBackground", "Disabled background", "--button-primary-disabled-bg", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "interaction"),
       numberProp("iconGap", "Icon spacing", "spacing", "--button-icon-gap", 8, 0, 24),
       numberProp("loadingOpacity", "Loading opacity", "interaction", "--button-loading-opacity", 70, 30, 100, "%"),
+      responsiveNumberProp("mobileMinHeight", "Mobile min height", "--button-mobile-min-height", 44),
+      responsiveChoiceProp("mobileLabel", "Long label on mobile", "--button-mobile-label", "normal", [
+        { value: "normal", label: "Wrap" },
+        { value: "nowrap", label: "Ellipsis" },
+      ]),
     ],
   },
   {
@@ -344,7 +442,7 @@ export const COMPONENTS = [
     properties: [
       numberProp("radius", "Radius", "borders", "--button-group-radius", 10, 0, 24),
       numberProp("gap", "Gap", "spacing", "--button-group-gap", 4, 0, 20),
-      colorProp("divider", "Divider", "--button-group-divider", "#e2e8f0", "#334155", "borders"),
+      colorProp("divider", "Divider", "--button-group-divider", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
     ],
   },
   {
@@ -355,9 +453,9 @@ export const COMPONENTS = [
     states: ["normal", "selected", "disabled"],
     properties: [
       numberProp("radius", "Radius", "borders", "--toggle-button-radius", 8, 0, 24),
-      colorProp("background", "Background", "--toggle-button-bg", "#f1f5f9", "#1e293b"),
-      colorProp("selectedBackground", "Selected background", "--toggle-button-selected-bg", "#dbeafe", "#1e3a8a", "interaction"),
-      colorProp("text", "Text color", "--toggle-button-text", "#334155", "#cbd5e1"),
+      colorProp("background", "Background", "--toggle-button-bg", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("selectedBackground", "Selected background", "--toggle-button-selected-bg", SKYVIEW_TOKENS.color.teal[100], SKYVIEW_TOKENS.color.teal[950], "interaction"),
+      colorProp("text", "Text color", "--toggle-button-text", SKYVIEW_TOKENS.color.neutral[700], SKYVIEW_TOKENS.color.neutral[300]),
     ],
   },
   {
@@ -370,17 +468,18 @@ export const COMPONENTS = [
       numberProp("radius", "Radius", "borders", "--input-radius", 10, 0, 24),
       numberProp("height", "Height", "dimensions", "--input-height", 40, 30, 56),
       numberProp("paddingX", "Horizontal padding", "spacing", "--input-padding", 12, 4, 28),
-      colorProp("background", "Background", "--input-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--input-text", "#0f172a", "#f8fafc"),
-      colorProp("placeholder", "Placeholder", "--input-placeholder", "#64748b"),
-      colorProp("border", "Border", "--input-border", "#e2e8f0", "#334155", "borders"),
-      colorProp("focusBorder", "Focus border", "--input-focus-border", "#2563eb", "#60a5fa", "interaction"),
-      colorProp("errorBorder", "Error border", "--input-error-border", "#dc2626", "#fca5a5", "interaction"),
-      colorProp("successBorder", "Success border", "--input-success-border", "#16a34a", "#86efac", "interaction"),
+      colorProp("background", "Background", "--input-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--input-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("placeholder", "Placeholder", "--input-placeholder", SKYVIEW_TOKENS.color.neutral[500]),
+      colorProp("border", "Border", "--input-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
+      colorProp("focusBorder", "Focus border", "--input-focus-border", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("errorBorder", "Error border", "--input-error-border", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.danger.dark, "interaction"),
+      colorProp("successBorder", "Success border", "--input-success-border", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.success.dark, "interaction"),
       numberProp("width", "Width", "dimensions", "--input-width", 100, 25, 100, "%"),
       numberProp("fontSize", "Font size", "typography", "--input-font-size", 14, 10, 20),
-      colorProp("iconColor", "Icon color", "--input-icon-color", "#64748b", "#94a3b8"),
-      colorProp("disabledBackground", "Disabled background", "--input-disabled-background", "#f1f5f9", "#1e293b", "interaction"),
+      colorProp("iconColor", "Icon color", "--input-icon-color", SKYVIEW_TOKENS.color.neutral[500], SKYVIEW_TOKENS.color.neutral[400]),
+      colorProp("disabledBackground", "Disabled background", "--input-disabled-background", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800], "interaction"),
+      numberProp("mobileFontSize", "Mobile font size", "responsive", "--input-mobile-font-size", 16, 14, 20),
     ],
   },
   {
@@ -392,11 +491,11 @@ export const COMPONENTS = [
     properties: [
       numberProp("radius", "Radius", "borders", "--select-radius", 10, 0, 24),
       numberProp("height", "Height", "dimensions", "--select-height", 40, 30, 56),
-      colorProp("background", "Background", "--select-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--select-text", "#0f172a", "#f8fafc"),
-      colorProp("border", "Border", "--select-border", "#e2e8f0", "#334155", "borders"),
-      colorProp("menuBackground", "Menu background", "--select-menu-bg", "#ffffff", "#111827"),
-      colorProp("menuText", "Menu text", "--select-menu-text", "#0f172a", "#f8fafc"),
+      colorProp("background", "Background", "--select-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--select-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("border", "Border", "--select-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
+      colorProp("menuBackground", "Menu background", "--select-menu-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("menuText", "Menu text", "--select-menu-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
     ],
   },
   {
@@ -408,9 +507,9 @@ export const COMPONENTS = [
     properties: [
       numberProp("radius", "Radius", "borders", "--textarea-radius", 10, 0, 24),
       numberProp("minHeight", "Minimum height", "dimensions", "--textarea-min-height", 96, 48, 320),
-      colorProp("background", "Background", "--textarea-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--textarea-text", "#0f172a", "#f8fafc"),
-      colorProp("border", "Border", "--textarea-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--textarea-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--textarea-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("border", "Border", "--textarea-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
     ],
   },
   {
@@ -422,9 +521,9 @@ export const COMPONENTS = [
     properties: [
       numberProp("size", "Size", "dimensions", "--checkbox-size", 16, 12, 32),
       numberProp("radius", "Radius", "borders", "--checkbox-radius", 4, 0, 12),
-      colorProp("background", "Background", "--checkbox-background", "#ffffff", "#111827"),
-      colorProp("checkedBackground", "Checked background", "--checkbox-checked-bg", "#2563eb", "#60a5fa", "interaction"),
-      colorProp("border", "Border", "--checkbox-border", "#94a3b8", "#64748b", "borders"),
+      colorProp("background", "Background", "--checkbox-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("checkedBackground", "Checked background", "--checkbox-checked-bg", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("border", "Border", "--checkbox-border", SKYVIEW_TOKENS.color.neutral[400], SKYVIEW_TOKENS.color.neutral[500], "borders"),
     ],
   },
   {
@@ -436,9 +535,9 @@ export const COMPONENTS = [
     properties: [
       numberProp("width", "Width", "dimensions", "--switch-width", 36, 28, 64),
       numberProp("height", "Height", "dimensions", "--switch-height", 20, 16, 36),
-      colorProp("track", "Track", "--switch-track", "#cbd5e1", "#475569"),
-      colorProp("activeTrack", "Active track", "--switch-active-track", "#2563eb", "#60a5fa", "interaction"),
-      colorProp("thumb", "Thumb", "--switch-thumb", "#ffffff", "#f8fafc"),
+      colorProp("track", "Track", "--switch-track", SKYVIEW_TOKENS.color.neutral[300], SKYVIEW_TOKENS.color.neutral[600]),
+      colorProp("activeTrack", "Active track", "--switch-active-track", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("thumb", "Thumb", "--switch-thumb", "#ffffff", SKYVIEW_TOKENS.color.neutral[50]),
     ],
   },
   {
@@ -449,8 +548,8 @@ export const COMPONENTS = [
     states: ["unselected", "selected", "disabled"],
     properties: [
       numberProp("size", "Size", "dimensions", "--radio-size", 16, 12, 32),
-      colorProp("border", "Border", "--radio-border", "#94a3b8", "#64748b", "borders"),
-      colorProp("selected", "Selected color", "--radio-selected", "#2563eb", "#60a5fa", "interaction"),
+      colorProp("border", "Border", "--radio-border", SKYVIEW_TOKENS.color.neutral[400], SKYVIEW_TOKENS.color.neutral[500], "borders"),
+      colorProp("selected", "Selected color", "--radio-selected", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
     ],
   },
   {
@@ -462,9 +561,9 @@ export const COMPONENTS = [
     properties: [
       numberProp("radius", "Radius", "borders", "--card-radius", 14, 0, 28),
       numberProp("padding", "Padding", "spacing", "--card-padding", 20, 8, 40),
-      colorProp("background", "Background", "--card-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--card-text", "#0f172a", "#f8fafc"),
-      colorProp("borderColor", "Border color", "--card-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--card-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--card-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("borderColor", "Border color", "--card-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("borderWidth", "Border width", "borders", "--card-border-width", 1, 0, 4),
       numberProp("opacity", "Opacity", "appearance", "--card-opacity", 100, 20, 100, "%"),
       choiceProp("shadow", "Shadow", "shadows", { cssVar: "--card-shadow" }, "md", SHADOW_OPTIONS, shadowCss),
@@ -478,6 +577,12 @@ export const COMPONENTS = [
       ]),
       numberProp("titleSize", "Title size", "typography", "--card-title-size", 16, 12, 28),
       numberProp("descriptionSize", "Description size", "typography", "--card-description-size", 14, 10, 20),
+      responsiveNumberProp("mobilePadding", "Mobile padding", "--card-mobile-padding", 16),
+      responsiveChoiceProp("mobileRadius", "Mobile radius", "--card-mobile-radius", "var(--radius-lg)", [
+        { value: "var(--radius-sm)", label: "Small" },
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
     ],
   },
   {
@@ -487,22 +592,26 @@ export const COMPONENTS = [
     description: "Shared Table and DataTable primitives.",
     states: ["default", "hoverRow", "selectedRow", "striped", "loading", "empty", "error"],
     properties: [
-      colorProp("headerBackground", "Header color", "--table-header-bg", "#f8fafc", "#1e293b"),
-      colorProp("headerText", "Header text", "--table-header-text", "#475569", "#cbd5e1"),
-      colorProp("rowBackground", "Row background", "--table-row-bg", "#ffffff", "#111827"),
-      colorProp("altRowBackground", "Striped row background", "--table-alt-row-bg", "#f8fafc", "#0f172a"),
-      colorProp("hoverRow", "Hover row", "--table-row-hover", "#eff6ff", "#1e293b", "interaction"),
-      colorProp("selectedRow", "Selected row", "--table-selected-row", "#dbeafe", "#1e3a8a", "interaction"),
-      colorProp("borderColor", "Border color", "--table-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("headerBackground", "Header color", "--table-header-bg", SKYVIEW_TOKENS.color.neutral[50], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("headerText", "Header text", "--table-header-text", SKYVIEW_TOKENS.color.neutral[600], SKYVIEW_TOKENS.color.neutral[300]),
+      colorProp("rowBackground", "Row background", "--table-row-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("altRowBackground", "Striped row background", "--table-alt-row-bg", SKYVIEW_TOKENS.color.neutral[50], SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("hoverRow", "Hover row", "--table-row-hover", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.neutral[800], "interaction"),
+      colorProp("selectedRow", "Selected row", "--table-selected-row", SKYVIEW_TOKENS.color.teal[100], SKYVIEW_TOKENS.color.teal[950], "interaction"),
+      colorProp("borderColor", "Border color", "--table-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("cellPadding", "Cell padding", "spacing", "--table-cell-padding", 12, 4, 28),
       numberProp("radius", "Radius", "borders", "--table-radius", 10, 0, 24),
       numberProp("headerHeight", "Header height", "dimensions", "--table-header-height", 36, 28, 64),
       numberProp("rowHeight", "Row height", "dimensions", "--table-row-height", 44, 32, 80),
       numberProp("headerFontSize", "Header font size", "typography", "--table-text-size", 12, 9, 18),
-      colorProp("success", "Success status", "--table-status-success", "#16a34a", "#86efac"),
-      colorProp("warning", "Warning status", "--table-status-warning", "#d97706", "#fcd34d"),
-      colorProp("danger", "Danger status", "--table-status-danger", "#dc2626", "#fca5a5"),
-      colorProp("info", "Info status", "--table-status-info", "#2563eb", "#93c5fd"),
+      colorProp("success", "Success status", "--table-status-success", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.success.dark),
+      colorProp("warning", "Warning status", "--table-status-warning", SKYVIEW_TOKENS.color.warning.light, SKYVIEW_TOKENS.color.warning.dark),
+      colorProp("danger", "Danger status", "--table-status-danger", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.danger.dark),
+      colorProp("info", "Info status", "--table-status-info", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[200]),
+      responsiveChoiceProp("mobileScroll", "Mobile scroll", "--table-mobile-overflow", "auto", [
+        { value: "auto", label: "Scroll" },
+        { value: "scroll", label: "Always scroll" },
+      ]),
     ],
   },
   {
@@ -512,17 +621,21 @@ export const COMPONENTS = [
     description: "Shared Badge and Tag components.",
     states: ["neutral", "success", "warning", "danger", "info", "outline"],
     properties: [
-      colorProp("background", "Background", "--badge-background", "#f1f5f9", "#1e293b"),
-      colorProp("text", "Text color", "--badge-text", "#475569", "#cbd5e1"),
-      colorProp("border", "Border color", "--badge-border", "#e2e8f0", "#334155", "borders"),
-      colorProp("success", "Success color", "--badge-success", "#16a34a", "#86efac"),
-      colorProp("warning", "Warning color", "--badge-warning", "#d97706", "#fcd34d"),
-      colorProp("danger", "Danger color", "--badge-danger", "#dc2626", "#fca5a5"),
-      colorProp("info", "Info color", "--badge-info", "#2563eb", "#93c5fd"),
+      colorProp("background", "Background", "--badge-background", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("text", "Text color", "--badge-text", SKYVIEW_TOKENS.color.neutral[600], SKYVIEW_TOKENS.color.neutral[300]),
+      colorProp("border", "Border color", "--badge-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
+      colorProp("success", "Success color", "--badge-success", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.success.dark),
+      colorProp("warning", "Warning color", "--badge-warning", SKYVIEW_TOKENS.color.warning.light, SKYVIEW_TOKENS.color.warning.dark),
+      colorProp("danger", "Danger color", "--badge-danger", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.danger.dark),
+      colorProp("info", "Info color", "--badge-info", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[200]),
       numberProp("radius", "Radius", "borders", "--badge-radius", 999, 0, 999),
       numberProp("paddingX", "Horizontal padding", "spacing", "--badge-padding-x", 8, 2, 20),
       numberProp("paddingY", "Vertical padding", "spacing", "--badge-padding-y", 2, 0, 12),
       numberProp("fontSize", "Font size", "typography", "--badge-font-size", 12, 9, 18),
+      responsiveChoiceProp("mobileMaxWidth", "Mobile max width", "--badge-mobile-max-width", "100%", [
+        { value: "100%", label: "Fit container" },
+        { value: "none", label: "Natural" },
+      ]),
     ],
   },
   {
@@ -534,8 +647,8 @@ export const COMPONENTS = [
     properties: [
       numberProp("size", "Size", "dimensions", "--avatar-size", 36, 24, 72),
       numberProp("radius", "Radius", "borders", "--avatar-radius", 999, 0, 999),
-      colorProp("background", "Background", "--avatar-background", "#dbeafe", "#1e3a8a"),
-      colorProp("text", "Text color", "--avatar-text", "#1d4ed8", "#bfdbfe"),
+      colorProp("background", "Background", "--avatar-background", SKYVIEW_TOKENS.color.teal[100], SKYVIEW_TOKENS.color.teal[950]),
+      colorProp("text", "Text color", "--avatar-text", SKYVIEW_TOKENS.color.teal[700], SKYVIEW_TOKENS.color.teal[200]),
     ],
   },
   {
@@ -546,11 +659,11 @@ export const COMPONENTS = [
     states: ["normal", "hover", "active", "disabled"],
     properties: [
       numberProp("radius", "Radius", "borders", "--pagination-radius", 8, 0, 24),
-      colorProp("background", "Background", "--pagination-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--pagination-text", "#475569", "#cbd5e1"),
-      colorProp("activeBackground", "Active background", "--pagination-active-bg", "#2563eb", "#60a5fa", "interaction"),
-      colorProp("activeText", "Active text", "--pagination-active-text", "#ffffff", "#0f172a", "interaction"),
-      colorProp("border", "Border color", "--pagination-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--pagination-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--pagination-text", SKYVIEW_TOKENS.color.neutral[600], SKYVIEW_TOKENS.color.neutral[300]),
+      colorProp("activeBackground", "Active background", "--pagination-active-bg", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("activeText", "Active text", "--pagination-active-text", "#ffffff", SKYVIEW_TOKENS.color.neutral[950], "interaction"),
+      colorProp("border", "Border color", "--pagination-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
     ],
   },
   {
@@ -562,8 +675,8 @@ export const COMPONENTS = [
     properties: [
       numberProp("radius", "Radius", "borders", "--progress-radius", 999, 0, 999),
       numberProp("height", "Height", "dimensions", "--progress-height", 8, 4, 24),
-      colorProp("track", "Track", "--progress-track", "#e2e8f0", "#334155"),
-      colorProp("fill", "Fill", "--progress-fill", "#2563eb", "#60a5fa"),
+      colorProp("track", "Track", "--progress-track", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700]),
+      colorProp("fill", "Fill", "--progress-fill", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300]),
     ],
   },
   {
@@ -574,10 +687,10 @@ export const COMPONENTS = [
     states: ["info", "success", "warning", "danger"],
     properties: [
       numberProp("radius", "Radius", "borders", "--alert-radius", 10, 0, 24),
-      colorProp("background", "Background", "--alert-background", "#eff6ff", "#1e3a8a"),
-      colorProp("text", "Text color", "--alert-text", "#1e3a8a", "#bfdbfe"),
-      colorProp("border", "Border color", "--alert-border", "#bfdbfe", "#1d4ed8", "borders"),
-      colorProp("icon", "Icon color", "--alert-icon", "#2563eb", "#93c5fd"),
+      colorProp("background", "Background", "--alert-background", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.teal[950]),
+      colorProp("text", "Text color", "--alert-text", SKYVIEW_TOKENS.color.teal[950], SKYVIEW_TOKENS.color.teal[200]),
+      colorProp("border", "Border color", "--alert-border", SKYVIEW_TOKENS.color.teal[200], SKYVIEW_TOKENS.color.teal[700], "borders"),
+      colorProp("icon", "Icon color", "--alert-icon", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[200]),
     ],
   },
   {
@@ -587,19 +700,19 @@ export const COMPONENTS = [
     description: "Shared toast notifications triggered by the application.",
     states: ["success", "error", "warning", "info", "action", "progress"],
     properties: [
-      colorProp("successBackground", "Success background", "--toast-success-bg", "#ecfdf5", "#052e2b"),
-      colorProp("successText", "Success text", "--toast-success-text", "#047857", "#6ee7b7"),
-      colorProp("successIcon", "Success icon", "--toast-success-icon", "#059669", "#6ee7b7"),
-      colorProp("errorBackground", "Error background", "--toast-error-bg", "#fef2f2", "#450a0a"),
-      colorProp("errorText", "Error text", "--toast-error-text", "#b91c1c", "#fca5a5"),
-      colorProp("errorIcon", "Error icon", "--toast-error-icon", "#dc2626", "#fca5a5"),
-      colorProp("warningBackground", "Warning background", "--toast-warning-bg", "#fffbeb", "#451a03"),
-      colorProp("warningText", "Warning text", "--toast-warning-text", "#b45309", "#fcd34d"),
-      colorProp("warningIcon", "Warning icon", "--toast-warning-icon", "#d97706", "#fcd34d"),
-      colorProp("infoBackground", "Information background", "--toast-info-bg", "#eff6ff", "#172554"),
-      colorProp("infoText", "Information text", "--toast-info-text", "#1d4ed8", "#93c5fd"),
-      colorProp("infoIcon", "Information icon", "--toast-info-icon", "#2563eb", "#93c5fd"),
-      colorProp("border", "Border color", "--toast-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("successBackground", "Success background", "--toast-success-bg", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.teal[950]),
+      colorProp("successText", "Success text", "--toast-success-text", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.success.dark),
+      colorProp("successIcon", "Success icon", "--toast-success-icon", SKYVIEW_TOKENS.color.success.light, SKYVIEW_TOKENS.color.success.dark),
+      colorProp("errorBackground", "Error background", "--toast-error-bg", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("errorText", "Error text", "--toast-error-text", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.danger.dark),
+      colorProp("errorIcon", "Error icon", "--toast-error-icon", SKYVIEW_TOKENS.color.danger.light, SKYVIEW_TOKENS.color.danger.dark),
+      colorProp("warningBackground", "Warning background", "--toast-warning-bg", SKYVIEW_TOKENS.color.warning.light, SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("warningText", "Warning text", "--toast-warning-text", SKYVIEW_TOKENS.color.warning.light, SKYVIEW_TOKENS.color.warning.dark),
+      colorProp("warningIcon", "Warning icon", "--toast-warning-icon", SKYVIEW_TOKENS.color.warning.light, SKYVIEW_TOKENS.color.warning.dark),
+      colorProp("infoBackground", "Information background", "--toast-info-bg", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.teal[950]),
+      colorProp("infoText", "Information text", "--toast-info-text", SKYVIEW_TOKENS.color.teal[700], SKYVIEW_TOKENS.color.teal[200]),
+      colorProp("infoIcon", "Information icon", "--toast-info-icon", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[200]),
+      colorProp("border", "Border color", "--toast-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("radius", "Radius", "borders", "--toast-radius", 12, 0, 24),
       choiceProp("shadow", "Shadow", "shadows", { cssVar: "--toast-shadow" }, "md", SHADOW_OPTIONS, shadowCss),
       numberProp("width", "Width", "dimensions", "--toast-width", 360, 240, 640),
@@ -615,6 +728,7 @@ export const COMPONENTS = [
       booleanProp("closeButton", "Close button", "advanced", "--toast-close-button", true),
       booleanProp("progress", "Progress indicator", "advanced", "--toast-progress", true),
       booleanProp("action", "Action button", "advanced", "--toast-action-button", true),
+      numberProp("mobileInset", "Mobile inset", "responsive", "--toast-mobile-inset", 8, 0, 32, "px"),
     ],
   },
   {
@@ -625,8 +739,13 @@ export const COMPONENTS = [
     states: ["loading", "text", "card", "table"],
     properties: [
       numberProp("radius", "Radius", "borders", "--skeleton-radius", 6, 0, 24),
-      colorProp("base", "Base color", "--skeleton-base", "#e2e8f0", "#334155"),
-      colorProp("highlight", "Highlight", "--skeleton-highlight", "#f8fafc", "#475569"),
+      colorProp("base", "Base color", "--skeleton-base", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700]),
+      colorProp("highlight", "Highlight", "--skeleton-highlight", SKYVIEW_TOKENS.color.neutral[50], SKYVIEW_TOKENS.color.neutral[600]),
+      responsiveChoiceProp("mobileRadius", "Mobile radius", "--skeleton-mobile-radius", "var(--radius-md)", [
+        { value: "var(--radius-sm)", label: "Small" },
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
     ],
   },
   {
@@ -637,7 +756,7 @@ export const COMPONENTS = [
     states: ["small", "medium", "large"],
     properties: [
       numberProp("size", "Size", "dimensions", "--spinner-size", 16, 12, 40),
-      colorProp("color", "Color", "--spinner-color", "#2563eb", "#60a5fa"),
+      colorProp("color", "Color", "--spinner-color", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300]),
     ],
   },
   {
@@ -647,21 +766,22 @@ export const COMPONENTS = [
     description: "Shared Dialog and Modal surfaces.",
     states: ["default", "confirmation", "loading", "error", "fullscreen", "destructive"],
     properties: [
-      colorProp("background", "Background", "--modal-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--modal-text", "#0f172a", "#f8fafc"),
+      colorProp("background", "Background", "--modal-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--modal-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
       colorProp("headerBackground", "Header background", "--modal-header-background", "transparent", "transparent"),
       colorProp("footerBackground", "Footer background", "--modal-footer-background", "transparent", "transparent"),
-      colorProp("borderColor", "Border color", "--modal-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("borderColor", "Border color", "--modal-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("borderWidth", "Border width", "borders", "--modal-border-width", 1, 0, 4),
       numberProp("radius", "Radius", "borders", "--modal-radius", 16, 0, 32),
       numberProp("width", "Width", "dimensions", "--modal-width", 512, 320, 960),
       numberProp("maxWidth", "Maximum width", "dimensions", "--modal-max-width", 96, 60, 100, "%"),
       numberProp("padding", "Padding", "spacing", "--modal-padding", 24, 12, 48),
       choiceProp("shadow", "Shadow", "shadows", { cssVar: "--modal-shadow" }, "lg", SHADOW_OPTIONS, shadowCss),
-      colorProp("backdrop", "Backdrop", "--modal-backdrop", "#0f172a", "#020617"),
+      colorProp("backdrop", "Backdrop", "--modal-backdrop", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[950]),
       numberProp("backdropOpacity", "Backdrop opacity", "appearance", "--modal-backdrop-opacity", 58, 0, 100, "%"),
       choiceProp("animation", "Animation", "advanced", { cssVar: "--modal-animation" }, "fade", ANIMATION_OPTIONS, animationCss),
       numberProp("animationMs", "Animation speed", "advanced", "--modal-animation-ms", 220, 0, 800, "ms"),
+      numberProp("mobileInset", "Mobile inset", "responsive", "--modal-mobile-inset", 8, 0, 32, "px"),
     ],
   },
   {
@@ -671,12 +791,12 @@ export const COMPONENTS = [
     description: "Shared Dropdown and Popover menus.",
     states: ["closed", "open", "selected", "disabled"],
     properties: [
-      colorProp("background", "Background", "--dropdown-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--dropdown-text", "#0f172a", "#f8fafc"),
-      colorProp("border", "Border color", "--dropdown-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--dropdown-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--dropdown-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("border", "Border color", "--dropdown-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("radius", "Radius", "borders", "--dropdown-radius", 12, 0, 24),
       numberProp("itemHeight", "Item height", "dimensions", "--dropdown-item-height", 36, 28, 56),
-      colorProp("hoverBackground", "Hover background", "--dropdown-hover-bg", "#f1f5f9", "#1e293b", "interaction"),
+      colorProp("hoverBackground", "Hover background", "--dropdown-hover-bg", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800], "interaction"),
     ],
   },
   {
@@ -686,8 +806,8 @@ export const COMPONENTS = [
     description: "Shared Tooltip component.",
     states: ["hidden", "visible"],
     properties: [
-      colorProp("background", "Background", "--tooltip-background", "#0f172a", "#e2e8f0"),
-      colorProp("text", "Text color", "--tooltip-text", "#f8fafc", "#0f172a"),
+      colorProp("background", "Background", "--tooltip-background", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[200]),
+      colorProp("text", "Text color", "--tooltip-text", SKYVIEW_TOKENS.color.neutral[50], SKYVIEW_TOKENS.color.neutral[950]),
       numberProp("radius", "Radius", "borders", "--tooltip-radius", 8, 0, 20),
       numberProp("padding", "Padding", "spacing", "--tooltip-padding", 8, 4, 20),
       numberProp("fontSize", "Font size", "typography", "--tooltip-font-size", 12, 10, 16),
@@ -700,11 +820,15 @@ export const COMPONENTS = [
     description: "Shared Sheet and Drawer surfaces.",
     states: ["default", "nested", "loading"],
     properties: [
-      colorProp("background", "Background", "--drawer-background", "#ffffff", "#111827"),
-      colorProp("text", "Text color", "--drawer-text", "#0f172a", "#f8fafc"),
-      colorProp("border", "Border color", "--drawer-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--drawer-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("text", "Text color", "--drawer-text", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("border", "Border color", "--drawer-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("width", "Width", "dimensions", "--drawer-width", 420, 280, 720),
       numberProp("radius", "Radius", "borders", "--drawer-radius", 0, 0, 24),
+      responsiveChoiceProp("mobileWidth", "Mobile width", "--sheet-mobile-width", "100vw", [
+        { value: "100vw", label: "Full width" },
+        { value: "calc(100vw - 1rem)", label: "With inset" },
+      ]),
     ],
   },
   {
@@ -714,11 +838,11 @@ export const COMPONENTS = [
     description: "Shared Tabs component.",
     states: ["default", "active", "disabled", "loading"],
     properties: [
-      colorProp("background", "Background", "--tabs-background", "#f1f5f9", "#1e293b"),
-      colorProp("text", "Text color", "--tabs-text", "#475569", "#cbd5e1"),
-      colorProp("activeBackground", "Active background", "--tabs-active-bg", "#ffffff", "#0f172a", "interaction"),
-      colorProp("activeText", "Active text", "--tabs-active-text", "#1d4ed8", "#93c5fd", "interaction"),
-      colorProp("border", "Border color", "--tabs-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--tabs-background", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("text", "Text color", "--tabs-text", SKYVIEW_TOKENS.color.neutral[600], SKYVIEW_TOKENS.color.neutral[300]),
+      colorProp("activeBackground", "Active background", "--tabs-active-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[950], "interaction"),
+      colorProp("activeText", "Active text", "--tabs-active-text", SKYVIEW_TOKENS.color.teal[700], SKYVIEW_TOKENS.color.teal[200], "interaction"),
+      colorProp("border", "Border color", "--tabs-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       // The rail keeps the design-system capsule. "Pill radius" drives the
       // selected tab/indicator surface that actually defines the capsule look.
       numberProp("radius", "Rail radius", "borders", "--tabs-radius", 999, 0, 999),
@@ -741,6 +865,10 @@ export const COMPONENTS = [
         ),
         internal: true,
       },
+      responsiveChoiceProp("mobileScroll", "Mobile scroll", "--tabs-mobile-scroll", "auto", [
+        { value: "auto", label: "Scroll tab strip" },
+        { value: "hidden", label: "Clip tab strip" },
+      ]),
     ],
   },
   {
@@ -750,11 +878,11 @@ export const COMPONENTS = [
     description: "Dedicated vertical navigation list with a clean selected-row marker.",
     states: ["default", "active", "disabled", "loading"],
     properties: [
-      colorProp("background", "Background", "--vertical-tabs-background", "#f1f5f9", "#1e293b"),
-      colorProp("text", "Text color", "--vertical-tabs-text", "#475569", "#cbd5e1"),
-      colorProp("activeBackground", "Active background", "--vertical-tabs-active-bg", "#ffffff", "#0f172a", "interaction"),
-      colorProp("activeText", "Active text", "--vertical-tabs-active-text", "#1d4ed8", "#93c5fd", "interaction"),
-      colorProp("border", "Border color", "--vertical-tabs-border", "#e2e8f0", "#334155", "borders"),
+      colorProp("background", "Background", "--vertical-tabs-background", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("text", "Text color", "--vertical-tabs-text", SKYVIEW_TOKENS.color.neutral[600], SKYVIEW_TOKENS.color.neutral[300]),
+      colorProp("activeBackground", "Active background", "--vertical-tabs-active-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[950], "interaction"),
+      colorProp("activeText", "Active text", "--vertical-tabs-active-text", SKYVIEW_TOKENS.color.teal[700], SKYVIEW_TOKENS.color.teal[200], "interaction"),
+      colorProp("border", "Border color", "--vertical-tabs-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
       numberProp("radius", "List radius", "borders", "--vertical-tabs-radius", 12, 0, 99),
       numberProp("tabRadius", "Row radius", "borders", "--vertical-tabs-row-radius", 8, 0, 99),
     ],
@@ -766,10 +894,169 @@ export const COMPONENTS = [
     description: "Shared Breadcrumbs component.",
     states: ["default", "current", "disabled"],
     properties: [
-      colorProp("text", "Text color", "--breadcrumbs-text", "#64748b", "#94a3b8"),
-      colorProp("current", "Current page", "--breadcrumbs-current", "#0f172a", "#f8fafc"),
+      colorProp("text", "Text color", "--breadcrumbs-text", SKYVIEW_TOKENS.color.neutral[500], SKYVIEW_TOKENS.color.neutral[400]),
+      colorProp("current", "Current page", "--breadcrumbs-current", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
       numberProp("fontSize", "Font size", "typography", "--breadcrumbs-font-size", 12, 10, 16),
       numberProp("gap", "Gap", "spacing", "--breadcrumbs-gap", 8, 2, 20),
+    ],
+  },
+  {
+    id: "statCard",
+    label: "Stat card",
+    category: "data",
+    description: "KPI cards with large tabular numerals.",
+    states: ["default", "loading", "positive", "negative"],
+    properties: [
+      numberProp("metricSize", "Metric size", "typography", "--stat-card-metric-size", 36, 20, 64),
+      responsiveNumberProp("mobilePadding", "Mobile padding", "--stat-card-mobile-padding", 16),
+      colorProp("background", "Background", "--card-background", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("border", "Border color", "--card-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[700], "borders"),
+    ],
+  },
+  {
+    id: "dataTable",
+    label: "Data table",
+    category: "data",
+    description: "Sortable, searchable table with sticky header and row actions.",
+    states: ["default", "loading", "empty", "error", "selected"],
+    properties: [
+      responsiveChoiceProp("mobileScroll", "Mobile scroll", "--data-table-mobile-scroll", "auto", [
+        { value: "auto", label: "Scroll" },
+        { value: "scroll", label: "Always scroll" },
+      ]),
+      numberProp("rowHeight", "Row height", "dimensions", "--table-row-height", 44, 32, 80),
+      colorProp("headerBackground", "Header background", "--table-header-bg", SKYVIEW_TOKENS.color.neutral[50], SKYVIEW_TOKENS.color.neutral[800]),
+    ],
+  },
+  {
+    id: "emptyState",
+    label: "Empty state",
+    category: "feedback",
+    description: "Illustrated empty and error states with a primary action.",
+    states: ["neutral", "danger", "compact"],
+    properties: [
+      responsiveNumberProp("mobilePadding", "Mobile padding", "--empty-state-mobile-padding", 16),
+      numberProp("iconSize", "Icon size", "dimensions", "--empty-state-icon-size", 40, 24, 80),
+      numberProp("titleSize", "Title size", "typography", "--empty-state-title-size", 14, 12, 24),
+    ],
+  },
+  {
+    id: "numpad",
+    label: "Numpad",
+    category: "actions",
+    description: "Touch-first numeric entry with quick tender values.",
+    states: ["default", "quick", "disabled"],
+    properties: [
+      responsiveNumberProp("mobileKeyHeight", "Mobile key height", "--numpad-mobile-key-height", 48),
+      numberProp("gap", "Gap", "spacing", "--numpad-gap", 6, 2, 16),
+      choiceProp("radius", "Key radius", "borders", { cssVar: "--numpad-key-radius" }, "var(--radius-md)", [
+        { value: "var(--radius-sm)", label: "Small" },
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+    ],
+  },
+  {
+    id: "stepper",
+    label: "Stepper",
+    category: "actions",
+    description: "Quantity stepper and ordered step indicators.",
+    states: ["default", "disabled", "complete"],
+    properties: [
+      responsiveNumberProp("mobileTarget", "Mobile target", "--stepper-mobile-target", 44),
+      numberProp("size", "Control size", "dimensions", "--stepper-size", 36, 28, 64),
+    ],
+  },
+  {
+    id: "commandPalette",
+    label: "Command palette",
+    category: "navigation",
+    description: "⌘K palette for navigation and actions.",
+    states: ["closed", "open", "searching", "empty"],
+    properties: [
+      responsiveChoiceProp("mobileWidth", "Mobile width", "--command-palette-mobile-width", "calc(100vw - 1rem)", [
+        { value: "calc(100vw - 1rem)", label: "With inset" },
+        { value: "100vw", label: "Full width" },
+      ]),
+      choiceProp("radius", "Radius", "borders", { cssVar: "--command-palette-radius" }, "var(--radius-lg)", [
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+    ],
+  },
+  {
+    id: "appShell",
+    label: "App shell",
+    category: "navigation",
+    description: "Sidebar, top bar and mobile tab bar shared by every route.",
+    states: ["expanded", "collapsed", "mobile"],
+    properties: [
+      colorProp("sidebarBackground", "Sidebar background", "--sv-sidebar-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("sidebarForeground", "Sidebar text", "--sv-sidebar-fg", SKYVIEW_TOKENS.color.neutral[950], SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("activeBackground", "Active nav background", "--sv-nav-active-bg", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.teal[950], "interaction"),
+      colorProp("activeForeground", "Active nav text", "--sv-nav-active-fg", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
+      colorProp("topbarBackground", "Top bar background", "--sv-topbar-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      numberProp("topbarHeight", "Top bar height", "dimensions", "--sv-topbar-height", 56, 44, 80),
+      responsiveNumberProp("mobileNavHeight", "Mobile tab height", "--sv-mobile-nav-height", 56),
+      choiceProp("radius", "Surface radius", "borders", { cssVar: "--sv-radius" }, "var(--radius-lg)", [
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+    ],
+  },
+  {
+    id: "bentoCard",
+    label: "Bento card",
+    category: "data",
+    description: "Dashboard bento surface used by every overview card.",
+    states: ["default", "hero", "loading", "error"],
+    properties: [
+      colorProp("background", "Background", "--sv-bento-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("border", "Border color", "--sv-bento-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[800], "borders"),
+      choiceProp("radius", "Radius", "borders", { cssVar: "--sv-bento-radius" }, "var(--radius-lg)", [
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+      numberProp("gap", "Grid gap", "spacing", "--sv-bento-gap", 16, 8, 32),
+    ],
+  },
+  {
+    id: "posSurface",
+    label: "POS surface",
+    category: "actions",
+    description: "Terminal chrome, product floor and sticky order panel.",
+    states: ["default", "touch", "offline"],
+    properties: [
+      colorProp("headerBackground", "Header background", "--pos-header-bg", SKYVIEW_TOKENS.color.teal[950], SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("headerForeground", "Header text", "--pos-header-fg", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.neutral[50]),
+      numberProp("cartWidth", "Order panel width", "dimensions", "--pos-cart-width", 320, 280, 440),
+      numberProp("cartWidthWide", "Wide order panel", "dimensions", "--pos-cart-width-lg", 380, 320, 480),
+      numberProp("gap", "Pane gap", "spacing", "--pos-grid-gap", 12, 4, 24),
+      choiceProp("radius", "Surface radius", "borders", { cssVar: "--pos-radius" }, "var(--radius-lg)", [
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+    ],
+  },
+  {
+    id: "deckSurface",
+    label: "Deck surface",
+    category: "data",
+    description: "Panels, ledger tables and metrics shared by the administration pages.",
+    states: ["default", "flush", "loading", "empty"],
+    properties: [
+      colorProp("panelBackground", "Panel background", "--deck-panel-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("panelBorder", "Panel border", "--deck-panel-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[800], "borders"),
+      choiceProp("panelRadius", "Panel radius", "borders", { cssVar: "--deck-panel-radius" }, "var(--radius-md)", [
+        { value: "var(--radius-sm)", label: "Small" },
+        { value: "var(--radius-md)", label: "Medium" },
+        { value: "var(--radius-lg)", label: "Large" },
+      ]),
+      colorProp("tableHeader", "Table header", "--deck-table-header-bg", SKYVIEW_TOKENS.color.neutral[100], SKYVIEW_TOKENS.color.neutral[800]),
+      colorProp("tableBorder", "Table border", "--deck-table-border", SKYVIEW_TOKENS.color.neutral[200], SKYVIEW_TOKENS.color.neutral[800], "borders"),
+      numberProp("titleSize", "Title size", "typography", "--deck-title-size", 24, 16, 40),
+      colorProp("eyebrow", "Eyebrow colour", "--deck-eyebrow-color", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300]),
+      numberProp("metricSize", "Metric size", "typography", "--deck-metric-size", 28, 20, 48),
     ],
   },
 ] as const satisfies readonly ComponentDefinition[];
@@ -794,6 +1081,7 @@ export const PROPERTY_SECTIONS: Array<{
   { id: "borders", label: "Borders" },
   { id: "shadows", label: "Shadows" },
   { id: "interaction", label: "Interaction states" },
+  { id: "responsive", label: "Responsive" },
   { id: "advanced", label: "Advanced" },
 ];
 
@@ -802,7 +1090,6 @@ export const MISSING_COMPONENTS: Array<{ name: string; status: string }> = [
   { name: "Standalone Toast export", status: "Provided by ToastProvider/useToast" },
   { name: "Notification center", status: "App feature, not a shared primitive" },
   { name: "Date picker / Calendar", status: "Not implemented in shared web UI" },
-  { name: "Command palette", status: "App-level NavSearchDialog" },
   { name: "Hover card", status: "Not implemented in shared web UI" },
   { name: "Context menu", status: "Not implemented in shared web UI" },
   { name: "Carousel", status: "Not implemented in shared web UI" },

@@ -1,4 +1,46 @@
 {
+  "components": {
+    "eyebrow": "Design system",
+    "title": "Component catalog",
+    "subtitle": "Every primitive at phone, tablet and desktop widths",
+    "live": "Live",
+    "hint": "Resize the window to verify every state",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "outline": "Outline",
+    "ghost": "Ghost",
+    "danger": "Danger",
+    "disabled": "Disabled",
+    "longLabel": "A very long button label that must never widen its container",
+    "badges": "Badges & status",
+    "neutral": "Neutral",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info",
+    "fields": "Inputs & selects",
+    "email": "Email address",
+    "longValue": "A long placeholder that wraps on narrow screens",
+    "select": "Select",
+    "option": "Option",
+    "longOption": "A considerably longer option label",
+    "tabs": "Tabs",
+    "tabOne": "Overview",
+    "tabTwo": "Orders and payments",
+    "tabThree": "Kitchen",
+    "tabFour": "Inventory",
+    "feedback": "Feedback",
+    "infoAlert": "Informational alert",
+    "empty": "Nothing here yet",
+    "emptyHint": "Add a record to get started",
+    "loading": "Skeletons",
+    "numpad": "Numpad",
+    "tender": "Amount",
+    "exact": "Exact",
+    "card": "Card with a long title and actions",
+    "save": "Save changes",
+    "cancel": "Cancel"
+  },
   "app": {
     "name": "Skyview POS",
     "tagline": "Restaurant operations, in sync",
@@ -28,6 +70,8 @@
     },
     "shell": {
       "tagline": "Restaurant OS",
+      "offline": "Offline — changes sync when connected",
+      "live": "live",
       "primaryNavigation": "Primary navigation",
       "mobileNavigation": "Mobile navigation",
       "more": "More",
@@ -804,6 +848,17 @@
   "dashboard": {
     "title": "Operations overview",
     "subtitle": "Live performance across your restaurant.",
+    "eyebrow": "Overview",
+    "quickNote": "Jump straight into today's work",
+    "revenueNote": "Daily sales for the selected range",
+    "errorDescription": "Sales figures could not be loaded for this range.",
+    "emptyDescription": "New tickets appear here as soon as an order is placed.",
+    "ranges": {
+      "today": "Today",
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days"
+    },
     "cards": {
       "revenue": "Net revenue",
       "grossSales": "Gross sales",
@@ -817,6 +872,9 @@
       "profit": "Gross profit"
     },
     "sections": {
+      "revenue": "Revenue over time",
+      "channels": "Orders by channel",
+      "tables": "Table occupancy",
       "salesTrend": "Sales trend",
       "orderTrend": "Order trend",
       "payments": "Payment mix",
@@ -900,7 +958,8 @@
       "tender": "Cash tender",
       "change": "Change",
       "shortTender": "Tender is less than the total",
-      "tenderNotSaved": "Change is display-only; tender and change are not saved (no schema field).",
+      "exact": "Exact",
+      "changeHint": "Return the change shown above to the customer.",
       "paid": "Payment recorded",
       "recordPayment": "Record {method} payment",
       "awaitingOrder": "Place the order to enable payment.",
@@ -912,6 +971,7 @@
     },
     "barcode": {
       "placeholder": "Scan or enter SKU / barcode",
+      "placeholderShort": "Scan code",
       "add": "Add by code",
       "loadMore": "Load more items",
       "notFound": "No menu item found for {code}",
@@ -974,6 +1034,7 @@
     "sync": {
       "online": "Live",
       "offline": "Offline",
+      "offlineDetail": "Orders are saved locally and sync when connected",
       "connecting": "Connecting",
       "syncing": "Syncing"
     },
@@ -1183,6 +1244,13 @@
   "tables": {
     "title": "Floor & table management",
     "subtitle": "Arrange tables and manage seating from one place.",
+    "statuses": {
+      "AVAILABLE": "available",
+      "OCCUPIED": "occupied",
+      "RESERVED": "reserved",
+      "CLEANING": "cleaning",
+      "MERGED": "merged"
+    },
     "addFloor": "Add floor",
     "addTable": "Add table",
     "live": {
@@ -1510,6 +1578,12 @@
   },
   "reports": {
     "title": "Reports & analytics",
+    "channels": {
+      "UPI": "UPI",
+      "CARD": "Card",
+      "CASH": "Cash",
+      "SPLIT": "Split"
+    },
     "actions": {
       "exportCsv": "Export CSV",
       "exportInventoryCsv": "Export inventory CSV",
@@ -1521,6 +1595,7 @@
     },
     "fields": {
       "reportType": "Report type",
+      "dateRange": "Date range",
       "from": "From",
       "to": "To",
       "branch": "Branch",

@@ -1,14 +1,18 @@
-import { useFormatter } from "next-intl";
+import { useFormatter, useLocale } from "next-intl";
 
+/**
+ * Indian digit grouping (1,84,250.00) for every money figure. `next-intl`'s
+ * generic `en` locale groups in western threes, which reads wrong on invoices.
+ */
 export function useMoney() {
-  const format = useFormatter();
-  return (value: number) =>
-    format.number(Number(value || 0), {
-      style: "currency",
-      currency: "INR",
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
+  const locale = useLocale();
+  const numberFormat = new Intl.NumberFormat(locale.startsWith("ta") ? "ta-IN" : "en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return (value: number) => numberFormat.format(Number(value || 0));
 }
 
 export function useTime() {

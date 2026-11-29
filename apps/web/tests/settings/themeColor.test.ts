@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SKYVIEW_THEMES, SKYVIEW_TOKENS } from "@restaurant-pos/configuration";
 import {
   applyMediaOverlay,
   autoFixThemeContrast,
@@ -30,14 +31,17 @@ describe("theme color engine", () => {
       const colors = DEFAULT_THEME_BUILDER_CONFIG.colors[mode];
       const hover = mixHex(colors.sidebarActive, colors.navigation, 0.28);
 
-      expect(colors.sidebar).toBe("#ffffff");
-      expect(colors.navigation).toBe("#ffffff");
-      expect(colors.sidebarForeground).toBe("#0f172a");
-      expect(colors.sidebarMuted).toBe("#334155");
-      expect(colors.sidebarActive).toBe("#dbeafe");
-      expect(colors.sidebarBorder).toBe("#64748b");
-      expect(colors.sidebarIcon).toBe("#334155");
-      expect(colors.sidebarIndicator).toBe("#2563eb");
+      const tokens = SKYVIEW_THEMES[mode];
+      expect(colors.sidebar).toBe(tokens.card);
+      expect(colors.navigation).toBe(tokens.card);
+      expect(colors.sidebarForeground).toBe(tokens.foreground);
+      expect(colors.sidebarMuted).toBe(tokens.muted);
+      expect(colors.sidebarActive).toBe(tokens.primarySubtle);
+      expect(colors.sidebarBorder).toBe(
+        mode === "light" ? SKYVIEW_TOKENS.color.neutral[500] : SKYVIEW_TOKENS.color.neutral[400],
+      );
+      expect(colors.sidebarIcon).toBe(tokens.muted);
+      expect(colors.sidebarIndicator).toBe(tokens.primary);
 
       for (const background of [colors.sidebar, hover, colors.sidebarActive]) {
         expect(calculateContrastRatio(colors.sidebarForeground, background)).toBeGreaterThanOrEqual(7);

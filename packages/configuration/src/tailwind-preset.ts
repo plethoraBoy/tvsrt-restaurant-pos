@@ -1,6 +1,7 @@
 // Import from the standalone palette/token module (never the barrel) so the
 // preset cannot create a circular import for consumers of the package.
 import { DESIGN_TOKENS, RESTAURANT_PALETTE } from "./palette";
+import { SKYVIEW_TOKENS } from "./tokens";
 
 /**
  * The single cross-platform Tailwind vocabulary. Web loads it with Tailwind 4's
@@ -14,6 +15,8 @@ import { DESIGN_TOKENS, RESTAURANT_PALETTE } from "./palette";
 const token = (name: string, fallback: string) => `var(${name}, ${fallback})`;
 
 const palette = RESTAURANT_PALETTE.light;
+const tone = (scale: "teal" | "neutral", step: number) =>
+  token(`--${scale}-${step}`, SKYVIEW_TOKENS.color[scale][step as keyof typeof SKYVIEW_TOKENS.color.teal]);
 
 export const tailwindPreset = {
   content: [],
@@ -45,39 +48,52 @@ export const tailwindPreset = {
         gold: palette.gold,
         sand: palette.sand,
         terracotta: palette.terracotta,
+        teal: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [
+            step,
+            tone("teal", step),
+          ]),
+        ),
+        ink: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((step) => [
+            step,
+            tone("neutral", step),
+          ]),
+        ),
         dark: RESTAURANT_PALETTE.dark,
         brand: RESTAURANT_PALETTE.brand,
       },
       fontFamily: {
-        sans: [token(DESIGN_TOKENS.font.sans, "Inter, system-ui, sans-serif")],
-        tamil: [token(DESIGN_TOKENS.font.tamil, "Noto Sans Tamil, Inter, system-ui, sans-serif")],
+        sans: [token(DESIGN_TOKENS.font.sans, SKYVIEW_TOKENS.type.font.sans)],
+        tamil: [token(DESIGN_TOKENS.font.tamil, SKYVIEW_TOKENS.type.font.tamil)],
+        mono: [SKYVIEW_TOKENS.type.font.mono],
       },
       fontSize: {
-        /** 14px floor for body copy; smaller utilities are captions/metrics only. */
-        body: ["0.875rem", { lineHeight: "1.5" }],
-        base: ["0.875rem", { lineHeight: "1.5" }],
-        micro: ["0.6875rem", { lineHeight: "1rem" }],
-        caption: ["0.75rem", { lineHeight: "1.125rem" }],
+        micro: [SKYVIEW_TOKENS.type.size.micro, { lineHeight: "1rem" }],
+        caption: [SKYVIEW_TOKENS.type.size.caption, { lineHeight: "1.125rem" }],
+        body: [SKYVIEW_TOKENS.type.size.body, { lineHeight: "1.5" }],
+        base: [SKYVIEW_TOKENS.type.size.body, { lineHeight: "1.5" }],
+        bodyLg: [SKYVIEW_TOKENS.type.size.bodyLg, { lineHeight: "1.5" }],
+        h4: [SKYVIEW_TOKENS.type.size.h4, { lineHeight: "1.35", letterSpacing: SKYVIEW_TOKENS.type.tracking.heading }],
+        h3: [SKYVIEW_TOKENS.type.size.h3, { lineHeight: "1.3", letterSpacing: SKYVIEW_TOKENS.type.tracking.heading }],
+        h2: [SKYVIEW_TOKENS.type.size.h2, { lineHeight: "1.2", letterSpacing: SKYVIEW_TOKENS.type.tracking.tight }],
+        h1: [SKYVIEW_TOKENS.type.size.h1, { lineHeight: "1.15", letterSpacing: SKYVIEW_TOKENS.type.tracking.tight }],
+        metric: [SKYVIEW_TOKENS.type.size.metric, { lineHeight: "1", letterSpacing: SKYVIEW_TOKENS.type.tracking.tight }],
+        metricLg: [SKYVIEW_TOKENS.type.size.metricLg, { lineHeight: "1", letterSpacing: SKYVIEW_TOKENS.type.tracking.tight }],
       },
-      spacing: {
-        1: "4px",
-        2: "8px",
-        3: "12px",
-        4: "16px",
-        6: "24px",
-        8: "32px",
-      },
-      borderRadius: {
-        xs: token(DESIGN_TOKENS.radius.xs, "0.125rem"),
-        sm: token(DESIGN_TOKENS.radius.sm, "0.25rem"),
-        md: token(DESIGN_TOKENS.radius.md, "0.375rem"),
-        lg: token(DESIGN_TOKENS.radius.lg, "0.5rem"),
-        xl: token(DESIGN_TOKENS.radius.xl, "0.75rem"),
-      },
-      boxShadow: {
-        sm: token(DESIGN_TOKENS.shadow.sm, "0 1px 2px rgb(15 23 42 / 5%)"),
-        md: token(DESIGN_TOKENS.shadow.md, "0 4px 12px rgb(15 23 42 / 8%)"),
-        lg: token(DESIGN_TOKENS.shadow.lg, "0 12px 32px rgb(15 23 42 / 12%)"),
+      spacing: Object.fromEntries(
+        Object.entries(SKYVIEW_TOKENS.space).map(([key, value]) => [key, value]),
+      ),
+      borderRadius: Object.fromEntries(
+        Object.entries(SKYVIEW_TOKENS.radius).map(([key, value]) => [key, value]),
+      ),
+      boxShadow: Object.fromEntries(
+        Object.entries(SKYVIEW_TOKENS.shadow).map(([key, value]) => [key, token(`--shadow-${key}`, value)]),
+      ),
+      transitionDuration: SKYVIEW_TOKENS.motion.duration,
+      transitionTimingFunction: {
+        spring: SKYVIEW_TOKENS.motion.ease.spring,
+        out: SKYVIEW_TOKENS.motion.ease.out,
       },
       minHeight: {
         /** Shared 44px minimum hit area for icon-only and touch controls. */

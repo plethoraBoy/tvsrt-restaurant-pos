@@ -83,8 +83,8 @@
   --layout-pos-cart-width-sm: 21rem;
   --layout-pos-cart-width-md: 22rem;
   --layout-pos-cart-width-lg: 23rem;
-  --layout-pos-menu-rail-width-md: 10rem;
-  --layout-pos-menu-rail-width-lg: 11rem;
+  --layout-pos-menu-rail-width-md: 13rem;
+  --layout-pos-menu-rail-width-lg: 14rem;
   --layout-pos-badge-min-width-sm: 5.5rem;
   --layout-pos-badge-min-width-lg: 7rem;
   --layout-toast-max-width: min(30rem, calc(100vw - 2.5rem));
@@ -1334,7 +1334,8 @@
   }
 
   .metric-value {
-    @apply mt-2 text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground;
+    @apply mt-2 font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground;
+    font-size: var(--theme-font-size-metric, var(--font-size-metric, 1.75rem));
   }
 
   .table-wrap {
@@ -1407,8 +1408,16 @@
      The global heading colour above would otherwise override inheritance and
      render dark text on the dark sidebar/login hero. */
   .pos-header :is(h1, h2, h3, h4, h5, h6),
+  .pos-header .text-sidebar-muted,
+  .pos-header .text-sidebar-foreground,
   .login-hero :is(h1, h2, h3, h4, h5, h6) {
-    color: var(--sidebar-foreground);
+    color: var(--teal-50);
+  }
+
+  [data-theme="dark"] .pos-header :is(h1, h2, h3, h4, h5, h6),
+  [data-theme="dark"] .pos-header .text-sidebar-muted,
+  [data-theme="dark"] .pos-header .text-sidebar-foreground {
+    color: var(--ink-100);
   }
 
   /* Status badges use light-theme tinted tokens; on the dark POS chrome those
@@ -1416,23 +1425,23 @@
      palette inside dark chrome only, matching the dark theme tokens. */
   .pos-header .status-success,
   .login-hero .status-success {
-    color: #4ade80;
-    background-color: rgb(74 222 128 / 0.14);
+    color: var(--success);
+    background-color: color-mix(in srgb, var(--success) 16%, transparent);
   }
   .pos-header .status-warning,
   .login-hero .status-warning {
-    color: #fbbf24;
-    background-color: rgb(251 191 36 / 0.14);
+    color: var(--warning);
+    background-color: color-mix(in srgb, var(--warning) 16%, transparent);
   }
   .pos-header .status-danger,
   .login-hero .status-danger {
-    color: #f87171;
-    background-color: rgb(248 113 113 / 0.14);
+    color: var(--danger);
+    background-color: color-mix(in srgb, var(--danger) 16%, transparent);
   }
   .pos-header .status-info,
   .login-hero .status-info {
-    color: #60a5fa;
-    background-color: rgb(96 165 250 / 0.14);
+    color: var(--info);
+    background-color: color-mix(in srgb, var(--info) 16%, transparent);
   }
 
   .app-shell main a:not(.ui-button):not(.btn-primary):not(.btn-secondary):not(.btn-ghost):not(.btn-danger) {
@@ -2716,5 +2725,586 @@ a.ui-button.ui-toggle-button[data-selected="true"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Skyview 2027 foundation. Every value below is mirrored from
+ * @restaurant-pos/configuration (tokens.ts). This block is deliberately last
+ * and unlayered so it wins over the legacy declarations above without having
+ * to edit them. Theme-builder inline styles on <html> still win over it.
+ * ------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --teal-50: #eefbf9;
+  --teal-100: #d5f4f0;
+  --teal-200: #abe9e1;
+  --teal-300: #77d8ce;
+  --teal-400: #41bdb3;
+  --teal-500: #1c9f97;
+  --teal-600: #0e7c86;
+  --teal-700: #0b646d;
+  --teal-800: #0b5058;
+  --teal-900: #0b4249;
+  --teal-950: #06272c;
+
+  --ink-50: #f7f9f9;
+  --ink-100: #eef2f2;
+  --ink-200: #dbe4e4;
+  --ink-300: #bccdcd;
+  --ink-400: #8fa7a8;
+  --ink-500: #688385;
+  --ink-600: #4f696b;
+  --ink-700: #3f5456;
+  --ink-800: #2b3d40;
+  --ink-900: #1e2e31;
+  --ink-950: #121d20;
+
+  --background: var(--ink-50);
+  --foreground: var(--ink-950);
+  --card: #ffffff;
+  --surface: var(--ink-100);
+  --secondary-surface: var(--ink-100);
+  --divider: var(--ink-200);
+  --border: var(--ink-200);
+
+  --primary: var(--teal-600);
+  --primary-hover: var(--teal-700);
+  --primary-light: var(--teal-50);
+  --primary-contrast: #ffffff;
+  --primary-readable: var(--teal-700);
+  --ring: var(--teal-600);
+  --accent: var(--teal-50);
+
+  --success: #137a4d;
+  --success-bg: #e7f6ee;
+  --warning: #92610a;
+  --warning-bg: #fdf3de;
+  --danger: #b42318;
+  --danger-bg: #fdecea;
+  --info: #0e6ba8;
+  --info-bg: #e7f2fb;
+
+  --muted: var(--ink-600);
+  --subtle: var(--ink-600);
+  --muted-foreground: var(--muted);
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-xs: 0 1px 2px rgb(6 39 44 / 5%);
+  --shadow-sm: 0 1px 2px rgb(6 39 44 / 6%), 0 2px 6px rgb(6 39 44 / 4%);
+  --shadow-md: 0 2px 4px rgb(6 39 44 / 5%), 0 8px 20px rgb(6 39 44 / 7%);
+  --shadow-lg: 0 4px 8px rgb(6 39 44 / 6%), 0 16px 40px rgb(6 39 44 / 12%);
+  --shadow-overlay: 0 24px 64px rgb(6 39 44 / 24%);
+  --shadow-card-value: var(--shadow-sm);
+  --shadow-lift-value: var(--shadow-lg);
+  --shadow-md-value: var(--shadow-md);
+
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 250ms;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-body: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --overlay: rgb(6 39 44 / 52%);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-muted: var(--muted);
+  --sidebar-active: var(--primary-light);
+  --sidebar-indicator: var(--primary);
+  --sidebar-border: var(--ink-200);
+  --sidebar-hover: var(--ink-100);
+}
+
+[data-theme="dark"] {
+  --background: var(--ink-950);
+  --foreground: var(--ink-50);
+  --card: var(--ink-900);
+  --surface: var(--ink-800);
+  --secondary-surface: var(--ink-800);
+  --divider: var(--ink-800);
+  --border: var(--ink-800);
+
+  --primary: var(--teal-300);
+  --primary-hover: var(--teal-200);
+  --primary-light: var(--teal-950);
+  --primary-contrast: var(--ink-950);
+  --primary-readable: var(--teal-200);
+  --ring: var(--teal-300);
+  --accent: var(--teal-950);
+
+  --success: #5ee0a3;
+  --success-bg: #0d3b2a;
+  --warning: #f5c451;
+  --warning-bg: #40310e;
+  --danger: #ff8a80;
+  --danger-bg: #481b18;
+  --info: #7cc4f5;
+  --info-bg: #102f45;
+
+  --muted: var(--ink-300);
+  --subtle: var(--ink-400);
+  --muted-foreground: var(--muted);
+
+  --overlay: rgb(2 12 14 / 72%);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-muted: var(--muted);
+  --sidebar-active: var(--teal-950);
+  --sidebar-indicator: var(--teal-300);
+  --sidebar-border: var(--ink-700);
+  --sidebar-hover: var(--ink-800);
+
+  --shadow-card-value: var(--shadow-sm);
+  --shadow-lift-value: var(--shadow-lg);
+  --shadow-md-value: var(--shadow-md);
+}
+
+/* Density modes change geometry only, never semantics or content. */
+html[data-density="compact"] {
+  --theme-control-height: 2rem;
+  --theme-control-min-hit-area: 2.25rem;
+  --theme-card-padding: 0.875rem;
+  --theme-grid-gap: 0.75rem;
+  --theme-page-padding: 1rem;
+  --theme-page-padding-lg: 1rem;
+  --theme-section-gap: 0.875rem;
+}
+
+html[data-density="touch"] {
+  --theme-control-height: 3rem;
+  --theme-control-min-hit-area: 3rem;
+  --theme-card-padding: 1.25rem;
+  --theme-grid-gap: 1rem;
+  --theme-page-padding: 1.25rem;
+  --theme-page-padding-lg: 1.5rem;
+}
+
+html[data-density="comfortable"] {
+  --theme-control-height: 2.5rem;
+  --theme-control-min-hit-area: 2.75rem;
+  --theme-card-padding: 1.25rem;
+  --theme-grid-gap: 1rem;
+  --theme-page-padding: 1.5rem;
+  --theme-page-padding-lg: 1.5rem;
+}
+
+/* Money, quantities and chart labels always use tabular figures so columns
+ * stay aligned while numbers animate. */
+.tabular-nums,
+[data-numeric],
+.metric-value,
+.ui-metric__value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ui-card,
+.card,
+.stat-card,
+.panel {
+  border-radius: var(--card-radius, var(--radius-lg));
+  box-shadow: var(--shadow-sm);
+}
+
+button.ui-button,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-ghost {
+  border-radius: var(--button-primary-radius, var(--radius-md));
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+button.ui-button:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: var(--theme-focus-offset, 2px);
+}
+
+/* Designer-controlled responsive tokens. The Theme Designer writes overrides
+ * as inline custom properties; these defaults keep the UI correct pre-hydration. */
+:root {
+  --responsive-touch-target: 44px;
+  --responsive-touch-target-touch: 48px;
+  --button-mobile-min-height: var(--responsive-touch-target);
+  --button-mobile-label: wrap;
+  --card-mobile-padding: var(--theme-card-padding, 1.25rem);
+  --card-mobile-radius: var(--radius-lg);
+  --stat-card-mobile-padding: var(--theme-card-padding, 1.25rem);
+  --stat-card-metric-size: var(--font-size-metric);
+  --input-mobile-font-size: 16px;
+  --badge-mobile-max-width: 100%;
+  --table-mobile-overflow: auto;
+  --data-table-mobile-scroll: auto;
+  --tabs-mobile-scroll: auto;
+  --toast-mobile-inset: 0.5rem;
+  --modal-mobile-inset: 0.5rem;
+  --dialog-mobile-width: calc(100vw - 1rem);
+  --sheet-mobile-width: 100vw;
+  --numpad-mobile-key-height: var(--responsive-touch-target-touch);
+  --numpad-gap: 6px;
+  --numpad-key-radius: var(--radius-md);
+  --stepper-mobile-target: var(--responsive-touch-target);
+  --stepper-size: 36px;
+  --empty-state-mobile-padding: 1rem;
+  --empty-state-icon-size: 40px;
+  --empty-state-title-size: 14px;
+  --skeleton-mobile-radius: var(--radius-md);
+  --command-palette-mobile-width: calc(100vw - 1rem);
+  --command-palette-radius: var(--radius-lg);
+  --sv-sidebar-bg: var(--card);
+  --sv-sidebar-fg: var(--foreground);
+  --sv-nav-active-bg: var(--primary-light);
+  --sv-nav-active-fg: var(--primary);
+  --sv-topbar-bg: var(--card);
+  --sv-topbar-height: 56px;
+  --sv-mobile-nav-height: 56px;
+  --sv-radius: var(--radius-lg);
+  --sv-bento-bg: var(--card);
+  --sv-bento-border: var(--border);
+  --sv-bento-radius: var(--radius-lg);
+  --sv-bento-gap: 16px;
+  --pos-header-bg: var(--teal-950);
+  --pos-header-fg: var(--teal-50);
+  --pos-cart-width: 320px;
+  --pos-cart-width-lg: 380px;
+  --pos-grid-gap: 12px;
+  --pos-radius: var(--radius-lg);
+  --deck-panel-bg: var(--card);
+  --deck-panel-border: var(--border);
+  --deck-panel-radius: var(--radius-md);
+  --deck-table-header-bg: var(--surface);
+  --deck-table-border: var(--border);
+  --deck-title-size: 24px;
+  --deck-eyebrow-color: var(--primary);
+  --deck-metric-size: 28px;
+}
+
+.ui-numpad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ui-numpad__quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+}
+
+.ui-numpad__quick-key,
+.ui-numpad__key,
+.ui-numpad__done {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  outline: none;
+  transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+
+.ui-numpad__quick-key:hover,
+.ui-numpad__key:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.ui-numpad__quick-key:focus-visible,
+.ui-numpad__key:focus-visible,
+.ui-numpad__done:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.ui-numpad__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ui-numpad__key {
+  display: grid;
+  place-items: center;
+}
+
+.ui-numpad__done {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: var(--primary);
+}
+
+html[data-density="touch"] .ui-numpad__key,
+html[data-density="touch"] .ui-numpad__quick-key,
+html[data-density="touch"] .ui-numpad__done {
+  min-height: 48px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Component-level responsiveness. These rules live in the shared package so
+ * every consumer (web, desktop renderer, future native bridge) gets the same
+ * behaviour. No component may widen its container or hide its content.
+ * ------------------------------------------------------------------------- */
+.ui-card,
+[data-slot="card"],
+.card,
+.panel,
+.stat-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ui-card__header,
+[data-slot="card-header"],
+.panel-header,
+.ui-card__footer,
+[data-slot="card-footer"] {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ui-card__content,
+[data-slot="card-content"],
+.panel-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-button,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-ghost,
+.chip,
+.status-badge {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-button > span,
+.ui-button .truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-input,
+.ui-select-trigger,
+textarea,
+.ui-textarea,
+.control-input,
+.table-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-badge,
+.ui-badge__text {
+  min-width: 0;
+  max-width: var(--badge-mobile-max-width, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tables scroll inside their own labelled region instead of widening pages. */
+.ui-table__scroll-container,
+[data-slot="table-scroll"],
+.table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: var(--table-mobile-overflow, auto);
+  overscroll-behavior-x: contain;
+}
+
+.ui-table,
+[data-slot="table"] {
+  min-width: 0;
+}
+
+.ui-dialog-content,
+[data-slot="dialog-content"],
+.modal {
+  width: min(var(--modal-width, 32rem), calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+}
+
+.ui-sheet-content,
+[data-slot="sheet-content"] {
+  max-width: 100vw;
+}
+
+.ui-toast-viewport,
+.ui-toast,
+.pos-toast {
+  max-width: calc(100vw - 1rem);
+}
+
+.ui-dropdown,
+.dropdown__popover,
+.ui-popover {
+  max-width: calc(100vw - 1rem);
+}
+
+.ui-numpad__grid,
+.ui-numpad__quick {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+.ui-numpad__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.chart-container,
+.recharts-responsive-container,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .ui-card__header,
+  .panel-header,
+  .ui-card__footer,
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ui-card__actions,
+  .deck-panel__tools,
+  .toolbar {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .ui-button,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
+  .btn-ghost {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--button-mobile-min-height, 44px);
+    white-space: var(--button-mobile-label, normal);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+    text-align: center;
+    padding-block: 8px;
+  }
+
+  .ui-button > span,
+  .ui-button .truncate {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: var(--button-mobile-label, normal);
+  }
+
+  /* iOS Safari zooms the viewport when a focused input is under 16px. */
+  .ui-input,
+  .ui-select-trigger,
+  textarea,
+  .ui-textarea,
+  .control-input,
+  .table-input {
+    font-size: var(--input-mobile-font-size, 16px);
+  }
+
+  .ui-dialog-content,
+  [data-slot="dialog-content"],
+  .modal {
+    width: var(--dialog-mobile-width, calc(100vw - 1rem));
+    max-width: var(--dialog-mobile-width, calc(100vw - 1rem));
+    max-height: calc(100dvh - 2 * var(--modal-mobile-inset, 0.5rem) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .ui-sheet-content,
+  [data-slot="sheet-content"] {
+    width: var(--sheet-mobile-width, 100vw);
+  }
+
+  .ui-numpad__key,
+  .ui-numpad__quick-key,
+  .ui-numpad__done {
+    min-height: var(--numpad-mobile-key-height, 48px);
+    border-radius: var(--numpad-key-radius, var(--radius-md));
+  }
+
+  .ui-numpad__grid,
+  .ui-numpad__quick {
+    gap: var(--numpad-gap, 6px);
+  }
+
+  .ui-toast-viewport,
+  .toast-viewport {
+    left: var(--toast-mobile-inset, 0.5rem);
+    right: var(--toast-mobile-inset, 0.5rem);
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
+  .ui-card,
+  .stat-card {
+    padding: var(--card-mobile-padding, var(--theme-card-padding, 1.25rem));
+  }
+
+  .stat-card {
+    padding: var(--stat-card-mobile-padding, var(--theme-card-padding, 1.25rem));
+  }
+
+  .ui-card,
+  .stat-card {
+    border-radius: var(--card-mobile-radius, var(--radius-lg));
+  }
+
+  .sv-metric,
+  .ui-metric__value {
+    font-size: var(--stat-card-metric-size, var(--font-size-metric));
+  }
+
+  .ui-skeleton,
+  [data-slot="skeleton"] {
+    border-radius: var(--skeleton-mobile-radius, var(--radius-md));
+  }
+
+  .ui-empty-state {
+    padding: var(--empty-state-mobile-padding, 1rem);
+  }
+
+  .ui-empty-state__icon {
+    width: var(--empty-state-icon-size, 40px);
+    height: var(--empty-state-icon-size, 40px);
+  }
+
+  .ui-empty-state p:first-of-type {
+    font-size: var(--empty-state-title-size, 14px);
+  }
+
+  .ui-stepper button {
+    min-height: var(--stepper-mobile-target, 44px);
+    min-width: var(--stepper-mobile-target, 44px);
   }
 }

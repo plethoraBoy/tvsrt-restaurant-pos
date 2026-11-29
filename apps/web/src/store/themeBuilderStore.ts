@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { ENTERPRISE_NAV_KEYS } from "@restaurant-pos/shared";
+import { SKYVIEW_THEMES, SKYVIEW_TOKENS } from "@restaurant-pos/configuration";
 import {
+  COMPONENTS,
   COMPONENT_BY_ID,
   COMPONENT_IDS,
   collectResolvedComponentAttributes,
@@ -433,161 +435,167 @@ export interface ThemeLibrary {
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 const BUILT_IN_PRESET_ID_SET = new Set<string>(BUILT_IN_PRESET_IDS);
 
+const n = SKYVIEW_TOKENS.color.neutral;
+const t = SKYVIEW_TOKENS.color.teal;
+const lightTheme = SKYVIEW_THEMES.light;
+const darkTheme = SKYVIEW_THEMES.dark;
+const WHITE = "#ffffff";
+
 const LIGHT_COLORS: ThemeColors = {
-  background: "#f8fafc",
-  foreground: "#0f172a",
-  card: "#ffffff",
-  surface: "#f1f5f9",
-  secondary: "#e2e8f0",
-  accent: "#eff6ff",
-  primary: "#2563eb",
-  header: "#ffffff",
-  navigation: "#ffffff",
-  textSecondary: "#475569",
-  muted: "#64748b",
-  border: "#e2e8f0",
-  divider: "#f1f5f9",
-  hover: "#eff6ff",
-  active: "#dbeafe",
-  focus: "#2563eb",
-  selection: "#dbeafe",
-  link: "#1d4ed8",
-  buttonPrimary: "#2563eb",
-  buttonPrimaryText: "#ffffff",
-  buttonPrimaryHover: "#1d4ed8",
-  buttonSecondary: "#ffffff",
-  buttonSecondaryText: "#0f172a",
-  buttonSuccess: "#15803d",
-  buttonDanger: "#b91c1c",
-  buttonWarning: "#b45309",
-  buttonOutline: "#ffffff",
-  buttonGhost: "#f1f5f9",
-  buttonBorder: "#e2e8f0",
-  buttonHover: "#e2e8f0",
-  buttonActive: "#cbd5e1",
-  buttonDisabled: "#cbd5e1",
-  cardBorder: "#e2e8f0",
-  cardTitle: "#0f172a",
-  cardDescription: "#475569",
-  sectionBackground: "#f8fafc",
-  sectionBorder: "#e2e8f0",
-  sectionTitle: "#0f172a",
-  sectionSubtitle: "#475569",
-  sidebar: "#ffffff",
-  sidebarForeground: "#0f172a",
-  sidebarMuted: "#334155",
-  sidebarActive: "#dbeafe",
-  sidebarBorder: "#64748b",
-  sidebarIcon: "#334155",
-  sidebarIndicator: "#2563eb",
-  topbarText: "#334155",
-  searchBackground: "#f1f5f9",
-  searchBorder: "#e2e8f0",
-  inputBackground: "#ffffff",
-  inputText: "#0f172a",
-  inputPlaceholder: "#64748b",
-  inputBorder: "#e2e8f0",
-  inputFocus: "#2563eb",
-  inputError: "#b91c1c",
-  inputSuccess: "#15803d",
-  tableHeader: "#f1f5f9",
-  tableHeaderText: "#475569",
-  tableBody: "#ffffff",
-  tableAlt: "#f8fafc",
-  tableHover: "#f1f5f9",
-  tableBorder: "#e2e8f0",
-  modalBackground: "#ffffff",
-  backdrop: "#0f172a",
-  dropdownBackground: "#ffffff",
-  tooltipBackground: "#0f172a",
-  tooltipText: "#f8fafc",
-  badgeSuccess: "#15803d",
-  badgeWarning: "#b45309",
-  badgeDanger: "#b91c1c",
-  badgeInfo: "#0369a1",
-  badgeNeutral: "#475569",
-  icon: "#475569",
-  iconHover: "#0f172a",
-  iconActive: "#2563eb",
+  background: lightTheme.background,
+  foreground: lightTheme.foreground,
+  card: WHITE,
+  surface: n[100],
+  secondary: n[100],
+  accent: lightTheme.primarySubtle,
+  primary: lightTheme.primary,
+  header: WHITE,
+  navigation: WHITE,
+  textSecondary: lightTheme.muted,
+  muted: lightTheme.muted,
+  border: lightTheme.border,
+  divider: n[100],
+  hover: n[100],
+  active: t[50],
+  focus: lightTheme.primary,
+  selection: t[50],
+  link: t[700],
+  buttonPrimary: lightTheme.primary,
+  buttonPrimaryText: lightTheme.onPrimary,
+  buttonPrimaryHover: t[700],
+  buttonSecondary: WHITE,
+  buttonSecondaryText: lightTheme.foreground,
+  buttonSuccess: SKYVIEW_TOKENS.color.success.light,
+  buttonDanger: SKYVIEW_TOKENS.color.danger.light,
+  buttonWarning: SKYVIEW_TOKENS.color.warning.light,
+  buttonOutline: WHITE,
+  buttonGhost: n[100],
+  buttonBorder: lightTheme.border,
+  buttonHover: n[100],
+  buttonActive: n[200],
+  buttonDisabled: n[200],
+  cardBorder: lightTheme.border,
+  cardTitle: lightTheme.foreground,
+  cardDescription: lightTheme.muted,
+  sectionBackground: lightTheme.background,
+  sectionBorder: lightTheme.border,
+  sectionTitle: lightTheme.foreground,
+  sectionSubtitle: lightTheme.muted,
+  sidebar: WHITE,
+  sidebarForeground: lightTheme.foreground,
+  sidebarMuted: lightTheme.muted,
+  sidebarActive: t[50],
+  sidebarBorder: n[500],
+  sidebarIcon: lightTheme.muted,
+  sidebarIndicator: lightTheme.primary,
+  topbarText: lightTheme.muted,
+  searchBackground: n[100],
+  searchBorder: lightTheme.border,
+  inputBackground: WHITE,
+  inputText: lightTheme.foreground,
+  inputPlaceholder: lightTheme.muted,
+  inputBorder: lightTheme.border,
+  inputFocus: lightTheme.primary,
+  inputError: SKYVIEW_TOKENS.color.danger.light,
+  inputSuccess: SKYVIEW_TOKENS.color.success.light,
+  tableHeader: n[100],
+  tableHeaderText: lightTheme.muted,
+  tableBody: WHITE,
+  tableAlt: lightTheme.background,
+  tableHover: n[100],
+  tableBorder: lightTheme.border,
+  modalBackground: WHITE,
+  backdrop: n[950],
+  dropdownBackground: WHITE,
+  tooltipBackground: lightTheme.foreground,
+  tooltipText: WHITE,
+  badgeSuccess: SKYVIEW_TOKENS.color.success.light,
+  badgeWarning: SKYVIEW_TOKENS.color.warning.light,
+  badgeDanger: SKYVIEW_TOKENS.color.danger.light,
+  badgeInfo: SKYVIEW_TOKENS.color.info.light,
+  badgeNeutral: lightTheme.muted,
+  icon: lightTheme.muted,
+  iconHover: lightTheme.foreground,
+  iconActive: lightTheme.primary,
 };
 
 const DARK_COLORS: ThemeColors = {
   ...LIGHT_COLORS,
-  background: "#0f172a",
-  foreground: "#f8fafc",
-  card: "#111827",
-  surface: "#1e293b",
-  secondary: "#334155",
-  accent: "#1e293b",
-  primary: "#60a5fa",
-  header: "#111827",
-  navigation: "#ffffff",
-  textSecondary: "#cbd5e1",
-  muted: "#94a3b8",
-  border: "#334155",
-  divider: "#1e293b",
-  hover: "#1e293b",
-  active: "#334155",
-  focus: "#60a5fa",
-  selection: "#1e3a8a",
-  link: "#93c5fd",
-  buttonPrimary: "#60a5fa",
-  buttonPrimaryText: "#0f172a",
-  buttonPrimaryHover: "#93c5fd",
-  buttonSecondary: "#1e293b",
-  buttonSecondaryText: "#f8fafc",
-  buttonSuccess: "#86efac",
-  buttonDanger: "#fca5a5",
-  buttonWarning: "#fcd34d",
-  buttonOutline: "#111827",
-  buttonGhost: "#1e293b",
-  buttonBorder: "#334155",
-  buttonHover: "#334155",
-  buttonActive: "#475569",
-  buttonDisabled: "#334155",
-  cardBorder: "#334155",
-  cardTitle: "#f8fafc",
-  cardDescription: "#cbd5e1",
-  sectionBackground: "#0f172a",
-  sectionBorder: "#1e293b",
-  sectionTitle: "#f8fafc",
-  sectionSubtitle: "#94a3b8",
-  sidebar: "#ffffff",
-  sidebarForeground: "#0f172a",
-  sidebarMuted: "#334155",
-  sidebarActive: "#dbeafe",
-  sidebarBorder: "#64748b",
-  sidebarIcon: "#334155",
-  sidebarIndicator: "#2563eb",
-  topbarText: "#cbd5e1",
-  searchBackground: "#1e293b",
-  searchBorder: "#334155",
-  inputBackground: "#111827",
-  inputText: "#f8fafc",
-  inputPlaceholder: "#64748b",
-  inputBorder: "#334155",
-  inputFocus: "#60a5fa",
-  inputError: "#fca5a5",
-  inputSuccess: "#86efac",
-  tableHeader: "#1e293b",
-  tableHeaderText: "#cbd5e1",
-  tableBody: "#111827",
-  tableAlt: "#0f172a",
-  tableHover: "#1e293b",
-  tableBorder: "#334155",
-  modalBackground: "#111827",
-  backdrop: "#020617",
-  dropdownBackground: "#111827",
-  tooltipBackground: "#e2e8f0",
-  tooltipText: "#0f172a",
-  badgeSuccess: "#86efac",
-  badgeWarning: "#fcd34d",
-  badgeDanger: "#fca5a5",
-  badgeInfo: "#93c5fd",
-  badgeNeutral: "#94a3b8",
-  icon: "#94a3b8",
-  iconHover: "#f8fafc",
-  iconActive: "#60a5fa",
+  background: darkTheme.background,
+  foreground: darkTheme.foreground,
+  card: darkTheme.card,
+  surface: darkTheme.surface,
+  secondary: n[800],
+  accent: darkTheme.primarySubtle,
+  primary: darkTheme.primary,
+  header: darkTheme.card,
+  navigation: darkTheme.card,
+  textSecondary: darkTheme.muted,
+  muted: darkTheme.muted,
+  border: darkTheme.border,
+  divider: n[800],
+  hover: n[800],
+  active: t[950],
+  focus: darkTheme.primary,
+  selection: t[950],
+  link: t[200],
+  buttonPrimary: darkTheme.primary,
+  buttonPrimaryText: darkTheme.onPrimary,
+  buttonPrimaryHover: t[200],
+  buttonSecondary: n[800],
+  buttonSecondaryText: darkTheme.foreground,
+  buttonSuccess: SKYVIEW_TOKENS.color.success.dark,
+  buttonDanger: SKYVIEW_TOKENS.color.danger.dark,
+  buttonWarning: SKYVIEW_TOKENS.color.warning.dark,
+  buttonOutline: darkTheme.card,
+  buttonGhost: n[800],
+  buttonBorder: darkTheme.border,
+  buttonHover: n[700],
+  buttonActive: n[700],
+  buttonDisabled: n[700],
+  cardBorder: darkTheme.border,
+  cardTitle: darkTheme.foreground,
+  cardDescription: darkTheme.muted,
+  sectionBackground: darkTheme.background,
+  sectionBorder: darkTheme.border,
+  sectionTitle: darkTheme.foreground,
+  sectionSubtitle: darkTheme.muted,
+  sidebar: darkTheme.card,
+  sidebarForeground: darkTheme.foreground,
+  sidebarMuted: darkTheme.muted,
+  sidebarActive: t[950],
+  sidebarBorder: n[400],
+  sidebarIcon: darkTheme.muted,
+  sidebarIndicator: darkTheme.primary,
+  topbarText: darkTheme.muted,
+  searchBackground: n[800],
+  searchBorder: n[700],
+  inputBackground: darkTheme.card,
+  inputText: darkTheme.foreground,
+  inputPlaceholder: darkTheme.muted,
+  inputBorder: darkTheme.border,
+  inputFocus: darkTheme.primary,
+  inputError: SKYVIEW_TOKENS.color.danger.dark,
+  inputSuccess: SKYVIEW_TOKENS.color.success.dark,
+  tableHeader: n[800],
+  tableHeaderText: darkTheme.muted,
+  tableBody: darkTheme.card,
+  tableAlt: darkTheme.background,
+  tableHover: n[700],
+  tableBorder: darkTheme.border,
+  modalBackground: darkTheme.card,
+  backdrop: n[950],
+  dropdownBackground: darkTheme.card,
+  tooltipBackground: n[100],
+  tooltipText: n[950],
+  badgeSuccess: SKYVIEW_TOKENS.color.success.dark,
+  badgeWarning: SKYVIEW_TOKENS.color.warning.dark,
+  badgeDanger: SKYVIEW_TOKENS.color.danger.dark,
+  badgeInfo: SKYVIEW_TOKENS.color.info.dark,
+  badgeNeutral: darkTheme.muted,
+  icon: darkTheme.muted,
+  iconHover: darkTheme.foreground,
+  iconActive: darkTheme.primary,
 };
 
 export const DEFAULT_THEME_BUILDER_CONFIG: ThemeBuilderConfig = {
@@ -1726,14 +1734,34 @@ export function clearComponentOverrides(element: HTMLElement): void {
   });
 }
 
-/** Apply one mode's explicit overrides to a target element. */
+/** Only variables the user actually edited — defaults must not shadow global aliases. */
+function collectExplicitComponentVariables(
+  overrides: ComponentOverrideMap,
+  mode: StudioMode
+): Record<string, string> {
+  const variables: Record<string, string> = {};
+  COMPONENTS.forEach((component) => {
+    component.properties.forEach((property) => {
+      if (!property.cssVar) return;
+      const override = overrides[component.id]?.[mode]?.[property.key];
+      if (override !== undefined) variables[property.cssVar] = formatPropertyValue(property, override);
+    });
+  });
+  return variables;
+}
+
+/** Apply one mode's overrides to a target element. */
 export function applyComponentOverrides(
   element: HTMLElement,
   source: ThemeBuilderConfig,
-  mode: StudioMode
+  mode: StudioMode,
+  explicitOnly = false
 ): void {
   clearComponentOverrides(element);
-  Object.entries(collectResolvedComponentVariables(source.components, mode)).forEach(([name, value]) => {
+  const variables = explicitOnly
+    ? collectExplicitComponentVariables(source.components, mode)
+    : collectResolvedComponentVariables(source.components, mode);
+  Object.entries(variables).forEach(([name, value]) => {
     element.style.setProperty(name, value);
   });
   Object.entries(collectResolvedComponentAttributes(source.components, mode)).forEach(([name, value]) => {
@@ -1956,6 +1984,12 @@ export function applyThemeBuilder(config: ThemeBuilderConfig, resolvedTheme: The
     set("--radius-md", radius);
     set("--radius-lg", radius);
     set("--radius-xl", radius);
+  } else {
+    // A previous preset may have painted a fixed scale inline. Let the token
+    // stylesheet own the custom scale again.
+    ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl"].forEach((name) =>
+      style.removeProperty(name),
+    );
   }
 
   set("--theme-page-padding", `${config.layout.pagePadding}px`);
@@ -2018,16 +2052,19 @@ export function applyThemeBuilder(config: ThemeBuilderConfig, resolvedTheme: The
   root.dataset.pageTransition = config.layout.pageTransition;
   root.dataset.builderAppearance = "delegated-to-theme-store";
 
-  applyComponentOverrides(root, config, builderTheme);
-  const componentAttributes = collectResolvedComponentAttributes(config.components, builderTheme);
-  root.dataset.toastPosition =
-    componentAttributes["data-toast-position"] ?? config.badges.toastPosition;
-
   const toastAnimation =
     config.components?.toast?.[builderTheme]?.animation ?? config.badges.toastAnimation;
   Object.entries(consumedTokenAliases(config, toastAnimation)).forEach(([name, value]) =>
     set(name, value)
   );
+
+  // Component overrides must be painted LAST. Several component variables share
+  // a name with an alias token; painting aliases afterwards silently discards
+  // the designer's per-component edits on every production page.
+  applyComponentOverrides(root, config, builderTheme, true);
+  const componentAttributes = collectResolvedComponentAttributes(config.components, builderTheme);
+  root.dataset.toastPosition =
+    componentAttributes["data-toast-position"] ?? config.badges.toastPosition;
 
   const shadowScale = config.layout.shadowIntensity / 100;
   if (config.showShadows && shadowScale > 0) {

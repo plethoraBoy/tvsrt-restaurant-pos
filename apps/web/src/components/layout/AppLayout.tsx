@@ -58,7 +58,6 @@ import {
 import {
   buildBreadcrumbTrail,
   findActiveNavEntry,
-  isNavItemActive,
   mobilePrimaryNavIds,
   navTarget,
   navigationSections,
@@ -337,8 +336,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, [activeEntry?.id, recordVisit]);
 
   const isActive = useCallback(
-    (entry: NavEntry) => isNavItemActive(entry, pathname, hash),
-    [pathname, hash],
+    (entry: NavEntry) => activeEntry?.id === entry.id,
+    [activeEntry?.id],
   );
 
   // One breadcrumb source for every route (including hash deep links,

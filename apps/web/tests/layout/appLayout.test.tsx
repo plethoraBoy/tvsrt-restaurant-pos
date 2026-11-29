@@ -63,6 +63,7 @@ const mocks = vi.hoisted(() => ({
   recordVisit: vi.fn(),
   can: vi.fn((permission?: string | null) => permission !== "superadmin"),
   isSuperAdmin: false,
+  pathname: "/orders",
   navState: null as NavState | null,
   notificationItems: [] as Array<{
     id: string;
@@ -96,7 +97,7 @@ vi.mock("@/i18n/navigation", () => ({
       {children}
     </a>
   ),
-  usePathname: () => "/orders",
+  usePathname: () => mocks.pathname,
   useRouter: () => ({ replace: mocks.replace, push: vi.fn() }),
 }));
 
@@ -192,6 +193,7 @@ describe("AppLayout navigation chrome", () => {
     mocks.notificationItems = [];
     mocks.can.mockImplementation((permission?: string | null) => permission !== "superadmin");
     mocks.isSuperAdmin = false;
+    mocks.pathname = "/orders";
     mocks.hydrate.mockClear();
     mocks.recordVisit.mockClear();
   });
@@ -319,6 +321,16 @@ describe("AppLayout navigation chrome", () => {
     expect(bottomNav).toHaveClass("sv-mobile-nav");
     expect(bottomNav.querySelector('a[aria-current="page"]')).toBeTruthy();
     expect(container.querySelector(".deck-context")).toBeNull();
+  });
+
+  it("marks only the most specific link active for /tables/live", () => {
+    mocks.pathname = "/tables/live";
+    renderLayout();
+
+    const sidebar = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
+    const activeLinks = sidebar.querySelectorAll('a[aria-current="page"]');
+    expect(activeLinks).toHaveLength(1);
+    expect(activeLinks[0]).toHaveTextContent("nav.liveTableManagement");
   });
 
   it("shows only the selected section in the sidebar panel", () => {

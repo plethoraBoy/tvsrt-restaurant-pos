@@ -13,7 +13,7 @@ export interface LoginResponseUser {
 
 export function buildLoginRequest(values: LoginInput) {
   return {
-    email: values.identifier || values.email || "",
+    identifier: values.identifier || values.email || "",
     password: values.password,
   };
 }

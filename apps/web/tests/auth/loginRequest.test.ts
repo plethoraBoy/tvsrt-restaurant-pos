@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest";
 import { buildLoginRequest, readLoginSession } from "@/lib/auth/loginRequest";
 
 describe("web login request", () => {
-  it("sends the email field required by the production login DTO", () => {
+  it("sends the identifier field accepted by the production login DTO", () => {
     expect(buildLoginRequest({ identifier: "admin@pos.com", password: "password123" })).toEqual({
-      email: "admin@pos.com",
+      identifier: "admin@pos.com",
       password: "password123",
     });
   });
 
   it("keeps the email-only form field compatible", () => {
     expect(buildLoginRequest({ email: "admin@pos.com", password: "password123" })).toEqual({
-      email: "admin@pos.com",
+      identifier: "admin@pos.com",
       password: "password123",
     });
   });

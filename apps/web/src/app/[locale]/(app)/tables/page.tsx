@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Button, Tabs, TabsList, TabsTrigger } from "@restaurant-pos/ui";
+import { Button } from "@restaurant-pos/ui";
 import { Plus } from "lucide-react";
+import { DeckEmpty, DeckHead, DeckPanel, DeckSegmented, DeckStatus } from "@/components/deck";
 import AddTableDialog from "@/components/tables/AddTableDialog";
 import FloorEditor from "@/components/tables/FloorEditor";
 import MergeTransferPanel from "@/components/tables/MergeTransferPanel";
@@ -12,6 +13,7 @@ import SplitBillingPanel from "@/components/tables/SplitBillingPanel";
 import { ErrorState, LoadingState } from "@/components/common/PageStates";
 import { Link } from "@/i18n/navigation";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
+import { groupForTable, isMergedGuest, ordersForTable } from "@/lib/tables/merge";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import {
   createSplits,
@@ -35,6 +37,13 @@ import type { GridPoint } from "@/lib/tables/layout";
 import type { CreateSplitsPayload, SettleSplitPayload, TableStatus } from "@/lib/tables/types";
 import type { CreateTableInput } from "@/lib/tables/validation";
 import { useAuthStore } from "@/store/authStore";
+
+function tableTone(status: string): "ready" | "active" | "pending" | "failed" {
+  if (status === "AVAILABLE") return "ready";
+  if (status === "RESERVED") return "pending";
+  if (status === "CLEANING") return "failed";
+  return "active";
+}
 
 export default function TablesPage() {
   const t = useTranslations();
@@ -86,6 +95,16 @@ export default function TablesPage() {
     () => tables.filter((table) => selectedIds.includes(table.id)),
     [selectedIds, tables]
   );
+  const floorViews = tables.map((table) => {
+    const guest = isMergedGuest(groups, table.id);
+    const group = groupForTable(groups, table.id);
+    return {
+      table,
+      group,
+      displayStatus: guest ? "MERGED" : table.status,
+      tableOrders: ordersForTable(orders, groups, table.id),
+    };
+  });
 
   const invalidateTables = async () => {
     setError("");
@@ -198,77 +217,138 @@ export default function TablesPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0 space-y-1">
-          <h1 className="page-title">{t("tables.title")}</h1>
-          <p className="page-subtitle max-w-3xl">{t("tables.subtitle")}</p>
-        </div>
-        <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto">
-          <div className="min-w-0 flex-1 md:min-w-[var(--layout-table-search-min-width)]">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <span className="text-xs font-medium uppercase tracking-wide text-muted">
-                {t("tables.editor.floor")}
-              </span>
-              <span className="text-xs text-muted tabular-nums">
-                {t("tables.selection.count", { count: selectedTables.length })}
-              </span>
-            </div>
-            <Tabs
-              value={activeFloorId ?? ""}
-              onValueChange={(value) => {
-                setFloorId(value);
-                setSelectedIds([]);
-              }}
-              variant="secondary"
-              align="start"
+    <div className="deck-wrap space-y-4">
+      <DeckHead
+        eyebrow={t("tables.editor.floor")}
+        title={t("tables.title")}
+        description={t("tables.subtitle")}
+        actions={
+          <>
+            <Button type="button" asChild variant="outline">
+              <Link href="/tables/live">{t("tables.live.open")}</Link>
+            </Button>
+            <Button
+              type="button"
+              disabled={!floors.length || busy}
+              onClick={() => setAddTableOpen(true)}
             >
-              <TabsList label={t("tables.editor.floor")} className="w-fit max-w-full">
-                {floors.map((candidate) => (
-                  <TabsTrigger key={candidate.id} value={candidate.id}>
-                    {candidate.name}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-            {!floors.length ? (
-              <span className="mt-2 block text-xs text-muted">{t("common.states.empty")}</span>
-            ) : null}
-          </div>
-          <Button type="button" asChild variant="outline" className="w-full sm:w-auto">
-            <Link href="/tables/live">{t("tables.live.open")}</Link>
-          </Button>
-          <Button
-            type="button"
-            disabled={!floors.length || busy}
-            onClick={() => setAddTableOpen(true)}
-            className="w-full sm:w-auto"
-          >
-            <Plus size={16} aria-hidden="true" />
-            {t("tables.addTable")}
-          </Button>
-        </div>
-      </div>
+              <Plus size={16} aria-hidden="true" />
+              {t("tables.addTable")}
+            </Button>
+          </>
+        }
+      />
 
       {floorsQuery.isError ? <ErrorState label={t("common.states.error")} /> : null}
       {error ? <ErrorState label={error} /> : null}
 
-      <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_var(--layout-table-detail-medium-width)] 2xl:grid-cols-[minmax(0,1.65fr)_var(--layout-table-detail-wide-width)]">
-        <div className="min-w-0 tables-dense-controls">
-          <FloorEditor
-            floor={floor}
-            groups={groups}
-            orders={orders}
-            selectedIds={selectedIds}
-            busy={busy}
-            onToggleSelect={handleToggleSelect}
-            onMove={(id, point) => moveMutation.mutate({ id, point })}
-            onStatusChange={(id, status) => statusMutation.mutate({ id, status })}
-            onDelete={(id) => deleteTableMutation.mutate(id)}
+      <div className="deck-workspace">
+        <DeckPanel eyebrow={t("tables.title")} title={t("tables.editor.floor")}>
+          <DeckSegmented
+            label={t("tables.editor.floor")}
+            value={activeFloorId ?? ""}
+            onChange={(value) => {
+              setFloorId(value || undefined);
+              setSelectedIds([]);
+            }}
+            options={floors.map((candidate) => ({ value: candidate.id, label: candidate.name }))}
           />
+          <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted">
+            <span className="truncate">{floor?.name ?? t("common.states.empty")}</span>
+            <span className="shrink-0 tabular-nums">
+              {t("tables.selection.count", { count: selectedTables.length })}
+            </span>
+          </div>
+          {!floors.length ? <DeckEmpty title={t("common.states.empty")} /> : null}
+        </DeckPanel>
+
+        <div className="min-w-0 space-y-3">
+          <DeckPanel eyebrow={t("tables.editor.gridLabel")} title={floor?.name ?? t("tables.title")}>
+            <div className="deck-floor">
+              {floorViews.map(({ table, group, displayStatus, tableOrders }) => (
+                <button
+                  key={table.id}
+                  type="button"
+                  className="deck-table-object"
+                  data-status={displayStatus.toLowerCase()}
+                  aria-pressed={selectedIds.includes(table.id)}
+                  aria-label={`${t("tables.table", { number: table.number })} — ${t("tables.editor.gridLabel")}`}
+                  onClick={(event) => handleToggleSelect(table.id, event.shiftKey || event.ctrlKey || event.metaKey)}
+                >
+                  <span className="flex items-start justify-between gap-2">
+                    <strong className="truncate font-semibold tabular-nums">
+                      {t("tables.table", { number: table.number })}
+                    </strong>
+                    <span className="shrink-0 text-xs text-muted tabular-nums">
+                      {t("tables.capacity", { count: table.capacity })}
+                    </span>
+                  </span>
+                  <span className="flex items-end justify-between gap-2">
+                    <DeckStatus tone={tableTone(displayStatus)}>
+                      {group
+                        ? t("tables.merge.mergedInto", { number: tables.find((candidate) => candidate.id === group.primaryTableId)?.number ?? "" })
+                        : t(`tables.status.${displayStatus}`)}
+                    </DeckStatus>
+                    <span className="shrink-0 text-xs text-muted tabular-nums">
+                      {t("tables.orders.count", { count: tableOrders.length })}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            {!floor ? <DeckEmpty title={t("common.states.empty")} /> : null}
+          </DeckPanel>
+
+          <div className="min-w-0 tables-dense-controls">
+            <FloorEditor
+              floor={floor}
+              groups={groups}
+              orders={orders}
+              selectedIds={selectedIds}
+              busy={busy}
+              onToggleSelect={handleToggleSelect}
+              onMove={(id, point) => moveMutation.mutate({ id, point })}
+              onStatusChange={(id, status) => statusMutation.mutate({ id, status })}
+              onDelete={(id) => deleteTableMutation.mutate(id)}
+            />
+          </div>
         </div>
 
-        <div className="min-w-0 space-y-6 xl:sticky xl:top-4">
+        <div className="min-w-0 space-y-3">
+          <DeckPanel eyebrow={t("tables.title")} title={t("common.labels.table")} flush>
+            <div className="overflow-x-auto">
+              <table className="deck-ledger">
+                <thead>
+                  <tr>
+                    <th scope="col">{t("common.labels.table")}</th>
+                    <th scope="col">{t("common.labels.status")}</th>
+                    <th scope="col" className="num">{t("common.labels.items")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {floorViews.map(({ table, displayStatus, tableOrders }) => (
+                    <tr key={table.id}>
+                      <td className="font-semibold tabular-nums">
+                        {t("tables.table", { number: table.number })}
+                      </td>
+                      <td>
+                        <DeckStatus tone={tableTone(displayStatus)}>
+                          {t(`tables.status.${displayStatus}`)}
+                        </DeckStatus>
+                      </td>
+                      <td className="num">{tableOrders.length}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {!floorViews.length ? (
+              <div className="p-3">
+                <DeckEmpty title={t("common.states.empty")} />
+              </div>
+            ) : null}
+          </DeckPanel>
+
           <MergeTransferPanel
             tables={tables}
             floors={floors}

@@ -1,8 +1,7 @@
 /**
- * Night Service design tokens. Framework-free on purpose: Tailwind config,
+ * Service Deck design tokens. Framework-free on purpose: Tailwind config,
  * runtime CSS variables and components all read from this single source.
- * Colour values are defined locally rather than imported from the shared brand
- * palette because the native app has its own dark-first visual direction.
+ * Colour values mirror the restaurant-first Service Deck contract.
  */
 
 export type ThemeMode = "light" | "dark";
@@ -31,57 +30,57 @@ export interface SemanticColors {
   overlay: string;
 }
 
-/** Night Service palette — one accent, functional semantic colours. */
+/** Service Deck palette: warm neutrals, ink and one teal accent. */
 export const COLOR_TOKENS: Record<ThemeMode, SemanticColors> = {
   light: {
-    background: "#f4f6fa",
-    foreground: "#0f172a",
+    background: "#f4f2ed",
+    foreground: "#12333b",
     surface: "#ffffff",
     surfaceRaised: "#ffffff",
     card: "#ffffff",
-    cardForeground: "#0f172a",
+    cardForeground: "#12333b",
     primary: "#0e7c86",
     primaryForeground: "#ffffff",
-    primaryHover: "#0b626b",
-    primaryLight: "#e6f4f5",
-    secondary: "#eef2f7",
-    muted: "#eef2f7",
-    mutedForeground: "#64748b",
-    border: "#e2e8f0",
-    input: "#e2e8f0",
+    primaryHover: "#0e7c86",
+    primaryLight: "#e8f1f0",
+    secondary: "#f4f2ed",
+    muted: "#f4f2ed",
+    mutedForeground: "#586b70",
+    border: "#d9ddd7",
+    input: "#d9ddd7",
     ring: "#0e7c86",
-    success: "#15803d",
-    warning: "#b45309",
-    danger: "#b91c1c",
-    info: "#1d4ed8",
+    success: "#177245",
+    warning: "#a16207",
+    danger: "#b42318",
+    info: "#0e7c86",
     overlay: "rgba(0, 0, 0, 0.6)",
   },
   dark: {
-    background: "#0a1018",
-    foreground: "#f8fafc",
-    surface: "#111b29",
-    surfaceRaised: "#17243a",
-    card: "#111b29",
-    cardForeground: "#f8fafc",
-    primary: "#5eead4",
-    primaryForeground: "#042f2e",
-    primaryHover: "#99f6e4",
-    primaryLight: "#123b3a",
-    secondary: "#17243a",
-    muted: "#17243a",
-    mutedForeground: "#94a3b8",
-    border: "#25344a",
-    input: "#25344a",
-    ring: "#5eead4",
-    success: "#4ade80",
-    warning: "#fbbf24",
-    danger: "#f87171",
-    info: "#60a5fa",
+    background: "#101718",
+    foreground: "#e8f1f0",
+    surface: "#192124",
+    surfaceRaised: "#192124",
+    card: "#192124",
+    cardForeground: "#e8f1f0",
+    primary: "#4fd1c5",
+    primaryForeground: "#092a2e",
+    primaryHover: "#4fd1c5",
+    primaryLight: "#2b3a3d",
+    secondary: "#101718",
+    muted: "#101718",
+    mutedForeground: "#9fb2b3",
+    border: "#2b3a3d",
+    input: "#2b3a3d",
+    ring: "#4fd1c5",
+    success: "#6ee7a8",
+    warning: "#f5c451",
+    danger: "#ff8a80",
+    info: "#4fd1c5",
     overlay: "rgba(0, 0, 0, 0.6)",
   },
 };
 
-/** 8pt rhythm with 4px half-steps for optical alignment. */
+/** 4px base unit with 8pt rhythm for work surfaces. */
 export const SPACING = {
   0: 0,
   1: 4,
@@ -96,21 +95,19 @@ export const SPACING = {
   16: 64,
 } as const;
 
+/** Controls, panels and sheets only; no decorative or pill-shaped cards. */
 export const RADII = {
-  xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  full: 9999,
+  control: 4,
+  panel: 6,
+  sheet: 8,
 } as const;
 
-/** Elevation expressed as Tailwind boxShadow strings. */
+/** Elevation: borders and tonal surfaces; one shadow for overlays only. */
 export const ELEVATION = {
   none: "none",
-  sm: "0 1px 2px rgba(2, 6, 23, 0.08)",
-  md: "0 4px 12px rgba(2, 6, 23, 0.16)",
-  lg: "0 12px 32px rgba(2, 6, 23, 0.24)",
+  sm: "none",
+  md: "0 6px 18px rgba(0, 0, 0, 0.24)",
+  lg: "0 8px 24px rgba(0, 0, 0, 0.24)",
 } as const;
 
 export interface TypeStep {
@@ -120,7 +117,7 @@ export interface TypeStep {
   tabular?: boolean;
 }
 
-/** One system typeface; money steps are tabular. */
+/** One system typeface; numeric steps are tabular. */
 export const TYPOGRAPHY = {
   typeface: {
     family: "system",
@@ -128,19 +125,23 @@ export const TYPOGRAPHY = {
     note: "No bundled font assets; React Native's system face is used.",
   },
   scale: {
-    caption: { fontSize: 12, lineHeight: 16, fontWeight: "500" },
+    eyebrow: { fontSize: 10, lineHeight: 14, fontWeight: "600" },
+    micro: { fontSize: 11, lineHeight: 16, fontWeight: "400" },
+    data: { fontSize: 12, lineHeight: 18, fontWeight: "500", tabular: true },
+    caption: { fontSize: 12, lineHeight: 18, fontWeight: "500" },
     label: { fontSize: 13, lineHeight: 18, fontWeight: "600" },
-    body: { fontSize: 14, lineHeight: 20, fontWeight: "400" },
-    "card-title": { fontSize: 16, lineHeight: 22, fontWeight: "700" },
-    cardTitle: { fontSize: 16, lineHeight: 22, fontWeight: "700" },
-    title: { fontSize: 18, lineHeight: 24, fontWeight: "700" },
-    "section-title": { fontSize: 20, lineHeight: 26, fontWeight: "800" },
-    section: { fontSize: 20, lineHeight: 26, fontWeight: "800" },
-    display: { fontSize: 30, lineHeight: 36, fontWeight: "800" },
-    price: { fontSize: 22, lineHeight: 28, fontWeight: "700", tabular: true },
-    "price-lg": { fontSize: 34, lineHeight: 40, fontWeight: "800", tabular: true },
-    priceLg: { fontSize: 34, lineHeight: 40, fontWeight: "800", tabular: true },
-    total: { fontSize: 16, lineHeight: 22, fontWeight: "700", tabular: true },
+    body: { fontSize: 13, lineHeight: 20, fontWeight: "400" },
+    "card-title": { fontSize: 14, lineHeight: 18, fontWeight: "600" },
+    cardTitle: { fontSize: 14, lineHeight: 18, fontWeight: "600" },
+    title: { fontSize: 16, lineHeight: 22, fontWeight: "600" },
+    "section-title": { fontSize: 18, lineHeight: 24, fontWeight: "600" },
+    section: { fontSize: 18, lineHeight: 24, fontWeight: "600" },
+    "page-title": { fontSize: 24, lineHeight: 30, fontWeight: "600" },
+    display: { fontSize: 24, lineHeight: 30, fontWeight: "600" },
+    price: { fontSize: 18, lineHeight: 24, fontWeight: "600", tabular: true },
+    "price-lg": { fontSize: 24, lineHeight: 30, fontWeight: "600", tabular: true },
+    priceLg: { fontSize: 24, lineHeight: 30, fontWeight: "600", tabular: true },
+    total: { fontSize: 14, lineHeight: 20, fontWeight: "600", tabular: true },
   } satisfies Record<string, TypeStep>,
 } as const;
 
@@ -154,7 +155,7 @@ export const BREAKPOINTS = {
   xl: 1280,
 } as const;
 
-/** Every interactive control is at least 48dp. */
+/** Every interactive control stays at least 48dp. */
 export const TOUCH_TARGET = {
   min: 48,
   keypadKey: 56,

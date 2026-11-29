@@ -142,14 +142,14 @@ export function TablesScreen() {
 
   const renderSection = useCallback(
     ({ item }: { item: FloorSection }) => (
-      <View className="mb-4 gap-2">
-        <View className="flex-row items-center justify-between gap-2">
-          <Text className="text-title font-bold text-foreground" numberOfLines={1}>
+      <View className="mb-3 gap-2">
+        <View className="flex-row items-center justify-between gap-2 border-b border-border pb-2">
+          <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
             {item.name}
           </Text>
           <Badge label={`${item.tables.length} tables`} tone="neutral" />
         </View>
-        <View className="flex-row flex-wrap gap-3">
+        <View className="flex-row flex-wrap gap-2">
           {item.tables.map((table) => {
             const status = pendingStatuses[table.id] ?? table.status;
             const queued = Boolean(pendingStatuses[table.id]);
@@ -160,17 +160,17 @@ export function TablesScreen() {
                 onLongPress={() => openDetail(table)}
                 accessibilityRole="button"
                 accessibilityLabel={`Table ${table.number}, ${STATUS_LABEL[status]}${queued ? ", pending sync" : ""}`}
-                className={`min-h-24 w-full gap-2 overflow-hidden rounded-lg border border-border bg-surface p-3 shadow-sm active:bg-muted sm:w-40 ${isTablet ? "md:w-48" : ""}`}
+                className={`min-h-20 w-28 gap-1 rounded-sm border border-border bg-surface p-2 active:bg-muted sm:w-32 ${isTablet ? "md:w-36" : ""}`}
               >
-                <View className={`h-1 w-full rounded-full ${STATUS_STRIPE[status]}`} />
+                <View className={`h-1 w-full ${STATUS_STRIPE[status]}`} />
                 <View className="flex-row items-center justify-between gap-2">
-                  <Text className="text-card-title font-bold text-foreground" numberOfLines={1}>
+                  <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
                     Table {table.number}
                   </Text>
-                  <MaterialCommunityIcons name="table-furniture" size={18} color={palette.mutedForeground} />
+                  <MaterialCommunityIcons name="table-furniture" size={16} color={palette.mutedForeground} />
                 </View>
                 <View className="flex-row items-center justify-between gap-2">
-                  <Text className="text-caption text-muted-foreground">
+                  <Text className="text-micro text-muted-foreground">
                     {formatQuantity(table.capacity, locale)} seats
                   </Text>
                   <Badge label={STATUS_LABEL[status]} tone={STATUS_TONE[status]} dot />
@@ -191,14 +191,15 @@ export function TablesScreen() {
         data={sections}
         keyExtractor={(section: FloorSection) => section.id}
         renderItem={renderSection}
-        contentContainerClassName="flex-grow px-4 pt-4 md:px-6"
+        contentContainerClassName="flex-grow px-3 pt-3 md:px-4"
         refreshControl={<RefreshControl refreshing={floors.isFetching} onRefresh={() => void floors.refetch()} />}
         ListHeaderComponent={
           <View className="mb-4 gap-3">
-            <View className="flex-row items-center justify-between gap-2">
-              <View className="min-w-0 flex-1 gap-1">
-                <Text className="text-section-title font-bold text-foreground">Tables</Text>
-                <Text className="text-caption text-muted-foreground">Floor map · press a table for actions</Text>
+            <View className="flex-row items-center justify-between gap-2 border-b border-border pb-3">
+              <View className="min-w-0 flex-1 gap-0.5">
+                <Text className="text-eyebrow font-semibold uppercase text-primary">Floor workspace</Text>
+                <Text className="text-section font-semibold text-foreground">Tables</Text>
+                <Text className="text-micro text-muted-foreground">Press a table for actions</Text>
               </View>
               <View className="flex-row items-center gap-2">
                 <Badge label={`${allTables.length} tables`} tone="neutral" />
@@ -206,11 +207,11 @@ export function TablesScreen() {
               </View>
             </View>
 
-            <View className="flex-row flex-wrap gap-x-4 gap-y-2 rounded-lg border border-border bg-surface p-3">
+            <View className="flex-row flex-wrap gap-x-4 gap-y-2 border-b border-border pb-3">
               {(TABLE_STATUSES as readonly TableStatus[]).map((status) => (
                 <View key={status} className="flex-row items-center gap-2">
-                  <View className={`h-2 w-2 rounded-full ${STATUS_STRIPE[status]}`} />
-                  <Text className="text-caption text-muted-foreground">{STATUS_LABEL[status]}</Text>
+                  <View className={`h-2 w-2 ${STATUS_STRIPE[status]}`} />
+                  <Text className="text-micro text-muted-foreground">{STATUS_LABEL[status]}</Text>
                 </View>
               ))}
             </View>
@@ -218,7 +219,7 @@ export function TablesScreen() {
             <Tabs options={floorOptions} value={floorId} onChange={setFloorId} label="Floor selector" />
 
             {!canManage ? (
-              <View className="flex-row items-center gap-2 rounded-lg border border-border bg-surface p-3">
+              <View className="flex-row items-center gap-2 rounded-sm border border-border bg-surface p-3">
                 <MaterialCommunityIcons name="lock-outline" size={18} color={palette.mutedForeground} />
                 <Text className="flex-1 text-caption text-muted-foreground">
                   Your role can view tables but needs tables.manage to change them.
@@ -227,7 +228,7 @@ export function TablesScreen() {
             ) : null}
 
             {actionError ? (
-              <View className="flex-row items-center gap-2 rounded-lg border border-danger bg-surface p-3">
+              <View className="flex-row items-center gap-2 rounded-sm border border-danger bg-surface p-3">
                 <MaterialCommunityIcons name="alert-circle-outline" size={18} color={palette.danger} />
                 <Text className="flex-1 text-caption text-danger" numberOfLines={2}>
                   {actionError}
@@ -237,7 +238,7 @@ export function TablesScreen() {
                   haptic="selection"
                   accessibilityRole="button"
                   accessibilityLabel="Dismiss error"
-                  className="min-h-12 min-w-12 items-center justify-center rounded-xl"
+                  className="min-h-12 min-w-12 items-center justify-center rounded-sm"
                 >
                   <MaterialCommunityIcons name="close" size={18} color={palette.mutedForeground} />
                 </PressableScale>
@@ -245,9 +246,9 @@ export function TablesScreen() {
             ) : null}
 
             {floors.isLoading ? (
-              <View className="flex-row flex-wrap gap-3" accessibilityRole="progressbar" accessibilityLabel="Loading tables">
+              <View className="flex-row flex-wrap gap-2" accessibilityRole="progressbar" accessibilityLabel="Loading tables">
                 {[0, 1, 2, 3, 4, 5].map((index) => (
-                  <View key={index} className="w-full gap-2 rounded-lg border border-border bg-surface p-3 sm:w-40">
+                  <View key={index} className="w-28 gap-2 rounded-sm border border-border bg-surface p-2 sm:w-32">
                     <Skeleton width="60%" height={18} />
                     <Skeleton width="80%" height={12} />
                   </View>
@@ -287,9 +288,9 @@ export function TablesScreen() {
       >
         {selected ? (
           <View className="gap-3">
-            <View className="flex-row items-center justify-between gap-2 rounded-lg border border-border bg-surface p-3">
+            <View className="flex-row items-center justify-between gap-2 rounded-sm border border-border bg-surface p-3">
               <Text className="text-body text-muted-foreground">Capacity</Text>
-              <Text className="text-label font-bold tabular-nums text-foreground">
+              <Text className="text-label font-semibold tabular-nums text-foreground">
                 {formatQuantity(selected.capacity, locale)} seats
               </Text>
             </View>
@@ -476,7 +477,7 @@ export function TablesScreen() {
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: selectedForMerge }}
                   accessibilityLabel={`Table ${table.number}`}
-                  className="min-h-12 w-full flex-row items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3"
+                  className="min-h-12 w-full flex-row items-center justify-between gap-3 rounded-sm border border-border bg-surface px-3"
                 >
                   <Text className="text-body text-foreground" numberOfLines={1}>
                     Table {table.number} · {STATUS_LABEL[effectiveStatus(table)]}

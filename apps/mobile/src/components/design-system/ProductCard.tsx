@@ -19,7 +19,7 @@ export interface ProductCardProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Menu tile: square image, two-line name, and a bottom-aligned price row. */
+/** Dense catalog ledger row: thumbnail, identity, price and one quick action. */
 export const ProductCard = memo(function ProductCard({
   id,
   name,
@@ -38,7 +38,7 @@ export const ProductCard = memo(function ProductCard({
 
   return (
     <View
-      className="w-full gap-2 rounded-2xl border border-border bg-surface p-3 shadow-sm md:p-4"
+      className="min-h-16 w-full flex-row items-center gap-3 rounded-sm border border-border bg-surface px-3 py-2"
       style={style}
       accessible
       accessibilityRole="none"
@@ -50,46 +50,44 @@ export const ProductCard = memo(function ProductCard({
         accessibilityRole="button"
         accessibilityLabel={`View ${name}`}
         accessibilityState={{ disabled: soldOut }}
-        className="w-full overflow-hidden rounded-xl disabled:opacity-disabled"
-        contentClassName="items-stretch"
+        className="h-12 w-12 shrink-0 overflow-hidden rounded-sm disabled:opacity-disabled"
+        contentClassName="h-12 w-12 items-center justify-center"
       >
         {imageUri && !imageFailed ? (
           <Image
             source={{ uri: imageUri }}
             resizeMode="cover"
             resizeMethod="resize"
-            className="aspect-square w-full rounded-xl bg-muted"
+            className="h-12 w-12 rounded-sm bg-muted"
             accessibilityRole="image"
             accessibilityLabel={name}
             onError={() => setImageFailed(true)}
           />
         ) : (
           <View
-            className="aspect-square w-full items-center justify-center rounded-xl bg-muted"
+            className="h-12 w-12 items-center justify-center rounded-sm bg-muted"
             accessibilityRole="image"
             accessibilityLabel={`${name} placeholder`}
           >
-            <MaterialCommunityIcons name="silverware-fork-knife" size={32} color={palette.mutedForeground} />
+            <MaterialCommunityIcons name="silverware-fork-knife" size={20} color={palette.mutedForeground} />
           </View>
         )}
       </PressableScale>
 
-      <View className="min-h-10 flex-row items-start justify-between gap-2">
-        <View className="min-w-0 flex-1">
-          <Text className="text-card-title font-bold text-foreground" numberOfLines={2}>
+      <View className="min-w-0 flex-1 gap-0.5">
+        <View className="min-w-0 flex-row items-center gap-2">
+          <Text className="min-w-0 flex-1 text-label font-semibold text-foreground" numberOfLines={1}>
             {name}
           </Text>
-          {description ? (
-            <Text className="mt-0.5 text-caption text-muted-foreground" numberOfLines={1}>
-              {description}
-            </Text>
-          ) : null}
+          {badge ? <Badge label={badge} tone={soldOut ? "danger" : "primary"} /> : null}
         </View>
-        {badge ? <Badge label={badge} tone={soldOut ? "danger" : "primary"} /> : null}
+        <Text className="text-micro text-muted-foreground" numberOfLines={1}>
+          {description ?? (soldOut ? "Sold out" : "Available")}
+        </Text>
       </View>
 
-      <View className="mt-auto flex-row items-center justify-between gap-2">
-        <Text className="text-price font-bold tabular-nums text-foreground" accessibilityRole="text">
+      <View className="shrink-0 items-end gap-1">
+        <Text className="text-total font-semibold tabular-nums text-foreground" accessibilityRole="text">
           {price}
         </Text>
         {onQuickAdd ? (
@@ -100,9 +98,9 @@ export const ProductCard = memo(function ProductCard({
             accessibilityRole="button"
             accessibilityLabel={`Add ${name} to cart`}
             accessibilityState={{ disabled: soldOut }}
-            className="h-12 min-w-12 items-center justify-center rounded-xl border border-primary bg-primary px-3 hover:bg-primary-hover active:bg-primary-hover focus:border-ring disabled:opacity-disabled"
+            className="h-12 min-w-12 items-center justify-center rounded-sm border border-primary bg-primary px-2 hover:bg-primary-hover active:bg-primary-hover focus:border-ring disabled:opacity-disabled"
           >
-            <MaterialCommunityIcons name="plus" size={20} color={palette.primaryForeground} />
+            <MaterialCommunityIcons name="plus" size={18} color={palette.primaryForeground} />
           </PressableScale>
         ) : null}
       </View>

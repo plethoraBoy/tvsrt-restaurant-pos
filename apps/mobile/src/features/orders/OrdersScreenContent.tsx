@@ -19,7 +19,7 @@ import { ORDER_FILTERS, usePosOrders } from "./hooks";
 /** Placeholder that mirrors the three-line shape of OrderRow. */
 function OrderSkeleton() {
   return (
-    <View className="gap-2 rounded-2xl border border-border bg-surface p-3">
+    <View className="min-h-16 gap-2 border-b border-border py-3">
       <View className="flex-row justify-between gap-3">
         <Skeleton width="42%" height={16} />
         <Skeleton width={76} height={20} />
@@ -53,11 +53,12 @@ export function OrdersScreenContent() {
   const rows = useMemo(() => orders.map((order) => order), [orders]);
   const header = useMemo(
     () => (
-      <View className="mb-3 gap-3">
+      <View className="mb-3 gap-3 border-b border-border pb-3">
         <View className="flex-row items-center justify-between gap-2">
           <View className="min-w-0 flex-1 gap-0.5">
-            <Text className="text-section font-extrabold text-foreground">Orders</Text>
-            <Text className="text-caption text-muted-foreground">History, refunds and returns</Text>
+            <Text className="text-eyebrow font-semibold uppercase text-primary">Dispatch ledger</Text>
+            <Text className="text-section font-semibold text-foreground">Orders</Text>
+            <Text className="text-micro text-muted-foreground">History, refunds and returns</Text>
           </View>
           <Badge
             label={`${rows.length} shown`}
@@ -111,7 +112,7 @@ export function OrdersScreenContent() {
 
   return (
     <View className="flex-1 flex-row bg-background">
-      <View className="min-w-0 flex-1 px-4 md:px-6">
+      <View className="min-w-0 flex-1 px-3 md:px-4">
         <FlashList
           data={rows}
           keyExtractor={keyExtractor}

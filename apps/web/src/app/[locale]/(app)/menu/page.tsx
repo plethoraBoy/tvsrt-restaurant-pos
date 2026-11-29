@@ -4,8 +4,14 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Edit, Plus, Settings, Trash2 } from "lucide-react";
-import { Badge, Button, Checkbox, Field, Input, TextArea, useToast } from "@restaurant-pos/ui";
+import { Button, Checkbox, Field, Input, TextArea, useToast } from "@restaurant-pos/ui";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
+import {
+  DeckEmpty,
+  DeckHead,
+  DeckPanel,
+  DeckStatus,
+} from "@/components/deck";
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { useMoney } from "@/lib/format";
@@ -134,142 +140,161 @@ export default function MenuPage() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <h1 className="page-title">{t("menu.title")}</h1>
-        <div className="toolbar">
-          <Button type="button" onClick={openNew} className="text-xs sm:text-sm">
-            <Plus size={16} aria-hidden="true" /> {t("menu.addItem")}
-          </Button>
-        </div>
-      </div>
+    <div className="deck-wrap">
+      <DeckHead
+        eyebrow="Catalog workbench"
+        title={t("menu.title")}
+        description={t("menu.description")}
+        actions={
+          <>
+            <CsvControls onImported={refreshMenu} />
+            <Button type="button" onClick={openNew} className="text-xs sm:text-sm">
+              <Plus size={16} aria-hidden="true" /> {t("menu.addItem")}
+            </Button>
+          </>
+        }
+      />
 
-      <CsvControls onImported={refreshMenu} />
-
-      <section className="panel">
-        <div className="panel-body space-y-4">
-          <div className="space-y-2">
-            <span className="eyebrow">{t("menu.fields.category")}</span>
-            <div className="toolbar">
+      <div className="deck-grid">
+        <DeckPanel className="deck-span-3" eyebrow="Catalog" title={t("menu.fields.category")}>
+          <div className="space-y-3">
+            <ul className="divide-y divide-line">
               {(categories ?? []).map((category) => (
-                <Badge key={category.id} variant="outline" className="h-8 text-xs">
-                  {category.name}{" "}
-                  <Badge tone="info" className="tabular-nums">{category.items?.length ?? 0}</Badge>
-                </Badge>
+                <li key={category.id} className="flex items-center justify-between gap-2 py-2">
+                  <span className="min-w-0 truncate text-xs font-medium">{category.name}</span>
+                  <span className="deck-metric__value text-sm">{category.items?.length ?? 0}</span>
+                </li>
               ))}
-            </div>
-          </div>
-          <div className="divider" />
-          <div className="space-y-2">
-            <span className="field-label">{t("menu.addCategory")}</span>
-            <div className="toolbar">
-              <Input
-                className="min-w-48 flex-1 text-sm lg:max-w-64"
-                placeholder={t("menu.addCategory")}
-                aria-label={t("menu.addCategory")}
-                value={categoryName}
-                onChange={(event) => setCategoryName(event.target.value)}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => saveCategory.mutate()}
-                disabled={!categoryName}
-                className="text-xs sm:text-sm"
-              >
-                <Plus size={14} aria-hidden="true" /> {t("common.actions.add")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {isLoading ? <LoadingState label={t("common.states.loading")} /> : null}
-      {isError ? <ErrorState label={t("common.states.error")} /> : null}
-
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        {(items ?? []).map((item) => (
-          <article key={item.id} className="card flex flex-col gap-3 p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0 space-y-1.5">
-                <h2 className="truncate text-sm font-semibold text-foreground">{item.name}</h2>
-                <div className="toolbar gap-1.5">
-                  <Badge>{item.category?.name}</Badge>
-                  <Badge tone={item.isVeg ? "success" : "warning"}>
-                    {t(item.isVeg ? "menu.values.veg" : "menu.values.nonVeg")}
-                  </Badge>
-                  <Badge tone="info">{t(`menu.stations.${item.station || "MAIN"}`)}</Badge>
-                </div>
-              </div>
-              <div className="toolbar shrink-0 gap-1">
+            </ul>
+            {!categories?.length ? <DeckEmpty title={t("common.states.empty")} /> : null}
+            <div className="border-t border-line pt-3">
+              <span className="deck-metric__label">{t("menu.addCategory")}</span>
+              <div className="mt-2 flex gap-2">
+                <Input
+                  className="min-w-0 flex-1 text-xs"
+                  placeholder={t("menu.addCategory")}
+                  aria-label={t("menu.addCategory")}
+                  value={categoryName}
+                  onChange={(event) => setCategoryName(event.target.value)}
+                />
                 <Button
                   type="button"
                   variant="outline"
-                  size="icon-sm"
-                  onClick={() => openEdit(item)}
-                  aria-label={t("common.actions.edit")}
+                  onClick={() => saveCategory.mutate()}
+                  disabled={!categoryName}
+                  className="text-xs sm:text-sm"
                 >
-                  <Edit size={14} aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
-                  onClick={() => setSelectedItemId(item.id)}
-                  aria-label={t("menu.actions.configure")}
-                >
-                  <Settings size={14} aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="danger-soft"
-                  size="icon-sm"
-                  onClick={() => setPendingDelete(item)}
-                  aria-label={t("common.actions.delete")}
-                >
-                  <Trash2 size={14} aria-hidden="true" />
+                  <Plus size={14} aria-hidden="true" /> {t("common.actions.add")}
                 </Button>
               </div>
             </div>
-            <div className="divider" />
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <span className="eyebrow">{t("menu.fields.price")}</span>
-                <p className="mt-1 text-lg font-semibold tabular-nums text-foreground">{money(Number(item.price || 0))}</p>
-              </div>
-              <Badge tone={item.available ? "success" : "danger"}>
-                {t(item.available ? "menu.values.available" : "menu.values.unavailable")}
-              </Badge>
+          </div>
+        </DeckPanel>
+
+        <DeckPanel
+          className={selectedItemId ? "deck-span-6" : "deck-span-9"}
+          eyebrow="Products"
+          title={t("menu.title")}
+          actions={<span className="text-xs text-muted tabular-nums">{items?.length ?? 0}</span>}
+          flush
+        >
+          {isLoading ? <LoadingState label={t("common.states.loading")} /> : null}
+          {isError ? <ErrorState label={t("common.states.error")} /> : null}
+          <div className="overflow-x-auto">
+            <table className="deck-ledger">
+              <thead>
+                <tr>
+                  <th>{t("common.labels.name")}</th>
+                  <th>{t("menu.fields.category")}</th>
+                  <th>{t("menu.fields.station")}</th>
+                  <th className="num">{t("menu.fields.price")}</th>
+                  <th>{t("common.labels.status")}</th>
+                  <th className="num">{t("staff.fields.actions")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(items ?? []).map((item) => (
+                  <tr key={item.id}>
+                    <td>
+                      <div className="min-w-0">
+                        <div className="truncate font-medium">{item.name}</div>
+                        <div className="text-muted">
+                          {t(item.isVeg ? "menu.values.veg" : "menu.values.nonVeg")}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap">{item.category?.name ?? "—"}</td>
+                    <td className="whitespace-nowrap">{t(`menu.stations.${item.station || "MAIN"}`)}</td>
+                    <td className="num font-medium">{money(Number(item.price || 0))}</td>
+                    <td>
+                      <DeckStatus tone={item.available ? "ready" : "cancelled"}>
+                        {t(item.available ? "menu.values.available" : "menu.values.unavailable")}
+                      </DeckStatus>
+                    </td>
+                    <td>
+                      <div className="flex justify-end gap-1">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          onClick={() => openEdit(item)}
+                          aria-label={t("common.actions.edit")}
+                        >
+                          <Edit size={14} aria-hidden="true" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          onClick={() => setSelectedItemId(item.id)}
+                          aria-label={t("menu.actions.configure")}
+                        >
+                          <Settings size={14} aria-hidden="true" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="danger-soft"
+                          size="icon-sm"
+                          onClick={() => setPendingDelete(item)}
+                          aria-label={t("common.actions.delete")}
+                        >
+                          <Trash2 size={14} aria-hidden="true" />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!isLoading && !isError && !(items ?? []).length ? (
+            <div className="p-3">
+              <EmptyState label={t("common.states.empty")} />
             </div>
-          </article>
-        ))}
-        {!isLoading && !isError && !(items ?? []).length ? (
-          <EmptyState label={t("common.states.empty")} className="sm:col-span-2 xl:col-span-3" />
+          ) : null}
+        </DeckPanel>
+
+        {selectedItemId ? (
+          <DeckPanel className="deck-span-3" eyebrow="Inspector" title={t("menu.sections.details")}>
+            <div className="space-y-3">
+              <VariantAddonEditor itemId={selectedItemId} />
+              <ScheduleEditor itemId={selectedItemId} />
+              <BranchPriceEditor itemId={selectedItemId} />
+            </div>
+          </DeckPanel>
         ) : null}
       </div>
 
-      {selectedItemId ? (
-        <section className="space-y-3">
-          <div className="flex items-center gap-3">
-            <h2 className="section-title">{t("menu.sections.details")}</h2>
-            <div className="divider flex-1" />
-          </div>
-          <VariantAddonEditor itemId={selectedItemId} />
-          <ScheduleEditor itemId={selectedItemId} />
-          <BranchPriceEditor itemId={selectedItemId} />
-        </section>
-      ) : null}
-
       {editing ? (
-        <div className="modal-backdrop">
-          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="menu-item-title">
+        <div className="deck-drawer-backdrop">
+          <div className="deck-sheet" role="dialog" aria-modal="true" aria-labelledby="menu-item-title">
             <div className="border-b border-line pb-4">
-              <h2 id="menu-item-title" className="text-base font-semibold text-foreground">
+              <h2 id="menu-item-title" className="text-base font-semibold">
                 {editing.id ? t("common.actions.edit") : t("common.actions.add")}
               </h2>
               <p className="field-help">{t("menu.title")}</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <Field label={t("common.labels.name")} htmlFor="menu-item-name" className="sm:col-span-2">
                 <Input
                   id="menu-item-name"
@@ -282,7 +307,7 @@ export default function MenuPage() {
               <Field label={t("menu.fields.category")} htmlFor="menu-item-category">
                 <select
                   id="menu-item-category"
-                  className="control-input w-full min-w-0 w-full min-w-0"
+                  className="control-input w-full min-w-0"
                   value={form.categoryId}
                   aria-label={t("menu.fields.category")}
                   onChange={(event) => setForm({ ...form, categoryId: event.target.value })}
@@ -297,7 +322,7 @@ export default function MenuPage() {
               <Field label={t("menu.fields.station")} htmlFor="menu-item-station">
                 <select
                   id="menu-item-station"
-                  className="control-input w-full min-w-0 w-full min-w-0"
+                  className="control-input w-full min-w-0"
                   value={form.station}
                   aria-label={t("menu.fields.station")}
                   onChange={(event) => setForm({ ...form, station: event.target.value })}
@@ -347,7 +372,7 @@ export default function MenuPage() {
                   onChange={(metadata) => setForm({ ...form, ...metadata })}
                 />
               </div>
-              <div className="toolbar gap-4 rounded-[var(--radius-md)] border border-line bg-surface px-3 py-2.5 sm:col-span-2">
+              <div className="flex flex-wrap gap-4 rounded-[var(--radius-md)] border border-line bg-surface px-3 py-2.5 sm:col-span-2">
                 <Checkbox
                   label={t("menu.fields.veg")}
                   checked={form.isVeg}
@@ -360,7 +385,7 @@ export default function MenuPage() {
                 />
               </div>
             </div>
-            <div className="toolbar mt-5 border-t border-line pt-4">
+            <div className="mt-5 flex gap-2 border-t border-line pt-4">
               <Button type="button" variant="outline" onClick={() => setEditing(null)} className="flex-1">
                 {t("common.actions.cancel")}
               </Button>

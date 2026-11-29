@@ -38,9 +38,9 @@ const STATUS_TONE: Record<string, BadgeTone> = {
 };
 
 const EMPHASIS_BORDER = {
-  normal: "border-border",
-  delayed: "border-warning",
-  critical: "border-danger",
+  normal: "border-l-border",
+  delayed: "border-l-warning",
+  critical: "border-l-danger",
 } as const;
 
 const EMPHASIS_TEXT = {
@@ -85,7 +85,7 @@ export function KitchenScreen() {
       const next = NEXT_STATUS[normalizedStatus(item.status)];
       const busy = busyIds.includes(item.id);
       return (
-        <View className={`mb-3 gap-3 rounded-lg border bg-surface p-4 shadow-sm ${EMPHASIS_BORDER[emphasis]}`}>
+        <View className={`mb-3 gap-2 border-b border-l-2 border-border bg-surface py-3 pl-3 pr-1 ${EMPHASIS_BORDER[emphasis]}`}>
           <PressableScale
             onPress={() => setSelected(item)}
             accessibilityRole="button"
@@ -95,7 +95,7 @@ export function KitchenScreen() {
             haptic="selection"
           >
             <View className="min-w-0 flex-1 gap-1">
-              <Text className="text-card-title font-bold text-foreground" numberOfLines={1}>
+              <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
                 {item.order?.orderNumber ?? item.orderId}
               </Text>
               <Text className="text-caption text-muted-foreground" numberOfLines={1}>
@@ -122,7 +122,7 @@ export function KitchenScreen() {
             {(item.order?.items ?? []).slice(0, 4).map((line, index) => {
               const menuItem = line.menuItem as { name?: string } | undefined;
               return (
-                <Text key={String(line.id ?? index)} className="text-body text-foreground" numberOfLines={1}>
+                <Text key={String(line.id ?? index)} className="text-data text-foreground" numberOfLines={1}>
                   {formatQuantity(Number(line.quantity ?? 0), locale)} × {menuItem?.name ?? "Item"}
                 </Text>
               );
@@ -169,20 +169,21 @@ export function KitchenScreen() {
         renderItem={renderItem}
         numColumns={isTablet ? 2 : 1}
         columnWrapperClassName="gap-3"
-        contentContainerClassName="flex-grow px-4 pt-4 md:px-6"
+        contentContainerClassName="flex-grow px-3 pt-3 md:px-4"
         refreshControl={<RefreshControl refreshing={tickets.isFetching} onRefresh={() => void tickets.refetch()} />}
         ListHeaderComponent={
           <View className="mb-3 gap-3">
-            <View className="flex-row items-center justify-between gap-2">
-              <View className="min-w-0 flex-1 gap-1">
-                <Text className="text-section-title font-bold text-foreground">Kitchen</Text>
-                <Text className="text-caption text-muted-foreground">Tickets by station · oldest first</Text>
+            <View className="flex-row items-center justify-between gap-2 border-b border-border pb-3">
+              <View className="min-w-0 flex-1 gap-0.5">
+                <Text className="text-eyebrow font-semibold uppercase text-primary">Ticket wall</Text>
+                <Text className="text-section font-semibold text-foreground">Kitchen</Text>
+                <Text className="text-micro text-muted-foreground">Tickets by station · oldest first</Text>
               </View>
               {!online ? <Badge label="Offline" tone="danger" dot /> : null}
             </View>
             <Tabs options={stationOptions} value={station} onChange={setStation} label="Kitchen station filter" />
             {!canAdvance ? (
-              <View className="flex-row items-center gap-2 rounded-lg border border-border bg-surface p-3">
+              <View className="flex-row items-center gap-2 rounded-sm border border-border bg-surface p-3">
                 <MaterialCommunityIcons name="lock-outline" size={18} color={palette.mutedForeground} />
                 <Text className="flex-1 text-caption text-muted-foreground">
                   Your role can view tickets but needs kitchen.update to advance them.
@@ -190,11 +191,11 @@ export function KitchenScreen() {
               </View>
             ) : null}
             {tickets.isLoading ? (
-              <View className="gap-3" accessibilityRole="progressbar" accessibilityLabel="Loading kitchen tickets">
+              <View className="gap-2" accessibilityRole="progressbar" accessibilityLabel="Loading kitchen tickets">
                 {[0, 1, 2].map((index) => (
-                  <View key={index} className="gap-2 rounded-lg border border-border bg-surface p-4">
+                  <View key={index} className="min-h-24 gap-2 border-b border-l-2 border-border bg-surface py-3 pl-3">
                     <SkeletonLine width="55%" />
-                    <Skeleton height={40} className="rounded-xl" />
+                    <Skeleton height={40} className="rounded-sm" />
                   </View>
                 ))}
               </View>

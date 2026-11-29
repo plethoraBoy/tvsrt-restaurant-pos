@@ -38,7 +38,7 @@ const KeypadKey = memo(function KeypadKey({ value, onKey }: KeypadKeyProps) {
       haptic="selection"
       accessibilityRole="button"
       accessibilityLabel={KEY_LABELS[value] ?? value}
-      className="min-h-14 min-w-14 flex-1 items-center justify-center rounded-xl border border-border bg-surface shadow-sm hover:bg-muted active:bg-muted focus:border-ring disabled:opacity-disabled"
+      className="min-h-14 min-w-14 flex-1 items-center justify-center rounded-sm border border-border bg-surface hover:bg-muted active:bg-muted focus:border-ring disabled:opacity-disabled"
       contentClassName="items-center justify-center"
     >
       <Text className="text-display font-semibold text-foreground" accessibilityElementsHidden>

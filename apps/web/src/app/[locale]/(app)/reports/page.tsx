@@ -19,6 +19,7 @@ import {
 } from "@restaurant-pos/ui";
 import { LocalizedDataTable as DataTable } from "@/components/common/LocalizedDataTable";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { DeckEmpty, DeckHead, DeckMetric, DeckPanel, DeckStatus } from "@/components/deck";
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { useMoney } from "@/lib/format";
@@ -186,139 +187,88 @@ export default function ReportsPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <h1 className="page-title">{t("reports.title")}</h1>
-        <div className="toolbar flex-nowrap overflow-x-auto">
-          <Button type="button" className="text-xs sm:text-sm" onClick={() => void downloadReport("sales", "csv")}>
-            <Download size={14} aria-hidden="true" /> {t("reports.actions.exportCsv")}
-          </Button>
-          <Button type="button" variant="outline" className="text-xs sm:text-sm" onClick={() => void downloadReport("inventory", "csv")}>
-            <Download size={14} aria-hidden="true" /> {t("reports.actions.exportInventoryCsv")}
-          </Button>
-          <Button type="button" variant="outline" className="text-xs sm:text-sm" onClick={() => void downloadReport("staff", "csv")}>
-            <Download size={14} aria-hidden="true" /> {t("reports.actions.exportStaffCsv")}
-          </Button>
-        </div>
-      </div>
+    <div className="deck-wrap space-y-5">
+      <DeckHead
+        title={t("reports.title")}
+        actions={
+          <span className="tabular-nums text-xs text-muted">{filters.from} → {filters.to}</span>
+        }
+      />
 
-      <section className="card p-4">
-        {/* Bottom-align the labelled field with the bare buttons: otherwise
-            items-center centres the whole label+control stack, dropping the
-            trigger ~11px below its neighbours. Never wrap the action row. */}
-        <div className="toolbar flex-nowrap items-end overflow-x-auto">
-          <div className="flex min-w-48 flex-1 flex-col justify-end sm:max-w-64">
-            <span className="field-label">{t("reports.fields.reportType")}</span>
-            <Dropdown
-              selectionMode="single"
-              selectedKeys={new Set([exportType])}
-              onSelectionChange={(keys) => {
-                const value = [...keys][0];
-                if (value && isReportExportType(value)) setExportType(value);
-              }}
-            >
-              <DropdownTrigger className="control-input w-full min-w-0 flex w-full items-center justify-between gap-2 text-left">
-                <span className="min-w-0 truncate">{t(REPORT_EXPORT_TYPE_LABEL_KEYS[exportType])}</span>
-                <ChevronDown size={14} aria-hidden className="shrink-0 text-muted" />
-              </DropdownTrigger>
-              <DropdownContent label={t("reports.fields.reportType")}>
-                {REPORT_EXPORT_TYPES.map((type) => (
-                  <DropdownItem key={type} id={type}>
-                    {t(REPORT_EXPORT_TYPE_LABEL_KEYS[type])}
-                  </DropdownItem>
-                ))}
-              </DropdownContent>
-            </Dropdown>
+      <DeckPanel title={t("common.actions.filter")}>
+        <div className="deck-grid">
+          <div className="deck-span-3">
+            <Field label={t("reports.fields.from")} htmlFor="reports-from">
+              <Input
+                id="reports-from"
+                type="date"
+                className="tabular-nums"
+                value={filters.from}
+                onChange={(event) => {
+                  setFilters({ ...filters, from: event.target.value });
+                  setPage(1);
+                }}
+              />
+            </Field>
           </div>
-          {REPORT_EXPORT_FORMATS.filter((format) => format !== "csv").map((format) => (
-            <Button
-              key={format}
-              type="button"
-              variant="outline"
-              className="text-xs sm:text-sm"
-              onClick={() => void downloadReport(exportType, format)}
-            >
-              <Download size={14} aria-hidden="true" /> {t(REPORT_EXPORT_FORMAT_LABEL_KEYS[format])}
-            </Button>
-          ))}
+          <div className="deck-span-3">
+            <Field label={t("reports.fields.to")} htmlFor="reports-to">
+              <Input
+                id="reports-to"
+                type="date"
+                className="tabular-nums"
+                value={filters.to}
+                onChange={(event) => {
+                  setFilters({ ...filters, to: event.target.value });
+                  setPage(1);
+                }}
+              />
+            </Field>
+          </div>
+          <div className="deck-span-3">
+            <Field label={t("reports.fields.branch")} htmlFor="reports-branch">
+              <select
+                id="reports-branch"
+                className="control-input w-full min-w-0"
+                value={effectiveBranchId}
+                disabled={branchLocked}
+                onChange={(event) => {
+                  if (branchLocked) return;
+                  setFilters({ ...filters, branchId: event.target.value });
+                  setPage(1);
+                }}
+              >
+                <option value="">{t("common.labels.allBranches")}</option>
+                {branchOptions.map((branch) => (
+                  <option key={branch.id} value={branch.id}>
+                    {branch.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <div className="deck-span-3">
+            <Field label={t("reports.fields.category")} htmlFor="reports-category">
+              <select
+                id="reports-category"
+                className="control-input w-full min-w-0"
+                value={filters.categoryId}
+                onChange={(event) => {
+                  setFilters({ ...filters, categoryId: event.target.value });
+                  setPage(1);
+                }}
+              >
+                <option value="">{t("reports.fields.allCategories")}</option>
+                {(categories.data ?? []).map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {localizedBusinessName(category.nameTa, category.name, locale)}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
         </div>
-      </section>
-
-      <section className="card grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Field label={t("reports.fields.from")} htmlFor="reports-from">
-          <Input
-            id="reports-from"
-            type="date"
-            className="tabular-nums"
-            value={filters.from}
-            onChange={(event) => {
-              setFilters({ ...filters, from: event.target.value });
-              setPage(1);
-            }}
-          />
-        </Field>
-        <Field label={t("reports.fields.to")} htmlFor="reports-to">
-          <Input
-            id="reports-to"
-            type="date"
-            className="tabular-nums"
-            value={filters.to}
-            onChange={(event) => {
-              setFilters({ ...filters, to: event.target.value });
-              setPage(1);
-            }}
-          />
-        </Field>
-        <Field label={t("reports.fields.branch")} htmlFor="reports-branch">
-          <select
-            id="reports-branch"
-            className="control-input w-full min-w-0 w-full min-w-0"
-            value={effectiveBranchId}
-            disabled={branchLocked}
-            onChange={(event) => {
-              if (branchLocked) return;
-              setFilters({ ...filters, branchId: event.target.value });
-              setPage(1);
-            }}
-          >
-            <option value="">{t("common.labels.allBranches")}</option>
-            {branchOptions.map((branch) => (
-              <option key={branch.id} value={branch.id}>
-                {branch.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label={t("reports.fields.category")} htmlFor="reports-category">
-          <select
-            id="reports-category"
-            className="control-input w-full min-w-0 w-full min-w-0"
-            value={filters.categoryId}
-            onChange={(event) => {
-              setFilters({ ...filters, categoryId: event.target.value });
-              setPage(1);
-            }}
-          >
-            <option value="">{t("reports.fields.allCategories")}</option>
-            {(categories.data ?? []).map((category) => (
-              <option key={category.id} value={category.id}>
-                {localizedBusinessName(category.nameTa, category.name, locale)}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </section>
-
-      <div id="summary" className="scroll-mt-4">
-        <BusinessSummaryPanel
-          data={summary.data}
-          loading={summary.isLoading}
-          error={summary.isError}
-          onViewRecords={() =>
-            document.getElementById("sales-records")?.scrollIntoView({ behavior: "smooth", block: "start" })
-          }
-        />
-      </div>
+      </DeckPanel>
 
       {sales.isLoading || pagedSales.isLoading ? (
         <LoadingState label={t("common.states.loading")} />
@@ -327,214 +277,283 @@ export default function ReportsPage() {
         <ErrorState label={t("common.states.error")} />
       ) : null}
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-        {[
-          { label: t("reports.cards.grossSales"), value: money(Number(sales.data?.totalSales ?? 0)) },
-          { label: t("reports.cards.orders"), value: String(sales.data?.totalOrders ?? 0) },
-          { label: t("reports.cards.averageOrder"), value: money(Number(sales.data?.avgOrderValue ?? 0)) },
-          { label: t("reports.cards.lowStock"), value: String(lowStockCount) },
-          { label: t("reports.cards.staffMembers"), value: String(staff.data?.length ?? 0) },
-          { label: t("reports.cards.inventoryItems"), value: String(inventory.data?.length ?? 0) },
-        ].map((card) => (
-          <div key={card.label} className="stat-card">
-            <div className="eyebrow">{card.label}</div>
-            <div className="metric-value">{card.value}</div>
+      <div className="deck-grid">
+        <div className="deck-span-8 space-y-4">
+          <div id="summary" className="scroll-mt-4">
+            <BusinessSummaryPanel
+              data={summary.data}
+              loading={summary.isLoading}
+              error={summary.isError}
+              onViewRecords={() =>
+                document.getElementById("sales-records")?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+            />
           </div>
-        ))}
-      </div>
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("reports.comparison.title")}</h2>
+          <DeckPanel bodyClassName="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+            {[
+              { label: t("reports.cards.grossSales"), value: money(Number(sales.data?.totalSales ?? 0)) },
+              { label: t("reports.cards.orders"), value: String(sales.data?.totalOrders ?? 0) },
+              { label: t("reports.cards.averageOrder"), value: money(Number(sales.data?.avgOrderValue ?? 0)) },
+              { label: t("reports.cards.lowStock"), value: String(lowStockCount) },
+              { label: t("reports.cards.staffMembers"), value: String(staff.data?.length ?? 0) },
+              { label: t("reports.cards.inventoryItems"), value: String(inventory.data?.length ?? 0) },
+            ].map((card) => (
+              <DeckMetric key={card.label} label={card.label} value={card.value} />
+            ))}
+          </DeckPanel>
+
+          <section id="sales-records" className="deck-panel scroll-mt-4">
+            <div className="deck-panel__head">
+              <h2 className="deck-panel__title">{t("reports.sections.records")}</h2>
+            </div>
+            <div className="deck-panel__body deck-panel__body--flush">
+              <DataTable<SalesOrderRecord>
+                data={pagedSales.data?.data ?? []}
+                columns={
+                  [
+                    {
+                      id: "createdAt",
+                      header: t("common.labels.date"),
+                      cell: (order) => (
+                        <span className="tabular-nums">
+                          {new Date(order.createdAt).toLocaleString()}
+                        </span>
+                      ),
+                      value: (order) => order.createdAt,
+                      sortable: true,
+                      nowrap: true,
+                    },
+                    {
+                      id: "orderNumber",
+                      header: t("common.labels.orderNumber"),
+                      cell: (order) => <span className="tabular-nums">{order.orderNumber}</span>,
+                      value: (order) => order.orderNumber,
+                      sortable: true,
+                    },
+                    {
+                      id: "branch",
+                      header: t("common.labels.branch"),
+                      cell: (order) => order.branch?.name ?? t("dashboard.none"),
+                      value: (order) => order.branch?.name ?? "",
+                    },
+                    {
+                      id: "items",
+                      header: t("reports.labels.items"),
+                      cell: (order) => (
+                        <span className="block max-w-xs truncate">
+                          {order.items.length === 0
+                            ? t("dashboard.none")
+                            : order.items
+                                .map(
+                                  (item) =>
+                                    `${localizedBusinessName(item.menuItem?.nameTa, item.menuItem?.name, locale)} × ${item.quantity}`
+                                )
+                                .join(", ")}
+                        </span>
+                      ),
+                      value: (order) =>
+                        order.items
+                          .map((item) => localizedBusinessName(item.menuItem?.nameTa, item.menuItem?.name, locale))
+                          .join(" "),
+                    },
+                    {
+                      id: "total",
+                      header: t("common.labels.total"),
+                      cell: (order) => (
+                        <span className="font-medium tabular-nums">{money(Number(order.total))}</span>
+                      ),
+                      value: (order) => Number(order.total),
+                      sortable: true,
+                      align: "right",
+                      nowrap: true,
+                    },
+                  ] satisfies DataTableColumn<SalesOrderRecord>[]
+                }
+                getRowId={(order) => order.id}
+                ariaLabel={t("reports.sections.records")}
+                emptyLabel={t("common.states.empty")}
+                search={{
+                  value: search,
+                  onChange: setSearch,
+                  placeholder: t("pos.searchPlaceholder"),
+                }}
+                sort={{
+                  value: sort,
+                  onChange: (next) =>
+                    setSort(next ?? { columnId: "createdAt", direction: "desc" }),
+                }}
+                pagination={{
+                  page: pagedSales.data?.page ?? page,
+                  pageSize,
+                  total: pagedSales.data?.total ?? 0,
+                  onPageChange: setPage,
+                  onPageSizeChange: (size) => {
+                    setPageSize(size);
+                    setPage(1);
+                  },
+                  disabled: pagedSales.isFetching,
+                  hideWhenSinglePage: false,
+                }}
+                labels={{
+                  search: t("common.actions.search"),
+                  clearSearch: t("common.actions.cancel"),
+                  searchPlaceholder: t("pos.searchPlaceholder"),
+                  all: t("pos.all"),
+                  rowsPerPage: t("reports.fields.pageSize"),
+                  showing: (from, to, total) =>
+                    `${from}–${to} ${t("reports.labels.of")} ${total} ${t("reports.labels.records")}`,
+                  previousPage: t("common.actions.back"),
+                  nextPage: t("common.actions.next"),
+                }}
+              />
+            </div>
+          </section>
+
+          <DeckPanel title={t("reports.sections.salesByDay")}>
+            <ResponsiveContainer width="100%" height={280}>
+              <BarChart data={byDayData}>
+                <XAxis dataKey="date" tick={{ fontSize: 10 }} />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="sales" fill="var(--primary)" />
+              </BarChart>
+            </ResponsiveContainer>
+          </DeckPanel>
         </div>
-        <div className="panel-body grid gap-3 md:grid-cols-3">
-          {comparisonItems.map((item) => (
-            <div key={item.label} className="rounded-[var(--radius-md)] border border-line bg-surface p-3">
-              <div className="eyebrow">{item.label}</div>
-              <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
-                {item.asMoney ? money(item.metric.current) : item.metric.current}
+
+        <div className="deck-span-4 space-y-4">
+          <DeckPanel title={t("reports.comparison.title")}>
+            <div className="space-y-3">
+              {comparisonItems.map((item) => {
+                const down = item.metric.delta !== null && item.metric.delta < 0;
+                return (
+                  <div key={item.label} className="min-w-0">
+                    <DeckMetric
+                      label={item.label}
+                      value={item.asMoney ? money(item.metric.current) : item.metric.current}
+                      note={`${t("reports.comparison.previous")}: ${
+                        item.asMoney ? money(item.metric.previous) : item.metric.previous
+                      }`}
+                    />
+                    <div className="mt-2">
+                      <DeckStatus
+                        tone={
+                          item.metric.delta === null ? "neutral" : down ? "failed" : "completed"
+                        }
+                      >
+                        {item.metric.delta === null
+                          ? t("reports.labels.noComparison")
+                          : formatComparisonDelta(item.metric.delta)}
+                      </DeckStatus>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </DeckPanel>
+
+          <DeckPanel title={t("reports.sections.topItems")}>
+            {sales.data?.topItems?.length ? (
+              <table className="deck-ledger">
+                <thead>
+                  <tr>
+                    <th>{t("reports.labels.items")}</th>
+                    <th className="num">{t("reports.cards.grossSales")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(sales.data?.topItems ?? []).map((item) => (
+                    <tr key={`${item.name}-${item.revenue}`}>
+                      <td className="truncate">{item.name}</td>
+                      <td className="num whitespace-nowrap font-semibold text-primary">
+                        {item.qty} {t("reports.labels.sold")} | {money(item.revenue)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <DeckEmpty title={t("common.states.empty")} />
+            )}
+          </DeckPanel>
+
+          <DeckPanel title={t("reports.sections.paymentBreakdown")}>
+            {Object.keys(sales.data?.paymentBreakdown ?? {}).length ? (
+              <table className="deck-ledger">
+                <thead>
+                  <tr>
+                    <th>{t("common.labels.method")}</th>
+                    <th className="num">{t("reports.cards.grossSales")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(sales.data?.paymentBreakdown ?? {}).map(([method, value]) => (
+                    <tr key={method}>
+                      <td>{t(`orders.methods.${method}`)}</td>
+                      <td className="num">
+                        <Badge tone="info" className="tabular-nums">{money(Number(value))}</Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <DeckEmpty title={t("common.states.empty")} />
+            )}
+          </DeckPanel>
+
+          <DeckPanel title={t("common.actions.export")}>
+            <div className="space-y-3">
+              <div className="flex min-w-48 flex-col gap-1">
+                <span className="field-label">{t("reports.fields.reportType")}</span>
+                <Dropdown
+                  selectionMode="single"
+                  selectedKeys={new Set([exportType])}
+                  onSelectionChange={(keys) => {
+                    const value = [...keys][0];
+                    if (value && isReportExportType(value)) setExportType(value);
+                  }}
+                >
+                  <DropdownTrigger className="control-input w-full min-w-0 flex w-full items-center justify-between gap-2 text-left">
+                    <span className="min-w-0 truncate">{t(REPORT_EXPORT_TYPE_LABEL_KEYS[exportType])}</span>
+                    <ChevronDown size={14} aria-hidden className="shrink-0 text-muted" />
+                  </DropdownTrigger>
+                  <DropdownContent label={t("reports.fields.reportType")}>
+                    {REPORT_EXPORT_TYPES.map((type) => (
+                      <DropdownItem key={type} id={type}>
+                        {t(REPORT_EXPORT_TYPE_LABEL_KEYS[type])}
+                      </DropdownItem>
+                    ))}
+                  </DropdownContent>
+                </Dropdown>
               </div>
-              <div className="field-help mt-1 tabular-nums">
-                {t("reports.comparison.previous")}:{" "}
-                {item.asMoney ? money(item.metric.previous) : item.metric.previous}
-              </div>
-              <div className={`mt-1 text-sm font-semibold tabular-nums ${
-                item.metric.delta === null
-                  ? "text-muted"
-                  : item.metric.delta < 0
-                    ? "text-danger"
-                    : "text-success"
-              }`}>
-                {item.metric.delta === null
-                  ? t("reports.labels.noComparison")
-                  : formatComparisonDelta(item.metric.delta)}
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" className="text-xs sm:text-sm" onClick={() => void downloadReport("sales", "csv")}>
+                  <Download size={14} aria-hidden="true" /> {t("reports.actions.exportCsv")}
+                </Button>
+                <Button type="button" variant="outline" className="text-xs sm:text-sm" onClick={() => void downloadReport("inventory", "csv")}>
+                  <Download size={14} aria-hidden="true" /> {t("reports.actions.exportInventoryCsv")}
+                </Button>
+                <Button type="button" variant="outline" className="text-xs sm:text-sm" onClick={() => void downloadReport("staff", "csv")}>
+                  <Download size={14} aria-hidden="true" /> {t("reports.actions.exportStaffCsv")}
+                </Button>
+                {REPORT_EXPORT_FORMATS.filter((format) => format !== "csv").map((format) => (
+                  <Button
+                    key={format}
+                    type="button"
+                    variant="outline"
+                    className="text-xs sm:text-sm"
+                    onClick={() => void downloadReport(exportType, format)}
+                  >
+                    <Download size={14} aria-hidden="true" /> {t(REPORT_EXPORT_FORMAT_LABEL_KEYS[format])}
+                  </Button>
+                ))}
               </div>
             </div>
-          ))}
+          </DeckPanel>
         </div>
-      </section>
-
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("reports.sections.salesByDay")}</h2>
-        </div>
-        <div className="panel-body">
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={byDayData}>
-              <XAxis dataKey="date" tick={{ fontSize: 10 }} />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="sales" fill="var(--primary)" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </section>
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="panel">
-          <div className="panel-header">
-            <h2 className="section-title">{t("reports.sections.topItems")}</h2>
-          </div>
-          <div className="panel-body">
-            <ul className="divide-y divide-line text-sm">
-              {(sales.data?.topItems ?? []).map((item) => (
-                <li key={`${item.name}-${item.revenue}`} className="flex items-center justify-between gap-2 py-2">
-                  <span className="truncate text-foreground">{item.name}</span>
-                  <span className="shrink-0 text-xs font-semibold tabular-nums text-primary">
-                    {item.qty} {t("reports.labels.sold")} | {money(item.revenue)}
-                  </span>
-                </li>
-              ))}
-              {!sales.data?.topItems?.length && <li className="py-2 text-sm text-muted">{t("common.states.empty")}</li>}
-            </ul>
-          </div>
-        </section>
-        <section className="panel">
-          <div className="panel-header">
-            <h2 className="section-title">{t("reports.sections.paymentBreakdown")}</h2>
-          </div>
-          <div className="panel-body">
-            <ul className="divide-y divide-line text-sm">
-              {Object.entries(sales.data?.paymentBreakdown ?? {}).map(([method, value]) => (
-                <li key={method} className="flex items-center justify-between gap-2 py-2">
-                  <span className="text-foreground">{t(`orders.methods.${method}`)}</span>
-                  <Badge tone="info" className="tabular-nums">{money(Number(value))}</Badge>
-                </li>
-              ))}
-              {!Object.keys(sales.data?.paymentBreakdown ?? {}).length && (
-                <li className="py-2 text-sm text-muted">{t("common.states.empty")}</li>
-              )}
-            </ul>
-          </div>
-        </section>
       </div>
-
-      <section id="sales-records" className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("reports.sections.records")}</h2>
-        </div>
-        <div className="panel-body">
-          <DataTable<SalesOrderRecord>
-            data={pagedSales.data?.data ?? []}
-            columns={
-              [
-                {
-                  id: "createdAt",
-                  header: t("common.labels.date"),
-                  cell: (order) => (
-                    <span className="tabular-nums">
-                      {new Date(order.createdAt).toLocaleString()}
-                    </span>
-                  ),
-                  value: (order) => order.createdAt,
-                  sortable: true,
-                  nowrap: true,
-                },
-                {
-                  id: "orderNumber",
-                  header: t("common.labels.orderNumber"),
-                  cell: (order) => <span className="tabular-nums">{order.orderNumber}</span>,
-                  value: (order) => order.orderNumber,
-                  sortable: true,
-                },
-                {
-                  id: "branch",
-                  header: t("common.labels.branch"),
-                  cell: (order) => order.branch?.name ?? t("dashboard.none"),
-                  value: (order) => order.branch?.name ?? "",
-                },
-                {
-                  id: "items",
-                  header: t("reports.labels.items"),
-                  cell: (order) => (
-                    <span className="block max-w-xs truncate">
-                      {order.items.length === 0
-                        ? t("dashboard.none")
-                        : order.items
-                            .map(
-                              (item) =>
-                                `${localizedBusinessName(item.menuItem?.nameTa, item.menuItem?.name, locale)} × ${item.quantity}`
-                            )
-                            .join(", ")}
-                    </span>
-                  ),
-                  value: (order) =>
-                    order.items
-                      .map((item) => localizedBusinessName(item.menuItem?.nameTa, item.menuItem?.name, locale))
-                      .join(" "),
-                },
-                {
-                  id: "total",
-                  header: t("common.labels.total"),
-                  cell: (order) => (
-                    <span className="font-medium tabular-nums">{money(Number(order.total))}</span>
-                  ),
-                  value: (order) => Number(order.total),
-                  sortable: true,
-                  align: "right",
-                  nowrap: true,
-                },
-              ] satisfies DataTableColumn<SalesOrderRecord>[]
-            }
-            getRowId={(order) => order.id}
-            ariaLabel={t("reports.sections.records")}
-            emptyLabel={t("common.states.empty")}
-            search={{
-              value: search,
-              onChange: setSearch,
-              placeholder: t("pos.searchPlaceholder"),
-            }}
-            sort={{
-              value: sort,
-              onChange: (next) =>
-                setSort(next ?? { columnId: "createdAt", direction: "desc" }),
-            }}
-            pagination={{
-              page: pagedSales.data?.page ?? page,
-              pageSize,
-              total: pagedSales.data?.total ?? 0,
-              onPageChange: setPage,
-              onPageSizeChange: (size) => {
-                setPageSize(size);
-                setPage(1);
-              },
-              disabled: pagedSales.isFetching,
-              hideWhenSinglePage: false,
-            }}
-            labels={{
-              search: t("common.actions.search"),
-              clearSearch: t("common.actions.cancel"),
-              searchPlaceholder: t("pos.searchPlaceholder"),
-              all: t("pos.all"),
-              rowsPerPage: t("reports.fields.pageSize"),
-              showing: (from, to, total) =>
-                `${from}–${to} ${t("reports.labels.of")} ${total} ${t("reports.labels.records")}`,
-              previousPage: t("common.actions.back"),
-              nextPage: t("common.actions.next"),
-            }}
-          />
-        </div>
-      </section>
     </div>
   );
 }

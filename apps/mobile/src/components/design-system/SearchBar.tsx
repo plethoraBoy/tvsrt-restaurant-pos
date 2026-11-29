@@ -28,7 +28,7 @@ export function SearchBar({ value, onChangeText, placeholder = "Search", ...rest
             haptic="selection"
             accessibilityRole="button"
             accessibilityLabel="Clear search"
-            className="min-h-12 min-w-12 items-center justify-center rounded-xl hover:bg-muted focus:border-ring"
+            className="min-h-12 min-w-12 items-center justify-center rounded-sm hover:bg-muted focus:border-ring"
           >
             <MaterialCommunityIcons name="close" size={18} color={palette.mutedForeground} />
           </PressableScale>

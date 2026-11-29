@@ -39,7 +39,7 @@ export function Input({
       ) : null}
       <View
         className={[
-          "min-h-primary flex-row items-center gap-2 rounded-xl border bg-surface px-3",
+          "min-h-primary flex-row items-center gap-2 rounded-sm border bg-surface px-3",
           "hover:border-ring focus:border-ring",
           hasError ? "border-danger" : "border-border",
           !editable ? "opacity-disabled" : "",

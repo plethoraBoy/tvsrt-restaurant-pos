@@ -30,9 +30,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "min-h-12 rounded-lg px-3 py-1.5",
-  md: "min-h-primary rounded-xl px-4 py-2",
-  lg: "min-h-14 rounded-xl px-6 py-3",
+  sm: "min-h-12 rounded-sm px-3 py-1.5",
+  md: "min-h-primary rounded-sm px-4 py-2",
+  lg: "min-h-14 rounded-sm px-6 py-3",
 };
 
 const LABELS: Record<ButtonVariant, string> = {
@@ -70,8 +70,8 @@ export function Button({
       style={style}
       haptic={variant === "danger" ? "warning" : "impact"}
       className={[
-        "min-w-touch self-stretch flex-row items-center justify-center border shadow-sm",
-        "disabled:opacity-disabled disabled:shadow-none",
+        "min-w-touch self-stretch flex-row items-center justify-center border",
+        "disabled:opacity-disabled",
         VARIANTS[variant],
         SIZES[size],
         block ? "w-full md:w-auto" : "w-full sm:w-auto",

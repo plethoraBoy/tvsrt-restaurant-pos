@@ -29,7 +29,14 @@ import {
 } from "@restaurant-pos/ui";
 import { LocalizedDataTable as DataTable } from "@/components/common/LocalizedDataTable";
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/common/PageStates";
-import { BusinessPageHeader } from "@/components/business/BusinessPageHeader";
+import {
+  DeckEmpty,
+  DeckHead,
+  DeckMetric,
+  DeckPanel,
+  DeckStatus,
+  DeckTimeline,
+} from "@/components/deck";
 import api from "@/lib/api";
 import { useDateTime } from "@/lib/format";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -161,10 +168,28 @@ export default function AuditPage() {
     syncModuleParam("all");
   };
 
+  const timelineItems = visible.slice(0, 12).map((entry) => ({
+    id: entry.id,
+    time: dateTime(entry.createdAt),
+    label: entry.action,
+    detail: `${moduleLabel(moduleForAuditEntry(entry))} · ${entry.entity}`,
+  }));
+  const relatedItems = selected
+    ? logs
+        .filter((entry) => selected.entityId && entry.entityId === selected.entityId)
+        .slice(0, 8)
+        .map((entry) => ({
+          id: entry.id,
+          time: dateTime(entry.createdAt),
+          label: entry.action,
+          detail: `${moduleLabel(moduleForAuditEntry(entry))} · ${entry.entity}`,
+        }))
+    : [];
+
   if (!canView) {
     return (
-      <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-        <BusinessPageHeader title={nav("audit")} subtitle={t("audit.subtitle")} />
+      <div className="deck-wrap">
+        <DeckHead eyebrow="Access" title={nav("audit")} description={t("audit.subtitle")} />
         <ErrorState label={common("states.error")} />
       </div>
     );
@@ -186,7 +211,7 @@ export default function AuditPage() {
     {
       id: "action",
       header: t("audit.action"),
-      cell: (entry) => <span className="font-medium text-foreground">{entry.action}</span>,
+      cell: (entry) => <span className="font-medium">{entry.action}</span>,
       value: (entry) => entry.action,
     },
     {
@@ -212,9 +237,9 @@ export default function AuditPage() {
       id: "status",
       header: t("common.status"),
       cell: (entry) => (
-        <Badge tone={auditStatusForEntry(entry) === "failed" ? "danger" : "success"}>
+        <DeckStatus tone={auditStatusForEntry(entry) === "failed" ? "failed" : "completed"}>
           {auditStatusForEntry(entry) === "failed" ? "Failed" : "Success"}
-        </Badge>
+        </DeckStatus>
       ),
       value: (entry) => auditStatusForEntry(entry),
     },
@@ -237,10 +262,11 @@ export default function AuditPage() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <BusinessPageHeader
+    <div className="deck-wrap">
+      <DeckHead
+        eyebrow="Forensic console"
         title={nav("audit")}
-        subtitle={t("audit.subtitle")}
+        description={t("audit.subtitle")}
         actions={
           <Button
             type="button"
@@ -254,7 +280,7 @@ export default function AuditPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="deck-grid mb-3">
         {summaryCards.map((card) => {
           const Icon = card.icon;
           const value = summary[card.id === "security" ? "security" : card.id];
@@ -263,129 +289,130 @@ export default function AuditPage() {
               key={card.id}
               type="button"
               onClick={() => drillDown(card.id)}
-              className="card min-w-0 p-4 text-left transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+              className="deck-panel deck-span-4 p-3 text-left"
               data-audit-summary={card.id}
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="eyebrow min-w-0 truncate">{card.label}</span>
+                <DeckMetric
+                  label={card.label}
+                  value={value}
+                  note={card.id === "total" ? "All records" : "Drill down"}
+                />
                 <Icon size={16} className="shrink-0 text-muted" aria-hidden />
               </div>
-              <p className="mt-3 text-2xl font-semibold tabular-nums text-foreground">{value}</p>
-              <Badge tone={card.tone} className="mt-2">
-                {card.id === "total" ? "All records" : "Drill down"}
-              </Badge>
             </button>
           );
         })}
       </div>
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("audit.title")}</h2>
-          <span className="text-xs text-muted tabular-nums">
-            {visible.length} / {logs.length}
-          </span>
-        </div>
-        <div className="panel-body space-y-4">
-          <form
-            className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setFilters({ ...draft });
-              setPage(1);
-              syncModuleParam(draft.module);
-            }}
-          >
-            <Field label="Module" htmlFor="audit-module">
-              <select
-                id="audit-module"
-                className="control-input w-full min-w-0"
-                value={draft.module}
-                onChange={(event) =>
-                  setDraft({ ...draft, module: event.target.value as AuditModuleId | "all" })
-                }
-              >
-                {AUDIT_MODULES.map((module) => (
-                  <option key={module.id} value={module.id}>
-                    {module.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label={common("actions.search")} htmlFor="audit-search">
-              <Input
-                id="audit-search"
-                value={draft.search}
-                placeholder={common("actions.search")}
-                onChange={(event) => setDraft({ ...draft, search: event.target.value })}
-              />
-            </Field>
-            <Field label={t("audit.action")} htmlFor="audit-action">
-              <Input
-                id="audit-action"
-                value={draft.action}
-                placeholder={t("audit.action")}
-                onChange={(event) => setDraft({ ...draft, action: event.target.value })}
-              />
-            </Field>
-            <Field label={t("common.reference")} htmlFor="audit-record-id">
-              <Input
-                id="audit-record-id"
-                value={draft.recordId}
-                placeholder={t("common.reference")}
-                onChange={(event) => setDraft({ ...draft, recordId: event.target.value })}
-              />
-            </Field>
-            <Field label="User" htmlFor="audit-user">
-              <Input
-                id="audit-user"
-                value={draft.user}
-                placeholder="Name, email or ID"
-                onChange={(event) => setDraft({ ...draft, user: event.target.value })}
-              />
-            </Field>
-            <Field label={t("common.status")} htmlFor="audit-status">
-              <select
-                id="audit-status"
-                className="control-input w-full min-w-0"
-                value={draft.status}
-                onChange={(event) =>
-                  setDraft({ ...draft, status: event.target.value as AuditFilterState["status"] })
-                }
-              >
-                <option value="all">All</option>
-                <option value="success">Success</option>
-                <option value="failed">Failed</option>
-              </select>
-            </Field>
-            <Field label={reports("fields.from")} htmlFor="audit-from">
-              <Input
-                id="audit-from"
-                type="date"
-                value={draft.from}
-                onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-              />
-            </Field>
-            <Field label={reports("fields.to")} htmlFor="audit-to">
-              <Input
-                id="audit-to"
-                type="date"
-                value={draft.to}
-                onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-              />
-            </Field>
-            {/* The two filter actions need a full row at sm/md: keeping them in
-                one 4-column grid cell overflowed the row to the left at 768px. */}
-            <div className="flex flex-col justify-end gap-2 sm:col-span-2 sm:flex-row xl:col-span-4">
-              <Button type="submit" variant="outline" className="flex-1 sm:flex-none">
-                <Search size={15} aria-hidden /> {common("actions.filter")}
-              </Button>
-              <Button type="button" variant="ghost" onClick={reset} className="flex-1 sm:flex-none">
-                <RotateCcw size={15} aria-hidden /> Reset
-              </Button>
-            </div>
-          </form>
+      <DeckPanel
+        eyebrow="Query"
+        title={t("audit.title")}
+        actions={<span className="text-xs text-muted tabular-nums">{visible.length} / {logs.length}</span>}
+        className="mb-3"
+      >
+        <form
+          className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setFilters({ ...draft });
+            setPage(1);
+            syncModuleParam(draft.module);
+          }}
+        >
+          <Field label="Module" htmlFor="audit-module">
+            <select
+              id="audit-module"
+              className="control-input w-full min-w-0"
+              value={draft.module}
+              onChange={(event) =>
+                setDraft({ ...draft, module: event.target.value as AuditModuleId | "all" })
+              }
+            >
+              {AUDIT_MODULES.map((module) => (
+                <option key={module.id} value={module.id}>
+                  {module.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={common("actions.search")} htmlFor="audit-search">
+            <Input
+              id="audit-search"
+              value={draft.search}
+              placeholder={common("actions.search")}
+              onChange={(event) => setDraft({ ...draft, search: event.target.value })}
+            />
+          </Field>
+          <Field label={t("audit.action")} htmlFor="audit-action">
+            <Input
+              id="audit-action"
+              value={draft.action}
+              placeholder={t("audit.action")}
+              onChange={(event) => setDraft({ ...draft, action: event.target.value })}
+            />
+          </Field>
+          <Field label={t("common.reference")} htmlFor="audit-record-id">
+            <Input
+              id="audit-record-id"
+              value={draft.recordId}
+              placeholder={t("common.reference")}
+              onChange={(event) => setDraft({ ...draft, recordId: event.target.value })}
+            />
+          </Field>
+          <Field label="User" htmlFor="audit-user">
+            <Input
+              id="audit-user"
+              value={draft.user}
+              placeholder="Name, email or ID"
+              onChange={(event) => setDraft({ ...draft, user: event.target.value })}
+            />
+          </Field>
+          <Field label={t("common.status")} htmlFor="audit-status">
+            <select
+              id="audit-status"
+              className="control-input w-full min-w-0"
+              value={draft.status}
+              onChange={(event) =>
+                setDraft({ ...draft, status: event.target.value as AuditFilterState["status"] })
+              }
+            >
+              <option value="all">All</option>
+              <option value="success">Success</option>
+              <option value="failed">Failed</option>
+            </select>
+          </Field>
+          <Field label={reports("fields.from")} htmlFor="audit-from">
+            <Input
+              id="audit-from"
+              type="date"
+              value={draft.from}
+              onChange={(event) => setDraft({ ...draft, from: event.target.value })}
+            />
+          </Field>
+          <Field label={reports("fields.to")} htmlFor="audit-to">
+            <Input
+              id="audit-to"
+              type="date"
+              value={draft.to}
+              onChange={(event) => setDraft({ ...draft, to: event.target.value })}
+            />
+          </Field>
+          {/* The two filter actions need a full row at sm/md: keeping them in
+              one 4-column grid cell overflowed the row to the left at 768px. */}
+          <div className="flex flex-col justify-end gap-2 sm:col-span-2 sm:flex-row xl:col-span-4">
+            <Button type="submit" variant="outline" className="flex-1 sm:flex-none">
+              <Search size={15} aria-hidden /> {common("actions.filter")}
+            </Button>
+            <Button type="button" variant="ghost" onClick={reset} className="flex-1 sm:flex-none">
+              <RotateCcw size={15} aria-hidden /> Reset
+            </Button>
+          </div>
+        </form>
+      </DeckPanel>
 
+      <div className="deck-grid">
+        <DeckPanel eyebrow="Events" title={t("audit.title")} className="deck-span-8" flush>
           {auditQuery.isLoading ? <LoadingSkeleton label={common("states.loading")} /> : null}
           {auditQuery.isError ? <ErrorState label={common("states.error")} /> : null}
           {!auditQuery.isLoading && !auditQuery.isError ? (
@@ -415,11 +442,29 @@ export default function AuditPage() {
                 }}
               />
             ) : (
-              <EmptyState label={common("states.empty")} />
+              <div className="p-3">
+                <EmptyState label={common("states.empty")} />
+              </div>
             )
           ) : null}
-        </div>
-      </section>
+        </DeckPanel>
+
+        <DeckPanel eyebrow="Inspector" title="Event timeline" className="deck-span-4">
+          {selected ? (
+            <div className="mb-3 space-y-1 border-b border-line pb-3 text-xs">
+              <div className="break-words font-medium">{selected.action}</div>
+              <div className="text-muted">
+                {moduleLabel(moduleForAuditEntry(selected))} · {dateTime(selected.createdAt)}
+              </div>
+              <DeckStatus tone={auditStatusForEntry(selected) === "failed" ? "failed" : "completed"}>
+                {auditStatusForEntry(selected) === "failed" ? "Failed" : "Success"}
+              </DeckStatus>
+            </div>
+          ) : null}
+          <DeckTimeline items={timelineItems} />
+          {!timelineItems.length ? <DeckEmpty title={common("states.empty")} /> : null}
+        </DeckPanel>
+      </div>
 
       <Sheet open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
         <SheetContent closeLabel={common("actions.close")} className="max-w-xl">
@@ -481,6 +526,10 @@ export default function AuditPage() {
                     {prettyValue(selected.after)}
                   </pre>
                 </div>
+              </section>
+              <section className="space-y-2">
+                <h3 className="section-title">Related events</h3>
+                <DeckTimeline items={relatedItems} />
               </section>
               <div className="flex justify-end">
                 <Badge tone="info">

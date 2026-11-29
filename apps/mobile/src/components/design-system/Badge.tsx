@@ -19,14 +19,14 @@ const TONES: Record<BadgeTone, { surface: string; text: string; dot: string }> =
   info: { surface: "bg-surface border-info", text: "text-info", dot: "bg-info" },
 };
 
-/** Compact status pill; numeric labels are tabular so columns line up. */
+/** Compact square-cornered status label; numeric labels are tabular. */
 export function Badge({ label, tone = "neutral", dot = false, style, accessibilityLabel }: BadgeProps) {
   const tokens = TONES[tone];
   return (
     <View
       accessibilityRole="text"
       accessibilityLabel={accessibilityLabel ?? String(label)}
-      className={`min-h-6 flex-row items-center gap-1 rounded-full border px-2 py-0.5 ${tokens.surface}`}
+      className={`min-h-6 flex-row items-center gap-1 rounded-sm border px-2 py-0.5 ${tokens.surface}`}
       style={style}
     >
       {dot ? <View className={`h-1.5 w-1.5 rounded-full ${tokens.dot}`} /> : null}

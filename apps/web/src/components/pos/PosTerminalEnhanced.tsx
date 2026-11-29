@@ -820,8 +820,8 @@ export default function PosTerminalEnhanced() {
   };
 
   return (
-    <PosTouchLayoutFrame className="overflow-x-hidden pb-24 md:pb-0">
-      <header className="pos-header gap-2 p-4 sm:gap-4">
+    <PosTouchLayoutFrame className="deck-wrap overflow-x-hidden pb-24 md:pb-0">
+      <header className="deck-head pos-header gap-2 p-4 sm:gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active text-sidebar-foreground">
             <UtensilsCrossed size={18} aria-hidden />
@@ -931,7 +931,7 @@ export default function PosTerminalEnhanced() {
       >
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <PosOrderSetupCard
-            className="h-auto"
+            className="deck-panel h-auto"
             floors={floors.data ?? []}
             customers={customers.data ?? []}
             largeControls={largeControls}
@@ -945,7 +945,7 @@ export default function PosTerminalEnhanced() {
           )}
         >
           <PosMenuGrid
-            className="min-h-0 flex-1"
+            className="deck-panel min-h-0 flex-1"
             items={items}
             categories={categories.data ?? []}
             categoryId={categoryId}
@@ -967,7 +967,7 @@ export default function PosTerminalEnhanced() {
         <PosCartPanel
           {...cartPanelProps}
           className={cn(
-            "min-h-0 max-md:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1",
+            "deck-panel min-h-0 max-md:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1",
             mobileView === "menu" ? "hidden lg:flex" : "flex",
           )}
         />

@@ -1,0 +1,150 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+
+type StatusTone = "ready" | "pending" | "preparing" | "completed" | "cancelled" | "paid" | "failed" | "active" | "neutral";
+
+export function DeckHead({
+  eyebrow,
+  title,
+  description,
+  actions,
+  meta,
+}: {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+  meta?: ReactNode;
+}) {
+  return (
+    <header className="deck-head">
+      <div className="deck-head__copy">
+        {eyebrow ? <span className="deck-eyebrow">{eyebrow}</span> : null}
+        <h1 className="deck-title">{title}</h1>
+        {description ? <p className="deck-description">{description}</p> : null}
+        {meta ? <div className="deck-command__meta mt-2">{meta}</div> : null}
+      </div>
+      {actions ? <div className="deck-actions">{actions}</div> : null}
+    </header>
+  );
+}
+
+export function DeckPanel({
+  title,
+  eyebrow,
+  actions,
+  children,
+  flush = false,
+  className,
+  bodyClassName,
+}: {
+  title?: string;
+  eyebrow?: string;
+  actions?: ReactNode;
+  children: ReactNode;
+  flush?: boolean;
+  className?: string;
+  bodyClassName?: string;
+}) {
+  return (
+    <section className={cn("deck-panel", className)}>
+      {title || actions ? (
+        <div className="deck-panel__head">
+          <div className="min-w-0">
+            {eyebrow ? <span className="deck-eyebrow">{eyebrow}</span> : null}
+            {title ? <h2 className="deck-panel__title">{title}</h2> : null}
+          </div>
+          {actions ? <div className="deck-panel__tools">{actions}</div> : null}
+        </div>
+      ) : null}
+      <div className={cn("deck-panel__body", flush && "deck-panel__body--flush", bodyClassName)}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function DeckMetric({
+  label,
+  value,
+  note,
+  className,
+}: {
+  label: string;
+  value: ReactNode;
+  note?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("deck-metric", className)}>
+      <span className="deck-metric__label">{label}</span>
+      <span className="deck-metric__value">{value}</span>
+      {note ? <span className="deck-metric__note">{note}</span> : null}
+    </div>
+  );
+}
+
+export function DeckStatus({ tone = "neutral", children }: { tone?: StatusTone; children: ReactNode }) {
+  return <span className={cn("deck-status", tone !== "neutral" && `deck-status--${tone}`)}>{children}</span>;
+}
+
+export function DeckSegmented<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: ReadonlyArray<{ value: T; label: string }>;
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+}) {
+  return (
+    <div className="deck-segmented" role="group" aria-label={label}>
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          data-active={option.value === value ? "true" : undefined}
+          aria-pressed={option.value === value}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function DeckEmpty({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <div className="deck-empty">
+      <strong>{title}</strong>
+      {detail ? <span>{detail}</span> : null}
+    </div>
+  );
+}
+
+export function DeckTimeline({
+  items,
+}: {
+  items: ReadonlyArray<{ id: string; time: string; label: string; detail?: string }>;
+}) {
+  if (items.length === 0) return <DeckEmpty title="No activity yet" />;
+  return (
+    <div className="deck-timeline">
+      {items.map((item) => (
+        <div className="deck-timeline__item" key={item.id}>
+          <span className="deck-timeline__time">{item.time}</span>
+          <span className="deck-timeline__dot" aria-hidden />
+          <span className="min-w-0">
+            <span className="block font-medium">{item.label}</span>
+            {item.detail ? <span className="block text-muted">{item.detail}</span> : null}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}

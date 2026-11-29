@@ -139,7 +139,7 @@ export default function AppShellLayout() {
       />
 
       {network.restricted ? (
-        <View className="mx-4 mt-3 min-h-12 flex-row items-center gap-2 rounded-xl border border-warning bg-warning/10 px-3 py-2">
+        <View className="mx-3 mt-3 min-h-12 flex-row items-center gap-2 rounded-sm border border-warning bg-warning/10 px-3 py-2 md:mx-4">
           <MaterialCommunityIcons name="wifi-off" size={20} color={palette.warning} />
           <View className="min-w-0 flex-1">
             <Text className="text-label font-bold text-foreground" numberOfLines={1}>
@@ -181,7 +181,7 @@ export default function AppShellLayout() {
           icon: (
             <MaterialCommunityIcons
               name={tab.icon}
-              size={24}
+              size={20}
               color={tab.key === effectiveTab?.key ? palette.primary : palette.mutedForeground}
             />
           ),

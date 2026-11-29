@@ -136,6 +136,14 @@ describe("business summary helpers", () => {
     expect(businessSummaryMetrics(undefined).headcount).toBe(0);
   });
 
+  it("tolerates a partial analytics payload without throwing", () => {
+    const partial = { generatedAt: report.generatedAt } as BusinessSummaryReport;
+
+    expect(() => businessSummaryHeadline(partial)).not.toThrow();
+    expect(businessSummaryHeadline(partial).every((item) => item.comparison === undefined)).toBe(true);
+    expect(businessSummaryMetrics(partial).salesTotal).toBe(0);
+  });
+
   it("routes the packed report through the generic summary export path", () => {
     expect(buildReportExportRequest("summary", "xlsx", filters)).toMatchObject({
       path: "/reports/summary/export",

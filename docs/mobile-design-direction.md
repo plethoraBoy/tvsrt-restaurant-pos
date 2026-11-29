@@ -1,8 +1,11 @@
 # Mobile design direction — Night Service
 
-This is the authoritative visual and interaction direction for the rebuilt
-native Android POS. It replaces the existing mobile visual language. The web app
-is a functional reference only; no web layout is copied.
+> Superseded for the current reconstruction by `docs/NEW-DESIGN-SYSTEM.md`
+> (Service Deck). The palette below is historical; the active native tokens are
+> in `apps/mobile/src/theme/tokens.ts`.
+
+This was the visual and interaction direction for the rebuilt native Android
+POS. The web app is a functional reference only; no web layout is copied.
 
 ## 1. Visual concept and mood
 

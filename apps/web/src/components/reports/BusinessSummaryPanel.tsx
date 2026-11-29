@@ -140,18 +140,27 @@ export default function BusinessSummaryPanel({
 
   const headline = businessSummaryHeadline(data);
   const metrics = businessSummaryMetrics(data);
+  const topVariants = data?.cart?.topVariants ?? [];
+  const topAddons = data?.cart?.topAddons ?? [];
+  const ordersByStatus = data?.orders?.byStatus;
+  const ordersByType = data?.orders?.byType;
+  const topItems = data?.sales?.topItems ?? [];
+  const paymentBreakdown = data?.sales?.paymentBreakdown;
+  const salesPerStaff = data?.staff?.salesPerStaff ?? [];
+  const topSuppliers = data?.procurement?.topSuppliers ?? [];
+  const topIngredients = data?.procurement?.topIngredients ?? [];
 
-  const salesByDay = sortedEntries(data?.sales.byDay)
+  const salesByDay = sortedEntries(data?.sales?.byDay)
     .sort(([left], [right]) => left.localeCompare(right))
     .map(([date, value]) => ({ date, sales: value }));
 
-  const buyByDay = new Map(sortedEntries(data?.procurement.byDay.buy));
-  const sellByDay = new Map(sortedEntries(data?.procurement.byDay.sell));
+  const buyByDay = new Map(sortedEntries(data?.procurement?.byDay?.buy));
+  const sellByDay = new Map(sortedEntries(data?.procurement?.byDay?.sell));
   const procurementByDay = [...new Set([...buyByDay.keys(), ...sellByDay.keys()])]
     .sort((left, right) => left.localeCompare(right))
     .map((date) => ({ date, buy: buyByDay.get(date) ?? 0, sell: sellByDay.get(date) ?? 0 }));
 
-  const ordersByHour = sortedEntries(data?.orders.byHour)
+  const ordersByHour = sortedEntries(data?.orders?.byHour)
     .sort(([left], [right]) => Number(left) - Number(right))
     .map(([hour, orders]) => ({ hour, orders }));
 
@@ -235,7 +244,7 @@ export default function BusinessSummaryPanel({
                   <h4 className="eyebrow mb-2">{t("reports.businessSummary.cart.topVariants")}</h4>
                   <CompactList
                     rows={namedMetricRows(
-                      data.cart.topVariants,
+                      topVariants,
                       t("reports.businessSummary.tables.qty"),
                       t("reports.businessSummary.tables.revenue"),
                       money
@@ -247,7 +256,7 @@ export default function BusinessSummaryPanel({
                   <h4 className="eyebrow mb-2">{t("reports.businessSummary.cart.topAddons")}</h4>
                   <CompactList
                     rows={namedMetricRows(
-                      data.cart.topAddons,
+                      topAddons,
                       t("reports.businessSummary.tables.qty"),
                       t("reports.businessSummary.tables.revenue"),
                       money
@@ -290,7 +299,7 @@ export default function BusinessSummaryPanel({
                 <div>
                   <h4 className="eyebrow mb-2">{t("reports.businessSummary.orders.byStatus")}</h4>
                   <CompactList
-                    rows={sortedEntries(data.orders.byStatus).map(([status, count]) => ({
+                    rows={sortedEntries(ordersByStatus).map(([status, count]) => ({
                       key: status,
                       label: t(`orders.statuses.${status}`),
                       value: String(count),
@@ -301,7 +310,7 @@ export default function BusinessSummaryPanel({
                 <div>
                   <h4 className="eyebrow mb-2">{t("reports.businessSummary.orders.byType")}</h4>
                   <CompactList
-                    rows={sortedEntries(data.orders.byType).map(([type, count]) => ({
+                    rows={sortedEntries(ordersByType).map(([type, count]) => ({
                       key: type,
                       label: t(`orders.types.${type}`),
                       value: String(count),
@@ -377,7 +386,7 @@ export default function BusinessSummaryPanel({
                   <h4 className="eyebrow mb-2">{t("reports.businessSummary.sales.topItems")}</h4>
                   <CompactList
                     rows={namedMetricRows(
-                      data.sales.topItems,
+                      topItems,
                       t("reports.businessSummary.tables.qty"),
                       t("reports.businessSummary.tables.revenue"),
                       money
@@ -390,7 +399,7 @@ export default function BusinessSummaryPanel({
                     {t("reports.businessSummary.sales.paymentBreakdown")}
                   </h4>
                   <CompactList
-                    rows={sortedEntries(data.sales.paymentBreakdown).map(([method, value]) => ({
+                    rows={sortedEntries(paymentBreakdown).map(([method, value]) => ({
                       key: method,
                       label: t(`orders.methods.${method}`),
                       value: money(value),
@@ -425,7 +434,7 @@ export default function BusinessSummaryPanel({
                   value={metrics.attendanceHours}
                 />
               </div>
-              {data.staff.salesPerStaff.length === 0 ? (
+              {salesPerStaff.length === 0 ? (
                 <p className="py-2 text-sm text-muted">
                   {t("reports.businessSummary.staff.empty")}
                 </p>
@@ -463,7 +472,7 @@ export default function BusinessSummaryPanel({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-line">
-                      {data.staff.salesPerStaff.map((member) => (
+                      {salesPerStaff.map((member) => (
                         <tr key={member.userId}>
                           <td className="px-2 py-2 font-medium text-foreground">{member.name}</td>
                           <td className="px-2 py-2 text-muted">{member.role}</td>
@@ -545,7 +554,7 @@ export default function BusinessSummaryPanel({
                     {t("reports.businessSummary.procurement.topSuppliers")}
                   </h4>
                   <CompactList
-                    rows={data.procurement.topSuppliers.map((supplier, index) => ({
+                    rows={topSuppliers.map((supplier, index) => ({
                       key: `${supplier.name}-${index}`,
                       label: supplier.name,
                       value: `${supplier.orders} ${t(
@@ -560,7 +569,7 @@ export default function BusinessSummaryPanel({
                     {t("reports.businessSummary.procurement.topIngredients")}
                   </h4>
                   <CompactList
-                    rows={data.procurement.topIngredients.map((ingredient, index) => ({
+                    rows={topIngredients.map((ingredient, index) => ({
                       key: `${ingredient.name}-${index}`,
                       label: ingredient.name,
                       value: `${ingredient.qty} ${t(

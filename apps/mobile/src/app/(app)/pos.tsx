@@ -1,6 +1,6 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { FlashList, type ListRenderItem } from "@shopify/flash-list";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState, type ComponentProps } from "react";
 import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import {
   AppInput,
@@ -52,6 +52,36 @@ const ALL_CATEGORY = "all";
 const SHEET_SNAPS = { cart: ["92%"], scan: ["85%"], detail: ["55%"], discount: ["58%"] };
 
 type DiscountTarget = { kind: "line"; key: string } | { kind: "bill" };
+
+/** Labelled operation used by the Sell context strip on phones and tablets. */
+const OperationButton = memo(function OperationButton({
+  icon,
+  label,
+  accessibilityLabel,
+  onPress,
+}: {
+  icon: ComponentProps<typeof MaterialCommunityIcons>["name"];
+  label: string;
+  accessibilityLabel: string;
+  onPress: () => void;
+}) {
+  const palette = useResolvedPalette();
+  return (
+    <PressableScale
+      onPress={onPress}
+      haptic="selection"
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      className="min-h-12 rounded-sm border border-border bg-surface px-3"
+      contentClassName="min-h-12 flex-row items-center gap-2"
+    >
+      <MaterialCommunityIcons name={icon} size={18} color={palette.foreground} />
+      <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
+        {label}
+      </Text>
+    </PressableScale>
+  );
+});
 
 /** Product-grid skeleton: same tile shape as the real grid, virtualized. */
 const SkeletonGrid = memo(function SkeletonGrid({ columns }: { columns: 2 | 3 | 4 }) {
@@ -315,7 +345,7 @@ function SellScreen() {
   return (
     <View className="flex-1 bg-background">
       {cart.held ? (
-        <View className="mx-4 mt-3 min-h-12 flex-row items-center gap-2 rounded-xl border border-warning bg-surface px-3 py-2">
+        <View className="mx-4 mt-3 min-h-12 flex-row items-center gap-2 rounded-sm border border-warning bg-surface px-3 py-2">
           <MaterialCommunityIcons name="pause-circle-outline" size={18} color={palette.warning} />
           <Text className="min-w-0 flex-1 text-label text-foreground">A bill is on hold.</Text>
           <Button label="Resume" size="sm" onPress={handleResume} />
@@ -324,7 +354,7 @@ function SellScreen() {
 
       {connectionStatus === "offline" ? (
         <View
-          className="mx-4 mt-3 min-h-12 flex-row items-center gap-2 rounded-xl border border-warning bg-surface px-3 py-2"
+          className="mx-4 mt-3 min-h-12 flex-row items-center gap-2 rounded-sm border border-warning bg-surface px-3 py-2"
           accessibilityRole="alert"
           accessibilityLabel="Offline menu notice"
         >
@@ -372,24 +402,18 @@ function SellScreen() {
                     accessibilityLabel="Search products"
                   />
                 </View>
-                <PressableScale
-                  onPress={() => setScannerOpen(true)}
-                  haptic="selection"
-                  accessibilityRole="button"
+                <OperationButton
+                  icon="barcode-scan"
+                  label="Scan"
                   accessibilityLabel="Scan barcode"
-                  className="h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface"
-                >
-                  <MaterialCommunityIcons name="barcode-scan" size={20} color={palette.foreground} />
-                </PressableScale>
-                <PressableScale
-                  onPress={() => void productsQuery.refetch()}
-                  haptic="selection"
-                  accessibilityRole="button"
+                  onPress={() => setScannerOpen(true)}
+                />
+                <OperationButton
+                  icon="refresh"
+                  label="Refresh"
                   accessibilityLabel="Refresh products"
-                  className="h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface"
-                >
-                  <MaterialCommunityIcons name="refresh" size={20} color={palette.foreground} />
-                </PressableScale>
+                  onPress={() => void productsQuery.refetch()}
+                />
               </View>
               <ScrollView
                 horizontal
@@ -410,7 +434,7 @@ function SellScreen() {
               </ScrollView>
             </View>
           ) : (
-            <View className="flex-row items-center gap-2 px-6 pt-3">
+            <View className="flex-row items-center gap-2 px-3 pt-3 md:px-4">
               <View className="min-w-0 flex-1">
                 <SearchBar
                   value={search}
@@ -419,28 +443,22 @@ function SellScreen() {
                   accessibilityLabel="Search products"
                 />
               </View>
-              <PressableScale
-                onPress={() => setScannerOpen(true)}
-                haptic="selection"
-                accessibilityRole="button"
+              <OperationButton
+                icon="barcode-scan"
+                label="Scan"
                 accessibilityLabel="Scan barcode"
-                className="h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface"
-              >
-                <MaterialCommunityIcons name="barcode-scan" size={20} color={palette.foreground} />
-              </PressableScale>
-              <PressableScale
-                onPress={() => void productsQuery.refetch()}
-                haptic="selection"
-                accessibilityRole="button"
+                onPress={() => setScannerOpen(true)}
+              />
+              <OperationButton
+                icon="refresh"
+                label="Refresh"
                 accessibilityLabel="Refresh products"
-                className="h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-surface"
-              >
-                <MaterialCommunityIcons name="refresh" size={20} color={palette.foreground} />
-              </PressableScale>
+                onPress={() => void productsQuery.refetch()}
+              />
             </View>
           )}
 
-          <View className="min-h-0 flex-1 px-4 pt-3 md:px-6">
+          <View className="min-h-0 flex-1 px-3 pt-3 md:px-4">
             {productsQuery.isPending ? (
               <SkeletonGrid columns={columns} />
             ) : productsQuery.isError ? (
@@ -517,7 +535,7 @@ function SellScreen() {
       >
         {detailProduct ? (
           <View className="flex-1 gap-3">
-            <Text className="text-price font-bold tabular-nums text-foreground" accessibilityRole="text">
+            <Text className="text-price font-semibold tabular-nums text-foreground" accessibilityRole="text">
               {formatMoney(detailProduct.priceMinor, locale)}
             </Text>
             {detailProduct.description ? (

@@ -67,7 +67,7 @@ export function BottomSheet({
       <StyledSheetView className="flex-1 gap-3 px-4 pb-safe pt-2 md:px-6">
         {title ? (
           <View className="min-h-12 flex-row items-center justify-between gap-2">
-            <Text className="flex-1 text-title font-bold text-foreground" numberOfLines={1} accessibilityRole="header">
+            <Text className="flex-1 text-label font-semibold text-foreground" numberOfLines={1} accessibilityRole="header">
               {title}
             </Text>
             <PressableScale
@@ -75,7 +75,7 @@ export function BottomSheet({
               haptic="selection"
               accessibilityRole="button"
               accessibilityLabel="Close sheet"
-              className="min-h-12 min-w-12 items-center justify-center rounded-xl hover:bg-muted focus:border-ring"
+              className="min-h-12 min-w-12 items-center justify-center rounded-sm hover:bg-muted focus:border-ring"
             >
               <MaterialCommunityIcons name="close" size={20} color={palette.mutedForeground} />
             </PressableScale>

@@ -47,9 +47,12 @@ describe("design-system tokens", () => {
     expect(COLOR_TOKENS.dark.overlay).toBe(COLOR_TOKENS.light.overlay);
   });
 
-  it("uses an 8pt spacing/radius scale with 48dp minimum touch targets", () => {
+  it("uses the Service Deck spacing/radius scale with 48dp minimum touch targets", () => {
     expect(Object.values(SPACING)).toEqual([0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]);
-    expect(Object.values(RADII)).toEqual([4, 8, 12, 16, 20, 9999]);
+    expect(Object.values(RADII)).toEqual([4, 6, 8]);
+    expect(RADII.control).toBe(4);
+    expect(RADII.panel).toBe(6);
+    expect(RADII.sheet).toBe(8);
     expect(TOUCH_TARGET.min).toBe(48);
     expect(TOUCH_TARGET.keypadKey).toBeGreaterThanOrEqual(48);
     expect(SPACING[6] - SPACING[4]).toBe(8);

@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "@restaurant-pos/ui/tokens.css";
 @import "@restaurant-pos/ui/print.css";
+@import "./service-deck.css";
 
 /* Browser-printed reports use the same brand header as generated A4 receipts.
    The SVG is the trimmed dark logo, so it stays legible on white paper. */

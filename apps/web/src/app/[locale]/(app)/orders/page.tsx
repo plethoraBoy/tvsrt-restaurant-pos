@@ -7,7 +7,6 @@ import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { useTranslations } from "next-intl";
 import { ChevronDown, CircleX, Printer } from "lucide-react";
 import {
-  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -19,18 +18,23 @@ import {
   DropdownTrigger,
   Field,
   Input,
-  Tabs,
-  type BadgeTone,
-  TabsList,
-  TabsTrigger,
   Tooltip,
   useToast,
 } from "@restaurant-pos/ui";
+import {
+  DeckEmpty,
+  DeckHead,
+  DeckMetric,
+  DeckPanel,
+  DeckSegmented,
+  DeckStatus,
+  DeckTimeline,
+} from "@/components/deck";
 import api from "@/lib/api";
 import { useDateTime, useMoney } from "@/lib/format";
 import { useAuthStore } from "@/store/authStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
-import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/common/PageStates";
+import { ErrorState, LoadingSkeleton } from "@/components/common/PageStates";
 import { DialogActions } from "@/components/common/DialogActions";
 import { setHash, useHash } from "@/hooks/useHash";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
@@ -66,18 +70,13 @@ interface InvoiceRecord {
   sgst: string | number;
 }
 
-const statusBadgeTone: Record<string, BadgeTone> = {
-  PENDING: "warning",
-  ACCEPTED: "info",
-  PREPARING: "info",
-  READY: "warning",
-  SERVED: "info",
-  COMPLETED: "success",
-  CANCELLED: "danger",
-};
-
-function badgeToneFor(status: string): BadgeTone {
-  return statusBadgeTone[status] ?? "neutral";
+function deckToneFor(status: string): "ready" | "pending" | "preparing" | "completed" | "cancelled" | "active" {
+  if (status === "READY") return "ready";
+  if (status === "PENDING") return "pending";
+  if (status === "PREPARING") return "preparing";
+  if (status === "COMPLETED") return "completed";
+  if (status === "CANCELLED") return "cancelled";
+  return "active";
 }
 
 export default function OrdersPage() {
@@ -102,6 +101,7 @@ export default function OrdersPage() {
   const [amount, setAmount] = useState(0);
   const [invoice, setInvoice] = useState<InvoiceRecord | null>(null);
   const [cancelOrder, setCancelOrder] = useState<OrderRecord | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: queryKeys.orders.list({ branchId, status }),
@@ -159,131 +159,199 @@ export default function OrdersPage() {
     updateStatus.mutate({ id: order.id, status: nextStatus });
   };
 
+  const orders = data ?? [];
+  const selectedOrder = orders.find((order) => order.id === selectedId) ?? orders[0] ?? null;
+  const activeCount = orders.filter((order) =>
+    ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED"].includes(order.status),
+  ).length;
+  const readyCount = orders.filter((order) => order.status === "READY").length;
+  const completedCount = orders.filter((order) => order.status === "COMPLETED").length;
+
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header flex-col! items-stretch! justify-start! xl:flex-row! xl:items-end! xl:justify-between!">
-        <div className="min-w-0">
-          <h1 className="page-title">{t("orders.title")}</h1>
-        </div>
-        <div className="min-w-0 max-w-full">
-          <Tabs
+    <div className="deck-wrap space-y-4">
+      <DeckHead
+        eyebrow={t("nav.orders")}
+        title={t("orders.title")}
+        actions={
+          <DeckSegmented
+            label={t("common.labels.status")}
             value={status}
-            onValueChange={setStatus}
-            variant="secondary"
-            align="start"
-          >
-            <TabsList label={t("common.labels.status")}>
-              <TabsTrigger value="">{t("orders.all")}</TabsTrigger>
-              {statuses.map((value) => (
-                <TabsTrigger key={value} value={value}>
-                  {t(`orders.statuses.${value}`)}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
-      </div>
+            onChange={setStatus}
+            options={[
+              { value: "", label: t("orders.all") },
+              ...statuses.map((value) => ({ value, label: t(`orders.statuses.${value}`) })),
+            ]}
+          />
+        }
+      />
 
       {isLoading ? <LoadingSkeleton label={t("common.states.loading")} /> : null}
       {isError ? <ErrorState label={t("common.states.error")} /> : null}
 
-      <div className="grid gap-3 xl:grid-cols-2">
-        {(data || []).map((order) => (
-          <article
-            key={order.id}
-            className="card p-4"
-          >
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div className="min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-base font-semibold tabular-nums">{order.orderNumber}</span>
-                  <Badge>{t(`orders.types.${order.type}`)}</Badge>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-                  <span className="tabular-nums">
-                    {t("common.labels.table")}: {order.table?.number || t("dashboard.none")}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-foreground tabular-nums">
-                    {money(Number(order.total || 0))}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{formatDateTime(order.createdAt)}</span>
-                </div>
+      <div className="deck-grid">
+        <section className="deck-span-12">
+          <DeckPanel eyebrow={t("orders.title")} title={t("orders.all")} flush>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <DeckMetric label={t("orders.all")} value={orders.length} note={`${activeCount} · ${t("common.labels.status")}`} />
+              <DeckMetric label={t("orders.statuses.READY")} value={readyCount} note={t("orders.statuses.PREPARING")} />
+              <DeckMetric label={t("orders.statuses.COMPLETED")} value={completedCount} note={t("orders.statuses.SERVED")} />
+            </div>
+          </DeckPanel>
+        </section>
+
+        <section className="deck-span-8">
+          <DeckPanel title={t("orders.title")} eyebrow={t("common.labels.status")} flush>
+            <div className="overflow-x-auto">
+              <table className="deck-ledger">
+                <thead>
+                  <tr>
+                    <th scope="col">{t("orders.title")}</th>
+                    <th scope="col">{t("common.labels.table")}</th>
+                    <th scope="col">{t("orders.statuses.PENDING")}</th>
+                    <th scope="col">{t("common.labels.status")}</th>
+                    <th scope="col" className="num">{t("common.labels.items")}</th>
+                    <th scope="col" className="num">{t("common.labels.total")}</th>
+                    <th scope="col">{t("common.labels.date")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map((order) => (
+                    <tr key={order.id} data-selected={selectedOrder?.id === order.id ? "true" : undefined}>
+                      <td>
+                        <button
+                          type="button"
+                          aria-pressed={selectedOrder?.id === order.id}
+                          onClick={() => setSelectedId(order.id)}
+                          className="text-left font-semibold tabular-nums text-primary"
+                        >
+                          {order.orderNumber}
+                        </button>
+                      </td>
+                      <td className="tabular-nums">
+                        {order.table?.number || t("dashboard.none")}
+                      </td>
+                      <td>{t(`orders.types.${order.type}`)}</td>
+                      <td>
+                        <DeckStatus tone={deckToneFor(order.status)}>
+                          {t(`orders.statuses.${order.status}`)}
+                        </DeckStatus>
+                      </td>
+                      <td className="num">{(order.items || []).length}</td>
+                      <td className="num">{money(Number(order.total || 0))}</td>
+                      <td className="tabular-nums">{formatDateTime(order.createdAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {!isLoading && !isError && orders.length === 0 ? (
+              <div className="p-3">
+                <DeckEmpty title={t("orders.noOrders")} detail={t("common.states.empty")} />
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={badgeToneFor(order.status)}>
-                  {t(`orders.statuses.${order.status}`)}
-                </Badge>
-                <Dropdown
-                  selectionMode="single"
-                  selectedKeys={new Set([order.status])}
-                  onSelectionChange={(keys) => {
-                    const next = [...keys][0] as OrderStatus | undefined;
-                    if (next) requestStatusChange(order, next);
-                  }}
-                >
-                  <DropdownTrigger className="control-input w-full min-w-0 flex h-9 min-w-36 items-center justify-between gap-2 text-xs">
-                    <span className="min-w-0 truncate">{t(`orders.statuses.${order.status}`)}</span>
-                    <ChevronDown size={14} aria-hidden className="shrink-0 text-muted" />
-                  </DropdownTrigger>
-                  <DropdownContent label={t("common.labels.status")}>
-                    {statuses.map((value) => (
-                      <DropdownItem key={value} id={value}>
-                        {t(`orders.statuses.${value}`)}
-                      </DropdownItem>
+            ) : null}
+          </DeckPanel>
+        </section>
+
+        <section className="deck-span-4">
+          <DeckPanel
+            eyebrow={t("common.labels.status")}
+            title={selectedOrder?.orderNumber ?? t("orders.title")}
+            actions={selectedOrder ? (
+              <DeckStatus tone={deckToneFor(selectedOrder.status)}>
+                {t(`orders.statuses.${selectedOrder.status}`)}
+              </DeckStatus>
+            ) : undefined}
+          >
+            {selectedOrder ? (
+              <div className="space-y-3">
+                <DeckTimeline
+                  items={[
+                    {
+                      id: selectedOrder.id,
+                      time: formatDateTime(selectedOrder.createdAt),
+                      label: t(`orders.statuses.${selectedOrder.status}`),
+                      detail: `${t("common.labels.table")}: ${selectedOrder.table?.number || t("dashboard.none")} · ${t(`orders.types.${selectedOrder.type}`)}`,
+                    },
+                  ]}
+                />
+                {selectedOrder.items?.length ? (
+                  <ul className="divide-y divide-line text-xs">
+                    {selectedOrder.items.map((item) => (
+                      <li key={item.id} className="flex justify-between gap-3 py-1.5">
+                        <span className="min-w-0">
+                          {item.menuItem?.name} x{item.quantity}{" "}
+                          {item.variantName && `(${item.variantName})`}
+                        </span>
+                        <span className="shrink-0 font-medium tabular-nums">
+                          {money(Number(item.total || 0))}
+                        </span>
+                      </li>
                     ))}
-                  </DropdownContent>
-                </Dropdown>
-                {order.status !== "COMPLETED" && order.status !== "CANCELLED" ? (
-                  <>
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => {
-                        setPayOrder(order);
-                        setPaymentKey(createUuid());
-                        setAmount(Number(order.total || 0));
-                        setInvoice(null);
-                      }}
-                      className="text-xs"
-                    >
-                      {t("common.actions.pay")}
-                    </Button>
-                    <Tooltip content={t("orders.statuses.CANCELLED")}>
+                  </ul>
+                ) : (
+                  <DeckEmpty title={t("common.states.empty")} />
+                )}
+                <div className="flex justify-between border-t border-line pt-3 text-xs">
+                  <span className="text-muted">{t("common.labels.total")}</span>
+                  <strong className="tabular-nums">{money(Number(selectedOrder.total || 0))}</strong>
+                </div>
+                <div className="border-t border-line pt-3">
+                  <Dropdown
+                    selectionMode="single"
+                    selectedKeys={new Set([selectedOrder.status])}
+                    onSelectionChange={(keys) => {
+                      const next = [...keys][0] as OrderStatus | undefined;
+                      if (next) requestStatusChange(selectedOrder, next);
+                    }}
+                  >
+                    <DropdownTrigger className="control-input flex h-9 w-full min-w-0 items-center justify-between gap-2 text-xs">
+                      <span className="min-w-0 truncate">{t(`orders.statuses.${selectedOrder.status}`)}</span>
+                      <ChevronDown size={14} aria-hidden className="shrink-0 text-muted" />
+                    </DropdownTrigger>
+                    <DropdownContent label={t("common.labels.status")}>
+                      {statuses.map((value) => (
+                        <DropdownItem key={value} id={value}>
+                          {t(`orders.statuses.${value}`)}
+                        </DropdownItem>
+                      ))}
+                    </DropdownContent>
+                  </Dropdown>
+                  {selectedOrder.status !== "COMPLETED" && selectedOrder.status !== "CANCELLED" ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <Button
                         type="button"
-                        variant="outline"
-                        isIconOnly
-                        aria-label={t("orders.statuses.CANCELLED")}
-                        onClick={() => setCancelOrder(order)}
-                        className="size-9"
+                        size="sm"
+                        onClick={() => {
+                          setPayOrder(selectedOrder);
+                          setPaymentKey(createUuid());
+                          setAmount(Number(selectedOrder.total || 0));
+                          setInvoice(null);
+                        }}
+                        className="text-xs"
                       >
-                        <CircleX size={16} aria-hidden="true" />
+                        {t("common.actions.pay")}
                       </Button>
-                    </Tooltip>
-                  </>
-                ) : null}
+                      <Tooltip content={t("orders.statuses.CANCELLED")}>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          isIconOnly
+                          aria-label={t("orders.statuses.CANCELLED")}
+                          onClick={() => setCancelOrder(selectedOrder)}
+                          className="size-9"
+                        >
+                          <CircleX size={16} aria-hidden="true" />
+                        </Button>
+                      </Tooltip>
+                    </div>
+                  ) : null}
+                </div>
               </div>
-            </div>
-            <ul className="mt-3 divide-y divide-line text-sm">
-              {(order.items || []).map((item) => (
-                <li key={item.id} className="flex justify-between gap-3 py-1.5">
-                  <span className="text-foreground">
-                    {item.menuItem?.name} x{item.quantity}{" "}
-                    {item.variantName && `(${item.variantName})`}
-                  </span>
-                  <span className="shrink-0 font-medium tabular-nums">
-                    {money(Number(item.total || 0))}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-        {!isLoading && !data?.length && !isError ? (
-          <EmptyState label={t("orders.noOrders")} className="xl:col-span-2" />
-        ) : null}
+            ) : (
+              <DeckEmpty title={t("orders.noOrders")} detail={t("common.states.empty")} />
+            )}
+          </DeckPanel>
+        </section>
       </div>
 
       <Dialog

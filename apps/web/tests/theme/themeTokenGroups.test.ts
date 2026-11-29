@@ -5,6 +5,7 @@ import {
   COMPONENT_CATEGORIES,
   componentCssVars,
 } from "@/lib/theme/componentRegistry";
+import { calculateContrastRatio } from "@/lib/theme/color";
 import {
   DEFAULT_THEME_BUILDER_CONFIG,
   applyThemeBuilder,
@@ -98,6 +99,19 @@ describe("theme component token groups", () => {
     expect(style.getPropertyValue("--toast-animation")).toContain("--theme-toast-animation");
     expect(style.getPropertyValue("--theme-toast-animation")).toBe("studioFadeIn");
     expect(style.getPropertyValue("--theme-button-success-text")).toBe("var(--toast-success-text)");
+  });
+
+  it("keeps dark primary text and primary buttons readable", () => {
+    const config = DEFAULT_THEME_BUILDER_CONFIG;
+    act(() => applyThemeBuilder(config, "dark"));
+
+    const style = document.documentElement.style;
+    const primary = style.getPropertyValue("--primary");
+    const contrast = style.getPropertyValue("--primary-contrast");
+
+    expect(primary).toBe(config.colors.dark.buttonPrimary);
+    expect(calculateContrastRatio(contrast, primary)).toBeGreaterThanOrEqual(4.5);
+    expect(calculateContrastRatio(contrast, config.colors.dark.buttonPrimary)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("does not emit dead variables that no shared component consumes", () => {

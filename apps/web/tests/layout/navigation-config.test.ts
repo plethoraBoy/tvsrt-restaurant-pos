@@ -18,9 +18,9 @@ import {
   navTarget,
 } from "@/config/navigation";
 
-// Vitest runs with pos-web as its working directory.
+// Vitest runs with apps/web as its working directory.
 const localeFile = (locale: string) =>
-  resolve(process.cwd(), "..", "restaurant-pos", "packages", "shared", "src", "locales", `${locale}.json`);
+  resolve(process.cwd(), "..", "..", "packages", "shared", "src", "locales", `${locale}.json`);
 
 const en = JSON.parse(readFileSync(localeFile("en"), "utf8")) as Record<string, unknown>;
 const ta = JSON.parse(readFileSync(localeFile("ta"), "utf8")) as Record<string, unknown>;

@@ -4,27 +4,14 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { normalizeRoleName } from "@restaurant-pos/shared";
-import {
-  ArrowUpRight,
-  BadgeIndianRupee,
-  ChefHat,
-  CircleCheck,
-  CircleX,
-  ClipboardList,
-  Package,
-  ReceiptText,
-  TrendingDown,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpRight, Package, TrendingDown, TrendingUp } from "lucide-react";
 import { Alert, Badge, Button, Spinner, type DataTableColumn } from "@restaurant-pos/ui";
 import { LocalizedDataTable as DataTable } from "@/components/common/LocalizedDataTable";
-import BrandMark from "@/components/shared/BrandMark";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { DeckEmpty, DeckHead, DeckMetric, DeckPanel, DeckStatus } from "@/components/deck";
 import CustomSections from "@/components/dashboard/CustomSections";
 import api from "@/lib/api";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
-import { cn } from "@/lib/cn";
 import {
   getStationKey,
   getStatusKey,
@@ -131,23 +118,16 @@ export default function DashboardPage() {
     [kitchenTickets.data],
   );
 
-  const cards: Array<{
-    label: string;
-    value: string | number;
-    icon: LucideIcon;
-    featured?: boolean;
-  }> = [
+  const cards: Array<{ label: string; value: string | number }> = [
     {
       label: t("dashboard.cards.grossSales"),
       value: money(dashboard.data?.totalSales ?? 0),
-      icon: BadgeIndianRupee,
-      featured: true,
     },
-    { label: t("dashboard.cards.orders"), value: dashboard.data?.totalOrders ?? 0, icon: ClipboardList },
-    { label: t("dashboard.cards.averageOrder"), value: money(dashboard.data?.avgOrderValue ?? 0), icon: ReceiptText },
-    { label: t("dashboard.cards.pending"), value: dashboard.data?.pending ?? 0, icon: ClipboardList },
-    { label: t("dashboard.cards.completed"), value: dashboard.data?.completed ?? 0, icon: CircleCheck },
-    { label: t("dashboard.cards.cancelled"), value: dashboard.data?.cancelled ?? 0, icon: CircleX },
+    { label: t("dashboard.cards.orders"), value: dashboard.data?.totalOrders ?? 0 },
+    { label: t("dashboard.cards.averageOrder"), value: money(dashboard.data?.avgOrderValue ?? 0) },
+    { label: t("dashboard.cards.pending"), value: dashboard.data?.pending ?? 0 },
+    { label: t("dashboard.cards.completed"), value: dashboard.data?.completed ?? 0 },
+    { label: t("dashboard.cards.cancelled"), value: dashboard.data?.cancelled ?? 0 },
   ];
 
   const comparison = compareSalesReports(sales.data, previousSales.data);
@@ -198,119 +178,115 @@ export default function DashboardPage() {
   }, [activeTickets.length, branches.data?.length, can, dashboard.data, money, t]);
 
   return (
-    <div className="space-y-5">
-      <div className="page-header">
-        <div className="flex min-w-0 items-center gap-3">
-          <BrandMark
-            width={44}
-            surface="auto"
-            alt=""
-            loading="eager"
-            className="hidden shrink-0 sm:block"
-          />
-          <div className="min-w-0">
-            <Badge tone="success" variant="dot">
-              {t("dashboard.liveStatus")}
-            </Badge>
-            <h1 className="page-title mt-3">{t("dashboard.title")}</h1>
-            <p className="page-subtitle">{t("dashboard.subtitle")}</p>
-          </div>
+    <div className="deck-wrap space-y-5">
+      <DeckHead
+        title={t("dashboard.title")}
+        description={t("dashboard.subtitle")}
+        actions={
+          <>
+            <DeckStatus tone="ready">{t("dashboard.liveStatus")}</DeckStatus>
+            <span className="tabular-nums text-xs text-muted">{filters.from} → {filters.to}</span>
+          </>
+        }
+      />
+
+      <DeckPanel bodyClassName="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+        {cards.map((card) => (
+          <DeckMetric key={card.label} label={card.label} value={card.value} />
+        ))}
+      </DeckPanel>
+
+      <DeckPanel title={t("common.actions.filter")}>
+        <div className="deck-grid">
+          <label className="deck-span-3 flex min-w-0 flex-col gap-1">
+            <span className="field-label">{t("reports.fields.from")}</span>
+            <input
+              type="date"
+              className="control-input w-full min-w-0"
+              value={filters.from}
+              onChange={(event) => setFilters({ ...filters, from: event.target.value })}
+            />
+          </label>
+          <label className="deck-span-3 flex min-w-0 flex-col gap-1">
+            <span className="field-label">{t("reports.fields.to")}</span>
+            <input
+              type="date"
+              className="control-input w-full min-w-0"
+              value={filters.to}
+              onChange={(event) => setFilters({ ...filters, to: event.target.value })}
+            />
+          </label>
+          <label className="deck-span-3 flex min-w-0 flex-col gap-1">
+            <span className="field-label">{t("reports.fields.branch")}</span>
+            <select
+              className="control-input w-full min-w-0"
+              value={effectiveBranchId}
+              disabled={branchLocked}
+              onChange={(event) => {
+                if (branchLocked) return;
+                setFilters({ ...filters, branchId: event.target.value });
+              }}
+            >
+              <option value="">{t("common.labels.allBranches")}</option>
+              {branchOptions.map((branch) => (
+                <option key={branch.id} value={branch.id}>
+                  {branch.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="deck-span-3 flex min-w-0 flex-col gap-1">
+            <span className="field-label">{t("reports.fields.category")}</span>
+            <select
+              className="control-input w-full min-w-0"
+              value={filters.categoryId}
+              onChange={(event) => setFilters({ ...filters, categoryId: event.target.value })}
+            >
+              <option value="">{t("reports.fields.allCategories")}</option>
+              {(categories.data ?? []).map((category) => (
+                <option key={category.id} value={category.id}>
+                  {localizedName(category)}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
-        <Badge className="tabular-nums">{filters.from} → {filters.to}</Badge>
-      </div>
+      </DeckPanel>
 
-      <div className="card flex flex-wrap items-end gap-2 p-4 sm:gap-3">
-        <label className="flex w-full min-w-0 flex-1 flex-col sm:w-auto sm:min-w-40 sm:max-w-56">
-          <span className="field-label">{t("reports.fields.from")}</span>
-          <input
-            type="date"
-            className="control-input w-full min-w-0"
-            value={filters.from}
-            onChange={(event) => setFilters({ ...filters, from: event.target.value })}
-          />
-        </label>
-        <label className="flex w-full min-w-0 flex-1 flex-col sm:w-auto sm:min-w-40 sm:max-w-56">
-          <span className="field-label">{t("reports.fields.to")}</span>
-          <input
-            type="date"
-            className="control-input w-full min-w-0"
-            value={filters.to}
-            onChange={(event) => setFilters({ ...filters, to: event.target.value })}
-          />
-        </label>
-        <label className="flex w-full min-w-0 flex-1 flex-col sm:w-auto sm:min-w-48 sm:max-w-64">
-          <span className="field-label">{t("reports.fields.branch")}</span>
-          <select
-            className="control-input w-full min-w-0"
-            value={effectiveBranchId}
-            disabled={branchLocked}
-            onChange={(event) => {
-              if (branchLocked) return;
-              setFilters({ ...filters, branchId: event.target.value });
-            }}
-          >
-            <option value="">{t("common.labels.allBranches")}</option>
-            {branchOptions.map((branch) => (
-              <option key={branch.id} value={branch.id}>
-                {branch.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex w-full min-w-0 flex-1 flex-col sm:w-auto sm:min-w-48 sm:max-w-64">
-          <span className="field-label">{t("reports.fields.category")}</span>
-          <select
-            className="control-input w-full min-w-0"
-            value={filters.categoryId}
-            onChange={(event) => setFilters({ ...filters, categoryId: event.target.value })}
-          >
-            <option value="">{t("reports.fields.allCategories")}</option>
-            {(categories.data ?? []).map((category) => (
-              <option key={category.id} value={category.id}>
-                {localizedName(category)}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <section aria-label={t("app.shell.quickActions")} className="space-y-2">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {moduleCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <Link
-                key={card.id}
-                href={card.href}
-                data-testid={`module-card-${card.id}`}
-                className="card group flex min-w-0 items-center gap-3 p-3 transition hover:border-primary/40 hover:shadow-md"
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] bg-primary/10 text-primary">
-                  <Icon size={17} aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold">{card.label}</span>
-                  {card.count !== undefined ? (
-                    <span className="block truncate text-xs text-muted tabular-nums">
-                      {card.note ? `${card.note}: ` : ""}{card.count}
-                    </span>
-                  ) : null}
-                </span>
-                <ArrowUpRight
-                  size={14}
-                  className="shrink-0 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </Link>
-            );
-          })}
+      <section aria-label={t("app.shell.quickActions")} className="deck-panel">
+        <div className="deck-panel__head">
+          <h2 className="deck-panel__title">{t("app.shell.quickActions")}</h2>
+        </div>
+        <div className="deck-panel__body">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            {moduleCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <li key={card.id}>
+                  <Link
+                    href={card.href}
+                    data-testid={`module-card-${card.id}`}
+                    className="inline-flex min-h-8 items-center gap-2 text-xs font-medium text-foreground hover:text-accent"
+                  >
+                    <Icon size={14} aria-hidden />
+                    <span>{card.label}</span>
+                    {card.count !== undefined ? (
+                      <span className="text-muted tabular-nums">
+                        {card.note ? `${card.note}: ` : ""}{card.count}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
       <CustomSections />
 
       {dashboard.isLoading ? (
-        <div role="status" className="card flex items-center gap-2.5 p-4 text-sm text-muted">
+        <div role="status" className="deck-panel flex items-center gap-2.5 p-4 text-sm text-muted">
           <Spinner size={16} />
           {t("common.states.loading")}
         </div>
@@ -324,184 +300,140 @@ export default function DashboardPage() {
         />
       ) : null}
 
-      <div data-dashboard-grid className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-        {cards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <div
-              key={card.label}
-              className={cn("stat-card p-4", card.featured && "border-primary")}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="eyebrow truncate">{card.label}</p>
-                  <p className="metric-value text-2xl">{card.value}</p>
-                </div>
-                <span
-                  className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)]",
-                    card.featured ? "bg-primary text-primary-contrast" : "bg-accent text-primary",
-                  )}
-                >
-                  <Icon size={18} aria-hidden />
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="panel">
-          <div className="panel-header">
-            <h2 className="section-title">{t("reports.comparison.title")}</h2>
-            <Badge>{t("dashboard.comparison")}</Badge>
-          </div>
-          <div className="panel-body">
-            <div className="grid gap-3 md:grid-cols-3">
-              {comparisonItems.map((item) => {
-                const down = item.metric.delta !== null && item.metric.delta < 0;
-                return (
-                  <div key={item.label} className="rounded-[var(--radius-md)] border border-line bg-surface p-4">
-                    <p className="eyebrow">{item.label}</p>
-                    <p className="mt-2 text-2xl font-semibold leading-none tabular-nums text-foreground">
-                      {item.asMoney ? money(item.metric.current) : item.metric.current}
-                    </p>
-                    <p className="mt-2 text-xs text-muted">
-                      {t("reports.comparison.previous")}: {item.asMoney ? money(item.metric.previous) : item.metric.previous}
-                    </p>
-                    <Badge
-                      tone={
-                        item.metric.delta === null
-                          ? "neutral"
-                          : down
-                            ? "danger"
-                            : "success"
-                      }
-                      className="mt-3"
-                    >
-                      {item.metric.delta === null ? null : down ? (
-                        <TrendingDown size={13} aria-hidden />
-                      ) : (
-                        <TrendingUp size={13} aria-hidden />
-                      )}
-                      {item.metric.delta === null
-                        ? t("reports.labels.noComparison")
-                        : formatComparisonDelta(item.metric.delta)}
-                    </Badge>
+      <div className="deck-grid">
+        <DeckPanel
+          className="deck-span-7"
+          title={t("reports.comparison.title")}
+          actions={<Badge>{t("dashboard.comparison")}</Badge>}
+        >
+          <div className="grid gap-3 sm:grid-cols-3">
+            {comparisonItems.map((item) => {
+              const down = item.metric.delta !== null && item.metric.delta < 0;
+              return (
+                <div key={item.label} className="min-w-0">
+                  <DeckMetric
+                    label={item.label}
+                    value={item.asMoney ? money(item.metric.current) : item.metric.current}
+                    note={`${t("reports.comparison.previous")}: ${
+                      item.asMoney ? money(item.metric.previous) : item.metric.previous
+                    }`}
+                  />
+                  <div
+                    className={`mt-2 flex items-center gap-1 text-xs font-semibold tabular-nums ${
+                      item.metric.delta === null
+                        ? "text-muted"
+                        : down
+                          ? "text-danger"
+                          : "text-success"
+                    }`}
+                  >
+                    {item.metric.delta === null ? null : down ? (
+                      <TrendingDown size={13} aria-hidden />
+                    ) : (
+                      <TrendingUp size={13} aria-hidden />
+                    )}
+                    {item.metric.delta === null
+                      ? t("reports.labels.noComparison")
+                      : formatComparisonDelta(item.metric.delta)}
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
-        </div>
+        </DeckPanel>
 
-        <div className="panel">
-          <div className="panel-header">
-            <h2 className="section-title">{t("dashboard.sections.lowStock")}</h2>
+        <DeckPanel
+          className="deck-span-5"
+          title={t("dashboard.sections.lowStock")}
+          actions={
             <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-md)] bg-warning-bg text-warning">
               <Package size={16} aria-hidden />
             </span>
-          </div>
-          <div className="panel-body">
-            <ul className="space-y-2 text-sm">
-              {(dashboard.data?.lowStock ?? []).map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-2 rounded-[var(--radius-md)] bg-surface px-3 py-2">
-                  <span className="truncate font-medium">
-                    {localizedName(item.ingredient)}
-                  </span>
-                  <Badge tone="danger" className="shrink-0 tabular-nums">
-                    {String(item.quantity)} {item.ingredient?.unit ?? ""}
-                  </Badge>
-                </li>
-              ))}
-              {!dashboard.data?.lowStock?.length ? (
-                <li className="muted flex items-center justify-center gap-2 rounded-[var(--radius-md)] bg-surface px-3 py-5 text-center">
-                  <BrandMark width={24} alt="" className="opacity-70" />
-                  {t("dashboard.none")}
-                </li>
-              ) : null}
-            </ul>
-          </div>
-        </div>
+          }
+        >
+          {dashboard.data?.lowStock?.length ? (
+            <table className="deck-ledger">
+              <thead>
+                <tr>
+                  <th>{t("reports.labels.items")}</th>
+                  <th className="num">{t("reports.cards.lowStock")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(dashboard.data?.lowStock ?? []).map((item) => (
+                  <tr key={item.id}>
+                    <td className="truncate font-medium">{localizedName(item.ingredient)}</td>
+                    <td className="num">
+                      <Badge tone="danger" className="shrink-0 tabular-nums">
+                        {String(item.quantity)} {item.ingredient?.unit ?? ""}
+                      </Badge>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <DeckEmpty title={t("dashboard.none")} />
+          )}
+        </DeckPanel>
       </div>
 
-      <div className="panel">
-        <div className="panel-header flex-wrap gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] bg-accent text-primary">
-              <ChefHat size={18} aria-hidden />
-            </span>
-            <div className="min-w-0">
-              <p className="eyebrow">
-                {t("dashboard.kot")} · {t("kitchen.filters.summary", { count: activeTickets.length })}
-              </p>
-              <h2 className="section-title">{t("kitchen.title")}</h2>
-            </div>
-          </div>
+      <DeckPanel
+        eyebrow={`${t("dashboard.kot")} · ${t("kitchen.filters.summary", { count: activeTickets.length })}`}
+        title={t("kitchen.title")}
+        actions={
           <Button asChild variant="outline" size="sm" className="h-9 shrink-0 text-xs">
             <Link href="/kitchen">
               {t("kitchen.title")}
               <ArrowUpRight size={14} aria-hidden />
             </Link>
           </Button>
-        </div>
-        <div className="panel-body">
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        }
+      >
+        {activeTickets.length === 0 ? (
+          <DeckEmpty title={t("kitchen.empty")} />
+        ) : (
+          <div className="deck-timeline">
             {activeTickets.slice(0, 4).map((ticket) => {
               const status = getStatusKey(ticket);
               const station = getStationKey(ticket.station);
               return (
-                <Link
-                  key={ticket.id}
-                  href="/kitchen"
-                  className="flex min-w-0 flex-col rounded-[var(--radius-md)] border border-line bg-surface p-4 transition-colors hover:border-primary"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold tabular-nums">
+                <div className="deck-timeline__item" key={ticket.id}>
+                  <span className="deck-timeline__time">{formatTime(ticket.createdAt)}</span>
+                  <span className="deck-timeline__dot" aria-hidden />
+                  <Link href="/kitchen" className="block min-w-0 hover:text-accent">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">
                         {t("kitchen.labels.order", {
                           number: ticket.order?.orderNumber ?? ticket.orderId,
                         })}
-                      </p>
-                      <p className="eyebrow mt-1">{t(`kitchen.stations.${station}`)}</p>
+                      </span>
+                      <DeckStatus tone={status === "ready" ? "ready" : "pending"}>
+                        {t(`kitchen.status.${status}`)}
+                      </DeckStatus>
+                      <span className="text-muted">{t(`kitchen.stations.${station}`)}</span>
                     </div>
-                    <Badge
-                      tone={status === "ready" ? "success" : "info"}
-                      className="max-w-[45%] shrink-0 truncate"
-                    >
-                      {t(`kitchen.status.${status}`)}
-                    </Badge>
-                  </div>
-                  <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs text-muted">
-                    {(ticket.order?.items ?? []).slice(0, 3).map((item) => (
-                      <p key={item.id} className="truncate">
-                        <span className="font-semibold tabular-nums text-foreground">{item.quantity}×</span>{" "}
-                        {item.menuItem ? localizedName(item.menuItem) : t("common.labels.items")}
-                      </p>
-                    ))}
-                    {(ticket.order?.items?.length ?? 0) > 3 ? (
-                      <p>+{(ticket.order?.items?.length ?? 0) - 3}</p>
-                    ) : null}
-                  </div>
-                </Link>
+                    <div className="text-muted">
+                      {(ticket.order?.items ?? []).slice(0, 3).map((item) => (
+                        <span key={item.id} className="mr-3">
+                          <span className="font-semibold tabular-nums text-foreground">{item.quantity}×</span>{" "}
+                          {item.menuItem ? localizedName(item.menuItem) : t("common.labels.items")}
+                        </span>
+                      ))}
+                      {(ticket.order?.items?.length ?? 0) > 3 ? (
+                        <span>+{(ticket.order?.items?.length ?? 0) - 3}</span>
+                      ) : null}
+                    </div>
+                  </Link>
+                </div>
               );
             })}
-            {activeTickets.length === 0 ? (
-              <p className="muted col-span-full flex items-center justify-center gap-2 rounded-[var(--radius-md)] border border-dashed border-line bg-surface px-4 py-6 text-center text-sm">
-                <BrandMark width={28} alt="" className="opacity-70" />
-                {t("kitchen.empty")}
-              </p>
-            ) : null}
           </div>
-        </div>
-      </div>
+        )}
+      </DeckPanel>
 
-      <div className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("dashboard.sections.topProducts")}</h2>
-        </div>
-        <div className="panel-body">
+      <div className="deck-grid">
+        <DeckPanel className="deck-span-4" title={t("dashboard.sections.topProducts")}>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dashboard.data?.bestSellers ?? []}>
@@ -512,73 +444,68 @@ export default function DashboardPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </div>
-      </div>
+        </DeckPanel>
 
-      <div className="panel overflow-hidden">
-        <div className="panel-header">
-          <h2 className="section-title">{t("dashboard.sections.transactions")}</h2>
-        </div>
-        <div className="panel-body">
+        <DeckPanel className="deck-span-8" title={t("dashboard.sections.transactions")} flush>
           <DataTable<DashboardReport["recent"][number]>
-          data={dashboard.data?.recent ?? []}
-          columns={
-            [
-              {
-                id: "orderNumber",
-                header: t("dashboard.table.orderNumber"),
-                cell: (order) => <span className="font-semibold">{order.orderNumber}</span>,
-                value: (order) => order.orderNumber,
-                sortable: true,
-              },
-              {
-                id: "table",
-                header: t("dashboard.table.table"),
-                cell: (order) => order.table?.number ?? t("dashboard.none"),
-                value: (order) => order.table?.number ?? "",
-                sortable: true,
-              },
-              {
-                id: "total",
-                header: t("dashboard.table.total"),
-                cell: (order) => (
-                  <span className="font-semibold tabular-nums">{money(Number(order.total))}</span>
-                ),
-                value: (order) => Number(order.total),
-                sortable: true,
-                align: "right",
-              },
-              {
-                id: "status",
-                header: t("dashboard.table.status"),
-                cell: (order) => <Badge>{t(`orders.statuses.${order.status}`)}</Badge>,
-                value: (order) => order.status,
-              },
-              {
-                id: "time",
-                header: t("dashboard.table.time"),
-                cell: (order) => (
-                  <span className="text-muted tabular-nums">{formatTime(order.createdAt)}</span>
-                ),
-                value: (order) => order.createdAt,
-                sortable: true,
-              },
-            ] satisfies DataTableColumn<DashboardReport["recent"][number]>[]
-          }
-          getRowId={(order) => order.id}
-          ariaLabel={t("dashboard.sections.transactions")}
-          emptyLabel={t("dashboard.empty")}
-          labels={{
-            search: t("common.actions.search"),
-            searchPlaceholder: t("pos.searchPlaceholder"),
-            all: t("pos.all"),
-            rowsPerPage: t("reports.fields.pageSize"),
-            showing: (from, to, total) => t("dashboard.range", { from, to, total }),
-            previousPage: t("common.actions.back"),
-            nextPage: t("common.actions.next"),
-          }}
+            data={dashboard.data?.recent ?? []}
+            columns={
+              [
+                {
+                  id: "orderNumber",
+                  header: t("dashboard.table.orderNumber"),
+                  cell: (order) => <span className="font-semibold">{order.orderNumber}</span>,
+                  value: (order) => order.orderNumber,
+                  sortable: true,
+                },
+                {
+                  id: "table",
+                  header: t("dashboard.table.table"),
+                  cell: (order) => order.table?.number ?? t("dashboard.none"),
+                  value: (order) => order.table?.number ?? "",
+                  sortable: true,
+                },
+                {
+                  id: "total",
+                  header: t("dashboard.table.total"),
+                  cell: (order) => (
+                    <span className="font-semibold tabular-nums">{money(Number(order.total))}</span>
+                  ),
+                  value: (order) => Number(order.total),
+                  sortable: true,
+                  align: "right",
+                },
+                {
+                  id: "status",
+                  header: t("dashboard.table.status"),
+                  cell: (order) => <Badge>{t(`orders.statuses.${order.status}`)}</Badge>,
+                  value: (order) => order.status,
+                },
+                {
+                  id: "time",
+                  header: t("dashboard.table.time"),
+                  cell: (order) => (
+                    <span className="text-muted tabular-nums">{formatTime(order.createdAt)}</span>
+                  ),
+                  value: (order) => order.createdAt,
+                  sortable: true,
+                },
+              ] satisfies DataTableColumn<DashboardReport["recent"][number]>[]
+            }
+            getRowId={(order) => order.id}
+            ariaLabel={t("dashboard.sections.transactions")}
+            emptyLabel={t("dashboard.empty")}
+            labels={{
+              search: t("common.actions.search"),
+              searchPlaceholder: t("pos.searchPlaceholder"),
+              all: t("pos.all"),
+              rowsPerPage: t("reports.fields.pageSize"),
+              showing: (from, to, total) => t("dashboard.range", { from, to, total }),
+              previousPage: t("common.actions.back"),
+              nextPage: t("common.actions.next"),
+            }}
           />
-        </div>
+        </DeckPanel>
       </div>
     </div>
   );

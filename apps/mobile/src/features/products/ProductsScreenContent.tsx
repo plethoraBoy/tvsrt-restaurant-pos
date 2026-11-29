@@ -9,12 +9,14 @@ import {
   Badge,
   BottomSheet,
   Button,
+  Chip,
   EmptyState,
   Skeleton,
   Tabs,
   haptic,
 } from "@/components/design-system";
 import { BarCodeScanner } from "@/features/sell/BarCodeScanner";
+import { useSellCategories } from "@/features/sell/hooks";
 import { friendlyApiMessage } from "@/lib/api/errors";
 import { findVariantBySku, type SellProduct } from "@/lib/api/products";
 import { formatMoney, formatQuantity } from "@/lib/money";
@@ -27,25 +29,25 @@ import type { StockRow } from "./stock";
 
 type Section = "items" | "ingredients" | "lookup";
 
-/** Menu row: name + variant count on the left, price + availability on the right. */
+/** Menu ledger row: identity and variant count on the left, price and availability on the right. */
 const ProductRow = memo(function ProductRow({ item, locale }: { item: SellProduct; locale: Locale }) {
   return (
     <View
-      className="min-h-16 w-full flex-row items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-3 py-2.5 shadow-sm"
+      className="min-h-12 w-full flex-row items-center justify-between gap-3 border-b border-border py-2"
       accessibilityRole="none"
       accessibilityLabel={`${item.name}, ${formatMoney(item.priceMinor, locale)}, ${item.available ? "available" : "unavailable"}`}
     >
-      <View className="min-w-0 flex-1 gap-1">
-        <Text className="text-card-title font-bold text-foreground" numberOfLines={1}>
+      <View className="min-w-0 flex-1 gap-0.5">
+        <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
           {item.name}
         </Text>
-        <Text className="text-caption text-muted-foreground" numberOfLines={1}>
+        <Text className="text-micro text-muted-foreground" numberOfLines={1}>
           {item.variants.length} {item.variants.length === 1 ? "variant" : "variants"}
           {item.variants.some((variant) => variant.sku) ? " · SKU labels enabled" : ""}
         </Text>
       </View>
-      <View className="shrink-0 items-end gap-1">
-        <Text className="text-price font-bold tabular-nums text-foreground">
+      <View className="shrink-0 flex-row items-center gap-2">
+        <Text className="text-total font-semibold tabular-nums text-foreground">
           {formatMoney(item.priceMinor, locale)}
         </Text>
         <Badge label={item.available ? "Available" : "Unavailable"} tone={item.available ? "success" : "warning"} />
@@ -54,24 +56,24 @@ const ProductRow = memo(function ProductRow({ item, locale }: { item: SellProduc
   );
 });
 
-/** Ingredient stock row: quantity is a count, never money. */
+/** Ingredient stock ledger row: quantity is a count, never money. */
 const StockRowItem = memo(function StockRowItem({ item, locale }: { item: StockRow; locale: Locale }) {
   return (
     <View
-      className="min-h-16 w-full flex-row items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-3 py-2.5 shadow-sm"
+      className="min-h-12 w-full flex-row items-center justify-between gap-3 border-b border-border py-2"
       accessibilityRole="none"
       accessibilityLabel={`${item.name}, ${formatQuantity(item.quantity, locale)} ${item.unit ?? ""} in stock`}
     >
-      <View className="min-w-0 flex-1 gap-1">
-        <Text className="text-card-title font-bold text-foreground" numberOfLines={1}>
+      <View className="min-w-0 flex-1 gap-0.5">
+        <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
           {item.name}
         </Text>
-        <Text className="text-caption text-muted-foreground" numberOfLines={1}>
+        <Text className="text-micro text-muted-foreground" numberOfLines={1}>
           Minimum {formatQuantity(item.minStock, locale)} {item.unit ?? ""}
         </Text>
       </View>
-      <View className="shrink-0 items-end gap-1">
-        <Text className="text-price font-bold tabular-nums text-foreground">
+      <View className="shrink-0 flex-row items-center gap-2">
+        <Text className="text-total font-semibold tabular-nums text-foreground">
           {formatQuantity(item.quantity, locale)} {item.unit ?? ""}
         </Text>
         {item.lowStock ? <Badge label="Low stock" tone="warning" dot /> : null}
@@ -80,10 +82,10 @@ const StockRowItem = memo(function StockRowItem({ item, locale }: { item: StockR
   );
 });
 
-/** Two-line placeholder matching both virtualized list rows. */
+/** Two-line placeholder matching both virtualized ledger rows. */
 function ListSkeleton() {
   return (
-    <View className="gap-2 rounded-2xl border border-border bg-surface p-3">
+    <View className="min-h-12 gap-2 border-b border-border py-2">
       <View className="flex-row justify-between gap-3">
         <Skeleton width="45%" height={16} />
         <Skeleton width={72} height={20} />
@@ -101,8 +103,10 @@ export function ProductsScreenContent() {
   const canStock = can(PRODUCT_SECTION_PERMISSIONS.stock);
   const canLookup = can(PRODUCT_SECTION_PERMISSIONS.lookup);
   const productsQuery = useStockProducts();
+  const categoriesQuery = useSellCategories();
   const stockQuery = useIngredientStock();
   const [section, setSection] = useState<Section>("items");
+  const [categoryId, setCategoryId] = useState("all");
   const [sku, setSku] = useState("");
   const [scanning, setScanning] = useState(false);
 
@@ -117,6 +121,17 @@ export function ProductsScreenContent() {
   const active: Section | undefined = sections.find((option) => option.key === section)?.key ?? sections[0]?.key;
 
   const products = useMemo(() => productsQuery.data ?? [], [productsQuery.data]);
+  const categoryOptions = useMemo(
+    () => [
+      { id: "all", name: "All" },
+      ...(categoriesQuery.data ?? []).filter((category) => category.active),
+    ],
+    [categoriesQuery.data],
+  );
+  const visibleProducts = useMemo(
+    () => (categoryId === "all" ? products : products.filter((item) => item.categoryId === categoryId)),
+    [categoryId, products],
+  );
   const stockRows = useMemo(() => stockQuery.data ?? [], [stockQuery.data]);
   const lowStock = useMemo(() => stockRows.filter((row) => row.lowStock), [stockRows]);
   const match = useMemo(() => (sku.trim() ? findVariantBySku(products, sku) : null), [products, sku]);
@@ -148,62 +163,86 @@ export function ProductsScreenContent() {
 
   return (
     <View className="flex-1 bg-background">
-      <View className="shrink-0 gap-3 px-4 pb-3 pt-3 md:px-6">
+      <View className="shrink-0 gap-2 border-b border-border px-3 pb-3 pt-3 md:px-4">
         <View className="gap-0.5">
-          <Text className="text-section font-extrabold text-foreground">Products & stock</Text>
-          <Text className="text-caption text-muted-foreground">Menu prices, ingredient levels and SKU lookup</Text>
+          <Text className="text-eyebrow font-semibold uppercase text-primary">Catalog workbench</Text>
+          <Text className="text-section font-semibold text-foreground">Products & stock</Text>
+          <Text className="text-micro text-muted-foreground">Menu prices, ingredient levels and SKU lookup</Text>
         </View>
         <Tabs options={sections} value={active} onChange={(value) => setSection(value)} label="Product sections" />
       </View>
 
       {active === "items" ? (
-        <View className="min-h-0 flex-1 px-4 md:px-6">
-          <FlashList
-            data={products}
-            keyExtractor={productKey}
-            renderItem={renderProduct}
-            drawDistance={300}
-            contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl refreshing={productsQuery.isFetching} onRefresh={() => void productsQuery.refetch()} />
-            }
-            ListHeaderComponent={
-              <Text className="mb-2 text-caption text-muted-foreground">
-                {products.length} items
-              </Text>
-            }
-            ListEmptyComponent={
-              productsQuery.isLoading ? (
-                <View className="gap-2" accessibilityRole="progressbar" accessibilityLabel="Loading products">
-                  <ListSkeleton />
-                  <ListSkeleton />
-                  <ListSkeleton />
-                </View>
-              ) : productsQuery.isError ? (
-                <EmptyState
-                  title="Couldn't load products"
-                  description={friendlyApiMessage(productsQuery.error)}
-                  actionLabel="Try again"
-                  onAction={() => void productsQuery.refetch()}
-                  icon={<MaterialCommunityIcons name="wifi-off" size={40} color={palette.mutedForeground} />}
-                  tone="warning"
+        <>
+          <View className="shrink-0 gap-2 border-b border-border px-3 pb-2 pt-2 md:px-4">
+            <Text className="text-micro text-muted-foreground" accessibilityRole="header">Categories</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              className="flex-row gap-2"
+              accessibilityRole="tablist"
+              accessibilityLabel="Product categories"
+            >
+              {categoryOptions.map((category) => (
+                <Chip
+                  key={category.id}
+                  label={category.name}
+                  selected={categoryId === category.id}
+                  onPress={() => setCategoryId(category.id)}
+                  accessibilityLabel={`Category ${category.name}`}
                 />
-              ) : (
-                <EmptyState
-                  title="No menu items"
-                  description="Add items on the desktop app to see them here."
-                  icon={<MaterialCommunityIcons name="silverware-fork-knife" size={40} color={palette.mutedForeground} />}
-                />
-              )
-            }
-          />
-        </View>
+              ))}
+            </ScrollView>
+          </View>
+          <View className="min-h-0 flex-1 px-3 md:px-4">
+            <FlashList
+              data={visibleProducts}
+              keyExtractor={productKey}
+              renderItem={renderProduct}
+              drawDistance={300}
+              contentContainerStyle={{ paddingBottom: 24, flexGrow: 1 }}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+              refreshControl={
+                <RefreshControl refreshing={productsQuery.isFetching} onRefresh={() => void productsQuery.refetch()} />
+              }
+              ListHeaderComponent={
+                <Text className="mb-2 text-micro text-muted-foreground">
+                  {visibleProducts.length} items
+                  {categoryId !== "all" ? ` in ${categoryOptions.find((category) => category.id === categoryId)?.name ?? "category"}` : ""}
+                </Text>
+              }
+              ListEmptyComponent={
+                productsQuery.isLoading ? (
+                  <View className="gap-2" accessibilityRole="progressbar" accessibilityLabel="Loading products">
+                    <ListSkeleton />
+                    <ListSkeleton />
+                    <ListSkeleton />
+                  </View>
+                ) : productsQuery.isError ? (
+                  <EmptyState
+                    title="Couldn't load products"
+                    description={friendlyApiMessage(productsQuery.error)}
+                    actionLabel="Try again"
+                    onAction={() => void productsQuery.refetch()}
+                    icon={<MaterialCommunityIcons name="wifi-off" size={40} color={palette.mutedForeground} />}
+                    tone="warning"
+                  />
+                ) : (
+                  <EmptyState
+                    title="No menu items"
+                    description="Add items on the desktop app to see them here."
+                    icon={<MaterialCommunityIcons name="silverware-fork-knife" size={40} color={palette.mutedForeground} />}
+                  />
+                )
+              }
+            />
+          </View>
+        </>
       ) : null}
 
       {active === "ingredients" ? (
-        <View className="min-h-0 flex-1 px-4 md:px-6">
+        <View className="min-h-0 flex-1 px-3 md:px-4">
           <FlashList
             data={stockRows}
             keyExtractor={stockKey}
@@ -260,7 +299,7 @@ export function ProductsScreenContent() {
       {active === "lookup" ? (
         <ScrollView
           className="min-h-0 flex-1"
-          contentContainerClassName="mx-auto w-full max-w-content gap-4 px-4 pb-8 pt-1 md:px-6"
+          contentContainerClassName="mx-auto w-full max-w-content gap-3 px-3 pb-8 pt-2 md:px-4"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -290,11 +329,11 @@ export function ProductsScreenContent() {
                 <MaterialCommunityIcons name="check-circle-outline" size={20} color={palette.success} />
                 <Badge label="Match found" tone="success" dot />
               </View>
-              <Text className="text-title font-bold text-foreground">{match.product.name}</Text>
+              <Text className="text-title font-semibold text-foreground">{match.product.name}</Text>
               <Text className="text-body text-muted-foreground">
                 {match.variant.name} · SKU {match.variant.sku}
               </Text>
-              <Text className="text-price font-bold tabular-nums text-foreground">
+              <Text className="text-price font-semibold tabular-nums text-foreground">
                 {formatMoney(match.product.priceMinor + match.variant.priceDeltaMinor, locale)}
               </Text>
             </AppCard>

@@ -56,7 +56,7 @@ const CartLine = memo(function CartLine({
   const gross = lineGrossMinor(line);
 
   return (
-    <View className="gap-1 py-1">
+    <View className="gap-1 border-b border-border py-1">
       <CartItemRow
         id={line.key}
         name={line.name}
@@ -77,14 +77,14 @@ const CartLine = memo(function CartLine({
             accessibilityLabel={`Edit discount for ${line.name}`}
           />
         ) : (
-          <Text className="text-caption text-muted-foreground">Manager approval required for discounts</Text>
+          <Text className="text-micro text-muted-foreground">Manager approval required for discounts</Text>
         )}
       </View>
     </View>
   );
 });
 
-/** Cart body shared by the phone bottom sheet and the tablet side panel. */
+/** Cart body shared by the phone bottom sheet and tablet side panel. */
 export const CartPanel = memo(function CartPanel({
   lines,
   totals,
@@ -125,12 +125,12 @@ export const CartPanel = memo(function CartPanel({
 
   return (
     <View className="min-h-0 flex-1 gap-3">
-      <View className="flex-row items-center justify-between gap-2">
+      <View className="min-h-12 flex-row items-center justify-between gap-2 border-b border-border">
         <View className="min-w-0 flex-1 gap-0.5">
-          <Text className="text-title font-bold text-foreground" accessibilityRole="header">
+          <Text className="text-eyebrow font-semibold uppercase text-primary" accessibilityRole="header">
             Current bill
           </Text>
-          <Text className="text-caption text-muted-foreground">Edit quantities, discounts and notes</Text>
+          <Text className="text-micro text-muted-foreground">Quantities, discounts and customer</Text>
         </View>
         <Badge label={totals.itemCount} tone="primary" accessibilityLabel={`${totals.itemCount} items in cart`} />
       </View>
@@ -149,12 +149,12 @@ export const CartPanel = memo(function CartPanel({
           <EmptyState
             title="Your cart is empty"
             description="Tap a product or scan a barcode to start a bill."
-            icon={<MaterialCommunityIcons name="cart-outline" size={40} color={palette.mutedForeground} />}
+            icon={<MaterialCommunityIcons name="cart-outline" size={36} color={palette.mutedForeground} />}
           />
         }
       />
 
-      <View className="gap-1 rounded-2xl border border-border bg-surface p-3">
+      <View className="gap-1 border-t border-border pt-2">
         <SummaryRow dense label="Subtotal" value={formatMoney(totals.subtotalMinor, locale)} />
         {totals.discountMinor > 0 ? (
           <SummaryRow dense label="Discounts" value={`- ${formatMoney(totals.discountMinor, locale)}`} tone="success" />
@@ -177,12 +177,12 @@ export const CartPanel = memo(function CartPanel({
       </View>
 
       <View
-        className="min-h-12 flex-row items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3"
+        className="min-h-12 flex-row items-center justify-between gap-2 border-y border-border px-3"
         accessibilityRole="text"
         accessibilityLabel={`Customer: ${customerName ?? "none attached"}`}
       >
         <View className="min-w-0 flex-1 gap-0.5">
-          <Text className="text-caption text-muted-foreground">Customer</Text>
+          <Text className="text-micro text-muted-foreground">Customer</Text>
           <Text className="text-label font-semibold text-foreground" numberOfLines={1}>
             {customerName ?? "No customer attached"}
           </Text>

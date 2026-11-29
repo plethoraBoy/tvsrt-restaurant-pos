@@ -31,12 +31,15 @@ import {
   type LoginInput,
   type RequestPasswordResetInput,
 } from "@restaurant-pos/validation";
-import { revokeRefreshToken } from "@/components/auth/logout";
 import { getRememberMe, resolveLandingRoute, setRememberMe } from "@/components/auth/session";
+import { requestAuthMe } from "@/hooks/useAuthMe";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import BrandLogo from "@/components/shared/BrandLogo";
 import BrandMark from "@/components/shared/BrandMark";
 import api from "@/lib/api";
+import { isDesktopTerminalRequest } from "@/lib/desktopTerminal";
+import { buildLoginRequest, readLoginSession } from "@/lib/auth/loginRequest";
+import { refreshSocketAuth } from "@/lib/socket";
 import { useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/store/authStore";
 
@@ -116,27 +119,44 @@ export default function LoginPage() {
   const onSubmit = async (values: LoginInput) => {
     setFormError("");
     setIsSigningIn(true);
+    let tokenArmed = false;
     try {
-      const response = await api.post("/auth/login", {
-        identifier: values.identifier || values.email,
-        password: values.password,
-      });
-      const landing = resolveLandingRoute(response.data.user);
+      const response = await api.post("/auth/login", buildLoginRequest(values));
+      const session = readLoginSession(response.data);
+      if (!session) throw new Error("Invalid login response");
+
+      // The single bearer token must be in the store before /auth/me can use it.
+      useAuthStore.getState().setTokens(session.token, "");
+      tokenArmed = true;
+
+      const me = await requestAuthMe();
+      const user = {
+        ...me,
+        branchId: me.branchId ?? undefined,
+        branchName: me.branchName ?? undefined,
+      };
+      const landing = resolveLandingRoute(user);
       if (!landing) {
-        await revokeRefreshToken(response.data.refreshToken);
+        useAuthStore.getState().logout();
+        tokenArmed = false;
         setFormError(t("auth.invalid"));
         setIsSigningIn(false);
         return;
       }
+
+      const terminalLanding =
+        isDesktopTerminalRequest() &&
+        (user.role === "Super Admin" || user.permissions?.some((p) => p === "*" || p === "orders.view"))
+          ? "/pos?terminal=1"
+          : landing;
+
       setRememberMe(remember);
-      setAuth(
-        response.data.user,
-        response.data.accessToken,
-        response.data.refreshToken,
-      );
+      setAuth(user, session.token, "");
+      refreshSocketAuth();
       // Leave the busy state on: the destination route will unmount this page.
-      router.replace(landing);
+      router.replace(terminalLanding);
     } catch (error) {
+      if (tokenArmed) useAuthStore.getState().logout();
       setFormError(apiError(error, t("auth.invalid")));
       setIsSigningIn(false);
     }

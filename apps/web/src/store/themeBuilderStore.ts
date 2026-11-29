@@ -519,6 +519,7 @@ const DARK_COLORS: ThemeColors = {
   surface: "#1e293b",
   secondary: "#334155",
   accent: "#1e293b",
+  primary: "#60a5fa",
   header: "#111827",
   navigation: "#ffffff",
   textSecondary: "#cbd5e1",
@@ -1776,7 +1777,7 @@ export function getThemePreviewVariables(
   variables["--primary-hover"] = colors.buttonPrimaryHover || shiftHex(colors.primary, -0.08);
   variables["--primary-light"] = rgba(colors.accent, 0.55);
   variables["--accent"] = rgba(colors.accent, 0.75);
-  variables["--primary-contrast"] = getAccessibleTextColor(colors.primary, {
+  variables["--primary-contrast"] = getAccessibleTextColor(colors.buttonPrimary, {
     preferred: colors.foreground,
   });
   variables["--muted"] = colors.muted;
@@ -1834,7 +1835,7 @@ export function applyThemeBuilder(config: ThemeBuilderConfig, resolvedTheme: The
   set("--primary-hover", colors.buttonPrimaryHover || shiftHex(colors.primary, -0.08));
   set("--primary-light", rgba(colors.accent, 0.55));
   set("--accent", rgba(colors.accent, 0.75));
-  set("--primary-contrast", getAccessibleTextColor(colors.primary, { preferred: colors.foreground }));
+  set("--primary-contrast", getAccessibleTextColor(colors.buttonPrimary, { preferred: colors.foreground }));
   set("--muted", colors.muted);
   set("--subtle", rgba(colors.muted, 0.75));
   set("--sidebar", colors.sidebar);

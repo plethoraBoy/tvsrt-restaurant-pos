@@ -12,7 +12,7 @@ export interface ChipProps {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Filter chip: selected state, 48dp target, haptic selection feedback. */
+/** Square-cornered filter control: selected state, 48dp target, haptic feedback. */
 export function Chip({
   label,
   onPress,
@@ -32,7 +32,7 @@ export function Chip({
       accessibilityState={{ selected, disabled }}
       style={style}
       className={[
-        "min-h-12 flex-row items-center gap-2 rounded-full border px-4",
+        "min-h-12 flex-row items-center gap-2 rounded-sm border px-4",
         "hover:bg-muted active:bg-muted focus:border-ring disabled:opacity-disabled",
         selected ? "border-primary bg-primary-light" : "border-border bg-surface",
       ].join(" ")}
@@ -59,7 +59,7 @@ export interface TabsProps<T extends string> {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Horizontal tabs with an animated selection pill and accessible tab roles. */
+/** Horizontal segmented filter with accessible tab roles. */
 export function Tabs<T extends string>({ options, value, onChange, label = "Tabs", style }: TabsProps<T>) {
   return (
     <ScrollView

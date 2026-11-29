@@ -16,7 +16,7 @@ type AuthMeUser = AuthMeResponse["user"];
 // Coalesce those calls into one network request per access token.
 let authMeInFlight: { token: string | null; promise: Promise<AuthMeUser> } | null = null;
 
-function requestAuthMe(): Promise<AuthMeUser> {
+export function requestAuthMe(): Promise<AuthMeUser> {
   const token = useAuthStore.getState().accessToken;
   if (authMeInFlight?.token === token) return authMeInFlight.promise;
 

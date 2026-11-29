@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { createMainWindow } from "../src/main/window";
+import { createMainWindow, terminalStartUrl } from "../src/main/window";
 import { createWindowController } from "../src/main/window-controller";
 import type { DesktopServices } from "../src/main/services";
 import type { WebAppResolution } from "../src/main/web-loader";
@@ -94,6 +94,23 @@ const resolution: WebAppResolution = {
   dispose: () => undefined
 };
 
+describe("terminal startup URL", () => {
+  it("opens the localized POS route with the terminal marker", () => {
+    expect(terminalStartUrl("http://127.0.0.1:3000/", "en")).toBe(
+      "http://127.0.0.1:3000/en/pos?terminal=1"
+    );
+    expect(terminalStartUrl("http://localhost:3000/dashboard", "ta")).toBe(
+      "http://localhost:3000/ta/pos?terminal=1"
+    );
+  });
+
+  it("keeps a static renderer on its entry file and adds the terminal marker", () => {
+    expect(terminalStartUrl("file:///C:/web/index.html", "en")).toBe(
+      "file:///C:/web/index.html?terminal=1"
+    );
+  });
+});
+
 describe("main window lifecycle", () => {
   it("applies fullscreen after ready-to-show and skips destroyed windows", async () => {
     const { electron, windows } = fakeElectron();
@@ -104,6 +121,7 @@ describe("main window lifecycle", () => {
     ready?.();
     expect(window.setFullScreen).toHaveBeenCalledWith(true);
     expect(window.show).toHaveBeenCalledTimes(1);
+    expect(window.loadURL).toHaveBeenCalledWith("http://127.0.0.1:4310/en/pos?terminal=1");
     expect(windows[0]?.options.fullscreen).toBeUndefined();
 
     window.destroy();

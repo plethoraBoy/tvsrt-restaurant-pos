@@ -174,12 +174,16 @@ vi.mock("@restaurant-pos/ui", async (importOriginal) => {
   };
 });
 
-function renderLayout() {
-  return render(
+function renderLayout({ openNav = false }: { openNav?: boolean } = {}) {
+  const view = render(
     <AppLayout>
       <div>page content</div>
     </AppLayout>,
   );
+  if (openNav) {
+    fireEvent.click(screen.getAllByRole("button", { name: "app.shell.more" })[0]);
+  }
+  return view;
 }
 
 describe("AppLayout navigation chrome", () => {
@@ -192,13 +196,19 @@ describe("AppLayout navigation chrome", () => {
     mocks.recordVisit.mockClear();
   });
 
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    Reflect.deleteProperty(window, "posDesktop");
+    window.history.replaceState({}, "", "/en/orders");
+  });
 
-  it("renders the central registry groups and marks the active link", () => {
-    const { container } = renderLayout();
+  it("renders the central registry groups and marks the active rail link", () => {
+    const { container } = renderLayout({ openNav: true });
 
-    const primaryNav = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
+    const rail = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
     expect(container.querySelector(".app-shell")).toHaveAttribute("data-nav-surface", "solid");
+    expect(container.querySelector(".app-shell")).toHaveClass("deck-shell");
+    expect(container.querySelector("aside.sidebar")).toBeNull();
     expect(mocks.hydrate).toHaveBeenCalledTimes(1);
     expect(mocks.recordVisit).toHaveBeenCalledWith("orderManagement");
 
@@ -217,17 +227,17 @@ describe("AppLayout navigation chrome", () => {
       "app.groups.integrations",
       "app.groups.system",
     ]) {
-      expect(within(primaryNav).getByText(label)).not.toBeNull();
+      expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     }
 
-    expect(within(primaryNav).getByRole("link", { name: "nav.orderManagement" })).toHaveAttribute(
+    expect(within(rail).getByRole("link", { name: "nav.orderManagement" })).toHaveAttribute(
       "aria-current",
       "page"
     );
   });
 
   it("exposes workflow deep links without adding routes", () => {
-    renderLayout();
+    renderLayout({ openNav: true });
 
     for (const [name, href] of [
       ["nav.pendingOrders", "/orders#PENDING"],
@@ -243,7 +253,7 @@ describe("AppLayout navigation chrome", () => {
   });
 
   it("exposes every basic-to-advanced section in the expanded navigation", () => {
-    renderLayout();
+    renderLayout({ openNav: true });
 
     for (const [name, href] of [
       ["nav.reservations", "/reservations"],
@@ -264,7 +274,7 @@ describe("AppLayout navigation chrome", () => {
       ["nav.auditDashboard", "/audit"],
       ["nav.themeAppearance", "/theme-designer"],
     ] as const) {
-      expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+      expect(screen.getAllByRole("link", { name })[0]).toHaveAttribute("href", href);
     }
     expect(screen.queryByRole("link", { name: "nav.themeBuilder" })).toBeNull();
   });
@@ -284,53 +294,34 @@ describe("AppLayout navigation chrome", () => {
     expect(shell).toHaveAttribute("data-mobile-nav", "drawer");
     expect(shell).toHaveAttribute("data-nav-surface", "transparent");
     expect(shell).toHaveClass("app-shell--compact");
-    expect(container.querySelector(".mobile-bottom-nav")).toBeNull();
+    expect(shell).toHaveClass("deck-shell");
+    expect(container.querySelector("aside.sidebar")).toBeNull();
   });
 
-  it("gives the active child and its parent distinct structural states", () => {
+  it("uses a horizontal operations rail with an underline active state", () => {
     const { container } = renderLayout();
-    const sidebar = container.querySelector("aside.sidebar");
-    expect(sidebar).toBeTruthy();
+    const rail = screen.getByRole("navigation", { name: "app.shell.primaryNavigation" });
+    expect(rail).toHaveClass("deck-rail");
 
-    const active = sidebar!.querySelector('nav [data-active="true"]');
+    const active = rail.querySelector('a[data-active="true"]');
     expect(active).toBeTruthy();
-    // Token-driven chrome surface + left accent + bright text, not colour-only hierarchy.
-    expect(active!.className).toContain("bg-[var(--app-chrome-active)]");
-    expect(active!.className).toContain("shadow-[inset_3px_0_0_0_var(--app-chrome-fg)]");
-    expect(active!.className).toContain("text-[var(--app-chrome-fg)]");
-    expect(active!.className).toContain("hover:bg-[var(--app-chrome-hover)]");
-    expect(active!.className).toContain("focus-visible:ring-[var(--app-chrome-fg)]");
-    const inactive = sidebar!.querySelector("nav a[data-nav-entry]:not([data-active])");
-    expect(inactive?.className).toContain("hover:bg-[var(--app-chrome-hover)]");
+    expect(active!.className).toContain("deck-rail__item");
+    expect(active).toHaveAttribute("aria-current", "page");
 
-    const parent = sidebar!.querySelector("nav button[data-section-active]");
-    expect(parent).toBeTruthy();
-    expect(parent!.className).toContain("shadow-[inset_3px_0_0_0_var(--app-chrome-muted)]");
-    expect(parent!.getAttribute("aria-expanded")).toBe("true");
-    expect(parent!.nextElementSibling?.tagName).toBe("UL");
-    expect(parent!.nextElementSibling?.className).toContain("border-l");
-    expect(parent!.nextElementSibling?.className).toContain("border-[var(--app-chrome-line)]");
+    const inactive = rail.querySelector("a[data-nav-entry]:not([data-active])");
+    expect(inactive?.className).toContain("deck-rail__item");
 
-    // Every parent exposes chevron state and a keyboard focus ring.
-    const parents = sidebar!.querySelectorAll("nav button[aria-expanded]");
-    expect(parents.length).toBeGreaterThan(0);
-    for (const row of parents) {
-      expect(row.className).toContain("focus-visible:ring-[var(--app-chrome-fg)]");
-      expect(row.querySelector("svg:last-of-type")).toBeTruthy();
-    }
+    expect(screen.queryAllByRole("button", { name: "app.shell.more" }).length).toBeGreaterThan(0);
+    expect(screen.queryAllByRole("button", { name: "auth.signOut" })).toHaveLength(0);
 
-    // The user card is a single control: no overlapping sibling Sign out button.
-    expect(sidebar!.querySelectorAll('[aria-label="auth.signOut"]').length).toBe(0);
-
-    const bottom = container.querySelector(".mobile-bottom-nav");
-    expect(bottom).toBeTruthy();
-    const activeBottom = bottom!.querySelector('a[aria-current="page"]');
-    expect(activeBottom).toBeTruthy();
-    expect(activeBottom!.className).toContain("shadow-[inset_0_3px_0_0_var(--app-chrome-fg)]");
+    const bottomNav = screen.getByRole("navigation", { name: "app.shell.mobileNavigation" });
+    expect(bottomNav).toHaveClass("deck-rail");
+    expect(bottomNav.querySelector('a[aria-current="page"]')).toBeTruthy();
+    expect(container.querySelector("aside.sidebar")).toBeNull();
   });
 
   it("renders only one theme designer nav entry", () => {
-    renderLayout();
+    renderLayout({ openNav: true });
     const themeLinks = screen
       .getAllByRole("link")
       .filter((link) => link.getAttribute("href") === "/theme-designer");
@@ -342,7 +333,7 @@ describe("AppLayout navigation chrome", () => {
   it("gates admin links with the superadmin predicate", () => {
     mocks.can.mockImplementation((permission?: string | null) => permission === "superadmin");
     mocks.isSuperAdmin = true;
-    const superadminView = renderLayout();
+    const superadminView = renderLayout({ openNav: true });
     for (const label of [
       "nav.roleManagement",
       "nav.mobileAppManagement",
@@ -354,7 +345,7 @@ describe("AppLayout navigation chrome", () => {
 
     mocks.can.mockImplementation((permission?: string | null) => permission !== "superadmin");
     mocks.isSuperAdmin = false;
-    renderLayout();
+    renderLayout({ openNav: true });
     for (const label of [
       "nav.roleManagement",
       "nav.mobileAppManagement",
@@ -400,5 +391,28 @@ describe("AppLayout navigation chrome", () => {
     fireEvent.change(search, { target: { value: "gst" } });
 
     expect(screen.getByRole("option", { name: /nav.taxGstManagement/ })).toBeTruthy();
+  });
+
+  it("hides management chrome only for a bridged terminal request", () => {
+    window.history.replaceState({}, "", "/en/pos?terminal=1");
+    Object.defineProperty(window, "posDesktop", { value: {}, configurable: true });
+
+    const { container } = renderLayout();
+    const shell = container.querySelector(".app-shell");
+
+    expect(shell).toHaveAttribute("data-terminal", "true");
+    expect(container.querySelector(".deck-command--terminal")).toBeTruthy();
+    expect(container.querySelector(".deck-rail")).toBeNull();
+    expect(container.querySelector(".deck-context")).toBeNull();
+    expect(screen.queryByText("page content")).toBeTruthy();
+  });
+
+  it("does not enter terminal mode from a browser URL alone", () => {
+    window.history.replaceState({}, "", "/en/pos?terminal=1");
+
+    const { container } = renderLayout();
+
+    expect(container.querySelector(".app-shell")).not.toHaveAttribute("data-terminal");
+    expect(screen.getByRole("navigation", { name: "app.shell.primaryNavigation" })).toBeTruthy();
   });
 });

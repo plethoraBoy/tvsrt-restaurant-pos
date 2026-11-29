@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Radio } from "lucide-react";
-import { Badge } from "@restaurant-pos/ui";
 import { useTranslations } from "next-intl";
+import { DeckEmpty, DeckHead, DeckPanel, DeckStatus } from "@/components/deck";
 import api from "@/lib/api";
 import { queryKeys } from "@/lib/query/keys";
 import {
@@ -12,14 +12,16 @@ import {
   getStatusKey,
   getTicketStatus,
   isDelayedTicket,
+  isPriorityTicket,
   matchesStation,
   parseKitchenTickets,
   sortTicketsForKitchen,
 } from "@/lib/kitchen/tickets";
-import type {
-  KitchenTicket,
-  KitchenTicketStatus,
-  StationSelection,
+import {
+  KITCHEN_TICKET_STATUSES,
+  type KitchenTicket,
+  type KitchenTicketStatus,
+  type StationSelection,
 } from "@/lib/kitchen/types";
 import { EmptyState, ErrorState, LoadingState } from "@/components/common/PageStates";
 import SoundToggle from "./SoundToggle";
@@ -37,6 +39,13 @@ interface KitchenBoardProps {
 
 function orderLabel(ticket: KitchenTicket): string {
   return ticket.order?.orderNumber ?? ticket.orderId;
+}
+
+function kitchenTone(status: string): "ready" | "preparing" | "completed" | "active" {
+  if (status === "NEW") return "active";
+  if (status === "ACCEPTED" || status === "PREPARING") return "preparing";
+  if (status === "READY") return "ready";
+  return "completed";
 }
 
 export default function KitchenBoard({ branchId }: KitchenBoardProps) {
@@ -176,6 +185,9 @@ export default function KitchenBoard({ branchId }: KitchenBoardProps) {
     () => sortTicketsForKitchen(filterTicketsByStation(tickets, station), now),
     [tickets, station, now],
   );
+  const otherTickets = visibleTickets.filter(
+    (ticket) => !(KITCHEN_TICKET_STATUSES as readonly string[]).includes(getTicketStatus(ticket)),
+  );
 
   const toggleSound = useCallback(() => {
     setMuted((current) => {
@@ -194,36 +206,40 @@ export default function KitchenBoard({ branchId }: KitchenBoardProps) {
 
   return (
     <div
-      className="mx-auto w-full max-w-[var(--layout-content-wide-max-width)] space-y-4"
+      className="deck-wrap space-y-3"
       data-testid="kitchen-board"
       data-connected={connected ? "true" : "false"}
     >
-      <header className="panel flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="page-title">{t("kitchen.title")}</h1>
-          <p className="page-subtitle mt-0">{t("kitchen.subtitle")}</p>
-        </div>
-        <div className="toolbar">
-          <Badge
-            tone={connected ? "success" : "neutral"}
-            data-testid="kitchen-connection"
-            aria-live="polite"
-          >
-            <Radio size={12} aria-hidden="true" />
-            {connected
-              ? t("kitchen.connection.live")
-              : t("kitchen.connection.offline")}
-          </Badge>
-          <SoundToggle muted={muted} onToggle={toggleSound} />
-        </div>
-      </header>
+      <DeckHead
+        eyebrow={t("kitchen.title")}
+        title={t("kitchen.title")}
+        description={t("kitchen.subtitle")}
+        actions={
+          <>
+            <span data-testid="kitchen-connection" aria-live="polite">
+              <DeckStatus tone={connected ? "ready" : "neutral"}>
+                <Radio size={12} aria-hidden="true" />
+                {connected
+                  ? t("kitchen.connection.live")
+                  : t("kitchen.connection.offline")}
+              </DeckStatus>
+            </span>
+            <SoundToggle muted={muted} onToggle={toggleSound} />
+          </>
+        }
+      />
 
-      <div className="panel flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between">
+      <DeckPanel
+        eyebrow={t("kitchen.title")}
+        title={t("kitchen.filters.stationLabel")}
+        actions={
+          <p className="shrink-0 text-xs font-medium text-muted tabular-nums">
+            {t("kitchen.filters.summary", { count: visibleTickets.length })}
+          </p>
+        }
+      >
         <StationFilter value={station} onChange={setStation} />
-        <p className="shrink-0 text-xs font-medium text-muted tabular-nums">
-          {t("kitchen.filters.summary", { count: visibleTickets.length })}
-        </p>
-      </div>
+      </DeckPanel>
 
       <div
         className="sr-only"
@@ -240,21 +256,64 @@ export default function KitchenBoard({ branchId }: KitchenBoardProps) {
         <EmptyState label={t("kitchen.empty")} />
       ) : null}
 
-      {/* Grid stretch (the default) keeps tickets in the same visual row at the
-          same height regardless of how many order lines each ticket has. */}
       <div
-        className="grid items-stretch gap-3 sm:grid-cols-2 xl:grid-cols-3"
+        className="grid items-start gap-3 sm:grid-cols-2 xl:grid-cols-5"
         data-testid="kitchen-ticket-list"
       >
-        {visibleTickets.map((ticket) => (
-          <TicketCard
-            key={ticket.id}
-            ticket={ticket}
-            now={now}
-            updating={isUpdating && pendingUpdate?.id === ticket.id}
-            onUpdate={handleUpdate}
-          />
-        ))}
+        {KITCHEN_TICKET_STATUSES.map((status) => {
+          const columnTickets = visibleTickets.filter(
+            (ticket) => getTicketStatus(ticket) === status,
+          );
+          return (
+            <DeckPanel
+              key={status}
+              title={t(`kitchen.status.${status.toLowerCase()}`)}
+              actions={
+                <DeckStatus tone={kitchenTone(status)}>{columnTickets.length}</DeckStatus>
+              }
+              bodyClassName="space-y-2"
+            >
+              {columnTickets.map((ticket) => (
+                <div
+                  key={ticket.id}
+                  className="deck-ticket"
+                  data-priority={isPriorityTicket(ticket) ? "high" : undefined}
+                  data-status={status === "PREPARING" ? "preparing" : undefined}
+                >
+                  <TicketCard
+                    ticket={ticket}
+                    now={now}
+                    updating={isUpdating && pendingUpdate?.id === ticket.id}
+                    onUpdate={handleUpdate}
+                  />
+                </div>
+              ))}
+              {!columnTickets.length ? <DeckEmpty title={t("common.states.empty")} /> : null}
+            </DeckPanel>
+          );
+        })}
+        {otherTickets.length ? (
+          <DeckPanel
+            title={t("common.labels.status")}
+            actions={<DeckStatus tone="active">{otherTickets.length}</DeckStatus>}
+            bodyClassName="space-y-2"
+          >
+            {otherTickets.map((ticket) => (
+              <div
+                key={ticket.id}
+                className="deck-ticket"
+                data-priority={isPriorityTicket(ticket) ? "high" : undefined}
+              >
+                <TicketCard
+                  ticket={ticket}
+                  now={now}
+                  updating={isUpdating && pendingUpdate?.id === ticket.id}
+                  onUpdate={handleUpdate}
+                />
+              </div>
+            ))}
+          </DeckPanel>
+        ) : null}
       </div>
     </div>
   );

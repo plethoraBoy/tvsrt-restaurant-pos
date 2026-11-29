@@ -23,6 +23,23 @@ function errorPagePath(electron: ElectronApi): string {
     : path.join(__dirname, "..", "..", "resources", "error.html");
 }
 
+/**
+ * The desktop app is a POS terminal, not a general browser window. The marker
+ * is only honoured by the renderer when the preload bridge is also present.
+ */
+export function terminalStartUrl(url: string, locale: string): string {
+  const parsed = new URL(url);
+  if (parsed.protocol === "file:") {
+    parsed.searchParams.set("terminal", "1");
+    parsed.hash = "";
+    return parsed.toString();
+  }
+  parsed.pathname = `/${locale === "ta" ? "ta" : "en"}/pos`;
+  parsed.search = "?terminal=1";
+  parsed.hash = "";
+  return parsed.toString();
+}
+
 export async function createMainWindow(
   electron: ElectronApi,
   services: DesktopServices,
@@ -85,7 +102,7 @@ export async function createMainWindow(
   });
 
   try {
-    await window.loadURL(resolution.url);
+    await window.loadURL(terminalStartUrl(resolution.url, locale));
   } catch {
     if (window.isDestroyed()) return window;
     const localizedPage = writeErrorPage(

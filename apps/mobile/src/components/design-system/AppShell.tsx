@@ -1,6 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { Text, useWindowDimensions, View } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import type { ReactNode } from "react";
+import { Text, View } from "react-native";
 import { EmptyState } from "./EmptyState";
 import { LoadingDots, PressableScale } from "./primitives";
 
@@ -12,24 +11,29 @@ export interface AppHeaderProps {
   topInset?: number;
 }
 
-/** Compact POS header: no extra top band, one strong title, small action cluster. */
+/** Compact Service Deck command/status band: wordmark, route, connection and actions. */
 export function AppHeader({ title, subtitle, actions, topInset = 0 }: AppHeaderProps) {
   return (
     <View
       accessibilityRole="header"
-      className="shrink-0 border-b border-border bg-surface-raised"
+      className="shrink-0 border-b border-border bg-surface"
       style={{ paddingTop: topInset }}
     >
-      <View className="w-full max-w-content self-center flex-row items-center justify-between gap-3 px-4 py-2 md:px-6">
+      <View className="h-12 w-full max-w-content flex-row items-center gap-3 self-center px-3 md:px-4">
         <View className="min-w-0 flex-1 gap-0.5">
-          <Text className="text-title font-bold text-foreground" numberOfLines={1}>
-            {title}
+          <Text className="text-eyebrow font-semibold uppercase text-primary" numberOfLines={1}>
+            Skyview POS · Service Deck
           </Text>
-          {subtitle ? (
-            <Text className="text-caption text-muted-foreground" numberOfLines={1}>
-              {subtitle}
+          <View className="min-w-0 flex-row items-baseline gap-2">
+            <Text className="shrink-0 text-label font-semibold text-foreground" numberOfLines={1}>
+              {title}
             </Text>
-          ) : null}
+            {subtitle ? (
+              <Text className="min-w-0 flex-1 text-micro text-muted-foreground" numberOfLines={1}>
+                {subtitle}
+              </Text>
+            ) : null}
+          </View>
         </View>
         {actions ? <View className="shrink-0 flex-row items-center gap-2">{actions}</View> : null}
       </View>
@@ -51,10 +55,7 @@ export interface AppFooterNavProps<T extends string> {
   label?: string;
 }
 
-/**
- * Five-item mobile footer navigation. The selected item gets a top rule,
- * accent icon/label and a dot below the label; other items use muted tokens.
- */
+/** Labelled Service Deck footer: selected item gets an accent rule, icon and label. */
 export function AppFooterNav<T extends string>({
   items,
   value,
@@ -62,25 +63,6 @@ export function AppFooterNav<T extends string>({
   bottomInset = 0,
   label = "Main navigation",
 }: AppFooterNavProps<T>) {
-  const { width } = useWindowDimensions();
-  const selectedIndex = Math.max(
-    0,
-    items.findIndex((item) => item.key === value),
-  );
-  const contentWidth = Math.min(width, 1100);
-  const itemWidth = contentWidth / Math.max(items.length, 1);
-  const indicatorWidth = 24;
-  const targetX = itemWidth * selectedIndex + itemWidth / 2 - indicatorWidth / 2;
-
-  const slide = useSharedValue(targetX);
-  useEffect(() => {
-    slide.value = withTiming(targetX, { duration: 220, easing: Easing.out(Easing.cubic) });
-  }, [slide, targetX]);
-
-  const indicatorStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: slide.value }],
-  }));
-
   return (
     <View
       accessibilityRole="tablist"
@@ -88,12 +70,7 @@ export function AppFooterNav<T extends string>({
       className="shrink-0 border-t border-border bg-surface"
       style={{ paddingBottom: Math.max(bottomInset, 8) }}
     >
-      <View className="relative h-16 w-full max-w-content flex-row self-center">
-        <Animated.View
-          pointerEvents="none"
-          className="absolute bottom-1 h-1 rounded-full bg-primary"
-          style={[{ width: indicatorWidth }, indicatorStyle]}
-        />
+      <View className="h-14 w-full max-w-content flex-row self-center">
         {items.map((item) => {
           const selected = item.key === value;
           return (
@@ -104,16 +81,19 @@ export function AppFooterNav<T extends string>({
               accessibilityRole="tab"
               accessibilityLabel={item.label}
               accessibilityState={{ selected }}
-              className="h-16 flex-1 items-center justify-center"
+              className="min-h-14 flex-1 border-border px-1"
+              contentClassName="relative h-14 items-center justify-center gap-1"
             >
-              <View
-                className={[
-                  "h-11 w-11 items-center justify-center rounded-full",
-                  selected ? "bg-primary-light" : "bg-transparent",
-                ].join(" ")}
+              {selected ? (
+                <View className="absolute top-0 h-0.5 w-8 bg-primary" accessibilityElementsHidden />
+              ) : null}
+              {item.icon}
+              <Text
+                className={`w-full text-center text-micro font-semibold ${selected ? "text-primary" : "text-muted-foreground"}`}
+                numberOfLines={1}
               >
-                {item.icon}
-              </View>
+                {item.label}
+              </Text>
             </PressableScale>
           );
         })}
@@ -124,7 +104,7 @@ export function AppFooterNav<T extends string>({
 
 export function AppCard({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <View className={`rounded-2xl border border-border bg-surface p-4 shadow-sm ${className}`}>
+    <View className={`rounded-md border border-border bg-surface p-4 ${className}`}>
       {children}
     </View>
   );
@@ -156,7 +136,7 @@ export function ErrorState({
   onAction?: () => void;
 }) {
   return (
-    <View className="flex-1 bg-background px-4">
+    <View className="flex-1 bg-background px-3 md:px-4">
       <EmptyState
         title={title}
         description={description}

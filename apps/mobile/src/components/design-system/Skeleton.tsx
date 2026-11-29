@@ -52,13 +52,15 @@ export function SkeletonLine({ width = "100%" }: { width?: number | string }) {
   return <Skeleton width={width} height={14} className="rounded-lg" />;
 }
 
-/** Product-grid placeholder: image tile + two text lines. */
+/** Product-ledger placeholder: thumbnail + two text lines. */
 export function SkeletonCard() {
   return (
-    <View className="w-full max-w-md gap-2 rounded-2xl border border-border bg-surface p-3">
-      <Skeleton height={96} className="rounded-xl" />
-      <SkeletonLine width="80%" />
-      <SkeletonLine width="45%" />
+    <View className="min-h-16 w-full flex-row items-center gap-3 border-b border-border py-2">
+      <Skeleton width={48} height={48} className="rounded-sm" />
+      <View className="min-w-0 flex-1 gap-2">
+        <SkeletonLine width="80%" />
+        <SkeletonLine width="45%" />
+      </View>
     </View>
   );
 }

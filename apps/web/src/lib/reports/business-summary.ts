@@ -141,16 +141,16 @@ export function businessSummaryHeadline(
 ): BusinessSummaryHeadlineMetric[] {
   const comparisons: Partial<Record<BusinessSummaryHeadlineKey, MetricComparison>> = report
     ? {
-        sales: report.comparison.sales,
-        orders: report.comparison.orders,
-        buy: report.comparison.buy,
-        payroll: report.comparison.payroll,
+        sales: report.comparison?.sales,
+        orders: report.comparison?.orders,
+        buy: report.comparison?.buy,
+        payroll: report.comparison?.payroll,
       }
     : {};
 
   return HEADLINE_KEYS.map((key) => ({
     key,
-    value: asNumber(report?.headline[key]),
+    value: asNumber(report?.headline?.[key]),
     comparison: comparisons[key],
     format: HEADLINE_NUMBER_KEYS.includes(key) ? "number" : "money",
   }));
@@ -187,30 +187,30 @@ export interface BusinessSummaryMetrics {
 /** Flattens the nested report into finite numbers, so the UI never renders NaN. */
 export function businessSummaryMetrics(report?: BusinessSummaryReport): BusinessSummaryMetrics {
   return {
-    itemsSold: asNumber(report?.cart.itemsSold),
-    averageItemsPerOrder: asNumber(report?.cart.averageItemsPerOrder),
-    averageBasketValue: asNumber(report?.cart.averageBasketValue),
-    ordersTotal: asNumber(report?.orders.total),
-    pending: asNumber(report?.orders.pending),
-    completed: asNumber(report?.orders.completed),
-    cancelled: asNumber(report?.orders.cancelled),
-    conversionRate: asNumber(report?.orders.conversionRate),
-    salesTotal: asNumber(report?.sales.total),
-    tax: asNumber(report?.sales.tax),
-    discount: asNumber(report?.sales.discount),
-    serviceCharge: asNumber(report?.sales.serviceCharge),
-    deliveryCharge: asNumber(report?.sales.deliveryCharge),
-    refunds: asNumber(report?.sales.refunds),
-    netSales: asNumber(report?.sales.netSales),
-    headcount: asNumber(report?.staff.headcount),
-    monthlyPayroll: asNumber(report?.staff.monthlyPayroll),
-    periodPayroll: asNumber(report?.staff.periodPayroll),
-    attendanceHours: asNumber(report?.staff.attendanceHours),
-    buyTotal: asNumber(report?.procurement.buyTotal),
-    sellTotal: asNumber(report?.procurement.sellTotal),
-    grossMargin: asNumber(report?.procurement.grossMargin),
-    purchaseOrders: asNumber(report?.procurement.purchaseOrders),
-    receivedOrders: asNumber(report?.procurement.receivedOrders),
-    pendingOrders: asNumber(report?.procurement.pendingOrders),
+    itemsSold: asNumber(report?.cart?.itemsSold),
+    averageItemsPerOrder: asNumber(report?.cart?.averageItemsPerOrder),
+    averageBasketValue: asNumber(report?.cart?.averageBasketValue),
+    ordersTotal: asNumber(report?.orders?.total),
+    pending: asNumber(report?.orders?.pending),
+    completed: asNumber(report?.orders?.completed),
+    cancelled: asNumber(report?.orders?.cancelled),
+    conversionRate: asNumber(report?.orders?.conversionRate),
+    salesTotal: asNumber(report?.sales?.total),
+    tax: asNumber(report?.sales?.tax),
+    discount: asNumber(report?.sales?.discount),
+    serviceCharge: asNumber(report?.sales?.serviceCharge),
+    deliveryCharge: asNumber(report?.sales?.deliveryCharge),
+    refunds: asNumber(report?.sales?.refunds),
+    netSales: asNumber(report?.sales?.netSales),
+    headcount: asNumber(report?.staff?.headcount),
+    monthlyPayroll: asNumber(report?.staff?.monthlyPayroll),
+    periodPayroll: asNumber(report?.staff?.periodPayroll),
+    attendanceHours: asNumber(report?.staff?.attendanceHours),
+    buyTotal: asNumber(report?.procurement?.buyTotal),
+    sellTotal: asNumber(report?.procurement?.sellTotal),
+    grossMargin: asNumber(report?.procurement?.grossMargin),
+    purchaseOrders: asNumber(report?.procurement?.purchaseOrders),
+    receivedOrders: asNumber(report?.procurement?.receivedOrders),
+    pendingOrders: asNumber(report?.procurement?.pendingOrders),
   };
 }

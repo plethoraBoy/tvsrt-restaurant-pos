@@ -1094,7 +1094,8 @@
       "QR": "QR payment",
       "CARD": "Card",
       "ONLINE": "Online",
-      "BANK_TRANSFER": "Bank transfer"
+      "BANK_TRANSFER": "Bank transfer",
+      "0": "Unspecified"
     },
     "recordPayment": "Record payment",
     "paymentRecorded": "Payment recorded",

@@ -250,7 +250,7 @@ describe("Next proxy wrapper environment", () => {
 
   it("builds the backend before packaging and targets production by default", () => {
     const source = fs.readFileSync(path.join(repoRoot, "scripts", "build-desktop-prod.mjs"), "utf8");
-    expect(source).toContain('"workspace", "@restaurant-pos/backend", "build"');
+    expect(source).toContain('path.join(root, "..", "tvsrt-backend"), "build"');
     expect(source).toContain("BACKEND_ORIGIN: backendOrigin");
     expect(source).toContain("NEXT_PUBLIC_SOCKET_URL: socketUrl");
     expect(source).toContain('const prodBackendOrigin = "https://skyview-all-api.onrender.com"');

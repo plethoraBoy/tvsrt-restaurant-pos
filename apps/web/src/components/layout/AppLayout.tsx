@@ -7,8 +7,6 @@ import {
   Bell,
   Check,
   ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
   ChevronsUpDown,
   Command,
   LayoutDashboard,
@@ -16,7 +14,6 @@ import {
   MapPin,
   Menu,
   Search,
-  X,
   Zap,
 } from "lucide-react";
 import {
@@ -29,23 +26,23 @@ import {
   DropdownItem,
   DropdownSeparator,
   DropdownTrigger,
-  Tooltip,
 } from "@restaurant-pos/ui";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import NavSearchDialog from "@/components/layout/NavSearchDialog";
 import NotificationCenterDialog from "@/components/layout/NotificationCenterDialog";
 import ThemeSwitcher from "@/components/layout/ThemeSwitcher";
 import ThemeToggle from "@/components/layout/ThemeToggle";
-import BrandLogo from "@/components/shared/BrandLogo";
 import BrandMark from "@/components/shared/BrandMark";
 import { performLogout } from "@/components/auth/logout";
 import type { BranchRecord } from "@/components/business/types";
 import api from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { isDesktopTerminalRequest } from "@/lib/desktopTerminal";
 import { connectSocket } from "@/lib/socket";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/store/authStore";
 import { usePermissions } from "@/hooks/usePermissions";
+import { usePosHardwareStatus } from "@/hooks/usePosHardwareStatus";
 import { useHash } from "@/hooks/useHash";
 import { useNavigationStore } from "@/store/navigationStore";
 import { useThemeModeAuthority } from "@/store/themeStore";
@@ -112,6 +109,16 @@ function subscribeNoop() {
   return () => {};
 }
 
+function subscribeTerminal(listener: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("popstate", listener);
+  return () => window.removeEventListener("popstate", listener);
+}
+
+function getServerTerminalSnapshot() {
+  return false;
+}
+
 function getShortcutHint() {
   return typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform)
     ? "⌘K"
@@ -123,11 +130,11 @@ function getServerShortcutHint() {
 }
 
 /**
- * Brand/workspace switcher for the sidebar header. It reuses the same store
- * actions, branch query and socket wiring as BranchSelector so both controls
- * stay in sync; it only changes the presentation, not the behaviour.
+ * Branch control in the command band. It reuses the store actions, branch
+ * query and socket wiring from the previous workspace switcher; only the
+ * presentation changed for the Service Deck shell.
  */
-function WorkspaceSwitcher({ collapsed }: { collapsed: boolean }) {
+function WorkspaceSwitcher() {
   const t = useTranslations();
   const queryClient = useQueryClient();
   const user = useAuthStore((state) => state.user);
@@ -154,74 +161,35 @@ function WorkspaceSwitcher({ collapsed }: { collapsed: boolean }) {
 
   const visual = (
     <>
-      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-[var(--app-chrome-accent)] shadow-sm">
-        <BrandMark width={20} surface="dark" alt="" loading="eager" />
-      </span>
-      {!collapsed ? (
-        <span className="min-w-0 flex-1 text-left">
-          <span className="block truncate text-[13px] font-semibold leading-tight text-[var(--app-chrome-fg)]">
-            {t("app.name")}
-          </span>
-          <span className="block truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--app-chrome-muted)]">
-            {t("app.shell.tagline")}
-          </span>
-        </span>
-      ) : null}
-      {!collapsed && canSwitch ? (
-        <ChevronsUpDown size={14} className="shrink-0 text-[var(--app-chrome-muted)]" aria-hidden />
-      ) : null}
+      <MapPin size={14} className="shrink-0 opacity-75" aria-hidden />
+      <span className="max-w-[170px] truncate font-semibold">{branchLabel}</span>
+      {canSwitch ? <ChevronsUpDown size={13} className="shrink-0 opacity-70" aria-hidden /> : null}
     </>
   );
 
-  const shellClass = cn(
-    "flex min-w-0 items-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--app-chrome-line)] bg-[var(--app-chrome-hover)] px-2 py-2 text-left text-[var(--app-chrome-fg)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-active)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-chrome-bg)]",
-    collapsed && "justify-center px-1.5",
-  );
+  const shellClass =
+    "deck-command__meta rounded-[3px] border border-white/20 px-2 py-1.5 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white";
 
-  const tooltipLabel = `${t("app.name")} · ${branchLabel}`;
+  const tooltipLabel = `${t("app.shell.selectBranch")}: ${branchLabel}`;
 
   if (!canSwitch) {
-    const shell = (
+    return (
       <div className={shellClass} title={tooltipLabel} aria-label={tooltipLabel}>
         {visual}
       </div>
     );
-    return collapsed ? (
-      <Tooltip content={tooltipLabel} side="right">
-        {shell}
-      </Tooltip>
-    ) : (
-      shell
-    );
   }
-
-  const trigger = (
-    <DropdownTrigger
-      className={shellClass}
-      aria-label={`${t("app.shell.selectBranch")}: ${branchLabel}`}
-      title={tooltipLabel}
-    >
-      {visual}
-    </DropdownTrigger>
-  );
 
   return (
     <Dropdown placement="bottom-start">
-      {collapsed ? (
-        <Tooltip content={tooltipLabel} side="right">
-          {trigger}
-        </Tooltip>
-      ) : (
-        trigger
-      )}
+      <DropdownTrigger className={shellClass} aria-label={tooltipLabel} title={tooltipLabel}>
+        {visual}
+      </DropdownTrigger>
       <DropdownContent label={t("app.shell.selectBranch")} className="w-64">
         <p className="px-2 pb-1 text-micro font-semibold uppercase tracking-wider text-muted">
           {t("app.shell.selectBranch")}
         </p>
-        <DropdownItem
-          icon={<Check size={14} aria-hidden />}
-          onSelect={() => selectBranch(undefined)}
-        >
+        <DropdownItem icon={<Check size={14} aria-hidden />} onSelect={() => selectBranch(undefined)}>
           {t("common.labels.allBranches")}
         </DropdownItem>
         {branches.length === 0 ? (
@@ -237,9 +205,7 @@ function WorkspaceSwitcher({ collapsed }: { collapsed: boolean }) {
             >
               <span className="flex min-w-0 flex-col">
                 <span className="truncate">{branch.name}</span>
-                {branch.code ? (
-                  <span className="truncate text-micro text-muted">{branch.code}</span>
-                ) : null}
+                {branch.code ? <span className="truncate text-micro text-muted">{branch.code}</span> : null}
               </span>
             </DropdownItem>
           ))
@@ -259,29 +225,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const hash = useHash();
   const now = useClock();
+  const hardware = usePosHardwareStatus();
   const { preference: themePreference, resolvedMode } = useThemeModeAuthority();
   const themeBuilderConfig = useThemeBuilderStore((state) => state.config);
 
   const hydrateNavigation = useNavigationStore((state) => state.hydrate);
-  const navCollapsed = useNavigationStore((state) => state.collapsed);
-  const expanded = useNavigationStore((state) => state.expanded);
   const layout = useNavigationStore((state) => state.layout);
   const mobileMode = useNavigationStore((state) => state.mobileMode);
   const surface = useNavigationStore((state) => state.surface);
-  const setCollapsed = useNavigationStore((state) => state.setCollapsed);
-  const toggleSection = useNavigationStore((state) => state.toggleSection);
   const recordVisit = useNavigationStore((state) => state.recordVisit);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
+  const terminalMode = useSyncExternalStore(subscribeTerminal, isDesktopTerminalRequest, getServerTerminalSnapshot);
   const shortcutHint = useSyncExternalStore(subscribeNoop, getShortcutHint, getServerShortcutHint);
-
-  // Layout presets own the collapsed state; the toggle remains available for
-  // the standard/floating/topDropdown layouts.
-  const collapsed =
-    layout === "expanded" ? false : layout === "compact" ? true : navCollapsed;
 
   useEffect(() => {
     hydrateNavigation();
@@ -413,89 +372,73 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     router.replace("/login");
   };
 
-  const toggleCollapsed = () => {
-    if (layout === "compact" || layout === "expanded") return;
-    setCollapsed(!navCollapsed);
-  };
+  const railIds: NavKey[] = [
+    "executiveDashboard",
+    "posTerminal",
+    "orderManagement",
+    "tableManagement",
+    "kitchenDisplaySystem",
+    "inventoryDashboard",
+    "salesReports",
+    "staffManagement",
+    "auditDashboard",
+    "applicationSettings",
+  ];
+  const railEntries = railIds
+    .map((id) => navItems.find((item) => item.id === id))
+    .filter((entry): entry is VisibleNavItem => Boolean(entry?.to));
 
-  const renderNavItem = (item: VisibleNavItem) => {
+  const renderRailItem = (item: VisibleNavItem) => {
     const Icon = item.icon;
     const active = isActive(item);
-    // Hierarchy comes from the parent chevron + indented guide line on the
-    // child <ul>, not from colour. Active only marks the current route.
-    const className = cn(
-      "nav-link gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-[13px] leading-5 text-[var(--app-chrome-muted)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-hover)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-chrome-bg)]",
-      active &&
-        "bg-[var(--app-chrome-active)] text-[var(--app-chrome-fg)] shadow-[inset_3px_0_0_0_var(--app-chrome-fg)] hover:bg-[var(--app-chrome-hover)] hover:text-[var(--app-chrome-fg)]",
-      collapsed && "justify-center px-2 py-2.5",
-    );
-    const content = (
-      <>
-        <Icon
-          size={17}
-          className={cn("shrink-0 text-[var(--app-chrome-muted)]", active && "text-[var(--app-chrome-fg)]")}
-          aria-hidden
-        />
-        {!collapsed ? (
-          <span className="min-w-0 flex-1 truncate" title={item.label}>
-            {item.label}
-          </span>
-        ) : null}
-        {active && !collapsed ? (
-          <span className="ms-auto size-1.5 shrink-0 rounded-full bg-[var(--app-chrome-fg)]" aria-hidden />
-        ) : null}
-        {collapsed && active ? <span className="sr-only">{item.label}</span> : null}
-      </>
-    );
-
-    const control =
-      item.action === "notifications" ? (
-        <button
-          type="button"
-          className={className}
-          data-active={active ? "true" : undefined}
-          onClick={() => {
-            setSearchOpen(false);
-            setNotificationsOpen(true);
-            setMobileOpen(false);
-          }}
-        >
-          {content}
-        </button>
-      ) : (
-        <Link
-          href={item.to ?? "/"}
-          onClick={() => {
-            setMobileOpen(false);
-            if (item.id) recordVisit(item.id);
-          }}
-          className={className}
-          data-active={active ? "true" : undefined}
-          aria-current={active ? "page" : undefined}
-          data-nav-entry={item.id}
-          data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
-        >
-          {content}
-        </Link>
-      );
-
     return (
-      <li key={`${item.id}-${item.to ?? item.action ?? "action"}`}>
-        {collapsed ? (
-          <Tooltip content={item.label} side="right">
-            {control}
-          </Tooltip>
-        ) : (
-          control
+      <Link
+        key={`${item.id}-${item.to}`}
+        href={item.to ?? "/"}
+        onClick={() => {
+          setMobileOpen(false);
+          if (item.id) recordVisit(item.id);
+        }}
+        className="deck-rail__item"
+        data-active={active ? "true" : undefined}
+        aria-current={active ? "page" : undefined}
+        data-nav-entry={item.id}
+        data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
+      >
+        <Icon size={15} aria-hidden />
+        <span>{item.label}</span>
+      </Link>
+    );
+  };
+
+  const renderDrawerItem = (item: VisibleNavItem) => {
+    const Icon = item.icon;
+    const active = isActive(item);
+    return (
+      <Link
+        key={`${item.id}-${item.to ?? item.action ?? "action"}`}
+        href={item.to ?? "/"}
+        onClick={() => {
+          setMobileOpen(false);
+          if (item.id) recordVisit(item.id);
+        }}
+        className={cn(
+          "flex min-h-10 items-center gap-2 rounded-[3px] px-2 text-[13px] text-muted hover:bg-surface hover:text-foreground",
+          active && "bg-primary/10 font-semibold text-primary",
         )}
-      </li>
+        data-active={active ? "true" : undefined}
+        data-nav-entry={item.id}
+      >
+        <Icon size={15} aria-hidden />
+        <span className="truncate">{item.label}</span>
+      </Link>
     );
   };
 
   return (
     <div
       className={cn(
-        "app-shell flex min-h-0 overflow-hidden",
+        "app-shell deck-shell flex min-h-0 flex-col overflow-hidden",
         `app-shell--${layout}`,
         `app-shell--nav-${surface}`,
       )}
@@ -504,350 +447,222 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       data-nav-surface={surface}
       data-theme-preference={themePreference}
       data-theme-mode={resolvedMode}
+      data-terminal={terminalMode ? "true" : undefined}
     >
-      {mobileOpen ? (
-        <button
-          type="button"
-          aria-label={t("common.actions.close")}
-          className="fixed inset-0 z-30 bg-overlay md:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      ) : null}
-
-      <aside
-        data-collapsed={collapsed ? "true" : "false"}
-        data-testid="app-sidebar"
-        className={cn(
-          "sidebar fixed inset-y-0 left-0 z-40 flex w-[min(var(--layout-sidebar-mobile-width),var(--layout-sidebar-mobile-viewport-max))] flex-col border-r border-[var(--app-chrome-line)] bg-[var(--app-chrome-bg)] text-[var(--app-chrome-fg)] transition-[width,transform] duration-[var(--theme-sidebar-collapse-ms)] md:static md:w-[var(--theme-sidebar-width)] md:translate-x-0",
-          collapsed && "md:w-[var(--theme-sidebar-collapsed-width)]",
-          mobileOpen ? "translate-x-0" : "-translate-x-full",
-        )}
-      >
-        {/* Brand + workspace switcher. Same behaviour as BranchSelector. */}
-        <div
-          className={cn(
-            "flex shrink-0 items-center gap-2 border-b border-[var(--app-chrome-line)] px-4 py-4",
-            collapsed && "justify-center px-2 py-3",
-          )}
-        >
-          <div className="min-w-0 flex-1">
-            <WorkspaceSwitcher collapsed={collapsed} />
-          </div>
-          <button
-            type="button"
-            className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--app-chrome-muted)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-active)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-chrome-bg)] md:hidden"
-            onClick={() => setMobileOpen(false)}
-            aria-label={t("common.actions.close")}
-            title={t("common.actions.close")}
-          >
-            <X size={18} />
-          </button>
-          {!collapsed ? (
-            <button
-              type="button"
-              className="hidden size-9 shrink-0 place-items-center rounded-[var(--radius-md)] text-[var(--app-chrome-muted)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-active)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-chrome-bg)] md:grid"
-              onClick={toggleCollapsed}
-              aria-label={t("app.shell.collapseSidebar")}
-              title={t("app.shell.collapseSidebar")}
-            >
-              <ChevronsLeft size={17} aria-hidden />
-            </button>
+      <header className={cn("deck-command", terminalMode && "deck-command--terminal")}>
+        <div className="deck-command__brand">
+          <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
+          <span className="hidden text-[13px] font-semibold tracking-[0.01em] sm:block">
+            {t("app.name")}
+          </span>
+        </div>
+        <WorkspaceSwitcher />
+        <div className="hidden items-center gap-4 xl:flex">
+          <span className="deck-command__meta">{formattedDate}</span>
+          <span className="deck-command__meta">
+            <span className="size-1.5 rounded-full bg-[var(--deck-command-accent)]" aria-hidden />
+            {t("app.shell.tagline")}
+          </span>
+          {terminalMode ? (
+            <span className="deck-command__meta" title={hardware.message}>
+              <span
+                className={cn(
+                  "size-1.5 rounded-full",
+                  hardware.printer === "online"
+                    ? "bg-[var(--deck-success)]"
+                    : "bg-[var(--deck-warning)]",
+                )}
+                aria-hidden
+              />
+              {t("hardware.printer")} ·{" "}
+              {t(hardware.printer === "online" ? "hardware.connected" : "hardware.disconnected")}
+            </span>
           ) : null}
         </div>
 
-        <nav
-          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 [scrollbar-color:var(--app-chrome-line)_transparent]"
-          aria-label={t("app.shell.primaryNavigation")}
-        >
-          {visibleSections.map((section) => {
-            const GroupIcon = section.icon ?? LayoutDashboard;
-            const groupOpen = expanded[section.id] !== false;
-            // An active child also marks its parent structurally (accent bar,
-            // brighter label/chevron and guide line) — never by colour alone.
-            const sectionHasActive = section.items.some((item) => isActive(item));
-            return (
-              <div key={section.id} className="mb-2.5 last:mb-0">
-                {!collapsed ? (
-                  <>
-                    {/* Parent row: right chevron rotates down when expanded. */}
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(section.id)}
-                      data-section-active={sectionHasActive ? "true" : undefined}
-                      className={cn(
-                        "flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-2.5 text-left text-[var(--app-chrome-fg)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-hover)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-fg)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-chrome-bg)]",
-                        sectionHasActive &&
-                          "bg-[var(--app-chrome-hover)] shadow-[inset_3px_0_0_0_var(--app-chrome-muted)]",
-                      )}
-                      aria-expanded={groupOpen}
-                      title={section.label}
-                    >
-                      <GroupIcon
-                        size={16}
-                        className={cn(
-                          "shrink-0 text-[var(--app-chrome-muted)]",
-                          sectionHasActive && "text-[var(--app-chrome-strong)]",
-                        )}
-                        aria-hidden
-                      />
-                      <span
-                        className={cn(
-                          "min-w-0 flex-1 text-[12px] font-medium leading-5 tracking-[0.01em] text-[var(--app-chrome-muted)] [overflow-wrap:anywhere]",
-                          sectionHasActive && "text-[var(--app-chrome-fg)]",
-                        )}
-                      >
-                        {section.label}
-                      </span>
-                      <ChevronRight
-                        size={15}
-                        className={cn(
-                          "shrink-0 text-[var(--app-chrome-muted)] transition-transform duration-200",
-                          groupOpen && "rotate-90",
-                          sectionHasActive && "text-[var(--app-chrome-strong)]",
-                        )}
-                        aria-hidden
-                      />
-                    </button>
-                    {/* Children: indentation + thin guide line carry the hierarchy. */}
-                    {groupOpen && section.items.length > 0 ? (
-                      <ul
-                        className={cn(
-                          "ml-[20px] mt-1 space-y-1 border-l py-1 pl-3.5",
-                          sectionHasActive ? "border-[var(--app-chrome-line)]" : "border-[var(--app-chrome-line)]",
-                        )}
-                      >
-                        {section.items.map(renderNavItem)}
-                      </ul>
-                    ) : null}
-                  </>
-                ) : section.items.length > 0 ? (
-                  <>
-                    <div className="mx-2 my-2 h-px bg-[var(--app-chrome-line)]" role="separator" />
-                    <ul className="space-y-0.5">{section.items.map(renderNavItem)}</ul>
-                  </>
-                ) : null}
+        <div className="deck-command__actions">
+          {!terminalMode ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                className="grid size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+                aria-label={t("common.actions.search")}
+                title={`${t("common.actions.search")} · ${shortcutHint}`}
+              >
+                <Search size={17} aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => setQuickOpen(true)}
+                className="hidden size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white sm:grid"
+                aria-label={t("app.shell.quickActions")}
+              >
+                <Zap size={17} aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => setNotificationsOpen(true)}
+                className="grid size-9 place-items-center rounded-[3px] outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+                aria-label={t("app.shell.notifications")}
+              >
+                <Bell size={17} aria-hidden />
+              </button>
+              <div className="hidden sm:block">
+                <ThemeSwitcher iconOnly />
               </div>
+              <div className="hidden sm:block">
+                <LocaleSwitcher iconOnly />
+              </div>
+            </>
+          ) : null}
+          <Dropdown placement="bottom-end">
+            <DropdownTrigger
+              aria-label={user?.name ?? t("app.name")}
+              className="grid size-9 place-items-center rounded-[3px] border border-white/20 text-[11px] font-semibold outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {(user?.name ?? "?").slice(0, 1).toUpperCase()}
+            </DropdownTrigger>
+            <DropdownContent label={user?.name ?? t("app.name")} className="w-56">
+              <div className="border-b border-line px-2 pb-2">
+                <p className="truncate text-sm font-semibold">{user?.name}</p>
+                <p className="truncate text-xs text-muted">{user?.email}</p>
+              </div>
+              {!terminalMode ? (
+                <>
+                  <div className="mt-2 flex items-center gap-2 sm:hidden">
+                    <ThemeToggle />
+                    <span className="text-xs font-medium text-muted">{t("appearance.label")}</span>
+                  </div>
+                  <div className="mt-2 sm:hidden">
+                    <DropdownSeparator />
+                  </div>
+                  <div className="mt-2 flex gap-2 xl:hidden">
+                    <LocaleSwitcher className="w-full text-xs" />
+                    <ThemeSwitcher className="w-full text-xs" />
+                  </div>
+                  <div className="mt-2 xl:hidden">
+                    <DropdownSeparator />
+                  </div>
+                </>
+              ) : null}
+              <DropdownItem variant="danger" icon={<LogOut size={14} aria-hidden />} onSelect={handleLogout}>
+                {t("auth.signOut")}
+              </DropdownItem>
+            </DropdownContent>
+          </Dropdown>
+        </div>
+      </header>
+
+      {!terminalMode ? (
+        <nav className="deck-rail" aria-label={t("app.shell.primaryNavigation")}>
+          {railEntries.map(renderRailItem)}
+          <button
+            type="button"
+            className="deck-rail__item ml-auto"
+            onClick={() => setMobileOpen(true)}
+            aria-label={t("app.shell.more")}
+          >
+            <Menu size={15} aria-hidden />
+            <span>{t("app.shell.more")}</span>
+          </button>
+        </nav>
+      ) : null}
+
+      {!terminalMode ? (
+        <div className="deck-context">
+        <nav aria-label={t("app.shell.breadcrumb")} className="deck-context__crumbs">
+          {breadcrumb.map((crumb, index) => {
+            const last = index === breadcrumb.length - 1;
+            const label = crumb.label ?? (crumb.labelKey ? t(crumb.labelKey) : "");
+            return (
+              <span key={`${label}-${index}`} className="flex min-w-0 items-center gap-1">
+                {index > 0 ? <ChevronRight size={12} aria-hidden /> : null}
+                {crumb.href && !last ? (
+                  <Link href={crumb.href} className="truncate hover:text-foreground">
+                    {label}
+                  </Link>
+                ) : (
+                  <span className={cn("truncate", last && "deck-context__current")} aria-current={last ? "page" : undefined}>
+                    {label}
+                  </span>
+                )}
+              </span>
             );
           })}
         </nav>
-
-
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="topbar flex h-[var(--theme-header-height)] min-h-0 shrink-0 items-center gap-2 px-3 lg:px-6">
+        <div className="deck-context__actions">
+          <span className="hidden font-medium text-foreground sm:block">{currentLabel}</span>
           <button
             type="button"
-            className="btn-ghost size-11 shrink-0 px-0 md:hidden"
-            onClick={() => setMobileOpen(true)}
-            aria-label={t("app.shell.openNavigation")}
+            onClick={() => setSearchOpen(true)}
+            className="rounded-[3px] border border-line px-2 py-1 outline-none hover:bg-surface focus-visible:ring-2 focus-visible:ring-primary/30"
           >
-            <Menu size={19} />
+            {t("common.actions.search")} <span className="ml-1 text-muted">{shortcutHint}</span>
           </button>
-          <button
-            type="button"
-            className="btn-ghost hidden size-11 shrink-0 px-0 md:inline-flex"
-            onClick={toggleCollapsed}
-            aria-label={t(collapsed ? "app.shell.expandSidebar" : "app.shell.collapseSidebar")}
-          >
-            {collapsed ? <ChevronsRight size={18} /> : <ChevronsLeft size={18} />}
-          </button>
-
-          {/* The sidebar is off-canvas on phones, so keep a compact brand in the top bar. */}
-          {/* Below 375px only the symbol fits; the full wordmark returns at 375px+. */}
-          <div className="mr-1 flex min-w-0 shrink-0 items-center md:hidden">
-            <BrandMark
-              width={28}
-              surface="auto"
-              alt={t("app.name")}
-              loading="eager"
-              className="min-[375px]:hidden"
-            />
-            <BrandLogo
-              width={76}
-              surface="auto"
-              alt={t("app.name")}
-              loading="eager"
-              className="hidden min-[375px]:inline-block"
-            />
-          </div>
-
-          <nav
-            aria-label={t("app.shell.breadcrumb")}
-            className="topbar-breadcrumb hidden min-w-0 flex-1 items-center lg:flex"
-          >
-            <ol className="flex min-w-0 items-center gap-1 text-sm text-muted">
-              {breadcrumb.map((crumb, index) => {
-                const last = index === breadcrumb.length - 1;
-                const label = crumb.label ?? (crumb.labelKey ? t(crumb.labelKey) : "");
-                return (
-                  <li key={`${label}-${index}`} className="flex min-w-0 items-center gap-1">
-                    {index > 0 ? (
-                      <ChevronRight
-                        size={14}
-                        className="topbar-breadcrumb__chevron shrink-0 text-subtle"
-                        aria-hidden
-                      />
-                    ) : null}
-                    {crumb.href && !last ? (
-                      <Link
-                        href={crumb.href}
-                        className="truncate rounded-[var(--radius-sm)] px-1 py-0.5 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/20"
-                      >
-                        {label}
-                      </Link>
-                    ) : (
-                      <span
-                        aria-current={last ? "page" : undefined}
-                        className={cn("truncate px-1 py-0.5", last && "font-medium text-foreground")}
-                      >
-                        {label}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-
-          {/* Context blocks stay outside the actions row so sibling buttons
-              keep a single gap utility (no measured 250px+ spread). */}
-
-          <div className="hidden text-right text-xs text-muted 2xl:block">
-            <span className="block truncate font-medium text-foreground">{currentLabel}</span>
-            <span className="block tabular-nums">{formattedDate}</span>
-          </div>
-
-          <div className="topbar-actions ml-auto flex min-w-0 shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="topbar-search hidden h-9 w-56 items-center gap-2 rounded-[var(--theme-header-search-radius)] border bg-[var(--theme-search-bg)] px-2.5 text-xs text-muted shadow-sm outline-none transition-[background-color,border-color,box-shadow] hover:bg-card hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary/20 xl:flex 2xl:w-64"
-            >
-              <span className="topbar-search__icon">
-                <Search size={15} aria-hidden />
-              </span>
-              <span className="flex-1 truncate text-left">{t("common.actions.search")}</span>
-              <span className="kbd">{shortcutHint}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="btn-ghost size-11 shrink-0 px-0 xl:hidden"
-              aria-label={t("common.actions.search")}
-            >
-              <Search size={18} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setQuickOpen(true)}
-              className="btn-ghost hidden size-11 shrink-0 px-0 sm:inline-flex"
-              aria-label={t("app.shell.quickActions")}
-            >
-              <Zap size={18} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setNotificationsOpen(true)}
-              className="btn-ghost size-11 shrink-0 px-0"
-              aria-label={t("app.shell.notifications")}
-            >
-              <Bell size={18} />
-            </button>
-
-            <ThemeSwitcher iconOnly className="hidden sm:inline-flex" />
-            <LocaleSwitcher iconOnly className="hidden sm:inline-flex" />
-
-            <Dropdown placement="bottom-end">
-              <DropdownTrigger
-                aria-label={user?.name ?? t("app.name")}
-                className="group flex size-11 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-primary outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/20"
-              >
-                <span className="grid size-9 place-items-center rounded-full bg-primary/10 transition-colors group-hover:bg-primary/15">
-                  {(user?.name ?? "?").slice(0, 1).toUpperCase()}
-                </span>
-              </DropdownTrigger>
-              <DropdownContent label={user?.name ?? t("app.name")} className="w-56">
-                <div className="border-b border-line px-2 pb-2">
-                  <p className="truncate text-sm font-semibold">{user?.name}</p>
-                  <p className="truncate text-xs text-muted">{user?.email}</p>
-                </div>
-                {/* Below sm the top-bar theme control moves here so the header fits. */}
-                <div className="mt-2 flex items-center gap-2 sm:hidden">
-                  <ThemeToggle />
-                  <span className="text-xs font-medium text-muted">{t("appearance.label")}</span>
-                </div>
-                <div className="mt-2 sm:hidden">
-                  <DropdownSeparator />
-                </div>
-                <div className="mt-2 flex gap-2 xl:hidden">
-                  <LocaleSwitcher className="w-full text-xs" />
-                  <ThemeSwitcher className="w-full text-xs" />
-                </div>
-                <div className="mt-2 xl:hidden">
-                  <DropdownSeparator />
-                </div>
-                <DropdownItem
-                  variant="danger"
-                  icon={<LogOut size={14} aria-hidden />}
-                  onSelect={handleLogout}
-                >
-                  {t("auth.signOut")}
-                </DropdownItem>
-              </DropdownContent>
-            </Dropdown>
-          </div>
-        </header>
-
-        <main
-          id="main-content"
-          className="app-main min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain bg-background"
-        >
-          {children}
-        </main>
-
-        {mobileMode === "bottom" ? (
-          <nav
-            aria-label={t("app.shell.mobileNavigation")}
-            className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-30 grid border-t border-[var(--app-chrome-line)] bg-[var(--app-chrome-bg-blur)] pb-[env(safe-area-inset-bottom)] text-[var(--app-chrome-fg)] backdrop-blur md:hidden"
-            style={{
-              gridTemplateColumns: `repeat(${mobileEntries.length + 1}, minmax(0, 1fr))`,
-            }}
-          >
-            {mobileEntries.map((entry) => {
-              const Icon = entry.icon;
-              const active = isActive(entry);
-              return (
-                <Link
-                  key={entry.id}
-                  href={entry.to ?? "/"}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "flex min-h-16 flex-col items-center justify-center gap-1 px-1 pt-2 text-micro font-semibold text-[var(--app-chrome-muted)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-hover)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--app-chrome-fg)]",
-                    active &&
-                      "bg-[var(--app-chrome-active)] text-[var(--app-chrome-fg)] shadow-[inset_0_3px_0_0_var(--app-chrome-fg)] hover:bg-[var(--app-chrome-hover)]",
-                  )}
-                >
-                  <Icon size={20} aria-hidden />
-                  <span className="max-w-full truncate">{entry.label}</span>
-                </Link>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="flex min-h-16 flex-col items-center justify-center gap-1 px-1 pt-2 text-micro font-semibold text-[var(--app-chrome-muted)] outline-none transition-colors duration-150 hover:bg-[var(--app-chrome-hover)] hover:text-[var(--app-chrome-fg)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--app-chrome-fg)]"
-            >
-              <Menu size={20} aria-hidden />
-              <span className="max-w-full truncate">{t("app.shell.more")}</span>
-            </button>
-          </nav>
-        ) : null}
+        </div>
       </div>
+      ) : null}
+
+      <main id="main-content" className="deck-main">
+        {children}
+      </main>
+
+      {!terminalMode && mobileMode === "bottom" ? (
+        <nav
+          aria-label={t("app.shell.mobileNavigation")}
+          className="deck-rail fixed inset-x-0 bottom-0 z-30 border-t border-[var(--deck-line)] bg-[var(--deck-surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
+          style={{ gridTemplateColumns: `repeat(${mobileEntries.length + 1}, minmax(0, 1fr))` }}
+        >
+          {mobileEntries.map((entry) => {
+            const Icon = entry.icon;
+            const active = isActive(entry);
+            return (
+              <Link
+                key={entry.id}
+                href={entry.to ?? "/"}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+                className="deck-rail__item justify-center"
+                data-active={active ? "true" : undefined}
+              >
+                <Icon size={18} aria-hidden />
+                <span className="max-w-[72px] truncate">{entry.label}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="deck-rail__item justify-center"
+            aria-label={t("app.shell.more")}
+          >
+            <Menu size={18} aria-hidden />
+            <span>{t("app.shell.more")}</span>
+          </button>
+        </nav>
+      ) : null}
+
+      {!terminalMode ? (
+        <>
+          <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
+        <DialogContent closeLabel={t("common.actions.close")} className="deck-sheet p-0 sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-base">{t("app.shell.more")}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3 pb-4">
+            {visibleSections.map((section) => (
+              <section key={section.id}>
+                <p className="deck-eyebrow px-2">{section.label}</p>
+                <div className="mt-1 space-y-0.5">{section.items.map(renderDrawerItem)}</div>
+              </section>
+            ))}
+            {visibleSections.length === 0 ? (
+              <p className="px-2 py-4 text-sm text-muted">{t("app.shell.noMatchingScreens")}</p>
+            ) : null}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <NavSearchDialog
         open={searchOpen}
@@ -860,11 +675,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         }}
       />
 
-      <NotificationCenterDialog
-        open={notificationsOpen}
-        onOpenChange={setNotificationsOpen}
-        can={can}
-      />
+      <NotificationCenterDialog open={notificationsOpen} onOpenChange={setNotificationsOpen} can={can} />
 
       <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
         <DialogContent closeLabel={t("common.actions.close")} className="max-w-md">
@@ -882,7 +693,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   key={entry.id}
                   href={entry.to ?? "/"}
                   onClick={() => setQuickOpen(false)}
-                  className="flex min-w-0 items-center gap-2 rounded-[var(--radius-md)] border border-line px-3 py-3 text-sm font-medium transition-colors hover:bg-surface"
+                  className="flex min-w-0 items-center gap-2 rounded-[3px] border border-line px-3 py-3 text-sm font-medium transition-colors hover:bg-surface"
                 >
                   <Icon size={16} className="shrink-0 text-primary" aria-hidden />
                   <span className="truncate">{entry.label}</span>
@@ -897,6 +708,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </DialogContent>
       </Dialog>
+        </>
+      ) : null}
     </div>
   );
 }

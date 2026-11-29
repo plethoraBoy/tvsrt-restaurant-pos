@@ -80,7 +80,10 @@ export default function AdminPage() {
     queryFn: async () => (await api.get<PermissionRecord[]>("/permissions")).data,
   });
 
-  const roles = useMemo(() => rolesQuery.data ?? [], [rolesQuery.data]);
+  const roles = useMemo(
+    () => (rolesQuery.data ?? []).map((role) => ({ ...role, rolePerms: role.rolePerms ?? [] })),
+    [rolesQuery.data],
+  );
   const permissions = useMemo(() => permissionsQuery.data ?? [], [permissionsQuery.data]);
 
   const groupedPermissions = useMemo(() => {

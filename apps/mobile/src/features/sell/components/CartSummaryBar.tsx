@@ -17,7 +17,7 @@ export interface CartSummaryBarProps {
   onCheckout: () => void;
 }
 
-/** Sticky phone summary: cart details on top, one full-width primary action below. */
+/** Compact phone command bar: review cart on the left, checkout on the right. */
 export const CartSummaryBar = memo(function CartSummaryBar({
   itemCount,
   totalMinor,
@@ -31,35 +31,34 @@ export const CartSummaryBar = memo(function CartSummaryBar({
 
   return (
     <View
-      className="absolute inset-x-4 bottom-safe z-20 gap-2 rounded-2xl border border-border bg-surface-raised p-3 shadow-lg md:hidden"
+      className="absolute inset-x-0 bottom-safe z-20 gap-2 border-t border-border bg-surface px-3 pt-2 md:hidden"
       accessibilityRole="summary"
       accessibilityLabel={`Cart summary, ${itemCount} items, total ${total}`}
     >
-      <View className="flex-row items-center gap-3">
+      <View className="min-h-12 flex-row items-center gap-3">
         <PressableScale
           onPress={onPress}
           haptic="selection"
           accessibilityRole="button"
           accessibilityLabel={`Review cart, ${itemCount} items, total ${total}`}
-          className="h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary"
+          className="min-h-12 rounded-sm bg-primary px-3"
+          contentClassName="min-h-12 flex-row items-center gap-2"
         >
-          <MaterialCommunityIcons name="cart-outline" size={22} color={palette.primaryForeground} />
+          <MaterialCommunityIcons name="cart-outline" size={20} color={palette.primaryForeground} />
+          <Text className="text-label font-semibold text-primary-foreground" numberOfLines={1}>
+            Cart
+          </Text>
         </PressableScale>
 
-        <View className="min-w-0 flex-1 gap-0.5">
-          <View className="flex-row items-center gap-2">
-            <Text className="text-label font-bold text-foreground" numberOfLines={1}>
-              Cart
-            </Text>
-            <Badge label={itemCount} tone="primary" accessibilityLabel={`${itemCount} items`} />
-            {held ? <Badge label="Held" tone="warning" dot accessibilityLabel="Bill held" /> : null}
-          </View>
-          <Text className="text-caption text-muted-foreground" numberOfLines={1}>
-            {itemCount > 0 ? "Tap to review the bill" : "Add products to start a sale"}
+        <View className="min-w-0 flex-1 flex-row items-center gap-2">
+          <Badge label={itemCount} tone="primary" accessibilityLabel={`${itemCount} items`} />
+          {held ? <Badge label="Held" tone="warning" dot accessibilityLabel="Bill held" /> : null}
+          <Text className="min-w-0 flex-1 text-micro text-muted-foreground" numberOfLines={1}>
+            {itemCount > 0 ? "Review the bill" : "Add products to start a sale"}
           </Text>
         </View>
 
-        <Text className="text-price font-bold tabular-nums text-foreground" accessibilityRole="text">
+        <Text className="shrink-0 text-price font-semibold tabular-nums text-foreground" accessibilityRole="text">
           {total}
         </Text>
       </View>

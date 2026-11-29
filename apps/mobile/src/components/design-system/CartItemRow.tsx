@@ -39,7 +39,7 @@ function StepperButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
-      className="min-h-12 min-w-12 items-center justify-center rounded-xl border border-border bg-surface hover:bg-muted active:bg-muted focus:border-ring disabled:opacity-disabled"
+      className="min-h-12 min-w-12 items-center justify-center rounded-sm border border-border bg-surface hover:bg-muted active:bg-muted focus:border-ring disabled:opacity-disabled"
     >
       <MaterialCommunityIcons name={icon} size={20} color={palette.foreground} />
     </PressableScale>
@@ -72,12 +72,12 @@ export const CartItemRow = memo(function CartItemRow({
         <Image
           source={{ uri: imageUri }}
           resizeMode="cover"
-          className="h-12 w-12 rounded-lg bg-muted"
+          className="h-12 w-12 rounded-sm bg-muted"
           accessibilityRole="image"
           accessibilityLabel={name}
         />
       ) : (
-        <View className="h-12 w-12 items-center justify-center rounded-lg bg-muted" accessibilityElementsHidden>
+        <View className="h-12 w-12 items-center justify-center rounded-sm bg-muted" accessibilityElementsHidden>
           <MaterialCommunityIcons name="food" size={20} color={palette.mutedForeground} />
         </View>
       )}
@@ -120,7 +120,7 @@ export const CartItemRow = memo(function CartItemRow({
             haptic="warning"
             accessibilityRole="button"
             accessibilityLabel={`Remove ${name}`}
-            className="min-h-12 min-w-12 items-center justify-center rounded-xl hover:bg-muted disabled:opacity-disabled"
+            className="min-h-12 min-w-12 items-center justify-center rounded-sm hover:bg-muted disabled:opacity-disabled"
           >
             <MaterialCommunityIcons name="trash-can-outline" size={18} color={palette.danger} />
           </PressableScale>

@@ -15,8 +15,16 @@ import {
 } from "@restaurant-pos/ui";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { LocalizedDataTable as DataTable } from "@/components/common/LocalizedDataTable";
+import {
+  DeckEmpty,
+  DeckHead,
+  DeckMetric,
+  DeckPanel,
+  DeckStatus,
+  DeckTimeline,
+} from "@/components/deck";
 import api from "@/lib/api";
-import { useMoney } from "@/lib/format";
+import { useDateTime, useMoney } from "@/lib/format";
 import AttendancePanel from "@/components/staff/AttendancePanel";
 import StaffPerformanceReport from "@/components/staff/StaffPerformanceReport";
 import { DialogActions } from "@/components/common/DialogActions";
@@ -37,6 +45,7 @@ function parseMonthlySalary(value: string): number | null {
 export default function StaffPage() {
   const t = useTranslations();
   const money = useMoney();
+  const dateTime = useDateTime();
   const queryClient = useQueryClient();
   const currentUserId = useAuthStore((state) => state.user?.id);
   const { can, isSuperAdmin } = usePermissions();
@@ -45,6 +54,8 @@ export default function StaffPage() {
   const [show, setShow] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<StaffUserRecord | null>(null);
   const [editing, setEditing] = useState<StaffUserRecord | null>(null);
+  const [inspect, setInspect] = useState<StaffUserRecord | null>(null);
+  const [roleFilter, setRoleFilter] = useState("all");
   const [passwordError, setPasswordError] = useState("");
   const [salaryError, setSalaryError] = useState("");
   const [saveError, setSaveError] = useState("");
@@ -116,10 +127,11 @@ export default function StaffPage() {
     mutationFn: async (user: StaffUserRecord) => {
       await api.delete(`/users/${user.id}`);
     },
-    onSuccess: async () => {
+    onSuccess: async (_data, user) => {
       await queryClient.invalidateQueries({ queryKey: ["users"] });
       toast({ title: t("common.states.success"), tone: "success" });
       setPendingDelete(null);
+      setInspect((current) => (current?.id === user.id ? null : current));
     },
     onError: (error) => toast({ title: apiError(error), tone: "error" }),
   });
@@ -163,41 +175,90 @@ export default function StaffPage() {
 
   const attendanceRecords = attendance ?? [];
   const users = usersQuery.data ?? [];
+  const rosterRows = roleFilter === "all"
+    ? users
+    : users.filter((user) => (user.role?.id ?? user.roleId) === roleFilter);
+  const onShiftCount = users.filter((user) => findOpenAttendance(attendanceRecords, user.id)).length;
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">{t("staff.title")}</h1>
-        </div>
-        {can("staff.create") ? (
-          <button type="button" onClick={openCreate} className="btn-primary">
-            <Plus size={16} aria-hidden="true" /> {t("staff.addMember")}
-          </button>
-        ) : null}
+    <div className="deck-wrap">
+      <DeckHead
+        eyebrow="Roster workspace"
+        title={t("staff.title")}
+        actions={
+          can("staff.create") ? (
+            <button type="button" onClick={openCreate} className="btn-primary">
+              <Plus size={16} aria-hidden="true" /> {t("staff.addMember")}
+            </button>
+          ) : null
+        }
+      />
+
+      <div className="deck-grid mb-3">
+        <DeckPanel className="deck-span-12" eyebrow="Shift board" title={t("staff.fields.attendance")}>
+          <div className="mb-3 grid gap-2 sm:grid-cols-3">
+            <DeckMetric label={t("staff.performance.member")} value={users.length} />
+            <DeckMetric label={t("common.labels.role")} value={roles?.length ?? 0} />
+            <DeckMetric label={t("staff.attendance.onShift")} value={onShiftCount} />
+          </div>
+          <AttendancePanel userId={currentUserId} records={attendanceRecords} />
+        </DeckPanel>
       </div>
 
-      <AttendancePanel userId={currentUserId} records={attendanceRecords} />
+      <div className="deck-grid">
+        <DeckPanel className="deck-span-3" eyebrow="Roster" title={t("common.labels.role")}>
+          <div className="flex flex-col">
+            <button
+              type="button"
+              aria-pressed={roleFilter === "all"}
+              onClick={() => setRoleFilter("all")}
+              className="flex items-center justify-between gap-2 border-b border-line py-2 text-left text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--deck-accent)]"
+            >
+              <span>{t("pos.all")}</span>
+              <span className="tabular-nums text-muted">{users.length}</span>
+            </button>
+            {(roles ?? []).map((role) => (
+              <button
+                key={role.id}
+                type="button"
+                aria-pressed={roleFilter === role.id}
+                onClick={() => setRoleFilter(role.id)}
+                className="flex items-center justify-between gap-2 border-b border-line py-2 text-left text-xs font-medium last:border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--deck-accent)]"
+              >
+                <span className="min-w-0 truncate">{role.name}</span>
+                <span className="tabular-nums text-muted">
+                  {users.filter((user) => (user.role?.id ?? user.roleId) === role.id).length}
+                </span>
+              </button>
+            ))}
+          </div>
+        </DeckPanel>
 
-      <section className="panel">
-        <div className="panel-header">
-          <h2 className="section-title">{t("staff.performance.member")}</h2>
-          <span className="text-xs text-muted tabular-nums">{users.length}</span>
-        </div>
-        <div className="panel-body space-y-3">
+        <DeckPanel
+          className="deck-span-6"
+          eyebrow="People"
+          title={t("staff.performance.member")}
+          actions={<span className="text-xs text-muted tabular-nums">{rosterRows.length}</span>}
+          flush
+        >
           {usersQuery.isLoading ? <LoadingState label={t("common.states.loading")} /> : null}
           {usersQuery.isError ? <ErrorState label={t("common.states.error")} /> : null}
           {!usersQuery.isLoading && !usersQuery.isError ? (
             <DataTable<StaffUserRecord>
-              data={users}
+              data={rosterRows}
               columns={
                 [
                   {
                     id: "name",
                     header: t("common.labels.name"),
                     cell: (user) => (
-                      <div className="min-w-0">
-                        <div className="font-medium">{user.name}</div>
+                      <button
+                        type="button"
+                        onClick={() => setInspect(user)}
+                        aria-label={`${t("common.actions.viewAll")} ${user.name}`}
+                        className="block max-w-full text-left hover:text-[var(--deck-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--deck-accent)]"
+                      >
+                        <div className="truncate font-medium">{user.name}</div>
                         <div className="muted text-xs">
                           {user.username ? `@${user.username}` : user.email}
                         </div>
@@ -206,7 +267,7 @@ export default function StaffPage() {
                             {t("common.labels.monthlySalary")}: {money(Number(user.monthlySalary))}
                           </div>
                         )}
-                      </div>
+                      </button>
                     ),
                     value: (user) => `${user.name} ${user.username ?? ""} ${user.email}`,
                     sortable: true,
@@ -229,13 +290,9 @@ export default function StaffPage() {
                     id: "status",
                     header: t("common.labels.status"),
                     cell: (user) => (
-                      <span
-                        className={
-                          user.active ? "status-badge status-success" : "status-badge status-danger"
-                        }
-                      >
+                      <DeckStatus tone={user.active ? "active" : "cancelled"}>
                         {user.active ? t("common.labels.active") : t("common.labels.inactive")}
-                      </span>
+                      </DeckStatus>
                     ),
                     value: (user) =>
                       user.active ? t("common.labels.active") : t("common.labels.inactive"),
@@ -246,13 +303,11 @@ export default function StaffPage() {
                     cell: (user) => {
                       const onShift = Boolean(findOpenAttendance(attendanceRecords, user.id));
                       return (
-                        <span
-                          className={onShift ? "status-badge status-success" : "status-badge"}
-                        >
+                        <DeckStatus tone={onShift ? "ready" : "neutral"}>
                           {onShift
                             ? t("staff.attendance.onShift")
                             : t("staff.attendance.offShift")}
-                        </span>
+                        </DeckStatus>
                       );
                     },
                     value: (user) =>
@@ -333,10 +388,67 @@ export default function StaffPage() {
               }}
             />
           ) : null}
-        </div>
-      </section>
+        </DeckPanel>
 
-      <StaffPerformanceReport />
+        <DeckPanel
+          className="deck-span-3"
+          eyebrow="Inspector"
+          title={inspect?.name ?? t("common.states.empty")}
+        >
+          {inspect ? (
+            <div className="space-y-3 text-xs">
+              <dl className="space-y-2">
+                <div>
+                  <dt className="deck-metric__label">{t("common.labels.role")}</dt>
+                  <dd className="break-words font-medium">{inspect.role?.name ?? "—"}</dd>
+                </div>
+                <div>
+                  <dt className="deck-metric__label">{t("common.labels.branch")}</dt>
+                  <dd className="break-words font-medium">
+                    {inspect.branch?.name || t("common.labels.allBranches")}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="deck-metric__label">{t("common.labels.status")}</dt>
+                  <dd>
+                    <DeckStatus tone={inspect.active ? "active" : "cancelled"}>
+                      {inspect.active ? t("common.labels.active") : t("common.labels.inactive")}
+                    </DeckStatus>
+                  </dd>
+                </div>
+                {inspect.monthlySalary === null || inspect.monthlySalary === undefined ? null : (
+                  <div>
+                    <dt className="deck-metric__label">{t("common.labels.monthlySalary")}</dt>
+                    <dd className="font-medium tabular-nums">{money(Number(inspect.monthlySalary))}</dd>
+                  </div>
+                )}
+              </dl>
+              <div>
+                <span className="deck-metric__label">{t("staff.fields.attendance")}</span>
+                <DeckTimeline
+                  items={attendanceRecords
+                    .filter((record) => record.userId === inspect.id)
+                    .slice(0, 8)
+                    .map((record) => ({
+                      id: record.id,
+                      time: dateTime(record.clockIn),
+                      label: dateTime(record.clockIn),
+                      detail: record.clockOut
+                        ? `${t("staff.attendance.offShift")}: ${dateTime(record.clockOut)}`
+                        : t("staff.attendance.onShift"),
+                    }))}
+                />
+              </div>
+            </div>
+          ) : (
+            <DeckEmpty title={t("common.states.empty")} detail={t("staff.performance.member")} />
+          )}
+        </DeckPanel>
+      </div>
+
+      <DeckPanel className="mt-3" eyebrow="Performance" title={t("staff.performance.member")} flush>
+        <StaffPerformanceReport />
+      </DeckPanel>
 
       <Dialog open={show} onOpenChange={setShow}>
         <DialogContent closeLabel={t("common.actions.close")}>
@@ -348,7 +460,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.name")}</span>
             <input
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               placeholder={t("common.labels.name")}
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
@@ -357,7 +469,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.username")}</span>
             <input
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               placeholder="admin"
               autoComplete="username"
               value={form.username}
@@ -371,7 +483,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.email")}</span>
             <input
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               type="email"
               placeholder={t("common.labels.email")}
               value={form.email}
@@ -384,7 +496,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.password")}</span>
             <input
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               type="password"
               placeholder={t("common.labels.password")}
               minLength={8}
@@ -424,7 +536,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.role")}</span>
             <select
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               value={form.roleId}
               onChange={(event) => setForm({ ...form, roleId: event.target.value })}
             >
@@ -441,7 +553,7 @@ export default function StaffPage() {
           <label className="block">
             <span className="field-label">{t("common.labels.branch")}</span>
             <select
-              className="control-input w-full min-w-0 w-full min-w-0"
+              className="control-input w-full min-w-0"
               value={form.branchId}
               onChange={(event) => setForm({ ...form, branchId: event.target.value })}
             >

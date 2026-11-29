@@ -4,31 +4,31 @@
 @tailwind utilities;
 
 /*
- * Night Service semantic theme variables. Registered with Tailwind's addBase
+ * Service Deck semantic theme variables. Registered with Tailwind's addBase
  * in tailwind.config.js and switched at runtime by src/theme/vars.ts vars().
  */
 :root {
-  --background: #f4f6fa;
-  --foreground: #0f172a;
+  --background: #f4f2ed;
+  --foreground: #12333b;
   --surface: #ffffff;
   --surface-raised: #ffffff;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #12333b;
   --primary: #0e7c86;
   --primary-foreground: #ffffff;
-  --primary-hover: #0b626b;
-  --primary-light: #e6f4f5;
-  --secondary: #eef2f7;
-  --muted: #eef2f7;
-  --muted-foreground: #64748b;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --primary-hover: #0e7c86;
+  --primary-light: #e8f1f0;
+  --secondary: #f4f2ed;
+  --muted: #f4f2ed;
+  --muted-foreground: #586b70;
+  --border: #d9ddd7;
+  --input: #d9ddd7;
   --ring: #0e7c86;
-  --success: #15803d;
-  --warning: #b45309;
-  --danger: #b91c1c;
-  --destructive: #b91c1c;
-  --info: #1d4ed8;
+  --success: #177245;
+  --warning: #a16207;
+  --danger: #b42318;
+  --destructive: #b42318;
+  --info: #0e7c86;
   --overlay: rgba(0, 0, 0, 0.6);
 
   /* Onboarding column and tablet cart pane bounds. */
@@ -41,38 +41,36 @@
   --font-sans: system-ui;
   --font-tamil: system-ui;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --radius-sheet: 8px;
 
-  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.08);
-  --shadow-md: 0 4px 12px rgba(2, 6, 23, 0.16);
-  --shadow-lg: 0 12px 32px rgba(2, 6, 23, 0.24);
+  --shadow-none: none;
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 .dark {
-  --background: #0a1018;
-  --foreground: #f8fafc;
-  --surface: #111b29;
-  --surface-raised: #17243a;
-  --card: #111b29;
-  --card-foreground: #f8fafc;
-  --primary: #5eead4;
-  --primary-foreground: #042f2e;
-  --primary-hover: #99f6e4;
-  --primary-light: #123b3a;
-  --secondary: #17243a;
-  --muted: #17243a;
-  --muted-foreground: #94a3b8;
-  --border: #25344a;
-  --input: #25344a;
-  --ring: #5eead4;
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
-  --destructive: #f87171;
-  --info: #60a5fa;
+  --background: #101718;
+  --foreground: #e8f1f0;
+  --surface: #192124;
+  --surface-raised: #192124;
+  --card: #192124;
+  --card-foreground: #e8f1f0;
+  --primary: #4fd1c5;
+  --primary-foreground: #092a2e;
+  --primary-hover: #4fd1c5;
+  --primary-light: #2b3a3d;
+  --secondary: #101718;
+  --muted: #101718;
+  --muted-foreground: #9fb2b3;
+  --border: #2b3a3d;
+  --input: #2b3a3d;
+  --ring: #4fd1c5;
+  --success: #6ee7a8;
+  --warning: #f5c451;
+  --danger: #ff8a80;
+  --destructive: #ff8a80;
+  --info: #4fd1c5;
   --overlay: rgba(0, 0, 0, 0.6);
 }
 

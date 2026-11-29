@@ -68,7 +68,7 @@ describe("web login flow", () => {
 
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
     expect(post).toHaveBeenCalledWith("/auth/login", {
-      email: "admin@pos.com",
+      identifier: "admin@pos.com",
       password: "password123",
     });
     expect(requestAuthMe).toHaveBeenCalledOnce();

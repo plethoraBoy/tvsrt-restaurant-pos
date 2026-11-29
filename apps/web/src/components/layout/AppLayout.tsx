@@ -6,6 +6,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
   Check,
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
   ChevronsUpDown,
   Command,
@@ -13,7 +15,6 @@ import {
   LogOut,
   MapPin,
   Menu,
-  PanelLeftClose,
   PanelLeftOpen,
   Search,
   Zap,
@@ -213,9 +214,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => typeof window !== "undefined" && window.localStorage.getItem("sv-sidebar-collapsed") === "true",
   );
-  const [expandedNavSections, setExpandedNavSections] = useState<string[]>(() =>
-    navigationSections.map((section) => section.id),
-  );
+  const [expandedNavSections, setExpandedNavSections] = useState<string[]>(() => {
+    const active = findActiveNavEntry(
+      navigationSections.flatMap((section) => section.items),
+      pathname,
+      hash,
+    );
+    const section = navigationSections.find((entry) => entry.items.some((item) => item.id === active?.id));
+    return [section?.id ?? navigationSections[0].id];
+  });
   const terminalMode = useSyncExternalStore(subscribeTerminal, isDesktopTerminalRequest, getServerTerminalSnapshot);
   const shortcutHint = useSyncExternalStore(subscribeNoop, getShortcutHint, getServerShortcutHint);
   const connectivity = useConnectivity();
@@ -230,9 +237,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, [sidebarCollapsed]);
 
   const toggleNavSection = (id: string) => {
-    setExpandedNavSections((current) =>
-      current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id],
-    );
+    setExpandedNavSections((current) => (current.includes(id) ? [] : [id]));
+  };
+
+  const selectNavSection = (id: string) => {
+    setExpandedNavSections((current) => (current.length === 1 && current[0] === id ? current : [id]));
   };
 
   const visibleSections = useMemo<VisibleNavSection[]>(() => {
@@ -409,7 +418,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "app-shell deck-shell sv-app-shell flex min-h-0 overflow-hidden",
+        "app-shell deck-shell sv-app-shell group flex min-h-0 overflow-hidden",
         `app-shell--${layout}`,
         `app-shell--nav-${surface}`,
       )}
@@ -422,107 +431,131 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       data-sidebar-collapsed={sidebarCollapsed ? "true" : undefined}
     >
       {!terminalMode ? (
-        <aside className="sv-sidebar">
-          <div className="sv-sidebar__brand">
-            <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
-            {!sidebarCollapsed ? (
-              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold tracking-[-0.01em]">
-                {t("app.name")}
-              </span>
-            ) : null}
-            <button
-              type="button"
-              data-sidebar-toggle
-              className="sv-sidebar__toggle"
-              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-              aria-label={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
-              aria-pressed={sidebarCollapsed}
-              aria-controls="app-sidebar-nav"
-              title={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
-            >
-              {sidebarCollapsed ? <PanelLeftOpen size={17} aria-hidden /> : <PanelLeftClose size={17} aria-hidden />}
-            </button>
-          </div>
-
-          <nav id="app-sidebar-nav" className="sv-sidebar__nav" aria-label={t("app.shell.primaryNavigation")}>
+        <aside
+          className="sv-sidebar flex h-dvh w-[304px] min-w-[304px] flex-row border-r border-[color:var(--deck-line)] bg-[var(--sv-sidebar-bg)] text-[var(--sv-sidebar-fg)] transition-[width,min-width] duration-150 ease-out motion-reduce:transition-none max-md:hidden group-data-[sidebar-collapsed=true]:w-14 group-data-[sidebar-collapsed=true]:min-w-14"
+        >
+          <div className="sv-sidebar__rail flex w-14 flex-none flex-col items-center gap-1 overflow-x-hidden overflow-y-auto border-r border-[color:var(--deck-line)] px-2 pb-2 [scrollbar-width:none]">
+            <div className="sv-sidebar__rail-brand mb-1 grid h-14 w-full min-h-14 flex-none place-items-center border-b border-[color:var(--deck-line)]">
+              <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
+            </div>
             {visibleSections.map((section) => {
               const SectionIcon = section.icon;
               const expanded = expandedNavSections.includes(section.id);
               return (
-                <section key={section.id} className="sv-nav-section">
-                  <button
-                    type="button"
-                    className="sv-nav-section__header"
-                    onClick={() => toggleNavSection(section.id)}
-                    aria-expanded={expanded}
-                    title={sidebarCollapsed ? section.label : undefined}
-                  >
-                    <SectionIcon size={14} aria-hidden />
-                    {!sidebarCollapsed ? (
-                      <>
-                        <span className="min-w-0 flex-1 truncate text-left">{section.label}</span>
-                        <ChevronRight
-                          size={13}
-                          aria-hidden
-                          className={cn("transition-transform duration-150", expanded && "rotate-90")}
-                        />
-                      </>
-                    ) : null}
-                  </button>
-                  {expanded || sidebarCollapsed ? (
-                    <div className="sv-nav-section__items">
-                      {section.items.map((item) => {
-                        const Icon = item.icon;
-                        const active = isActive(item);
-                        return (
-                          <Link
-                            key={`${item.id}-${item.to}`}
-                            href={item.to ?? "/"}
-                            onClick={() => {
-                              if (item.id) recordVisit(item.id);
-                            }}
-                            className={cn("sv-nav-link", active && "sv-nav-link--active")}
-                            data-active={active ? "true" : undefined}
-                            aria-current={active ? "page" : undefined}
-                            aria-label={sidebarCollapsed ? item.label : undefined}
-                            title={sidebarCollapsed ? item.label : undefined}
-                            data-nav-entry={item.id}
-                            data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
-                          >
-                            <Icon size={16} aria-hidden />
-                            {!sidebarCollapsed ? (
-                              <>
-                                <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                                {navBadges[item.id] ? (
-                                  <span className="sv-nav-badge">{navBadges[item.id]}</span>
-                                ) : null}
-                              </>
-                            ) : navBadges[item.id] ? (
-                              <span className="sv-nav-badge sv-nav-badge--dot" />
-                            ) : null}
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  ) : null}
-                </section>
+                <button
+                  key={section.id}
+                  type="button"
+                  className={cn(
+                    "sv-rail-button grid size-10 flex-none place-items-center rounded-[var(--radius-md)] border border-transparent text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
+                    expanded &&
+                      "sv-rail-button--active border-[color:var(--deck-line)] bg-[var(--sidebar-hover)] text-[var(--primary)]",
+                  )}
+                  onClick={() => selectNavSection(section.id)}
+                  aria-label={section.label}
+                  aria-pressed={expanded}
+                  title={section.label}
+                >
+                  <SectionIcon size={18} aria-hidden />
+                </button>
               );
             })}
-          </nav>
+            <button
+              type="button"
+              data-sidebar-toggle
+              className="sv-sidebar__collapse hidden size-10 flex-none place-items-center rounded-[var(--radius-md)] text-[var(--deck-muted)] outline-none hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] group-data-[sidebar-collapsed=true]:mt-auto group-data-[sidebar-collapsed=true]:grid"
+              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+              aria-label={t("app.shell.expandSidebar")}
+              aria-pressed={sidebarCollapsed}
+              aria-controls="app-sidebar-nav"
+              title={t("app.shell.expandSidebar")}
+            >
+              <PanelLeftOpen size={18} aria-hidden />
+            </button>
+          </div>
 
-          <button
-            type="button"
-            data-sidebar-toggle
-            className="sv-sidebar__collapse"
-            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
-            aria-label={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
-            aria-pressed={sidebarCollapsed}
-            aria-controls="app-sidebar-nav"
-            title={sidebarCollapsed ? t("app.shell.expandSidebar") : t("app.shell.collapseSidebar")}
-          >
-            <PanelLeftClose size={16} aria-hidden className={cn(sidebarCollapsed && "rotate-180")} />
-            {!sidebarCollapsed ? <span>{t("app.shell.collapseSidebar")}</span> : null}
-          </button>
+          <div className="sv-sidebar__panel flex min-w-0 flex-1 flex-col group-data-[sidebar-collapsed=true]:hidden">
+            <div className="sv-sidebar__brand flex h-14 min-h-14 items-center gap-2 overflow-hidden border-b border-[color:var(--deck-line)] px-3 text-[var(--deck-ink)]">
+              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">{t("app.name")}</span>
+              <button
+                type="button"
+                data-sidebar-toggle
+                className="sv-sidebar__toggle ml-auto grid size-7 flex-none place-items-center rounded-[var(--radius-md)] border border-[color:var(--deck-line)] text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none"
+                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+                aria-label={t("app.shell.collapseSidebar")}
+                aria-pressed={sidebarCollapsed}
+                aria-controls="app-sidebar-nav"
+                title={t("app.shell.collapseSidebar")}
+              >
+                <ChevronLeft size={16} aria-hidden />
+              </button>
+            </div>
+
+            <nav
+              id="app-sidebar-nav"
+              className="sv-sidebar__nav min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-2 [scrollbar-width:thin]"
+              aria-label={t("app.shell.primaryNavigation")}
+            >
+              {visibleSections.map((section) => {
+                const SectionIcon = section.icon;
+                const expanded = expandedNavSections.includes(section.id);
+                return (
+                  <section key={section.id} className="sv-nav-section mt-1 first:mt-0">
+                    <button
+                      type="button"
+                      className="sv-nav-section__header flex h-9 w-full items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none"
+                      onClick={() => toggleNavSection(section.id)}
+                      aria-expanded={expanded}
+                      aria-controls={`nav-items-${section.id}`}
+                      title={section.label}
+                    >
+                      <SectionIcon size={16} aria-hidden />
+                      <span className="min-w-0 flex-1 truncate text-left">{section.label}</span>
+                      <ChevronDown
+                        size={14}
+                        aria-hidden
+                        className={cn(
+                          "transition-transform duration-150 ease-out motion-reduce:transition-none",
+                          expanded && "rotate-180",
+                        )}
+                      />
+                    </button>
+                    {expanded ? (
+                      <div id={`nav-items-${section.id}`} className="sv-nav-section__items mt-0.5 flex flex-col gap-0.5">
+                        {section.items.map((item) => {
+                          const Icon = item.icon;
+                          const active = isActive(item);
+                          return (
+                            <Link
+                              key={`${item.id}-${item.to}`}
+                              href={item.to ?? "/"}
+                              onClick={() => {
+                                if (item.id) recordVisit(item.id);
+                              }}
+                              className={cn(
+                                "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
+                                active &&
+                                  "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
+                              )}
+                              data-active={active ? "true" : undefined}
+                              aria-current={active ? "page" : undefined}
+                              data-nav-entry={item.id}
+                              data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
+                            >
+                              <Icon size={16} aria-hidden />
+                              <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                              {navBadges[item.id] ? (
+                                <span className="sv-nav-badge">{navBadges[item.id]}</span>
+                              ) : null}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </section>
+                );
+              })}
+            </nav>
+          </div>
         </aside>
       ) : null}
 
@@ -669,7 +702,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {!terminalMode && mobileMode === "bottom" ? (
         <nav
           aria-label={t("app.shell.mobileNavigation")}
-          className="sv-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-[var(--deck-line)] bg-[var(--deck-surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="sv-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-[color:var(--deck-line)] bg-[var(--deck-surface)] pb-[env(safe-area-inset-bottom)] md:hidden"
           style={{ gridTemplateColumns: `repeat(${mobileEntries.length + 1}, minmax(0, 1fr))` }}
         >
           {mobileEntries.map((entry) => {
@@ -716,7 +749,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="space-y-3 pb-4">
             {visibleSections.map((section) => (
               <section key={section.id}>
-                <p className="deck-eyebrow px-2">{section.label}</p>
+                <p className="px-2 text-[13px] font-medium text-muted">{section.label}</p>
                 <div className="mt-1 space-y-0.5">{section.items.map(renderDrawerItem)}</div>
               </section>
             ))}

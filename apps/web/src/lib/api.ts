@@ -90,6 +90,7 @@ if (desktopBridge()?.api) {
 
 interface RetryableConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
+  _gatewayRetry?: boolean;
 }
 
 /** Public auth calls must never trigger the protected-session refresh flow. */
@@ -152,7 +153,21 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const config = error.config as RetryableConfig | undefined;
-    if (error.response?.status === 401 && config && !config._retry && !isPublicAuthPath(config.url)) {
+    const status = error.response?.status;
+    // Render cold starts and brief upstream restarts surface as 502/503/504.
+    // Retry only safe GET requests, once, so a transient gateway error does not
+    // blank every dashboard card.
+    if (
+      (status === 502 || status === 503 || status === 504)
+      && config
+      && (config.method ?? "").toLowerCase() === "get"
+      && !config._gatewayRetry
+    ) {
+      config._gatewayRetry = true;
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return api(config);
+    }
+    if (status === 401 && config && !config._retry && !isPublicAuthPath(config.url)) {
       if (!useAuthStore.getState().refreshToken) {
         signOutAndRedirect();
       } else {

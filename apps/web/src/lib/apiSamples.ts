@@ -1,4 +1,5 @@
 import type { ApiEndpoint } from "@/lib/apiCatalog";
+import { useAuthStore } from "@/store/authStore";
 
 export interface ApiSamples {
   addonGroupId?: string;
@@ -99,17 +100,10 @@ function storedUser(): JsonRecord | undefined {
   }
 }
 
-function storedValue(key: string): string | undefined {
-  try {
-    return localStorage.getItem(key) ?? undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 async function fetchList(path: string): Promise<unknown[]> {
   try {
-    const token = storedValue("accessToken");
+    // Tokens are memory-only; the legacy localStorage keys are erased at boot.
+    const token = useAuthStore.getState().accessToken ?? undefined;
     const response = await fetch(path, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       cache: "no-store",
@@ -294,7 +288,7 @@ export async function collectApiSamples(): Promise<ApiSamples> {
     paidOrderId: idOf(paidOrder),
     password: "password123",
     phoneSeed: now.toString().slice(-10),
-    refreshToken: storedValue("refreshToken"),
+    refreshToken: useAuthStore.getState().refreshToken ?? undefined,
     restaurantId:
       idOf(firstBranch?.restaurantId) ?? idOf(isRecord(firstBranchRestaurant) ? firstBranchRestaurant : undefined),
     roleId: idOf(assignableRole),

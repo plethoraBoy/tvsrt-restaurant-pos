@@ -186,13 +186,20 @@ export default function DashboardPage() {
     [sales.data],
   );
 
-  const channelSeries = useMemo(
-    () =>
-      Object.entries(sales.data?.paymentBreakdown ?? {})
-        .map(([key, value]) => ({ key, value: Number(value) }))
-        .sort((a, b) => b.value - a.value),
-    [sales.data],
-  );
+  const channelSeries = useMemo(() => {
+    const breakdown = sales.data?.paymentBreakdown;
+    // The Axum reports endpoint returns [{ method, total }]; older gateways
+    // returned { METHOD: total }. Normalize both before rendering labels.
+    const entries: Array<[string, number]> = Array.isArray(breakdown)
+      ? breakdown.map((row: { method?: string; total?: number | string }) => [
+          String(row.method ?? "UNKNOWN"),
+          Number(row.total ?? 0),
+        ])
+      : Object.entries(breakdown ?? {}).map(([key, value]) => [key, Number(value)]);
+    return entries
+      .map(([key, value]) => ({ key, value }))
+      .sort((a, b) => b.value - a.value);
+  }, [sales.data]);
 
   const tableFloors = useQuery({
     queryKey: ["shell", "dashboard-floors", effectiveBranchId],

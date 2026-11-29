@@ -13,7 +13,9 @@ Main already contains the pushed repairs through POS `c1e67c1` / backend `2eca54
 | 6 | Customers (`/customers`) | DONE | `modules/customers/mod.rs` | temp POST/PUT/DELETE 2xx |
 | 7 | Kitchen stations (`/stations`) | DONE | `modules/kitchen_stations/mod.rs` | temp POST/PUT/DELETE 2xx |
 | 8 | Invoices (`/invoices`) | DONE | `modules/invoices/mod.rs` | list + by-order 200 |
-| 9 | All other 34 web pages | NOT_STARTED | — | static inventory only |
+| 9 | Orders/POS (`/orders`, `/pos`) | DONE (API) | `modules/orders/mod.rs`, `modules/payments/mod.rs` | live workflow: create 201, read 200, status 200, cancel 200, pay 201, payments 200, refund 201 |
+| 10 | Inventory (`/inventory`) | DONE (API) | `modules/inventory/mod.rs` | adjust 200, set 200, low-stock alerts 200 |
+| 11 | All other 32 web pages | NOT_STARTED | — | static inventory only |
 | 10 | Android screens | BLOCKED | — | no JDK/device |
 | 11 | Electron screens | BLOCKED | — | hardware tests unavailable |
 | 12 | Supabase local stack | BLOCKED | — | `supabase` CLI absent; using configured project |

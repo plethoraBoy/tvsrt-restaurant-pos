@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { EmptyState } from "@/components/common/PageStates";
+import TableFigure, { type TableFigureTone } from "@/components/tables/TableFigure";
 import { groupForTable, isMergedGuest, ordersForTable } from "@/lib/tables/merge";
 import {
   TABLE_STATUSES,
@@ -19,20 +20,20 @@ function isTableStatus(value: string): value is TableStatus {
   return (TABLE_STATUSES as readonly string[]).includes(value);
 }
 
-const statusDot: Record<TableStatus, string> = {
-  AVAILABLE: "bg-success",
-  OCCUPIED: "bg-info",
-  RESERVED: "bg-warning",
-  CLEANING: "bg-danger",
-  MERGED: "bg-primary",
-};
-
 const statusBadge: Record<TableStatus, string> = {
   AVAILABLE: "status-badge status-success",
   OCCUPIED: "status-badge status-info",
   RESERVED: "status-badge status-warning",
   CLEANING: "status-badge status-danger",
   MERGED: "status-badge",
+};
+
+const editorTone: Record<TableStatus, TableFigureTone> = {
+  AVAILABLE: "free",
+  OCCUPIED: "running",
+  RESERVED: "reserved",
+  CLEANING: "cleaning",
+  MERGED: "ready",
 };
 
 export interface FloorEditorProps {
@@ -88,7 +89,7 @@ export function FloorEditor({
 
       <div className="panel-body space-y-4">
         <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-md)] border border-line bg-surface/40 px-3 py-3">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted">
+          <span className="mr-1 text-caption font-medium text-muted">
             {t("common.labels.status")}
           </span>
           {TABLE_STATUSES.map((status) => (
@@ -154,56 +155,44 @@ export function FloorEditor({
                     }
                   }}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusDot[displayStatus]}`} aria-hidden="true" />
-                        <div
-                          className="truncate text-base font-semibold text-foreground tabular-nums"
-                          title={t("tables.table", { number: table.number })}
-                        >
-                          {t("tables.table", { number: table.number })}
-                        </div>
-                      </div>
-                      <div className="mt-1 text-sm text-muted tabular-nums">
-                        {t("tables.capacity", { count: table.capacity })}
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      <span className="rounded-full border border-line bg-surface px-2 py-0.5 text-caption font-medium text-muted tabular-nums">
-                        {t("tables.orders.count", { count: tableOrders.length })}
-                      </span>
-                      <button
-                        type="button"
-                        className="inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-surface text-muted outline-none transition hover:border-danger/30 hover:bg-danger/5 hover:text-danger active:bg-danger/10 focus-visible:ring-2 focus-visible:ring-[var(--focus,var(--primary))] disabled:cursor-not-allowed disabled:opacity-50"
-                        aria-label={t("common.actions.delete")}
-                        title={t("common.actions.delete")}
-                        disabled={busy}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setPendingDelete(table);
-                        }}
-                      >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M3 6h18" />
-                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                          <line x1="10" x2="10" y1="11" y2="17" />
-                          <line x1="14" x2="14" y1="11" y2="17" />
-                        </svg>
-                      </button>
-                    </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <TableFigure
+                      number={table.number}
+                      tone={editorTone[displayStatus]}
+                      selected={selected}
+                      chip={
+                        group ? (
+                          <span className="text-[11px] font-medium text-primary">
+                            {t("tables.merge.mergedInto", { number: primaryNumber })}
+                          </span>
+                        ) : (
+                          <span className="text-[11px] text-muted">{t(`tables.status.${displayStatus}`)}</span>
+                        )
+                      }
+                    />
+                    <button
+                      type="button"
+                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-surface text-muted outline-none transition hover:border-danger/30 hover:bg-danger/5 hover:text-danger active:bg-danger/10 focus-visible:ring-2 focus-visible:ring-[var(--focus,var(--primary))] disabled:cursor-not-allowed disabled:opacity-50"
+                      aria-label={t("common.actions.delete")}
+                      title={t("common.actions.delete")}
+                      disabled={busy}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setPendingDelete(table);
+                      }}
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        <line x1="10" x2="10" y1="11" y2="17" />
+                        <line x1="14" x2="14" y1="11" y2="17" />
+                      </svg>
+                    </button>
                   </div>
 
-                  <div className="mt-3 min-h-5 text-xs">
-                    {group ? (
-                      <span className="font-medium text-primary">
-                        {t("tables.merge.mergedInto", { number: primaryNumber })}
-                      </span>
-                    ) : (
-                      <span className="text-muted">{t(`tables.status.${displayStatus}`)}</span>
-                    )}
+                  <div className="mt-4 min-w-0 text-xs text-muted tabular-nums">
+                    {t("tables.capacity", { count: table.capacity })} · {t("tables.orders.count", { count: tableOrders.length })}
                   </div>
 
                   <div className="mt-4 flex min-w-0 flex-col gap-2" onClick={(event) => event.stopPropagation()}>

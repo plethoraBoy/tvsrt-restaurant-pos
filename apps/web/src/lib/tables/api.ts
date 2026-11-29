@@ -16,6 +16,10 @@ export async function fetchFloors(branchId?: string): Promise<Floor[]> {
   return (await api.get<Floor[]>("/floors", { params: { branchId } })).data;
 }
 
+export async function createFloor(input: { name: string; branchId?: string }): Promise<Floor> {
+  return (await api.post<Floor>("/floors", input)).data;
+}
+
 export async function fetchMergeGroups(floorId?: string): Promise<MergeGroup[]> {
   return (await api.get<MergeGroup[]>("/floors/merge-groups", { params: { floorId } })).data;
 }

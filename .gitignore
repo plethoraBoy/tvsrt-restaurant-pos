@@ -16,6 +16,9 @@ android/
 ios/
 build/
 release/
+target/
+apps/tauri/src-tauri/gen/android/local.properties
+apps/tauri/src-tauri/gen/android/.gradle/
 *.apk
 *.aab
 *.ipa

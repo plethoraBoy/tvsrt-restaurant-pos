@@ -5,12 +5,22 @@
   "packageManager": "bun@1.4.5",
   "workspaces": [
     "apps/web",
+    "apps/tauri",
     "packages/*"
   ],
   "scripts": {
     "build:web": "bun run --filter @restaurant-pos/web build",
     "dev:web": "bun run --filter @restaurant-pos/web dev",
     "typecheck:web": "bun run --filter @restaurant-pos/web typecheck",
-    "test:web": "bun run --filter @restaurant-pos/web test"
+    "test:web": "bun run --filter @restaurant-pos/web test",
+    "build:desktop": "bun run --filter @restaurant-pos/tauri build:native",
+    "run:desktop": "bun run --filter @restaurant-pos/tauri run:native",
+    "build:desktop-webview": "bun run --filter @restaurant-pos/tauri build",
+    "build:android": "bun run --filter @restaurant-pos/tauri android:build",
+    "test:tauri": "bun run --filter @restaurant-pos/tauri test"
+  },
+  "devDependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/cli": "^2"
   }
 }

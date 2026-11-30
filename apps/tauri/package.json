@@ -1,0 +1,51 @@
+{
+  "name": "@restaurant-pos/tauri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:frontend": "vite",
+    "build:frontend": "vite build",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:native": "cargo build --bin skyview-desktop-native --release --manifest-path src-tauri/Cargo.toml",
+    "run:native": "cargo run --bin skyview-desktop-native --release --manifest-path src-tauri/Cargo.toml",
+    "android:init": "tauri android init",
+    "android:build": "tauri android build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config tests/vitest.config.ts"
+  },
+  "dependencies": {
+    "@restaurant-pos/api-client": "workspace:*",
+    "@restaurant-pos/brand": "workspace:*",
+    "@restaurant-pos/business-logic": "workspace:*",
+    "@restaurant-pos/configuration": "workspace:*",
+    "@restaurant-pos/hardware": "workspace:*",
+    "@restaurant-pos/pos-core": "workspace:*",
+    "@restaurant-pos/receipts": "workspace:*",
+    "@restaurant-pos/shared": "workspace:*",
+    "@restaurant-pos/types": "workspace:*",
+    "@restaurant-pos/ui": "workspace:*",
+    "@restaurant-pos/validation": "workspace:*",
+    "@tanstack/react-query": "^5.108.2",
+    "@tauri-apps/api": "^2",
+    "axios": "^1.21.1",
+    "lucide-react": "^1.77.0",
+    "next-intl": "^4.15.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "socket.io-client": "^4.8.4",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "jsdom": "^26.1.0",
+    "typescript": "^5",
+    "vite": "^7",
+    "vitest": "4.1.11"
+  }
+}

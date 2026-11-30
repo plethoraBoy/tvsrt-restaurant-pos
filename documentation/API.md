@@ -97,7 +97,8 @@ store metadata/URLs rather than uploading binary files.
 | POST | `/payments/refund` | Refund with `payments.refund` permission and `Idempotency-Key` |
 | GET/POST | `/payments/tax-configs` | Tax configuration |
 | PUT | `/payments/tax-configs/:id` | Update tax configuration |
-| GET/POST | `/payments/discounts` | Discounts |
+| GET | `/payments/refunds` | Refund history |
+| GET/POST | `/discounts` | Discounts (owned by the customers service) |
 | GET | `/invoices/:id` | Invoice detail |
 | GET | `/invoices/order/:orderId` | Invoice for an order |
 | GET | `/invoices/:id/pdf?format=a4\|58mm\|80mm` | GST invoice PDF |

@@ -53,7 +53,7 @@ export default function DiscountsPage() {
 
   const discountsQuery = useQuery({
     queryKey: queryKeys.payments.discounts(),
-    queryFn: async () => (await api.get<DiscountRecord[]>("/payments/discounts")).data,
+    queryFn: async () => (await api.get<DiscountRecord[]>("/discounts")).data,
     enabled: canView,
     ...queryOptionsFor("payments"),
   });
@@ -61,7 +61,7 @@ export default function DiscountsPage() {
 
   const create = useMutation({
     mutationFn: async (payload: DiscountPayload) =>
-      (await api.post<DiscountRecord>("/payments/discounts", payload)).data,
+      (await api.post<DiscountRecord>("/discounts", payload)).data,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.payments.discounts() });
       setShow(false);

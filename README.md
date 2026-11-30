@@ -1,145 +1,70 @@
-# Restaurant POS & Management Ecosystem
+# Skyview POS — clients
 
-A production-oriented, isolated restaurant POS platform built as a Yarn 4 monorepo. The existing
-website at the repository root is intentionally untouched; every file for this product lives under
-`restaurant-pos/`.
+Next.js web application, Expo mobile client, and Electron shell for Skyview POS.
+There is no application backend in this repository: all business logic, database
+access, authentication, and authorization live in the sibling Rust/Axum
+workspace at `../tvsrt-backend`. Supabase PostgreSQL is the single database.
 
-## Current status
+## Workspaces
 
-This repository is being rebuilt phase by phase. The checklist in
-[`documentation/DEVELOPMENT_CHECKLIST.md`](documentation/DEVELOPMENT_CHECKLIST.md) is the source of
-truth for what is implemented and verified. Do not treat a phase as complete until its build, tests,
-and workflow checks pass.
+- `apps/web` — Next.js 16 App Router web POS and admin UI
+- `apps/mobile` — Expo / React Native Android client (not a root Bun workspace)
+- `apps/desktop` — Electron shell with hardware bridge (not a root Bun workspace)
+- `apps/tauri` — experimental Tauri shell (untracked work in progress)
+- `packages/*` — shared UI, tokens, types, validation, business and offline helpers
+- `tests/` — workflow, KDS, POS and offline QA harness (not a root Bun workspace)
 
-## Capability highlights
+`apps/backend/` contains one mirrored helper for CSV export, not a server.
 
-- Next.js web POS/admin, Expo mobile client, and Electron desktop shell from one workspace
-- Express gateway with modular Nest domain services, PostgreSQL/Prisma, optional Redis, Socket.IO, RBAC, and Swagger
-- GST-compliant invoices, EN/TA receipts (embedded Tamil PDF fonts), thermal output, and WhatsApp links
-- Offline-first queues with IndexedDB/SQLite/desktop persistence and idempotent sync
-- KDS station routing, table/floor management, inventory batches, loyalty, attendance, and report exports
-- Exactly Light, Dark, or System appearance with no-flash persistence on every platform
-
-## Target layout
-
-```text
-restaurant-pos/
-├── apps/
-│   ├── web/          Next.js App Router web POS and admin UI
-│   ├── mobile/       Expo / React Native native Android and iOS clients
-│   └── desktop/      Electron desktop shell with hardware bridge
-├── backend/          Express gateway + Nest domain services, Prisma, Socket.IO
-├── database/         PostgreSQL/SQLite schema and migration references
-├── packages/
-│   ├── ui/           Web-only design system primitives
-│   ├── shared/       Permissions, constants, EN/TA locale messages
-│   ├── api-client/   Typed REST client with refresh rotation and idempotency
-│   ├── validation/   Zod schemas shared by all clients and the API
-│   ├── business-logic/ Money, GST, order totals, inventory, sync rules
-│   ├── types/        Cross-platform domain contracts
-│   ├── configuration/ Design tokens, API routes, appearance/locale enums
-│   ├── hardware/     Printer, scanner, drawer, and display abstractions
-│   └── receipts/     GST invoice, thermal, PDF, and WhatsApp document builders
-├── documentation/    Architecture, API, database, operations guides
-├── scripts/          Development and release helpers
-├── tests/            End-to-end workflow and system tests
-├── .env.example
-├── package.json
-├── yarn.lock
-└── README.md
-```
-
-Workspaces are declared in the root `package.json` and dependencies are pinned in `yarn.lock`.
-
-## Prerequisites
-
-- Bun 1.4.5 (the repo declares `packageManager: bun@1.4.5`)
-- PostgreSQL 15+ for production (SQLite is allowed for local development/testing)
-- Optional Redis for cache/background jobs
-
-## Install
+## Local development
 
 ```bash
-cd restaurant-pos
 cp .env.example .env
 bun install --frozen-lockfile
+bun run dev:web                 # web on :3000
 ```
 
-## Development
+From `../tvsrt-backend`, start the gateway and the services it routes to:
 
 ```bash
-bun run dev:web     # web app on :3000 by default
+cargo run -p skyview-api-gateway   # :8000
+cargo run -p skyview-identity-service  # :8001
+# remaining services :8002–:8012, see ../tvsrt-backend/README.md
 ```
 
-The backend lives in the sibling `tvsrt-backend` repository and is started separately. Desktop and Android workspaces are not part of the root Bun workspace; see their READMEs.
+The web app calls the gateway at `NEXT_PUBLIC_API_BASE_URL` and rewrites
+browser-relative `/api/<module>` paths to `BACKEND_ORIGIN`. Both `/api/<module>`
+and `/api/v1/<module>` reach the same Axum handlers. `/api/health` maps to the
+gateway's `/health`.
 
-Default URLs:
-
-- Web: http://localhost:3000
-- Backend: http://localhost:4000
-- Swagger (via Express gateway): http://localhost:4000/docs
-
-Development seed credentials:
-
-```text
-admin@pos.com / password123
-```
-
-Seed data is for development/demo only. Never use these credentials in production.
+Development seed credentials (development only): `admin@pos.com / password123`.
 
 ## Testing and builds
 
 ```bash
-bun run test:web
 bun run typecheck:web
+bun run --filter @restaurant-pos/web lint
+bun run test:web
 bun run build:web
 ```
 
-The end-to-end workflow test is gated by a live API URL:
+## Capabilities
 
-```bash
-# with the backend running on port 4000
-POS_E2E_BASE_URL=http://127.0.0.1:4000 bun run --cwd tests test:workflow
-```
-
-Production web start uses the prepared standalone server:
-
-```bash
-bun run --filter @restaurant-pos/web start
-```
-
-Individual platform build commands are documented in:
-
-- [`documentation/INSTALLATION.md`](documentation/INSTALLATION.md)
-- [`documentation/BUILD.md`](documentation/BUILD.md)
-- [`apps/mobile/README.md`](apps/mobile/README.md)
-- [`apps/desktop/README.md`](apps/desktop/README.md)
-
-## Key design decisions
-
-- **Express gateway with mounted Nest domain services** keeps a single public HTTP/Socket.IO entrypoint while preserving modular, test-covered business logic.
-- **Money is integer minor units (paise) in shared logic** and `Decimal` in the production database schema. Floating point is never used as the authoritative financial representation.
-- **GST is rule-driven** with CGST/SGST/IGST, inclusive/exclusive pricing, and decimal-safe allocation.
-- **Appearance is exactly Light, Dark, or System.** No additional themes.
-- **English and Tamil** are first-class locales supplied from `@restaurant-pos/shared`.
-- **Offline operations** carry stable operation IDs and idempotency keys so retries cannot duplicate orders or payments.
+- Offline-first POS queues with idempotency keys and IndexedDB/SQLite persistence
+- KDS station routing, floor/table management, inventory batches, loyalty and reports
+- GST-compliant invoices, EN/TA receipts, thermal output and WhatsApp links
+- Light/Dark/System appearance from one shared token system (`DESIGN.md`)
 
 ## Documentation
 
-- [Development checklist](documentation/DEVELOPMENT_CHECKLIST.md)
-- [Architecture](documentation/ARCHITECTURE.md)
-- [API](documentation/API.md)
-- [Database](documentation/DATABASE.md)
-- [Installation](documentation/INSTALLATION.md)
-- [Build and release](documentation/BUILD.md)
-- [Offline synchronization](documentation/OFFLINE.md)
-- [Hardware integration](documentation/HARDWARE.md)
-- [Security and operations](documentation/SECURITY.md)
-- [Testing matrix](documentation/TESTING.md)
+Current-state documents:
 
-## Isolation guarantee
+- `DESIGN.md` — design system and token rules
+- `AGENTS.md` — ownership and engineering rules
+- `docs/engineering/` — application inventory, architecture and test reports
+- `docs/progress/` — checklist, blockers and CRUD matrix
+- `../tvsrt-backend/README.md` and `../tvsrt-backend/docs/microservices/` — backend contracts
 
-The existing website files (`app/`, `components/`, `lib/`, `public/`, root configs, and root
-`package.json`) are not modified by this project. All POS code, dependencies, scripts, environment
-configuration, and documentation are contained inside `restaurant-pos/`.
-"# tvsrt-restaurant-pos" 
+Older files under `documentation/`, `docs/enterprise/` and `docs/rework/` are
+historical records of the former Express/NestJS backend and are not a description
+of the running system.

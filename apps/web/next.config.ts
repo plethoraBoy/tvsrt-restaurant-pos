@@ -21,9 +21,9 @@ const ordersOrigin = normalizeOrigin(process.env.ORDERS_API_ORIGIN, backendOrigi
 const analyticsOrigin = normalizeOrigin(process.env.ANALYTICS_API_ORIGIN, backendOrigin);
 
 /**
- * Route prefixes owned by each deployed API service. These mirror the
- * API_SERVICE module split in backend/src/nest/app.module.ts. Keep the list in
- * sync whenever a controller prefix is added or moved.
+ * Route prefixes owned by each Axum service. These mirror crates/contracts
+ * SERVICE_ROUTES in the sibling tvsrt-backend repository. Keep the list in
+ * sync whenever a service prefix is added or moved.
  */
 const apiRouteGroups = [
   {

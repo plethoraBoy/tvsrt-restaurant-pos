@@ -218,7 +218,7 @@ export default function DashboardPage() {
 
   const staffOnShift = useQuery({
     queryKey: ["shell", "dashboard-staff", effectiveBranchId],
-    queryFn: async () => (await api.get<StaffReportRow[]>("/staff")).data,
+    queryFn: async () => (await api.get<StaffReportRow[]>("/reports/staff")).data,
     staleTime: 60_000,
   });
 
@@ -398,7 +398,7 @@ export default function DashboardPage() {
             {(dashboard.data.bestSellers ?? []).length ? (
               <ol className="sv-rank-list">
                 {(dashboard.data.bestSellers ?? []).slice(0, 5).map((item, index) => (
-                  <li key={item.name}>
+                  <li key={`${item.name}-${index}`}>
                     <span className="sv-rank">{index + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{item.name}</span>
                     <span className="tabular-nums font-semibold">{item.qty}x</span>
@@ -461,8 +461,8 @@ export default function DashboardPage() {
             </div>
             {(dashboard.data.lowStock ?? []).length ? (
               <ul className="sv-rank-list">
-                {(dashboard.data.lowStock ?? []).slice(0, 5).map((item) => (
-                  <li key={item.id}>
+                {(dashboard.data.lowStock ?? []).slice(0, 5).map((item, index) => (
+                  <li key={item.id ?? index}>
                     <span className="min-w-0 flex-1 truncate">{localizedName(item.ingredient)}</span>
                     <Badge tone="danger" className="tabular-nums">{String(item.quantity)} {item.ingredient?.unit ?? ""}</Badge>
                   </li>
@@ -480,8 +480,8 @@ export default function DashboardPage() {
             </div>
             {staffOnShift.data?.some((member) => member.active) ? (
               <ul className="sv-rank-list">
-                {staffOnShift.data.filter((member) => member.active).slice(0, 5).map((member) => (
-                  <li key={member.id}>
+                {staffOnShift.data.filter((member) => member.active).slice(0, 5).map((member, index) => (
+                  <li key={member.id ?? index}>
                     <span className="sv-avatar-xs" aria-hidden>{member.name.slice(0, 1)}</span>
                     <span className="min-w-0 flex-1 truncate">{member.name}</span>
                     <span className="text-muted truncate">{member.role?.name ?? ""}</span>

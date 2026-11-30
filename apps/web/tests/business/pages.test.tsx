@@ -51,7 +51,7 @@ describe("business page configuration", () => {
     const root = resolve(process.cwd(), "src/app/[locale]/(app)");
     const pages: Record<string, string[]> = {
       branches: ["useQuery", "api.get<BranchRecord[]>(\"/branches\")"],
-      discounts: ["useQuery", "api.get<DiscountRecord[]>(\"/payments/discounts\")"],
+      discounts: ["useQuery", "api.get<DiscountRecord[]>(\"/discounts\")"],
       refunds: ["useQuery", "api.post<RefundRecord>(\"/payments/refund\""],
       invoices: ["useQuery", "/invoices/${row.invoice.id}/${action}"],
       "purchase-orders": ["useQuery", "api.get<PurchaseOrderRecord[]>(\"/ingredients/purchase-orders\")"],

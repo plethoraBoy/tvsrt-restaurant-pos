@@ -6,6 +6,7 @@ import {
   type EnterpriseNavItem,
 } from "@restaurant-pos/shared";
 import { notFound } from "next/navigation";
+import { MenuEngineeringWorkspace } from "@/components/menu/MenuEngineeringWorkspace";
 import { EnterpriseReportWorkspace } from "@/components/enterprise/EnterpriseReportWorkspace";
 import { EnterpriseResourceWorkspace } from "@/components/enterprise/EnterpriseResourceWorkspace";
 import { EnterpriseSystemWorkspace } from "@/components/enterprise/EnterpriseSystemWorkspace";
@@ -40,6 +41,9 @@ export default async function EnterpriseWorkspacePage({ params }: EnterprisePage
   const { key } = await params;
   const descriptor = ENTERPRISE_ITEM_BY_KEY.get(key) ?? resolveEnterpriseDescriptor(key);
   if (!isWorkspaceDescriptor(descriptor)) notFound();
+  if (descriptor.key === "menuEngineering") {
+    return <MenuEngineeringWorkspace descriptor={descriptor} />;
+  }
 
   switch (descriptor.surface) {
     case "resource":

@@ -2,10 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Button, Select } from "@restaurant-pos/ui";
+import { RotateCw, Trash2 } from "lucide-react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { EmptyState } from "@/components/common/PageStates";
-import TableFigure, { type TableFigureTone } from "@/components/tables/TableFigure";
+import FloorPlanCanvas from "@/components/tables/FloorPlanCanvas";
+import { FloorStats } from "@/components/tables/FloorToolbar";
+import { useMoney } from "@/lib/format";
 import { groupForTable, isMergedGuest, ordersForTable } from "@/lib/tables/merge";
+import { floorToneForState, liveStateForTable } from "@/lib/tables/live";
+import { isGridCoords, movePosition, type Direction, type GridPoint } from "@/lib/tables/layout";
 import {
   TABLE_STATUSES,
   type DiningTable,
@@ -14,26 +20,17 @@ import {
   type OrderSummary,
   type TableStatus,
 } from "@/lib/tables/types";
-import { movePosition, type GridPoint } from "@/lib/tables/layout";
 
 function isTableStatus(value: string): value is TableStatus {
   return (TABLE_STATUSES as readonly string[]).includes(value);
 }
 
-const statusBadge: Record<TableStatus, string> = {
+const toneBadge: Record<TableStatus, string> = {
   AVAILABLE: "status-badge status-success",
   OCCUPIED: "status-badge status-info",
   RESERVED: "status-badge status-warning",
   CLEANING: "status-badge status-danger",
   MERGED: "status-badge",
-};
-
-const editorTone: Record<TableStatus, TableFigureTone> = {
-  AVAILABLE: "free",
-  OCCUPIED: "running",
-  RESERVED: "reserved",
-  CLEANING: "cleaning",
-  MERGED: "ready",
 };
 
 export interface FloorEditorProps {
@@ -45,6 +42,7 @@ export interface FloorEditorProps {
   onToggleSelect: (tableId: string, additive: boolean) => void;
   onMove: (tableId: string, point: GridPoint) => void;
   onStatusChange: (tableId: string, status: TableStatus) => void;
+  onRotate?: (tableId: string) => void;
   onDelete: (tableId: string) => void;
 }
 
@@ -57,193 +55,207 @@ export function FloorEditor({
   onToggleSelect,
   onMove,
   onStatusChange,
+  onRotate,
   onDelete,
 }: FloorEditorProps) {
   const t = useTranslations();
+  const money = useMoney();
   const [pendingDelete, setPendingDelete] = useState<DiningTable | null>(null);
   const tables = useMemo(() => floor?.tables ?? [], [floor]);
-  const sortedTables = useMemo(
-    () =>
-      [...tables].sort((a, b) => {
-        if (a.posY !== b.posY) return a.posY - b.posY;
-        if (a.posX !== b.posX) return a.posX - b.posX;
-        return a.number.localeCompare(b.number, undefined, { numeric: true, sensitivity: "base" });
-      }),
-    [tables]
-  );
+  const selectedTable = tables.find((table) => selectedIds.includes(table.id));
+  const selectedOrders = selectedTable ? ordersForTable(orders, groups, selectedTable.id) : [];
+  const group = selectedTable ? groupForTable(groups, selectedTable.id) : undefined;
+  const primaryNumber = group
+    ? tables.find((candidate) => candidate.id === group.primaryTableId)?.number ?? ""
+    : "";
+  const guest = selectedTable ? isMergedGuest(groups, selectedTable.id) : false;
+  const displayStatus: TableStatus = selectedTable
+    ? guest
+      ? "MERGED"
+      : selectedTable.status
+    : "AVAILABLE";
+
+  /**
+   * Legacy grid floors move one cell per nudge; pixel floors move 10px so the
+   * table visibly changes position.
+   */
+  const nudge = (table: DiningTable, direction: Direction) => {
+    if (busy || isMergedGuest(groups, table.id)) return;
+    if (isGridCoords(table)) {
+      onMove(table.id, movePosition(table, direction));
+      return;
+    }
+    const step = 10;
+    onMove(table.id, {
+      posX: Math.max(0, table.posX + (direction === "left" ? -step : direction === "right" ? step : 0)),
+      posY: Math.max(0, table.posY + (direction === "up" ? -step : direction === "down" ? step : 0)),
+    });
+  };
 
   if (!floor) {
     return <EmptyState label={t("common.states.empty")} />;
   }
 
   return (
-    <div className="panel overflow-hidden">
-      <div className="panel-header">
-        <div className="min-w-0">
-          <h2 className="section-title truncate">{floor.name}</h2>
-          <p className="mt-1 text-sm text-muted">
-            {t("tables.selection.count", { count: selectedIds.length })} · {tables.length} · {t("tables.editor.gridLabel")}
-          </p>
-        </div>
-      </div>
-
-      <div className="panel-body space-y-4">
-        <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-md)] border border-line bg-surface/40 px-3 py-3">
-          <span className="mr-1 text-caption font-medium text-muted">
-            {t("common.labels.status")}
-          </span>
-          {TABLE_STATUSES.map((status) => (
-            <span key={status} className={statusBadge[status]}>
-              {t(`tables.status.${status}`)}
-            </span>
-          ))}
-        </div>
-
-        {sortedTables.length === 0 ? (
-          <div className="rounded-[var(--radius-lg)] border border-dashed border-line bg-surface/20 px-4 py-10 text-center text-sm text-muted">
-            {t("common.states.empty")}
+    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
+      <section className="panel min-w-0 overflow-hidden" aria-busy={busy || undefined}>
+        <div className="panel-header flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <div className="min-w-0">
+            <h2 className="section-title truncate">{floor.name}</h2>
+            <FloorStats
+              tables={tables.length}
+              seats={tables.reduce((sum, table) => sum + table.capacity, 0)}
+              className="mt-0.5 text-caption"
+            />
           </div>
-        ) : (
-          <div
-            className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
-            role="grid"
-            aria-label={t("tables.editor.gridLabel")}
-            aria-busy={busy || undefined}
-          >
-            {sortedTables.map((table) => {
-              const guest = isMergedGuest(groups, table.id);
-              const group = groupForTable(groups, table.id);
-              const primaryNumber = group
-                ? tables.find((candidate) => candidate.id === group.primaryTableId)?.number ?? ""
-                : "";
-              const tableOrders = ordersForTable(orders, groups, table.id);
-              const selected = selectedIds.includes(table.id);
-              const displayStatus: TableStatus = guest ? "MERGED" : table.status;
-
-              return (
-                // `display: contents` keeps the card in the outer CSS grid while
-                // giving the gridcell the row parent required by the ARIA pattern.
-                <div key={table.id} role="row" className="contents">
-                  <div
-                    role="gridcell"
-                    tabIndex={0}
-                    aria-selected={selected}
-                    className={`group relative flex min-w-0 flex-col rounded-[var(--radius-lg)] border bg-card p-4 text-left shadow-sm outline-none transition hover:border-primary/30 hover:shadow-md active:shadow-sm focus-visible:ring-2 focus-visible:ring-[var(--focus,var(--primary))] focus-visible:ring-offset-2 ${
-                    selected
-                      ? "border-primary ring-2 ring-primary/15"
-                      : "border-line"
-                  } ${guest ? "border-dashed" : ""}`}
-                  onClick={(event) => onToggleSelect(table.id, event.shiftKey || event.ctrlKey || event.metaKey)}
-                  aria-label={`${t("tables.table", { number: table.number })} — ${t("tables.editor.gridLabel")}`}
-                  title={t("tables.editor.gridLabel")}
-                  onKeyDown={(event) => {
-                    if (event.target instanceof HTMLElement && event.target.closest("select, button, input, textarea")) return;
-                    const direction = {
-                      ArrowUp: "up",
-                      ArrowDown: "down",
-                      ArrowLeft: "left",
-                      ArrowRight: "right",
-                    }[event.key] as "up" | "down" | "left" | "right" | undefined;
-                    if (direction) {
-                      event.preventDefault();
-                      if (!busy && !guest) onMove(table.id, movePosition(table, direction));
-                      return;
-                    }
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      onToggleSelect(table.id, event.shiftKey || event.ctrlKey || event.metaKey);
-                    }
-                  }}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <TableFigure
-                      number={table.number}
-                      tone={editorTone[displayStatus]}
-                      selected={selected}
-                      chip={
-                        group ? (
-                          <span className="text-[11px] font-medium text-primary">
-                            {t("tables.merge.mergedInto", { number: primaryNumber })}
-                          </span>
-                        ) : (
-                          <span className="text-[11px] text-muted">{t(`tables.status.${displayStatus}`)}</span>
-                        )
-                      }
-                    />
-                    <button
-                      type="button"
-                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-surface text-muted outline-none transition hover:border-danger/30 hover:bg-danger/5 hover:text-danger active:bg-danger/10 focus-visible:ring-2 focus-visible:ring-[var(--focus,var(--primary))] disabled:cursor-not-allowed disabled:opacity-50"
-                      aria-label={t("common.actions.delete")}
-                      title={t("common.actions.delete")}
-                      disabled={busy}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setPendingDelete(table);
-                      }}
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M3 6h18" />
-                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-                        <line x1="10" x2="10" y1="11" y2="17" />
-                        <line x1="14" x2="14" y1="11" y2="17" />
-                      </svg>
-                    </button>
-                  </div>
-
-                  <div className="mt-4 min-w-0 text-xs text-muted tabular-nums">
-                    {t("tables.capacity", { count: table.capacity })} · {t("tables.orders.count", { count: tableOrders.length })}
-                  </div>
-
-                  <div className="mt-4 flex min-w-0 flex-col gap-2" onClick={(event) => event.stopPropagation()}>
-                    <label className="sr-only" htmlFor={`table-status-${table.id}`}>
-                      {t("common.labels.status")}
-                    </label>
-                    <select
-                      id={`table-status-${table.id}`}
-                      className="control-input h-10 w-full min-w-0 px-3 text-sm"
-                      value={displayStatus}
-                      disabled={busy || guest}
-                      onChange={(event) => {
-                        const value = event.target.value;
-                        if (isTableStatus(value)) onStatusChange(table.id, value);
-                      }}
-                    >
-                      {TABLE_STATUSES.map((status) => (
-                        <option key={status} value={status} disabled={status === "MERGED"}>
-                          {t(`tables.status.${status}`)}
-                        </option>
-                      ))}
-                    </select>
-                    {guest ? null : (
-                      <div className="grid grid-cols-4 gap-1" aria-label={t("tables.editor.gridLabel")}>
-                        {(["up", "left", "right", "down"] as const).map((direction) => (
-                          <button
-                            key={direction}
-                            type="button"
-                            className="flex min-h-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-surface text-xs font-semibold text-muted outline-none transition hover:border-primary/40 hover:bg-accent hover:text-primary active:bg-primary/15 focus-visible:ring-2 focus-visible:ring-[var(--focus,var(--primary))] disabled:cursor-not-allowed disabled:opacity-40"
-                            disabled={busy}
-                            aria-label={`${t("tables.table", { number: table.number })} — ${direction}`}
-                            data-testid={`table-move-${direction}-${table.id}`}
-                            onClick={() => onMove(table.id, movePosition(table, direction))}
-                          >
-                            {{ up: "↑", left: "←", right: "→", down: "↓" }[direction]}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                </div>
+          <p className="max-w-md text-caption text-muted">{t("tables.editor.instructions")}</p>
+        </div>
+        <div className="panel-body">
+          <FloorPlanCanvas
+            tables={tables}
+            selectedIds={selectedIds}
+            mergedIds={new Set(groups.flatMap((mergeGroup) => mergeGroup.tableIds))}
+            busy={busy}
+            toneFor={(table) =>
+              floorToneForState(
+                liveStateForTable(table, ordersForTable(orders, groups, table.id)),
+              )
+            }
+            statusFor={(table) =>
+              t(
+                `tables.status.${
+                  isMergedGuest(groups, table.id) ? "MERGED" : table.status
+                }`,
+              )
+            }
+            totalFor={(table) => {
+              const total = ordersForTable(orders, groups, table.id).reduce(
+                (sum, order) => sum + Number(order.total || 0),
+                0,
               );
-            })}
+              return total > 0 ? money(total) : null;
+            }}
+            onActivate={(tableId, additive) => onToggleSelect(tableId, additive)}
+            onToggleSelect={(tableId, additive) => onToggleSelect(tableId, additive)}
+            onMove={onMove}
+            onNudge={nudge}
+            label={t("tables.editor.gridLabel")}
+            emptyLabel={t("common.states.empty")}
+          />
+        </div>
+      </section>
+
+      <aside className="panel min-w-0 xl:sticky xl:top-4">
+        <div className="panel-header flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="section-title truncate">
+              {selectedTable
+                ? t("tables.table", { number: selectedTable.number })
+                : t("tables.live.selectHint", { defaultValue: "Select a table" })}
+            </h2>
+            {selectedTable ? (
+              <p className="mt-0.5 text-caption text-muted">
+                {t("tables.capacity", { count: selectedTable.capacity })}
+              </p>
+            ) : null}
           </div>
-        )}
-      </div>
+          {selectedTable ? (
+            <span className={toneBadge[displayStatus]}>{t(`tables.status.${displayStatus}`)}</span>
+          ) : null}
+        </div>
+        <div className="panel-body space-y-3">
+          {!selectedTable ? (
+            <p className="text-sm text-muted">
+              {t("tables.live.selectHint", { defaultValue: "Select a table" })}
+            </p>
+          ) : (
+            <>
+              {group ? (
+                <p className="rounded-[var(--radius-md)] border border-primary/30 bg-primary-light px-2.5 py-1.5 text-caption font-medium text-primary">
+                  {guest
+                    ? t("tables.merge.mergedInto", { number: primaryNumber })
+                    : t("tables.merge.primary")}
+                </p>
+              ) : null}
+
+              <div className="space-y-1">
+                <label
+                  htmlFor={`table-status-${selectedTable.id}`}
+                  className="text-caption font-medium text-muted"
+                >
+                  {t("common.labels.status")}
+                </label>
+                <Select
+                  id={`table-status-${selectedTable.id}`}
+                  value={displayStatus}
+                  options={TABLE_STATUSES.map((status) => ({
+                    id: status,
+                    label: t(`tables.status.${status}`),
+                    disabled: status === "MERGED",
+                  }))}
+                  disabled={busy || guest}
+                  onChange={(value) => {
+                    if (isTableStatus(value)) onStatusChange(selectedTable.id, value);
+                  }}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <h3 className="text-caption font-semibold text-foreground">
+                  {t("tables.live.currentOrder", { defaultValue: "Current order" })}
+                </h3>
+                {selectedOrders.length === 0 ? (
+                  <p className="text-caption text-muted">{t("common.states.empty")}</p>
+                ) : (
+                  <ul className="divide-y divide-line rounded-[var(--radius-md)] border border-line">
+                    {selectedOrders.map((order) => (
+                      <li key={order.id} className="flex items-center justify-between gap-2 px-2.5 py-2">
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-semibold">{order.orderNumber}</span>
+                          <span className="block text-caption text-muted">
+                            {t(`orders.statuses.${order.status}`)}
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-xs font-semibold tabular-nums">
+                          {money(Number(order.total || 0))}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {onRotate ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full"
+                  disabled={busy || guest}
+                  onClick={() => onRotate?.(selectedTable.id)}
+                >
+                <RotateCw size={15} aria-hidden /> {t("tables.rotate", { defaultValue: "Rotate" })}
+              </Button>
+              ) : null}
+
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full text-danger hover:border-danger/40 hover:bg-danger-bg"
+                disabled={busy}
+                onClick={() => setPendingDelete(selectedTable)}
+              >
+                <Trash2 size={15} aria-hidden /> {t("common.actions.delete")}
+              </Button>
+            </>
+          )}
+        </div>
+      </aside>
 
       <ConfirmationDialog
         open={pendingDelete !== null}
-        onOpenChange={(open) => { if (!open) setPendingDelete(null); }}
+        onOpenChange={(open) => {
+          if (!open) setPendingDelete(null);
+        }}
         onConfirm={() => {
           if (pendingDelete) onDelete(pendingDelete.id);
           setPendingDelete(null);

@@ -35,6 +35,7 @@ export interface FloorTableRecord {
 
 export interface FloorRecord {
   id: string;
+  branchId?: string;
   name: string;
   tables: FloorTableRecord[];
 }

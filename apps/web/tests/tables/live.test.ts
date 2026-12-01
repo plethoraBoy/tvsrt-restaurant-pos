@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { liveStateForTable } from "@/lib/tables/live";
+import {
+  countFloorTones,
+  floorToneForState,
+  liveStateForTable,
+} from "@/lib/tables/live";
 import type { DiningTable, OrderSummary } from "@/lib/tables/types";
 
 const table: DiningTable = {
@@ -47,5 +51,27 @@ describe("live table state", () => {
   it("honours reserved and cleaning table status", () => {
     expect(liveStateForTable({ ...table, status: "RESERVED" }, [])).toBe("reserved");
     expect(liveStateForTable({ ...table, status: "CLEANING" }, [])).toBe("cleaning");
+  });
+
+  it("groups live states into the four legend families", () => {
+    expect(floorToneForState("running")).toBe("occupied");
+    expect(floorToneForState("ready")).toBe("ready");
+    expect(floorToneForState("paid")).toBe("paid");
+    expect(floorToneForState("reserved")).toBe("reserved");
+    expect(floorToneForState("cleaning")).toBe("cleaning");
+    expect(floorToneForState("available")).toBe("available");
+  });
+
+  it("counts reserved and cleaning tables outside occupied", () => {
+    const counts = countFloorTones(
+      [
+        table,
+        { ...table, id: "t2", status: "RESERVED" },
+        { ...table, id: "t3", status: "CLEANING" },
+        { ...table, id: "t4", status: "OCCUPIED" },
+      ],
+      (row) => (row.status === "OCCUPIED" ? "occupied" : floorToneForState(liveStateForTable(row, []))),
+    );
+    expect(counts).toEqual({ available: 1, occupied: 1, reserved: 1, cleaning: 1 });
   });
 });

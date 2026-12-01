@@ -271,6 +271,12 @@ describe("component theme overrides", () => {
     act(() => useThemeBuilderStore.getState().setComponentProperty("tabs", "alignment", "light", "center"));
     const attributes = getThemePreviewAttributes(useThemeBuilderStore.getState().config, "light");
     expect(attributes["data-align"]).toBe("center");
+    // The same designer edit must also feed the production global override.
+    const resolved = collectResolvedComponentAttributes(
+      useThemeBuilderStore.getState().config.components,
+      "light"
+    );
+    expect(resolved["data-tabs-alignment"]).toBe("center");
 
     const variables = getThemePreviewVariables(useThemeBuilderStore.getState().config, "light");
     expect(variables["--tabs-radius"]).toBe("999px");

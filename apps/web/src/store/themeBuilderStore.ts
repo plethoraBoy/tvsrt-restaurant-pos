@@ -2588,6 +2588,12 @@ export const useThemeBuilderStore = create<ThemeBuilderState>((set, get) => {
       const next = cloneConfig(current);
       const modes = (next.components[componentId] ??= { light: {}, dark: {} });
       modes[mode][propertyKey] = value;
+      // Tabs alignment has a preview attribute (data-align) and a separate
+      // production override (data-tabs-alignment). Mirror the designer edit so
+      // one control changes both, instead of only the preview.
+      if (componentId === "tabs" && propertyKey === "alignment") {
+        modes[mode].alignmentOverride = value;
+      }
       commit(next);
     },
     resetComponentProperty: (componentId, propertyKey, mode = "both") => {
@@ -2598,6 +2604,9 @@ export const useThemeBuilderStore = create<ThemeBuilderState>((set, get) => {
       if (!modes) return;
       (mode === "both" ? (["light", "dark"] as StudioMode[]) : [mode]).forEach((entry) => {
         delete modes[entry][propertyKey];
+        if (componentId === "tabs" && propertyKey === "alignment") {
+          delete modes[entry].alignmentOverride;
+        }
       });
       if (Object.keys(modes.light).length === 0 && Object.keys(modes.dark).length === 0) {
         delete next.components[componentId];

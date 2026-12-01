@@ -102,8 +102,7 @@ describe("production Tabs alignment from theme overrides", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Tabs" }));
     fireEvent.click(screen.getByRole("button", { name: /Advanced/ }));
-    fireEvent.click(screen.getByRole("combobox", { name: "Alignment" }));
-    fireEvent.click(screen.getByRole("option", { name: "End" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Alignment" }), { target: { value: "end" } });
 
     const light = container.querySelector('[data-studio-preview="light"] .tabs') as HTMLElement;
     const dark = container.querySelector('[data-studio-preview="dark"] .tabs') as HTMLElement;

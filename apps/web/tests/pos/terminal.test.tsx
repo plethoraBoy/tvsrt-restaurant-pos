@@ -111,7 +111,7 @@ function renderTerminal(): void {
 }
 
 async function addMasalaDosa(): Promise<void> {
-  fireEvent.click(await screen.findByRole("button", { name: /Masala Dosa/ }));
+  fireEvent.click(await screen.findByRole("button", { name: /Masala Dosa, .*Add item/ }));
   // Simple items are added on the first tap. If the item had choices, the
   // customizer would still require its explicit add action.
   const addButton = screen.queryByRole("button", { name: /pos\.item\.add/ });
@@ -131,7 +131,7 @@ beforeEach(async () => {
     useCartStore.setState({
       lines: [],
       notes: "",
-      orderType: "DINE_IN",
+      orderType: "TAKEAWAY",
       tableId: undefined,
       customerId: undefined,
       customerName: undefined,
@@ -167,7 +167,7 @@ describe("enhanced POS terminal submission", () => {
     renderTerminal();
     await addMasalaDosa();
 
-    fireEvent.click(screen.getByRole("button", { name: "pos.cart.hold" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save order" }));
     fireEvent.click(await screen.findByRole("button", { name: /Held orders/i }));
     await screen.findByRole("button", { name: /Resume Masala Dosa/ });
 
@@ -195,7 +195,7 @@ describe("enhanced POS terminal submission", () => {
     renderTerminal();
     await addMasalaDosa();
 
-    fireEvent.click(screen.getByRole("button", { name: "pos.cart.hold" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save order" }));
     fireEvent.click(await screen.findByRole("button", { name: /Held orders/i }));
     await screen.findByRole("button", { name: /Resume Masala Dosa/ });
     const removeButton = screen.getByRole("button", { name: /Remove Masala Dosa/ });

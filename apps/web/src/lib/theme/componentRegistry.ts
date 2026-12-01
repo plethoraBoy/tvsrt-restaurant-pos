@@ -996,6 +996,9 @@ export const COMPONENTS = [
       colorProp("activeBackground", "Active nav background", "--sv-nav-active-bg", SKYVIEW_TOKENS.color.teal[50], SKYVIEW_TOKENS.color.teal[950], "interaction"),
       colorProp("activeForeground", "Active nav text", "--sv-nav-active-fg", SKYVIEW_TOKENS.color.teal[600], SKYVIEW_TOKENS.color.teal[300], "interaction"),
       colorProp("topbarBackground", "Top bar background", "--sv-topbar-bg", "#ffffff", SKYVIEW_TOKENS.color.neutral[900]),
+      colorProp("chromeBackground", "Shell chrome background", "--sidebar-chrome-bg", "#0b0b0f", SKYVIEW_TOKENS.color.neutral[950]),
+      colorProp("chromeForeground", "Shell chrome text", "--sidebar-chrome-fg", "#f8fafc", SKYVIEW_TOKENS.color.neutral[50]),
+      colorProp("chromeAccent", "Shell chrome accent", "--sidebar-chrome-accent", "#0e7c86", SKYVIEW_TOKENS.color.teal[300]),
       numberProp("topbarHeight", "Top bar height", "dimensions", "--sv-topbar-height", 56, 44, 80),
       responsiveNumberProp("mobileNavHeight", "Mobile tab height", "--sv-mobile-nav-height", 56),
       choiceProp("radius", "Surface radius", "borders", { cssVar: "--sv-radius" }, "var(--radius-lg)", [

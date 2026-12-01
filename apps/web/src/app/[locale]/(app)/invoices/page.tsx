@@ -53,7 +53,7 @@ export default function InvoicesPage() {
 
   const ordersQuery = useQuery({
     queryKey: queryKeys.orders.forInvoices(),
-    queryFn: async () => (await api.get<OrderWithInvoiceRecord[]>("/orders")).data,
+    queryFn: async () => (await api.get<{ items: OrderWithInvoiceRecord[] }>("/orders")).data.items ?? [],
     enabled: canView,
     ...queryOptionsFor("orders"),
   });

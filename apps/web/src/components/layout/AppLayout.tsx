@@ -140,7 +140,7 @@ function WorkspaceSwitcher() {
   );
 
   const shellClass =
-    "deck-command__meta rounded-[3px] border border-white/20 px-2 py-1.5 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white";
+    "deck-command__meta rounded-[3px] border border-[var(--app-chrome-line)] px-2 py-1.5 outline-none transition-colors hover:bg-[var(--app-chrome-hover)] focus-visible:ring-2 focus-visible:ring-[var(--app-chrome-accent)]";
 
   const tooltipLabel = `${t("app.shell.selectBranch")}: ${branchLabel}`;
 
@@ -236,6 +236,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   const selectNavSection = (id: string) => {
     setSelectedSectionId(id);
+    setSidebarCollapsed(false);
   };
 
   const visibleSections = useMemo<VisibleNavSection[]>(() => {
@@ -304,12 +305,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     queryKey: ["shell", "live-counts", user?.branchId ?? ""],
     queryFn: async () => {
       const [orders, tickets] = await Promise.all([
-        api.get<Array<{ status?: string }>>("/orders").catch(() => ({ data: [] })),
+        api
+          .get<{ items: Array<{ status?: string }> }>("/orders")
+          .catch(() => ({ data: { items: [] } })),
         api.get("/kitchen/tickets").catch(() => ({ data: [] })),
       ]);
       const active = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED"];
       return {
-        orders: orders.data.filter((order) => active.includes(order.status ?? "")).length,
+        orders: orders.data.items.filter((order) => active.includes(order.status ?? "")).length,
         kitchen: parseKitchenTickets(tickets.data).filter(isActiveTicket).length,
       };
     },
@@ -428,8 +431,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     >
       {!terminalMode ? (
         <aside
-          className="sv-sidebar flex h-dvh w-[304px] min-w-[304px] flex-row border-r border-[color:var(--deck-line)] bg-[var(--sv-sidebar-bg)] text-[var(--sv-sidebar-fg)] transition-[width,min-width] duration-150 ease-out motion-reduce:transition-none max-md:hidden group-data-[sidebar-collapsed=true]:w-14 group-data-[sidebar-collapsed=true]:min-w-14"
-        >
+          className={cn(
+            "sv-sidebar flex h-dvh flex-row border-r border-[color:var(--deck-line)] bg-[var(--sv-sidebar-bg)] text-[var(--sv-sidebar-fg)] transition-[width,min-width] duration-150 ease-out motion-reduce:transition-none max-md:hidden",
+            sidebarCollapsed ? "w-14 min-w-14" : "w-[304px] min-w-[304px]",
+          )}        >
           <div className="sv-sidebar__rail flex w-14 flex-none flex-col items-center gap-1 overflow-x-hidden overflow-y-auto border-r border-[color:var(--deck-line)] px-2 pb-2 [scrollbar-width:none]">
             <div className="sv-sidebar__rail-brand mb-1 grid h-14 w-full min-h-14 flex-none place-items-center border-b border-[color:var(--deck-line)]">
               <BrandMark width={24} surface="dark" alt={t("app.name")} loading="eager" />
@@ -458,8 +463,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               data-sidebar-toggle
-              className="sv-sidebar__collapse hidden size-10 flex-none place-items-center rounded-[var(--radius-md)] text-[var(--deck-muted)] outline-none hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] group-data-[sidebar-collapsed=true]:mt-auto group-data-[sidebar-collapsed=true]:grid"
-              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+              className={cn(
+                "sv-sidebar__collapse size-10 flex-none place-items-center rounded-[var(--radius-md)] text-[var(--deck-muted)] outline-none hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)]",
+                sidebarCollapsed ? "mt-auto grid" : "hidden",
+              )}              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
               aria-label={t("app.shell.expandSidebar")}
               aria-pressed={sidebarCollapsed}
               aria-controls="app-sidebar-nav"
@@ -469,8 +476,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          <div className="sv-sidebar__panel flex min-w-0 flex-1 flex-col group-data-[sidebar-collapsed=true]:hidden">
-            <div className="sv-sidebar__brand flex h-14 min-h-14 items-center gap-2 overflow-hidden border-b border-[color:var(--deck-line)] px-3 text-[var(--deck-ink)]">
+          <div
+            className={cn(
+              "sv-sidebar__panel min-w-0 flex-1 flex-col",
+              sidebarCollapsed ? "hidden" : "flex",
+            )}
+          >            <div className="sv-sidebar__brand flex h-14 min-h-14 items-center gap-2 overflow-hidden border-b border-[color:var(--deck-line)] px-3 text-[var(--deck-ink)]">
               <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">
                 {selectedSection?.label ?? t("app.name")}
               </span>

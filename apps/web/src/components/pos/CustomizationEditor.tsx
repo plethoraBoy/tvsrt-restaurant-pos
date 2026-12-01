@@ -116,10 +116,7 @@ export default function CustomizationEditor({
       >
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-card px-5 py-4">
           <div className="min-w-0">
-            <div className="eyebrow text-primary">
-              {t("pos.customize.title", { defaultValue: "Customize item" })}
-            </div>
-            <h2 className="section-title mt-1 text-lg">
+            <h2 className="section-title text-lg">
               {localizedItemName(item, locale)}
             </h2>
             {item.description && <p className="mt-1 text-sm text-muted">{item.description}</p>}

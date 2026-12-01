@@ -10,6 +10,7 @@ import { EnterpriseReportWorkspace } from "@/components/enterprise/EnterpriseRep
 import { EnterpriseResourceWorkspace } from "@/components/enterprise/EnterpriseResourceWorkspace";
 import { EnterpriseSystemWorkspace } from "@/components/enterprise/EnterpriseSystemWorkspace";
 import { resolveEnterpriseDescriptor } from "@/lib/enterprise/contract";
+import { MenuEngineeringWorkspace } from "@/components/menu/MenuEngineeringWorkspace";
 
 const WORKSPACE_KEYS = new Set([
   ...ENTERPRISE_RESOURCE_KEYS,
@@ -25,6 +26,9 @@ export function EnterpriseWorkspace({ descriptorKey }: { descriptorKey: string }
   const descriptor = ENTERPRISE_ITEM_BY_KEY.get(descriptorKey) ?? resolveEnterpriseDescriptor(descriptorKey);
   if (!isWorkspace(descriptor)) {
     return <p className="p-6 text-sm text-muted-foreground">Unknown enterprise workspace.</p>;
+  }
+  if (descriptor.key === "menuEngineering") {
+    return <MenuEngineeringWorkspace descriptor={descriptor} />;
   }
   if (descriptor.surface === "resource") return <EnterpriseResourceWorkspace descriptor={descriptor} />;
   if (descriptor.surface === "report") return <EnterpriseReportWorkspace descriptor={descriptor} />;

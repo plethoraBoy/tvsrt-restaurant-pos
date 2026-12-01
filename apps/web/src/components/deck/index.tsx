@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Tabs, TabsList, TabsTrigger } from "@restaurant-pos/ui";
 
 type StatusTone = "ready" | "pending" | "preparing" | "completed" | "cancelled" | "paid" | "failed" | "active" | "neutral";
 
@@ -102,19 +103,19 @@ export function DeckSegmented<T extends string>({
   label: string;
 }) {
   return (
-    <div className="deck-segmented" role="group" aria-label={label}>
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          data-active={option.value === value ? "true" : undefined}
-          aria-pressed={option.value === value}
-          onClick={() => onChange(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+    <Tabs
+      value={value}
+      onValueChange={(next) => onChange(next as T)}
+      className="deck-tabs"
+    >
+      <TabsList label={label} className="deck-segmented">
+        {options.map((option) => (
+          <TabsTrigger key={option.value} value={option.value}>
+            {option.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }
 

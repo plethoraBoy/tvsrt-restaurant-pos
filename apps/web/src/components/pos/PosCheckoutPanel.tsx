@@ -1,8 +1,6 @@
 "use client";
 
 import { formatMinor, minorToRupeeInput, parseRupeesToMinor } from "@restaurant-pos/pos-core";
-import { Banknote, CreditCard, RotateCcw, Smartphone, Split } from "lucide-react";
-import { Numpad } from "@restaurant-pos/ui";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -33,7 +31,6 @@ export interface PosCheckoutPanelProps {
   className?: string;
 }
 
-const METHOD_ICONS = { CASH: Banknote, CARD: CreditCard, UPI: Smartphone } as const;
 const METHOD_LABELS = {
   CASH: "Cash",
   CARD: "Card",
@@ -71,17 +68,14 @@ export default function PosCheckoutPanel({
       className={cn("space-y-2 rounded-[var(--radius-md)] border border-line bg-surface p-2", className)}
     >
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-caption font-semibold uppercase tracking-wide text-muted">
-          {t("pos.checkout.title", { defaultValue: "Checkout" })}
-        </h3>
-        <span className="text-xs font-semibold tabular-nums text-foreground" aria-live="polite">
+        <span className="text-xs text-muted">{t("pos.cart.totalPayable", { defaultValue: "Total" })}</span>
+        <span className="text-sm font-semibold tabular-nums text-foreground" aria-live="polite">
           {formatMinor(totalMinor, locale)}
         </span>
       </div>
 
       <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t("pos.checkout.methodLabel", { defaultValue: "Payment method" })}>
         {POS_PAYMENT_METHODS.map((candidate) => {
-          const Icon = METHOD_ICONS[candidate];
           const label = t(`pos.checkout.method.${candidate.toLowerCase()}`, {
             defaultValue: METHOD_LABELS[candidate],
           });
@@ -93,13 +87,12 @@ export default function PosCheckoutPanel({
               aria-pressed={selected}
               onClick={() => onMethodChange(candidate)}
               className={cn(
-                "flex min-h-11 items-center justify-center gap-1 rounded-[var(--radius-sm)] border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                "flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                 selected
                   ? "border-primary bg-accent text-primary"
                   : "border-line bg-card text-muted hover:text-foreground",
               )}
             >
-              <Icon size={16} aria-hidden />
               <span className="truncate">{label}</span>
             </button>
           );
@@ -132,18 +125,7 @@ export default function PosCheckoutPanel({
               {t("pos.checkout.shortTender", { defaultValue: "Tender is less than the total" })}
             </p>
           )}
-          <Numpad
-            value={tender}
-            onChange={setTender}
-            label={t("pos.checkout.tender", { defaultValue: "Cash tender" })}
-            quickValues={[
-              { label: t("pos.checkout.exact", { defaultValue: "Exact" }), value: minorToRupeeInput(totalMinor) },
-              ...[100, 200, 500, 1000]
-                .filter((rupees) => rupees * 100 >= totalMinor)
-                .slice(0, 3)
-                .map((rupees) => ({ label: `₹${rupees}`, value: String(rupees) })),
-            ]}
-          />
+
           {changeMinor > 0 ? (
             <p className="text-micro text-muted">
               {t("pos.checkout.changeHint", {
@@ -163,7 +145,6 @@ export default function PosCheckoutPanel({
             disabled={paying}
             className="btn-secondary h-11 px-2 text-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
-            <RotateCcw size={14} aria-hidden />
             {t("common.actions.retry", { defaultValue: "Retry" })}
           </button>
         </div>
@@ -188,22 +169,15 @@ export default function PosCheckoutPanel({
               })}
       </button>
 
-      {!order && (
-        <p className="text-micro text-muted">
-          {t("pos.checkout.awaitingOrder", { defaultValue: "Place the order to enable payment." })}
-        </p>
-      )}
+
 
       {order && (
         <Link
           href={`/tables?order=${encodeURIComponent(order.id)}&split=1`}
           className="flex min-h-11 items-center justify-between gap-2 rounded-[var(--radius-sm)] px-1 text-caption text-muted outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
         >
-          <span className="flex min-w-0 items-center gap-1.5">
-            <Split size={14} aria-hidden />
-            <span className="truncate">
-              {t("pos.checkout.split", { defaultValue: "Split bill in Tables" })}
-            </span>
+          <span className="truncate">
+            {t("pos.checkout.split", { defaultValue: "Split bill in Tables" })}
           </span>
           <span className="tabular-nums">{order.orderNumber ?? ""}</span>
         </Link>

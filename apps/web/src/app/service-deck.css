@@ -401,18 +401,14 @@
   padding: 2px;
 }
 
-.deck-segmented button {
+/* Geometry only: color, active state and alignment come from the shared Tabs
+   component so Theme Designer tab edits apply here too. */
+.deck-segmented .tabs__tab {
   min-height: 26px;
   border-radius: 2px;
   padding: 0 9px;
-  color: var(--deck-muted);
   font-size: 11px;
   font-weight: 600;
-}
-
-.deck-segmented button[data-active="true"] {
-  background: var(--deck-accent);
-  color: var(--deck-accent-ink);
 }
 
 .deck-timeline {

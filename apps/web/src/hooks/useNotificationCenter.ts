@@ -164,10 +164,35 @@ function isExpiringBatch(value: unknown): value is Record<string, unknown> {
   return expiryTime >= startOfToday.getTime();
 }
 
+function mapStoredNotification(value: unknown): NotificationCenterItem | null {
+  if (!isRecord(value)) return null;
+  const id = readText(value.id);
+  const title = readText(value.title);
+  if (!id || !title) return null;
+  const type = (readText(value.type) ?? "INFO").toUpperCase();
+  const kind: NotificationCenterItem["kind"] = type.includes("STOCK")
+    ? "stock"
+    : type.includes("SYNC")
+      ? "sync"
+      : type.includes("ORDER") || type.includes("KITCHEN") || type.includes("PAYMENT")
+        ? "order"
+        : "info";
+  const href =
+    kind === "stock" ? "/inventory#stock" : kind === "order" ? "/orders" : kind === "sync" ? "/drafts" : "/";
+  return {
+    id: `db:${id}`,
+    kind,
+    title,
+    description: readText(value.body),
+    href,
+    createdAt: readText(value.createdAt),
+  };
+}
+
 /**
- * Builds the shell notification center from read-only endpoints and the real
- * offline queue. Dismissals are local UI state only; no backend read status is
- * implied or mutated.
+ * Builds the shell notification center from the dedicated notification endpoint
+ * first, then enriches it with read-only reports and the real offline queue.
+ * Dismissals are local UI state only; no backend read status is implied or mutated.
  */
 export function useNotificationCenter(can: NotificationCenterCan): UseNotificationCenterResult {
   const t = useTranslations();
@@ -183,6 +208,14 @@ export function useNotificationCenter(can: NotificationCenterCan): UseNotificati
   const canViewKitchen = canView("kitchen.view");
   const canViewInventory = canView("inventory.view");
 
+  // The dedicated notification endpoint is a single indexed read. The derived
+  // dashboard/kitchen/inventory queries below are heavier and may arrive later.
+  const notificationsQuery = useQuery<unknown>({
+    queryKey: queryKeys.notifications.all(),
+    queryFn: async () => (await api.get<unknown[]>("/notifications")).data,
+    staleTime: 0,
+    retry: false,
+  });
   const dashboardQuery = useQuery<unknown>({
     queryKey: queryKeys.reports.dashboard(),
     queryFn: async () => (await api.get<DashboardReport>("/reports/dashboard")).data,
@@ -211,6 +244,11 @@ export function useNotificationCenter(can: NotificationCenterCan): UseNotificati
 
   const items = useMemo<NotificationCenterItem[]>(() => {
     const result: NotificationCenterItem[] = [];
+
+    for (const row of asArray(notificationsQuery.data)) {
+      const item = mapStoredNotification(row);
+      if (item && !result.some((existing) => existing.id === item.id)) result.push(item);
+    }
 
     const dashboard = isRecord(dashboardQuery.data) ? dashboardQuery.data : undefined;
     const lowStock = asArray(dashboard?.lowStock).filter(isRecord);
@@ -336,7 +374,16 @@ export function useNotificationCenter(can: NotificationCenterCan): UseNotificati
     }
 
     return result;
-  }, [dashboardQuery.data, kitchenQuery.data, expiringQuery.data, printJobs, snapshot, state, t]);
+  }, [
+    notificationsQuery.data,
+    dashboardQuery.data,
+    kitchenQuery.data,
+    expiringQuery.data,
+    printJobs,
+    snapshot,
+    state,
+    t,
+  ]);
 
   const dismissed = useSyncExternalStore(
     subscribeDismissed,
@@ -367,9 +414,7 @@ export function useNotificationCenter(can: NotificationCenterCan): UseNotificati
     dismissedIds,
     dismiss,
     dismissAll,
-    isLoading: Boolean(
-      dashboardQuery.isLoading || kitchenQuery.isLoading || expiringQuery.isLoading,
-    ),
+    isLoading: notificationsQuery.isLoading,
   };
 }
 

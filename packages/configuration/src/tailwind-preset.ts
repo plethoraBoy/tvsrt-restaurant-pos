@@ -43,6 +43,18 @@ export const tailwindPreset = {
         input: token(DESIGN_TOKENS.color.input, palette.input),
         ring: token(DESIGN_TOKENS.color.ring, palette.ring),
         success: token(DESIGN_TOKENS.color.success, palette.success),
+        // The live floor board keeps its own fixed palette so it cannot drift
+        // with (or override) the theme designer tokens above.
+        live: {
+          background: "#F3F4F6",
+          canvas: "#E9EBEF",
+          surface: "#FFFFFF",
+          primary: "#2563EB",
+          success: "#16A34A",
+          text: "#111827",
+          muted: "#6B7280",
+          border: "#E5E7EB",
+        },
         warning: token(DESIGN_TOKENS.color.warning, palette.warning),
         info: token(DESIGN_TOKENS.color.info, palette.info),
         gold: palette.gold,

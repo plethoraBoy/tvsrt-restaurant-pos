@@ -5,6 +5,7 @@ import type {
   DiningTable,
   Floor,
   MergeGroup,
+  NumericValue,
   OrderSummary,
   SettleSplitPayload,
   SplitPlan,
@@ -20,12 +21,34 @@ export async function createFloor(input: { name: string; branchId?: string }): P
   return (await api.post<Floor>("/floors", input)).data;
 }
 
+export async function deleteFloor(id: string): Promise<void> {
+  await api.delete(`/floors/${id}`);
+}
+
 export async function fetchMergeGroups(floorId?: string): Promise<MergeGroup[]> {
   return (await api.get<MergeGroup[]>("/floors/merge-groups", { params: { floorId } })).data;
 }
 
 export async function fetchOrdersByTables(tableIds: readonly string[]): Promise<OrderSummary[]> {
   return (await api.get<OrderSummary[]>("/orders/by-tables", { params: { tableIds: tableIds.join(",") } })).data;
+}
+
+export interface OrderItemDetail {
+  id: string;
+  quantity: number;
+  total: NumericValue;
+  variantName?: string | null;
+  menuItem?: { name?: string } | null;
+}
+
+export async function fetchOrderDetail(order: OrderSummary): Promise<{ items?: OrderItemDetail[] | null }> {
+  // The detail route fails on some live orders; the list route returns the
+  // same item rows when filtered by order number.
+  const response = (await api.get<{ items?: Array<OrderSummary & { items?: OrderItemDetail[] | null }> }>("/orders", {
+    params: { search: order.orderNumber },
+  })).data;
+  const match = response.items?.find((item) => item.id === order.id) ?? response.items?.[0];
+  return { items: match?.items ?? [] };
 }
 
 export async function createTable(payload: CreateTableInput): Promise<DiningTable> {
@@ -38,6 +61,10 @@ export async function updateTablePosition(id: string, point: GridPoint): Promise
 
 export async function updateTableStatus(id: string, status: TableStatus): Promise<DiningTable> {
   return (await api.put<DiningTable>(`/floors/tables/${id}`, { status })).data;
+}
+
+export async function updateTable(id: string, input: Partial<{ number: string; status: TableStatus; capacity: number; posX: number; posY: number; shape: string }>): Promise<DiningTable> {
+  return (await api.put<DiningTable>(`/floors/tables/${id}`, input)).data;
 }
 
 export async function moveTableToFloor(id: string, floorId: string): Promise<DiningTable> {

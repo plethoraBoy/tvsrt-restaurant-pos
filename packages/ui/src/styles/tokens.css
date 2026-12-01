@@ -73,7 +73,7 @@
   --tracking-label: 0.1em;
   --radius-xs-value: 0.1875rem;
   --border-width-strong: 1.5px;
-  --layout-content-max-width: 100rem;
+  --layout-content-max-width: 100%;
   --layout-content-wide-max-width: 112.5rem;
   --layout-sidebar-mobile-width: 18rem;
   --layout-sidebar-mobile-viewport-max: 86vw;
@@ -98,7 +98,7 @@
   --layout-table-detail-medium-width: 22rem;
   --layout-table-detail-wide-width: 24rem;
   --layout-workspace-builder-max-width: 75rem;
-  --layout-workspace-designer-max-width: 93.75rem;
+  --layout-workspace-designer-max-width: 100%;
   --layout-auth-max-width: 88rem;
   --layout-auth-form-max-width: 27rem;
   --layout-nav-results-max-height: 70vh;
@@ -664,7 +664,8 @@
   }
 
   .btn-danger {
-    @apply inline-flex h-10 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-danger px-4 text-sm font-semibold text-white outline-none transition-colors hover:bg-danger/90 active:bg-danger/90 focus-visible:ring-2 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-danger px-4 text-sm font-semibold outline-none transition-colors hover:bg-danger/90 active:bg-danger/90 focus-visible:ring-2 focus-visible:ring-primary/20 disabled:pointer-events-none disabled:opacity-50;
+    color: var(--button-danger-text, var(--primary-contrast));
     height: var(--button-height);
     border-radius: var(--button-primary-radius, var(--radius-md));
   }
@@ -1608,8 +1609,8 @@
 
   html[data-section-width="contained"] [data-theme-section],
   html[data-section-width="contained"] .section-panel {
-    max-width: var(--theme-content-max-width);
-    margin-inline: auto;
+    max-width: 100%;
+    margin-inline: 0;
   }
 
   html[data-hover-animation="tint"] .card:hover,
@@ -1801,6 +1802,16 @@
     box-sizing: border-box;
   }
 
+  /* Native selects must obey the same designer Select overrides as the shared
+     Select component; class-level control-input utilities otherwise win. */
+  select:not([multiple]):not([size]) {
+    min-height: var(--select-height, var(--input-height)) !important;
+    background-color: var(--select-background, var(--input-background)) !important;
+    color: var(--select-text, var(--input-text)) !important;
+    border-color: var(--select-border, var(--input-border)) !important;
+    border-radius: var(--select-radius, var(--input-radius)) !important;
+  }
+
   .control-input::placeholder,
   .table-input::placeholder,
   .ui-input::placeholder,
@@ -1851,6 +1862,22 @@
   .ui-select-trigger {
     border-radius: var(--input-radius);
     max-width: 100%;
+  }
+
+  /* One chevron and one geometry for every select in every module. */
+  select:not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: calc(var(--input-padding, 0.75rem) + 1.5rem) !important;
+    /* currentColor follows --input-text, so the chevron follows the active theme. */
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position:
+      calc(100% - var(--input-padding, 0.75rem) - 10px) center,
+      calc(100% - var(--input-padding, 0.75rem) - 5px) center;
+    background-size: 5px 5px, 5px 5px;
   }
 
   .ui-select-root {
@@ -1950,7 +1977,7 @@
     min-width: 8px;
     border-radius: 999px;
     background: var(--switch-thumb, var(--card));
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.22);
+    box-shadow: var(--shadow-sm-value, 0 1px 2px rgb(15 23 42 / 0.22));
     transform: translateX(0);
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -2248,47 +2275,59 @@
     animation: var(--toast-animation, studioSlideIn) var(--toast-duration, 5s) ease-out both;
   }
 
-  .ui-toast[data-tone="success"] {
+  .ui-toast[data-tone="success"],
+  .pos-toast[data-tone="success"],
+  .pos-toast--success {
     background: var(--toast-success-bg);
     color: var(--toast-success-text);
     border-color: var(--toast-success-icon);
   }
 
-  .ui-toast[data-tone="error"] {
+  .ui-toast[data-tone="error"],
+  .pos-toast[data-tone="error"],
+  .pos-toast--error {
     background: var(--toast-error-bg);
     color: var(--toast-error-text);
     border-color: var(--toast-error-icon);
   }
 
-  .ui-toast[data-tone="warning"] {
+  .ui-toast[data-tone="warning"],
+  .pos-toast[data-tone="warning"],
+  .pos-toast--warning {
     background: var(--toast-warning-bg);
     color: var(--toast-warning-text);
     border-color: var(--toast-warning-icon);
   }
 
-  .ui-toast[data-tone="info"] {
+  .ui-toast[data-tone="info"],
+  .pos-toast[data-tone="info"],
+  .pos-toast--info {
     background: var(--toast-info-bg);
     color: var(--toast-info-text);
     border-color: var(--toast-info-icon);
   }
 
   .ui-toast[data-tone="success"] svg,
-  .ui-toast[data-tone="success"] [data-slot="toast-icon"] {
+  .ui-toast[data-tone="success"] [data-slot="toast-icon"],
+  .pos-toast[data-tone="success"] svg {
     color: var(--toast-success-icon);
   }
 
   .ui-toast[data-tone="error"] svg,
-  .ui-toast[data-tone="error"] [data-slot="toast-icon"] {
+  .ui-toast[data-tone="error"] [data-slot="toast-icon"],
+  .pos-toast[data-tone="error"] svg {
     color: var(--toast-error-icon);
   }
 
   .ui-toast[data-tone="warning"] svg,
-  .ui-toast[data-tone="warning"] [data-slot="toast-icon"] {
+  .ui-toast[data-tone="warning"] [data-slot="toast-icon"],
+  .pos-toast[data-tone="warning"] svg {
     color: var(--toast-warning-icon);
   }
 
   .ui-toast[data-tone="info"] svg,
-  .ui-toast[data-tone="info"] [data-slot="toast-icon"] {
+  .ui-toast[data-tone="info"] [data-slot="toast-icon"],
+  .pos-toast[data-tone="info"] svg {
     color: var(--toast-info-icon);
   }
 
@@ -2428,9 +2467,9 @@
   }
 
   .app-shell main > div {
-    max-width: var(--theme-content-max-width, 1600px);
+    max-width: 100%;
     width: 100%;
-    margin-inline: auto;
+    margin-inline: 0;
   }
 
   /* Auto-fit keeps dashboard cards readable at every width. The old fixed

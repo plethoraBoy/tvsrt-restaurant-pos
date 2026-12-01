@@ -5,6 +5,7 @@ import type { DiningTable, Floor } from "@/lib/tables/types";
 
 vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
+  useLocale: () => "en",
 }));
 
 vi.mock("@/components/common/ConfirmationDialog", () => ({

@@ -82,7 +82,6 @@ describe("POS customization editor", () => {
       />,
     );
 
-    expect(screen.getByText("Customize item")).toBeInTheDocument();
     expect(screen.getByText("Required")).toBeInTheDocument();
     expect(screen.getByText("Max 2")).toBeInTheDocument();
     expect(screen.getByText("+₹10.00")).toBeInTheDocument();

@@ -51,7 +51,7 @@
   --app-chrome-line: var(--sidebar-chrome-line, color-mix(in srgb, var(--app-chrome-fg) 16%, transparent));
   --app-chrome-hover: var(--sidebar-chrome-hover, color-mix(in srgb, var(--app-chrome-fg) 10%, transparent));
   --app-chrome-active: var(--sidebar-chrome-active, color-mix(in srgb, var(--app-chrome-fg) 16%, transparent));
-  --app-chrome-accent: var(--sidebar-chrome-accent, #2563eb);
+  --app-chrome-accent: var(--sidebar-chrome-accent, var(--primary, #0e7c86));
 }
 
 .app-shell main {
@@ -101,7 +101,7 @@
   border-right: 0;
   background: var(--card);
   color: var(--foreground);
-  box-shadow: -12px 0 40px rgb(0 0 0 / 12%);
+  box-shadow: var(--shadow-lg-value, var(--shadow-lg, -12px 0 40px rgb(0 0 0 / 12%)));
   transition: width 180ms ease;
 }
 
@@ -645,7 +645,7 @@
 
 .sv-bento-card {
   display: flex;
-  min-height: 168px;
+  min-height: 0;
   flex-direction: column;
   gap: 12px;
   overflow: hidden;
@@ -918,16 +918,25 @@
 
 /* POS terminal: touch-first surfaces, no decorative gradients, one accent. */
 .pos-header {
-  border-color: var(--teal-800);
-  background: var(--teal-950);
-  color: var(--teal-50);
-  border-radius: var(--radius-lg);
+  --pos-header-bg-default: var(--teal-950);
+  --pos-header-fg-default: var(--teal-50);
+  --pos-header-border-default: var(--teal-800);
 }
 
 [data-theme="dark"] .pos-header {
-  border-color: var(--ink-800);
-  background: var(--ink-900);
-  color: var(--ink-50);
+  --pos-header-bg-default: var(--ink-900);
+  --pos-header-fg-default: var(--ink-50);
+  --pos-header-border-default: var(--ink-800);
+}
+
+.pos-header,
+[data-theme="dark"] .pos-header,
+.sv-pos-header,
+[data-theme="dark"] .sv-pos-header {
+  border-color: var(--pos-header-border, var(--pos-header-border-default, var(--border)));
+  background: var(--pos-header-bg, var(--pos-header-bg-default));
+  color: var(--pos-header-fg, var(--pos-header-fg-default));
+  border-radius: var(--pos-radius, var(--radius-lg));
 }
 
 .pos-tile {
@@ -1007,26 +1016,19 @@
 .sv-pos-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "setup" "menu" "cart";
   gap: var(--pos-grid-gap, 12px);
 }
 
-.sv-pos-setup { grid-area: setup; }
-.sv-pos-menu { grid-area: menu; }
+.sv-pos-main {
+  min-height: 0;
+}
 
 .sv-pos-cart {
-  grid-area: cart;
   position: sticky;
   top: 0;
   max-height: calc(100dvh - 16px);
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-.sv-pos-header {
-  border-radius: var(--pos-radius, var(--radius-lg));
-  background: var(--pos-header-bg, var(--teal-950));
-  color: var(--pos-header-fg, var(--teal-50));
 }
 
 .sv-pos-paybar {
@@ -1036,19 +1038,13 @@
 
 @media (min-width: 1280px) {
   .sv-pos-workspace {
-    grid-template-columns: minmax(0, 1fr) var(--pos-cart-width-lg, 380px);
-    grid-template-areas: "setup setup" "menu cart";
+    grid-template-columns: minmax(0, 1fr) var(--pos-cart-width-lg, 360px);
   }
 }
 
 /* Below wide desktop the order panel lives in a sheet so the product floor
    keeps its full width next to the collapsed/expanded app sidebar. */
 @media (max-width: 1279px) {
-  .sv-pos-workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "setup" "menu";
-  }
-
   .sv-pos-cart {
     display: none !important;
   }
@@ -1066,6 +1062,31 @@
 
   .sv-pos-paybar button {
     min-height: 48px;
+  }
+
+  /* The POS page scrolls as a document on phones. Give the menu floor a real
+     height instead of letting flex-1 collapse it to a single row. */
+  .sv-pos-shell {
+    height: auto;
+    min-height: 0;
+  }
+
+  .sv-pos-workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    overflow: visible;
+  }
+
+  .sv-pos-main {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .sv-pos-menu,
+  .sv-pos-menu > .card {
+    min-height: 60dvh;
   }
 }
 

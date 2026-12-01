@@ -150,6 +150,7 @@
       "retry": "Retry",
       "back": "Back",
       "next": "Next",
+      "previous": "Previous",
       "submit": "Submit",
       "viewAll": "View all",
       "select": "Select",
@@ -204,6 +205,14 @@
       "costPerUnit": "Cost per unit",
       "password": "Password",
       "capacity": "Capacity",
+      "customer": "Customer",
+      "type": "Type",
+      "payment": "Payment",
+      "actions": "Actions",
+      "today": "Today",
+      "last7Days": "Last 7 days",
+      "last30Days": "Last 30 days",
+      "allTime": "All time",
       "from": "From",
       "to": "To",
       "variant": "Variant",
@@ -900,6 +909,16 @@
   },
   "pos": {
     "title": "Point of Sale",
+    "foodiesMenu": "Foodies Menu",
+    "orderLine": {
+      "title": "Order Line",
+      "all": "All",
+      "dineIn": "Dine In",
+      "waitList": "Wait List",
+      "takeAway": "Take Away",
+      "served": "Served",
+      "items": "Item: {quantity}x"
+    },
     "searchPlaceholder": "Search menu items…",
     "categories": "Categories",
     "all": "All",
@@ -917,6 +936,15 @@
     "cart": {
       "title": "Current order",
       "empty": "Add items to start an order",
+      "newOrder": "New order",
+      "tableNumber": "Table #{number}",
+      "orderNumber": "Order #{number}",
+      "itemsCount": "{count} items",
+      "people": "{count} People",
+      "orderedItems": "Ordered items",
+      "paymentSummary": "Payment summary",
+      "totalPayable": "Total",
+      "details": "Notes and charges",
       "subtotal": "Subtotal",
       "discount": "Discount",
       "serviceCharge": "Service charge",
@@ -928,6 +956,8 @@
       "hold": "Hold order",
       "save": "Save order",
       "saveAndPrint": "Save & print",
+      "saveAndPrintShort": "Hold & print",
+      "printKot": "Print KOT",
       "resume": "Resume held order",
       "placeOrder": "Place order",
       "clear": "Clear cart",
@@ -978,10 +1008,15 @@
       "unavailable": "{code} is currently unavailable"
     },
     "menu": {
+      "title": "Menu",
       "loadMore": "Load more items"
     },
     "setup": {
-      "title": "Order setup"
+      "title": "Order setup",
+      "subtitle": "Choose order type, table, and customer"
+    },
+    "validation": {
+      "tableRequired": "Select a table for dine-in orders"
     },
     "stepper": {
       "decrease": "Decrease quantity",
@@ -1129,6 +1164,10 @@
   "orders": {
     "title": "Orders",
     "details": "Order details",
+    "walkIn": "Walk-in",
+    "needsAttention": "Needs attention",
+    "completion": "completion",
+    "showing": "Showing {from} to {to} of {total} orders",
     "all": "All",
     "noOrders": "No orders found",
     "statuses": {
@@ -1150,13 +1189,13 @@
     },
     "paymentTitle": "Payment for {orderNumber}",
     "methods": {
+      "0": "Unspecified",
       "CASH": "Cash",
       "UPI": "UPI",
       "QR": "QR payment",
       "CARD": "Card",
       "ONLINE": "Online",
-      "BANK_TRANSFER": "Bank transfer",
-      "0": "Unspecified"
+      "BANK_TRANSFER": "Bank transfer"
     },
     "recordPayment": "Record payment",
     "paymentRecorded": "Payment recorded",
@@ -1253,9 +1292,11 @@
     },
     "addFloor": "Add floor",
     "addTable": "Add table",
+    "rotate": "Rotate",
+    "deleteFloorWarning": "All tables on this floor will be removed. This cannot be undone.",
     "live": {
       "title": "Live table view",
-      "subtitle": "See which tables are running, ready or paid. Tap a table to review its orders and add a new one.",
+      "searchTable": "Table number",
       "open": "Live view",
       "refresh": "Refresh",
       "available": "Available",
@@ -1267,10 +1308,30 @@
       "orders": "{count} orders",
       "total": "Total {amount}",
       "addOrder": "Add order",
-      "viewOrders": "Order details"
+      "viewOrders": "Order details",
+      "mergeSelected": "Merge selected",
+      "cancelSelection": "Cancel",
+      "stats": "{tables} tables · {seats} seats",
+      "legend": "Table status",
+      "selectHint": "Select a table",
+      "selectHintDetail": "Choose a table on the floor plan to see its current order.",
+      "currentOrder": "Current order",
+      "guests": "Guests",
+      "opened": "Opened",
+      "elapsed": "Elapsed",
+      "order": "Order",
+      "noOrders": "No active orders",
+      "noOrdersHint": "Add items from the POS to start an order for this table.",
+      "viewBill": "View bill",
+      "charge": "Charge",
+      "billNotSettled": "Bill not settled · {minutes}m open",
+      "billSettled": "Bill settled",
+      "billSettledHint": "All orders for this table are paid. Add an order to open a new bill.",
+      "selectOrder": "Select {number}"
     },
     "table": "Table {number}",
     "capacity": "Capacity: {count}",
+    "seats": "{count} seats",
     "status": {
       "AVAILABLE": "Available",
       "OCCUPIED": "Occupied",

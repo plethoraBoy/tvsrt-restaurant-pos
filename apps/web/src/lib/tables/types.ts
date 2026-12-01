@@ -4,7 +4,7 @@ export type NumericValue = number | string;
 export const TABLE_STATUSES = ["AVAILABLE", "OCCUPIED", "RESERVED", "CLEANING", "MERGED"] as const;
 /** Statuses that can be assigned directly to a table (MERGED is derived). */
 export const CREATABLE_TABLE_STATUSES = ["AVAILABLE", "OCCUPIED", "RESERVED", "CLEANING"] as const;
-export const TABLE_SHAPES = ["square", "round", "rectangle"] as const;
+export const TABLE_SHAPES = ["square", "round", "rectangle", "rectangle-vertical"] as const;
 
 export type TableStatus = (typeof TABLE_STATUSES)[number];
 export type CreatableTableStatus = (typeof CREATABLE_TABLE_STATUSES)[number];
@@ -44,6 +44,10 @@ export interface OrderSummary {
   status: string;
   type: string;
   total: NumericValue;
+  subtotal?: NumericValue;
+  discount?: NumericValue;
+  tax?: NumericValue;
+  serviceCharge?: NumericValue;
   tableId: string | null;
   createdAt: string;
   itemCount: number;

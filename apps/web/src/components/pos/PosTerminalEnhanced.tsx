@@ -6,14 +6,13 @@ import {
   formatMinor,
   localizedItemName,
   normalizeMenu,
-  parseRupeesToMinor,
   tryCartTotals,
   type PosCartLine,
   type PosMenuItemView,
 } from "@restaurant-pos/pos-core";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@restaurant-pos/ui";
-import { ArrowLeft, CircleDot, ClipboardList, ShoppingBag, UtensilsCrossed } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
@@ -30,19 +29,12 @@ import {
   matchesMenuQuery,
 } from "@/lib/pos/catalogSearch";
 import {
-  buildPaymentRequest,
-  buildReceiptRequest,
-  type PosPaymentMethod,
-  type PosReceiptFormat,
-} from "@/lib/pos/checkout";
-import { queueOfflinePayment } from "@/lib/pos/offlineBilling";
-import {
   enqueuePrintJob,
   markPrintJobFailed,
   updatePrintJob,
 } from "@/lib/pos/printQueue";
+import { buildKitchenTicketText, printTextDocument, type PrintableTicket } from "@/lib/pos/kot";
 import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
-import { useConnectivity } from "@/hooks/useConnectivity";
 import { usePosHardwareStatus } from "@/hooks/usePosHardwareStatus";
 import { usePosLiveSync } from "@/hooks/usePosLiveSync";
 import {
@@ -54,7 +46,6 @@ import {
 } from "@/lib/pos/heldDrafts";
 import {
   buildNativeKitchenTicketRequest,
-  buildNativeReceiptRequest,
   getPosHardwareBridge,
   resolvePrinterStatus,
 } from "@/lib/pos/hardware";
@@ -66,12 +57,8 @@ import CustomizationEditor from "./CustomizationEditor";
 import HeldDraftsPanel from "./HeldDraftsPanel";
 import PosCartPanel from "./PosCartPanel";
 import PosMenuGrid from "./PosMenuGrid";
+import PosOrderLine from "./PosOrderLine";
 import PosOrderSetupCard from "./PosOrderSetupCard";
-import {
-  buildKitchenTicketText,
-  printTextDocument,
-  type PrintableTicket,
-} from "./PosPrintActions";
 import PosToast, { type PosToastMessage, type PosToastTone } from "./PosToast";
 import { PosTouchLayoutFrame, TouchLayoutToggle } from "./PosTouchLayout";
 
@@ -81,11 +68,6 @@ interface BackendOrderResponse {
   subtotal?: string;
   tax?: string;
   total?: string;
-}
-
-interface InvoiceResponse {
-  id: string;
-  order?: { subtotal?: string; tax?: string; total?: string };
 }
 
 interface LastCheckout {
@@ -141,9 +123,8 @@ export default function PosTerminalEnhanced() {
     queryFn: async () => (await api.get<BranchOption[]>("/branches")).data,
     enabled: !branchId,
   });
-  // Super Admin accounts may have no branch assignment. Never send a placeholder
-  // branch id: it violates the order foreign key and returns a 500.
-  const resolvedBranchId = branchId ?? branches.data?.[0]?.id;
+  // Super Admin accounts may have no branch assignment. Never guess branches[0]:
+  // it can be a branch that owns no floors, which hides every table.
   const cart = useCartSelector(selectCart);
   const setTableId = useCartStore((state) => state.setTableId);
   const tableFromUrl = useSearchParams()?.get("table") ?? null;
@@ -155,18 +136,22 @@ export default function PosTerminalEnhanced() {
   const layoutMode = usePosLayoutStore((state) => state.mode);
   const hydrateLayout = usePosLayoutStore((state) => state.hydrate);
   const largeControls = layoutMode === "touch";
-  const socketSyncState = usePosLiveSync(resolvedBranchId);
-  const connectivity = useConnectivity();
-  const syncState =
-    connectivity.state === "syncing"
-      ? "syncing"
-      : socketSyncState === "offline" || connectivity.state === "offline" || connectivity.state === "sync-failed"
-        ? "offline"
-        : socketSyncState;
   const hardware = usePosHardwareStatus();
 
-  const { categories, menuItems, floors, customers, taxRule } = usePosData(resolvedBranchId ?? branchId);
-  const dataError = categories.isError || menuItems.isError || floors.isError || customers.isError;
+  const { categories, menuItems, floors, taxRule } = usePosData(branchId ?? undefined);
+  const dataError = categories.isError || menuItems.isError || floors.isError;
+  // Resolve the order branch from real floors: the selected table's floor first,
+  // then any floor that has tables, and only then the branch list.
+  const resolvedBranchId = useMemo(
+    () =>
+      branchId ??
+      floors.data?.find((floor) => floor.tables?.some((table) => table.id === cart.tableId))
+        ?.branchId ??
+      floors.data?.find((floor) => floor.tables?.length)?.branchId ??
+      branches.data?.[0]?.id,
+    [branchId, branches.data, cart.tableId, floors.data],
+  );
+  usePosLiveSync(resolvedBranchId);
   const [categoryId, setCategoryId] = useState<string | undefined>();
   const [search, setSearch] = useState("");
   const [customizing, setCustomizing] = useState<PosMenuItemView | null>(null);
@@ -177,15 +162,8 @@ export default function PosTerminalEnhanced() {
   const [activeDraft, setActiveDraft] = useState<HeldOrderDraft | null>(null);
   const [lastCheckout, setLastCheckout] = useState<LastCheckout | null>(null);
   const [barcodeMessage, setBarcodeMessage] = useState<string | null>(null);
-  const [receiptFormat, setReceiptFormat] = useState<PosReceiptFormat>("80mm");
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
-  const [paymentError, setPaymentError] = useState<string | null>(null);
-  const [paymentRecorded, setPaymentRecorded] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<PosPaymentMethod>("CASH");
   const submittingRef = useRef(false);
-  const paymentSubmittingRef = useRef(false);
-  const paymentKeyRef = useRef<string | null>(null);
-  const lastPaymentRef = useRef<{ method: PosPaymentMethod; amountMinor: number } | null>(null);
   const deferredSearch = useDeferredValue(search);
 
   const hydrate = useCartStore((state) => state.hydrate);
@@ -309,10 +287,6 @@ export default function PosTerminalEnhanced() {
       };
       setLastCheckout(checkout);
       saveLastCheckout(checkout);
-      setPaymentRecorded(false);
-      setPaymentError(null);
-      paymentKeyRef.current = null;
-      lastPaymentRef.current = null;
       if (variables.heldDraft) {
         await deleteHeldDraft(variables.heldDraft.id).catch(() => undefined);
       }
@@ -344,70 +318,20 @@ export default function PosTerminalEnhanced() {
     },
   });
 
-  /** Uses the existing POST /payments contract; tender is display-only. */
-  const recordPayment = useMutation({
-    mutationFn: async ({
-      orderId,
-      method,
-      amountMinor,
-    }: {
-      orderId: string;
-      method: PosPaymentMethod;
-      amountMinor: number;
-    }) => {
-      const key = paymentKeyRef.current ?? globalThis.crypto.randomUUID();
-      paymentKeyRef.current = key;
-      const response = await api.post("/payments", buildPaymentRequest(orderId, method, amountMinor), {
-        headers: { "Idempotency-Key": key },
-      });
-      return response.data;
-    },
-    onSuccess: () => {
-      setPaymentRecorded(true);
-      setPaymentError(null);
-      notify(t("pos.checkout.paymentSaved", { defaultValue: "Payment recorded" }), "success");
-      void queryClient.invalidateQueries({ queryKey: queryKeys.orders.all() });
-      void queryClient.invalidateQueries({ queryKey: queryKeys.reports.all() });
-    },
-    onError: (error: Error) => {
-      setPaymentError(apiError(error));
-      notify(
-        t("pos.checkout.paymentFailed", { defaultValue: "Payment could not be recorded" }),
-        "error",
-      );
-    },
-    onSettled: () => {
-      paymentSubmittingRef.current = false;
-    },
-  });
-
-  const handleRecordPayment = useCallback(
-    (method: PosPaymentMethod, amountMinor: number) => {
-      if (!lastOrder || paymentRecorded || paymentSubmittingRef.current || amountMinor <= 0) return;
-      lastPaymentRef.current = { method, amountMinor };
-      paymentSubmittingRef.current = true;
-      setPaymentError(null);
-      recordPayment.mutate({ orderId: lastOrder.id, method, amountMinor });
-    },
-    [lastOrder, paymentRecorded, recordPayment],
-  );
-
-  const handleRetryPayment = useCallback(() => {
-    const last = lastPaymentRef.current;
-    if (last) handleRecordPayment(last.method, last.amountMinor);
-  }, [handleRecordPayment]);
-
   const retryData = useCallback(() => {
     if (menuItems.isError) void menuItems.refetch();
     if (categories.isError) void categories.refetch();
     if (floors.isError) void floors.refetch();
-    if (customers.isError) void customers.refetch();
-  }, [menuItems, categories, floors, customers]);
+  }, [menuItems, categories, floors]);
 
   const submitOrder = useCallback(() => {
     if (submittingRef.current) return;
     if (!resolvedBranchId) {
       notify(t("validation.branch.required", { defaultValue: "Select a branch before placing an order" }), "error");
+      return;
+    }
+    if (cart.orderType === "DINE_IN" && !cart.tableId) {
+      notify(t("pos.validation.tableRequired", { defaultValue: "Select a table for dine-in orders" }), "error");
       return;
     }
     const idempotencyKey =
@@ -675,120 +599,6 @@ export default function PosTerminalEnhanced() {
     void emitKitchenTicket(source, lastOrder);
   };
 
-  /** Saves the current order as a held draft and prints its kitchen ticket. */
-  const handleSaveAndPrint = async () => {
-    if (cart.lines.length === 0) return;
-    const table = floors.data
-      ?.flatMap((floor) => floor.tables ?? [])
-      .find((candidate) => candidate.id === cart.tableId);
-    const source: PrintableTicket = {
-      lines: cart.lines,
-      orderNumber: undefined,
-      tableName: table ? `Table ${table.number}` : undefined,
-      orderType: cart.orderType,
-    };
-    await emitKitchenTicket(source);
-    await handleHold();
-  };
-
-  // Bills are only printed from the authoritative invoice rendered by the
-  // backend. No receipt totals are reconstructed in the browser.
-  const handlePrintBill = async () => {
-    if (!lastOrder || !lastTicket) return;
-
-    // Offline billing: the logical payment attempt is persisted with a stable
-    // UUID key and replayed against the existing POST /payments contract when
-    // the shared sync engine comes back online. The online path is untouched.
-    if (syncState === "offline" || (typeof navigator !== "undefined" && !navigator.onLine)) {
-      const queued = queueOfflinePayment({
-        orderId: lastOrder.id,
-        method: paymentMethod,
-        amountMinor: parseRupeesToMinor(lastOrder.total ?? "0"),
-      });
-      notify(
-        t("pos.messages.offlinePaymentQueued", {
-          reference: queued.receiptReference,
-          defaultValue: "Payment queued offline · local receipt {reference}",
-        }),
-        "info",
-      );
-      return;
-    }
-
-    let job: ReturnType<typeof enqueuePrintJob> | undefined;
-    try {
-      const invoice = await api.get<InvoiceResponse>(`/invoices/order/${lastOrder.id}`);
-      if (!invoice.data?.id) throw new Error("Invoice not available");
-      const request = buildReceiptRequest(invoice.data.id, receiptFormat, locale);
-      const title = `${lastOrder.orderNumber} receipt`;
-      let receiptText = "";
-      if (request.responseType === "blob") {
-        const pdf = await api.get<Blob>(request.url, { responseType: "blob" });
-        const blob =
-          pdf.data instanceof Blob ? pdf.data : new Blob([String(pdf.data)], { type: "application/pdf" });
-        const objectUrl = URL.createObjectURL(blob);
-        const preview = window.open(objectUrl, "_blank");
-        if (!preview) {
-          URL.revokeObjectURL(objectUrl);
-          throw new Error("PDF preview was blocked");
-        }
-        preview.focus();
-        receiptText = `${title} · A4 PDF`;
-      } else {
-        const receipt = await api.get<string>(request.url, {
-          responseType: "text",
-          transformResponse: [(value: unknown) => String(value)],
-        });
-        receiptText = receipt.data;
-      }
-      job = enqueuePrintJob({
-        type: "RECEIPT",
-        payload: {
-          title,
-          text: receiptText,
-          locale,
-          orderId: lastOrder.id,
-          orderNumber: lastOrder.orderNumber,
-        },
-      });
-      if (request.responseType === "blob") {
-        void updatePrintJob(job.id, { status: "printed" });
-        notify(t("pos.print.pdfOpened", { defaultValue: "A4 invoice opened for printing" }), "success");
-        return;
-      }
-      const bridge = getPosHardwareBridge();
-      if (bridge && hardware.printer === "online") {
-        const status = await bridge.printReceipt(
-          buildNativeReceiptRequest({
-            locale,
-            orderId: lastOrder.id,
-            orderNumber: lastOrder.orderNumber,
-            lines: lastTicket.lines,
-            subtotal: lastOrder.subtotal ?? invoice.data.order?.subtotal,
-            tax: lastOrder.tax ?? invoice.data.order?.tax,
-            total: lastOrder.total ?? invoice.data.order?.total,
-          }),
-        );
-        await hardware.refresh();
-        if (resolvePrinterStatus(status) !== "online") throw new Error("Printer unavailable");
-        void updatePrintJob(job.id, { status: "printed" });
-        notify(t("pos.messages.printed", { defaultValue: "Sent to printer" }), "success");
-        return;
-      }
-      if (
-        printFallback(title, receiptText, receiptFormat === "58mm" ? "58mm" : "80mm")
-      ) {
-        void updatePrintJob(job.id, { status: "printed" });
-      } else {
-        markPrintJobFailed(job.id, new Error("Receipt could not be printed"));
-      }
-    } catch (error) {
-      captureWebException(error, { operation: "print" });
-      if (job) markPrintJobFailed(job.id, error);
-      notify(t("pos.print.invoicePending", { defaultValue: "Record payment to enable the customer receipt" }), "error");
-    }
-  };
-
   const cartPanelProps: ComponentProps<typeof PosCartPanel> = {
     locale,
     floors: floors.data ?? [],
@@ -796,169 +606,81 @@ export default function PosTerminalEnhanced() {
     placing: placeOrder.isPending,
     onPlaceOrder: submitOrder,
     onHold: () => void handleHold(),
-    onSaveAndPrint: () => void handleSaveAndPrint(),
     onClear: () => void handleClear(),
     largeControls,
     activeDraftLabel,
     orderNumber: lastOrder?.orderNumber,
     lastTicket: lastTicket ?? undefined,
-    billReady: Boolean(lastOrder),
-    onPrintBill: () => void handlePrintBill(),
-    printer: hardware.printer,
-    printerMessage: hardware.message,
     onPrintKot: () => void handlePrintKot(),
-    order: lastOrder ?? null,
-    paymentRecorded,
-    paying: recordPayment.isPending,
-    paymentError,
-    paymentMethod,
-    onPaymentMethodChange: setPaymentMethod,
-    onRecordPayment: handleRecordPayment,
-    onRetryPayment: handleRetryPayment,
-    receiptFormat,
-    onReceiptFormatChange: setReceiptFormat,
   };
 
   return (
-    <PosTouchLayoutFrame className="sv-pos-shell deck-wrap overflow-x-hidden pb-24 md:pb-0">
-      <header className="sv-pos-header deck-head pos-header gap-2 p-4 sm:gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active text-sidebar-foreground">
-            <UtensilsCrossed size={18} aria-hidden />
-          </span>
-          <div className="min-w-0">
-            <div className="flex min-w-0 items-center gap-2">
-              <h1 className="truncate text-lg font-semibold tracking-tight">{t("pos.title")}</h1>
-              <span
-                data-pos-sync={syncState}
-                className={cn(
-                  "status-badge gap-1.5 px-2 py-0.5 text-micro font-semibold uppercase tracking-wide",
-                  syncState === "online"
-                    ? "status-success"
-                    : syncState === "offline"
-                      ? "status-danger"
-                      : "status-warning",
-                )}
-              >
-                <CircleDot size={12} aria-hidden />
-                <span>
-                  {syncState === "online"
-                    ? t("pos.sync.online", { defaultValue: "Live" })
-                    : syncState === "offline"
-                      ? t("pos.sync.offline", { defaultValue: "Offline" })
-                      : syncState === "syncing"
-                        ? t("pos.sync.syncing", { defaultValue: "Syncing" })
-                        : t("pos.sync.connecting", { defaultValue: "Connecting" })}
-                </span>
-              </span>
-            </div>
-            <p className="mt-0.5 truncate text-xs text-sidebar-muted">
-              {syncState === "offline"
-                ? t("pos.sync.offlineDetail", { defaultValue: "Orders are saved locally and sync when connected" })
-                : t("app.tagline")}
-            </p>
-          </div>
-        </div>
+    <PosTouchLayoutFrame className="sv-pos-shell deck-wrap overflow-x-hidden pb-24 xl:pb-0">
+      <div className="flex flex-wrap items-center justify-end gap-2 px-1">
+        <Link href="/" className="btn-secondary h-9 px-3 text-xs">
+          <ArrowLeft size={14} aria-hidden /> {t("nav.dashboard")}
+        </Link>
+        <button
+          type="button"
+          data-pos-held-orders
+          aria-label={`${t("pos.held.title", { defaultValue: "Held orders" })} (${heldDrafts.length})`}
+          className="btn-secondary h-9 px-3 text-xs"
+          onClick={() => setHeldSheetOpen(true)}
+        >
+          {t("pos.held.title", { defaultValue: "Held orders" })} ({heldDrafts.length})
+        </button>
+        <TouchLayoutToggle />
+        <button
+          type="button"
+          aria-label={mobileViewLabel}
+          className="btn-secondary h-9 px-3 text-xs xl:hidden"
+          onClick={() => {
+            if (window.innerWidth < 1280) setCartSheetOpen(true);
+            else setMobileView((view) => (view === "menu" ? "cart" : "menu"));
+          }}
+        >
+          {mobileViewLabel}
+        </button>
+      </div>
 
-        <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-          <div className="pos-header__stat hidden min-w-[var(--layout-pos-badge-min-width-sm)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
-            <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">{activeCount}</strong>
-            <span className="text-micro font-semibold uppercase tracking-wide text-sidebar-muted">
-              {t("common.labels.items")}
-            </span>
-          </div>
-          <div className="pos-header__stat hidden min-w-[var(--layout-pos-badge-min-width-lg)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
-            <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">
-              {formatMinor(totals?.totalMinor ?? 0, locale)}
-            </strong>
-            <span className="text-micro font-semibold uppercase tracking-wide text-sidebar-muted">
-              {t("pos.cart.grandTotal")}
-            </span>
-          </div>
-          <Link
-            href="/"
-            aria-label={t("nav.dashboard")}
-            title={t("nav.dashboard")}
-            className="btn-secondary size-11 shrink-0 px-0 sm:h-10 sm:w-auto sm:px-3 border-sidebar-border bg-sidebar-active text-sidebar-foreground hover:bg-sidebar-active/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-          >
-            <ArrowLeft size={16} aria-hidden />
-            <span className="hidden sm:inline">{t("nav.dashboard")}</span>
-          </Link>
-          <button
-            type="button"
-            data-pos-held-orders
-            aria-label={`${t("pos.held.title", { defaultValue: "Held orders" })} (${heldDrafts.length})`}
-            title={`${t("pos.held.title", { defaultValue: "Held orders" })} (${heldDrafts.length})`}
-            className="btn-secondary size-11 shrink-0 gap-1.5 px-0 sm:h-10 sm:w-auto sm:px-2.5 border-sidebar-border bg-sidebar-active text-sidebar-foreground hover:bg-sidebar-active/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
-            onClick={() => setHeldSheetOpen(true)}
-          >
-            <ClipboardList size={16} aria-hidden />
-            <span className="hidden sm:inline">{t("pos.held.title", { defaultValue: "Held orders" })}</span>
-            <span className="status-badge status-info px-1.5 py-0 text-micro tabular-nums">{heldDrafts.length}</span>
-          </button>
-          <TouchLayoutToggle />
-          <button
-            type="button"
-            aria-label={mobileViewLabel}
-            title={mobileViewLabel}
-            className="btn-secondary size-11 shrink-0 px-0 sm:h-10 sm:w-auto sm:px-3 border-sidebar-border bg-sidebar-active text-sidebar-foreground hover:bg-sidebar-active/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 xl:hidden"
-            onClick={() => {
-              if (window.innerWidth < 1280) setCartSheetOpen(true);
-              else setMobileView((view) => (view === "menu" ? "cart" : "menu"));
-            }}
-          >
-            {mobileView === "menu" ? (
-              <ShoppingBag size={16} aria-hidden />
-            ) : (
-              <UtensilsCrossed size={16} aria-hidden />
-            )}
-            <span className="hidden sm:inline">{mobileViewLabel}</span>
-            <span
-              data-pos-header-total
-              className="status-badge status-info px-1.5 py-0 text-micro tabular-nums md:hidden"
-              aria-live="polite"
-            >
-              {formatMinor(totals?.totalMinor ?? 0, locale)}
-            </span>
-          </button>
-        </div>
-      </header>
-
-      <div className="sv-pos-workspace grid min-h-0 min-w-0 flex-1 gap-2 overflow-x-hidden">
-        <div className="sv-pos-setup min-w-0">
+      <div className="sv-pos-workspace grid min-h-0 min-w-0 flex-1 grid-cols-1 gap-3 overflow-x-hidden xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="sv-pos-main flex min-h-0 min-w-0 flex-col gap-3">
+          <PosOrderLine floors={floors.data ?? []} now={Date.now()} />
           <PosOrderSetupCard
             className="deck-panel h-auto"
             floors={floors.data ?? []}
-            customers={customers.data ?? []}
             largeControls={largeControls}
             activeDraftLabel={activeDraftLabel}
           />
-        </div>
-        <div
-          className={cn(
-            "sv-pos-menu flex min-h-0 min-w-0 flex-col",
-            mobileView === "cart" ? "hidden md:flex" : "flex",
-          )}
-        >
-          <PosMenuGrid
-            className="deck-panel min-h-0 flex-1"
-            items={items}
-            categories={categories.data ?? []}
-            categoryId={categoryId}
-            onCategoryChange={setCategoryId}
-            search={search}
-            onSearchChange={setSearch}
-            loading={menuItems.isLoading}
-            error={dataError}
-            onRetry={retryData}
-            onBarcode={handleBarcode}
-            barcodeMessage={barcodeMessage}
-            categoryCounts={categoryCounts}
-            onSelect={setCustomizing}
-            onQuickAdd={handleTileActivate}
-            cartCounts={cartCounts}
-            largeControls={largeControls}
-          />
+          <div
+            className={cn(
+              "sv-pos-menu flex min-h-0 min-w-0 flex-1 flex-col",
+              mobileView === "cart" ? "hidden md:flex" : "flex",
+            )}
+          >
+            <PosMenuGrid
+              className="min-h-0 flex-1"
+              items={items}
+              categories={categories.data ?? []}
+              categoryId={categoryId}
+              onCategoryChange={setCategoryId}
+              search={search}
+              onSearchChange={setSearch}
+              loading={menuItems.isLoading}
+              error={dataError}
+              onRetry={retryData}
+              onBarcode={handleBarcode}
+              barcodeMessage={barcodeMessage}
+              categoryCounts={categoryCounts}
+              onSelect={setCustomizing}
+              onQuickAdd={handleTileActivate}
+              onDecrement={(item) =>
+                cart.changeQuantity(buildCartLine(item, { quantity: 1, addonIds: [] }).key, -1)
+              }
+              cartCounts={cartCounts}
+              largeControls={largeControls}
+            />
+          </div>
         </div>
         <PosCartPanel
           {...cartPanelProps}
@@ -978,7 +700,6 @@ export default function PosTerminalEnhanced() {
           aria-label={`${t("pos.cart.title")} (${activeCount})`}
           className="btn-secondary min-h-11 flex-1 px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
-          <ShoppingBag size={16} aria-hidden />
           {t("pos.cart.title")} ({activeCount})
         </button>
         <strong className="min-w-0 shrink-0 text-sm tabular-nums" aria-live="polite">

@@ -5,7 +5,7 @@ import { createUuid } from "@restaurant-pos/business-logic";
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { useTranslations } from "next-intl";
-import { ChevronDown, CircleX, Printer } from "lucide-react";
+import { ChevronDown, CircleX, Eye, MoreVertical, Printer, Search } from "lucide-react";
 import {
   Button,
   Dialog,
@@ -18,18 +18,10 @@ import {
   DropdownTrigger,
   Field,
   Input,
+  Select,
   Tooltip,
   useToast,
 } from "@restaurant-pos/ui";
-import {
-  DeckEmpty,
-  DeckHead,
-  DeckMetric,
-  DeckPanel,
-  DeckSegmented,
-  DeckStatus,
-  DeckTimeline,
-} from "@/components/deck";
 import api from "@/lib/api";
 import { useDateTime, useMoney } from "@/lib/format";
 import { useAuthStore } from "@/store/authStore";
@@ -41,6 +33,7 @@ import { useApiErrorMessage } from "@/hooks/useApiErrorMessage";
 
 const statuses = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED", "COMPLETED", "CANCELLED"] as const;
 const methods = ["CASH", "UPI", "CARD", "QR", "ONLINE"] as const;
+const types = ["DINE_IN", "TAKEAWAY", "DELIVERY"] as const;
 
 type OrderStatus = (typeof statuses)[number];
 type PaymentMethod = (typeof methods)[number];
@@ -60,7 +53,10 @@ interface OrderRecord {
   status: string;
   total: string | number;
   createdAt: string;
-  table?: { number?: string | number | null } | null;
+  table?: { id?: string; number?: string | number | null } | null;
+  customer?: { id?: string; name?: string | null; phone?: string | null } | null;
+  payment?: { method?: string | null; amount?: number | null; status?: string | null; createdAt?: string } | null;
+  itemCount?: number;
   items?: OrderItemRecord[] | null;
 }
 
@@ -68,6 +64,15 @@ interface InvoiceRecord {
   invoiceNumber: string;
   cgst: string | number;
   sgst: string | number;
+}
+
+interface StatsPayload {
+  total: number;
+  pending: number;
+  completed: number;
+  revenue: number;
+  today: { total: number; pending: number; completed: number; revenue: number };
+  yesterday: { total: number; revenue: number };
 }
 
 function deckToneFor(status: string): "ready" | "pending" | "preparing" | "completed" | "cancelled" | "active" {
@@ -79,6 +84,22 @@ function deckToneFor(status: string): "ready" | "pending" | "preparing" | "compl
   return "active";
 }
 
+const statusBadgeClass: Record<string, string> = {
+  PENDING: "status-warning",
+  ACCEPTED: "status-info",
+  PREPARING: "status-info",
+  READY: "status-success",
+  SERVED: "status-success",
+  COMPLETED: "status-success",
+  CANCELLED: "status-danger",
+};
+
+function deltaPercent(current: number, previous: number): string {
+  if (previous <= 0) return current > 0 ? "New" : "—";
+  const pct = ((current - previous) / previous) * 100;
+  return `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+}
+
 export default function OrdersPage() {
   const t = useTranslations();
   const { toast } = useToast();
@@ -87,28 +108,62 @@ export default function OrdersPage() {
   const formatDateTime = useDateTime();
   const queryClient = useQueryClient();
   const branchId = useAuthStore((state) => state.user?.branchId);
-  // Sidebar process links use /orders#<STATUS> to open a focused queue;
-  // changing the status filter writes the same hash back to the URL.
   const hash = useHash();
   const status = (statuses as readonly string[]).includes(hash) ? hash : "";
   const setStatus = (value: string) => setHash(value);
 
+  const [typeFilter, setTypeFilter] = useState<string>("");
+  const [search, setSearch] = useState("");
+  const [dateRange, setDateRange] = useState<"today" | "7d" | "30d" | "all">("today");
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [payOrder, setPayOrder] = useState<OrderRecord | null>(null);
-  // Created once when a payment dialog opens. Retries of the same submission
-  // reuse it so the backend can replay instead of recording a second payment.
   const [paymentKey, setPaymentKey] = useState<string | null>(null);
   const [method, setMethod] = useState<PaymentMethod>("CASH");
   const [amount, setAmount] = useState(0);
   const [invoice, setInvoice] = useState<InvoiceRecord | null>(null);
   const [cancelOrder, setCancelOrder] = useState<OrderRecord | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [detailOrder, setDetailOrder] = useState<OrderRecord | null>(null);
 
-  const { data, isLoading, isError } = useQuery({
-    queryKey: queryKeys.orders.list({ branchId, status }),
+  const dateParams = (() => {
+    const now = new Date();
+    const to = now.toISOString().slice(0, 10);
+    if (dateRange === "all") return { from: "", to: "" };
+    if (dateRange === "today") return { from: to, to };
+    const days = dateRange === "7d" ? 7 : 30;
+    const from = new Date(now.getTime() - (days - 1) * 86_400_000).toISOString().slice(0, 10);
+    return { from, to };
+  })();
+
+  const listQuery = useQuery({
+    queryKey: queryKeys.orders.list({ branchId, status, type: typeFilter, search, from: dateParams.from, to: dateParams.to, page, pageSize }),
     queryFn: async () =>
-      (await api.get<OrderRecord[]>("/orders", { params: { branchId, status: status || undefined } })).data,
+      (
+        await api.get<{ items: OrderRecord[]; total: number; page: number; pageSize: number }>(
+          "/orders",
+          {
+            params: {
+              branchId,
+              status: status || undefined,
+              type: typeFilter || undefined,
+              search: search.trim() || undefined,
+              from: dateParams.from || undefined,
+              to: dateParams.to || undefined,
+              page,
+              pageSize,
+            },
+          },
+        )
+      ).data,
     ...queryOptionsFor("orders"),
     placeholderData: keepPreviousData,
+  });
+
+  const statsQuery = useQuery({
+    queryKey: queryKeys.orders.list({ branchId, scope: "stats" }),
+    queryFn: async () =>
+      (await api.get<StatsPayload>("/orders/stats", { params: { branchId } })).data,
+    ...queryOptionsFor("orders"),
   });
 
   const updateStatus = useMutation({
@@ -118,6 +173,7 @@ export default function OrdersPage() {
       await queryClient.invalidateQueries({ queryKey: queryKeys.orders.all() });
       toast({ title: t("common.states.success"), tone: "success" });
       setCancelOrder(null);
+      setDetailOrder(null);
     },
     onError: (error) => toast({ title: apiError(error), tone: "error" }),
   });
@@ -159,200 +215,393 @@ export default function OrdersPage() {
     updateStatus.mutate({ id: order.id, status: nextStatus });
   };
 
-  const orders = data ?? [];
-  const selectedOrder = orders.find((order) => order.id === selectedId) ?? orders[0] ?? null;
-  const activeCount = orders.filter((order) =>
-    ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED"].includes(order.status),
-  ).length;
-  const readyCount = orders.filter((order) => order.status === "READY").length;
-  const completedCount = orders.filter((order) => order.status === "COMPLETED").length;
+  const orders = listQuery.data?.items ?? [];
+  const total = listQuery.data?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const fromRow = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  const toRow = Math.min(page * pageSize, total);
+
+  const stats = statsQuery.data;
+  const today = stats?.today;
+  const deltaOrders = stats ? deltaPercent(today?.total ?? 0, stats.yesterday.total) : "—";
+  const deltaRevenue = stats ? deltaPercent(today?.revenue ?? 0, stats.yesterday.revenue) : "—";
+  const completionPct =
+    today && today.total > 0 ? `${Math.round((today.completed / today.total) * 100)}%` : "—";
+
+  const exportCsv = () => {
+    const rows = [
+      ["Order ID", "Customer", "Type", "Items", "Time", "Payment", "Amount", "Status"],
+      ...orders.map((order) => [
+        order.orderNumber,
+        order.customer?.name || (order.table?.number ? `Table ${order.table.number}` : "Walk-in"),
+        t(`orders.types.${order.type}`),
+        String(order.itemCount ?? order.items?.length ?? 0),
+        new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "—",
+        String(order.total ?? 0),
+        t(`orders.statuses.${order.status}`),
+      ]),
+    ];
+    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `orders-${dateRange}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
-    <div className="deck-wrap space-y-4">
-      <DeckHead
-        eyebrow={t("nav.orders")}
-        title={t("orders.title")}
-        actions={
-          <DeckSegmented
-            label={t("common.labels.status")}
+    <div className="space-y-4">
+      <div className="page-header">
+        <div className="min-w-0">
+          <h1 className="page-title">{t("orders.title")}</h1>
+          <p className="page-subtitle">{t("orders.details")}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex h-9 w-56 items-center gap-2 rounded-full border border-line bg-surface px-3 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
+            <Search size={14} aria-hidden className="shrink-0 text-muted" />
+            <input
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
+              placeholder={t("common.actions.search")}
+              aria-label={t("common.actions.search")}
+              className="h-full min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted"
+            />
+          </div>
+          <Select
             value={status}
-            onChange={setStatus}
             options={[
-              { value: "", label: t("orders.all") },
-              ...statuses.map((value) => ({ value, label: t(`orders.statuses.${value}`) })),
+              { id: "", label: t("orders.all") },
+              ...statuses.map((value) => ({ id: value, label: t(`orders.statuses.${value}`) })),
             ]}
+            onChange={(value) => {
+              setStatus(value);
+              setPage(1);
+            }}
+            aria-label={t("common.labels.status")}
           />
-        }
-      />
-
-      {isLoading ? <LoadingSkeleton label={t("common.states.loading")} /> : null}
-      {isError ? <ErrorState label={t("common.states.error")} /> : null}
-
-      <div className="deck-grid">
-        <section className="deck-span-12">
-          <DeckPanel eyebrow={t("orders.title")} title={t("orders.all")} flush>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <DeckMetric label={t("orders.all")} value={orders.length} note={`${activeCount} · ${t("common.labels.status")}`} />
-              <DeckMetric label={t("orders.statuses.READY")} value={readyCount} note={t("orders.statuses.PREPARING")} />
-              <DeckMetric label={t("orders.statuses.COMPLETED")} value={completedCount} note={t("orders.statuses.SERVED")} />
-            </div>
-          </DeckPanel>
-        </section>
-
-        <section className="deck-span-8">
-          <DeckPanel title={t("orders.title")} eyebrow={t("common.labels.status")} flush>
-            <div className="overflow-x-auto">
-              <table className="deck-ledger">
-                <thead>
-                  <tr>
-                    <th scope="col">{t("orders.title")}</th>
-                    <th scope="col">{t("common.labels.table")}</th>
-                    <th scope="col">{t("orders.statuses.PENDING")}</th>
-                    <th scope="col">{t("common.labels.status")}</th>
-                    <th scope="col" className="num">{t("common.labels.items")}</th>
-                    <th scope="col" className="num">{t("common.labels.total")}</th>
-                    <th scope="col">{t("common.labels.date")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.map((order) => (
-                    <tr key={order.id} data-selected={selectedOrder?.id === order.id ? "true" : undefined}>
-                      <td>
-                        <button
-                          type="button"
-                          aria-pressed={selectedOrder?.id === order.id}
-                          onClick={() => setSelectedId(order.id)}
-                          className="text-left font-semibold tabular-nums text-primary"
-                        >
-                          {order.orderNumber}
-                        </button>
-                      </td>
-                      <td className="tabular-nums">
-                        {order.table?.number || t("dashboard.none")}
-                      </td>
-                      <td>{t(`orders.types.${order.type}`)}</td>
-                      <td>
-                        <DeckStatus tone={deckToneFor(order.status)}>
-                          {t(`orders.statuses.${order.status}`)}
-                        </DeckStatus>
-                      </td>
-                      <td className="num">{(order.items || []).length}</td>
-                      <td className="num">{money(Number(order.total || 0))}</td>
-                      <td className="tabular-nums">{formatDateTime(order.createdAt)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {!isLoading && !isError && orders.length === 0 ? (
-              <div className="p-3">
-                <DeckEmpty title={t("orders.noOrders")} detail={t("common.states.empty")} />
-              </div>
-            ) : null}
-          </DeckPanel>
-        </section>
-
-        <section className="deck-span-4">
-          <DeckPanel
-            eyebrow={t("common.labels.status")}
-            title={selectedOrder?.orderNumber ?? t("orders.title")}
-            actions={selectedOrder ? (
-              <DeckStatus tone={deckToneFor(selectedOrder.status)}>
-                {t(`orders.statuses.${selectedOrder.status}`)}
-              </DeckStatus>
-            ) : undefined}
-          >
-            {selectedOrder ? (
-              <div className="space-y-3">
-                <DeckTimeline
-                  items={[
-                    {
-                      id: selectedOrder.id,
-                      time: formatDateTime(selectedOrder.createdAt),
-                      label: t(`orders.statuses.${selectedOrder.status}`),
-                      detail: `${t("common.labels.table")}: ${selectedOrder.table?.number || t("dashboard.none")} · ${t(`orders.types.${selectedOrder.type}`)}`,
-                    },
-                  ]}
-                />
-                {selectedOrder.items?.length ? (
-                  <ul className="divide-y divide-line text-xs">
-                    {selectedOrder.items.map((item) => (
-                      <li key={item.id} className="flex justify-between gap-3 py-1.5">
-                        <span className="min-w-0">
-                          {item.menuItem?.name} x{item.quantity}{" "}
-                          {item.variantName && `(${item.variantName})`}
-                        </span>
-                        <span className="shrink-0 font-medium tabular-nums">
-                          {money(Number(item.total || 0))}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <DeckEmpty title={t("common.states.empty")} />
-                )}
-                <div className="flex justify-between border-t border-line pt-3 text-xs">
-                  <span className="text-muted">{t("common.labels.total")}</span>
-                  <strong className="tabular-nums">{money(Number(selectedOrder.total || 0))}</strong>
-                </div>
-                <div className="border-t border-line pt-3">
-                  <Dropdown
-                    selectionMode="single"
-                    selectedKeys={new Set([selectedOrder.status])}
-                    onSelectionChange={(keys) => {
-                      const next = [...keys][0] as OrderStatus | undefined;
-                      if (next) requestStatusChange(selectedOrder, next);
-                    }}
-                  >
-                    <DropdownTrigger className="control-input flex h-9 w-full min-w-0 items-center justify-between gap-2 text-xs">
-                      <span className="min-w-0 truncate">{t(`orders.statuses.${selectedOrder.status}`)}</span>
-                      <ChevronDown size={14} aria-hidden className="shrink-0 text-muted" />
-                    </DropdownTrigger>
-                    <DropdownContent label={t("common.labels.status")}>
-                      {statuses.map((value) => (
-                        <DropdownItem key={value} id={value}>
-                          {t(`orders.statuses.${value}`)}
-                        </DropdownItem>
-                      ))}
-                    </DropdownContent>
-                  </Dropdown>
-                  {selectedOrder.status !== "COMPLETED" && selectedOrder.status !== "CANCELLED" ? (
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <Button
-                        type="button"
-                        size="sm"
-                        onClick={() => {
-                          setPayOrder(selectedOrder);
-                          setPaymentKey(createUuid());
-                          setAmount(Number(selectedOrder.total || 0));
-                          setInvoice(null);
-                        }}
-                        className="text-xs"
-                      >
-                        {t("common.actions.pay")}
-                      </Button>
-                      <Tooltip content={t("orders.statuses.CANCELLED")}>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          isIconOnly
-                          aria-label={t("orders.statuses.CANCELLED")}
-                          onClick={() => setCancelOrder(selectedOrder)}
-                          className="size-9"
-                        >
-                          <CircleX size={16} aria-hidden="true" />
-                        </Button>
-                      </Tooltip>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            ) : (
-              <DeckEmpty title={t("orders.noOrders")} detail={t("common.states.empty")} />
-            )}
-          </DeckPanel>
-        </section>
+          <Select
+            value={dateRange}
+            options={[
+              { id: "today", label: t("common.labels.today") },
+              { id: "7d", label: t("common.labels.last7Days") },
+              { id: "30d", label: t("common.labels.last30Days") },
+              { id: "all", label: t("common.labels.allTime") },
+            ]}
+            onChange={(value) => {
+              setDateRange(value as "today" | "7d" | "30d" | "all");
+              setPage(1);
+            }}
+            aria-label={t("common.labels.date")}
+          />
+          <Button type="button" variant="outline" size="sm" onClick={exportCsv}>
+            {t("common.actions.export")}
+          </Button>
+        </div>
       </div>
+
+      <div className="flex flex-wrap gap-1.5 rounded-[var(--radius-lg)] border border-line bg-card px-3 py-2">
+        {[
+          { id: "", label: t("orders.all") },
+          ...types.map((value) => ({ id: value, label: t(`orders.types.${value}`) })),
+        ].map((tab) => (
+          <button
+            key={tab.id || "all"}
+            type="button"
+            onClick={() => {
+              setTypeFilter(tab.id);
+              setPage(1);
+            }}
+            className={
+              typeFilter === tab.id
+                ? "h-8 rounded-full bg-primary px-3 text-xs font-semibold text-primary-contrast"
+                : "h-8 rounded-full border border-line bg-surface px-3 text-xs font-medium text-muted hover:border-primary/40 hover:text-foreground"
+            }
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
+          label={t("orders.all")}
+          value={today?.total ?? stats?.total ?? 0}
+          note={`${deltaOrders} vs yesterday`}
+          tone="primary"
+        />
+        <KpiCard
+          label={t("orders.statuses.PENDING")}
+          value={today?.pending ?? stats?.pending ?? 0}
+          note={t("orders.needsAttention")}
+          tone="warning"
+        />
+        <KpiCard
+          label={t("orders.statuses.COMPLETED")}
+          value={today?.completed ?? stats?.completed ?? 0}
+          note={`${completionPct} ${t("orders.completion")}`}
+          tone="success"
+        />
+        <KpiCard
+          label={t("common.labels.total")}
+          value={money(today?.revenue ?? stats?.revenue ?? 0)}
+          note={`${deltaRevenue} vs yesterday`}
+          tone="info"
+        />
+      </div>
+
+      {listQuery.isLoading ? <LoadingSkeleton label={t("common.states.loading")} /> : null}
+      {listQuery.isError ? <ErrorState label={t("common.states.error")} /> : null}
+
+      <section className="panel min-w-0 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">{t("orders.title")}</th>
+                <th scope="col">{t("common.labels.customer")}</th>
+                <th scope="col">{t("common.labels.table")}</th>
+                <th scope="col">{t("common.labels.type")}</th>
+                <th scope="col" className="num">{t("common.labels.items")}</th>
+                <th scope="col">{t("common.labels.time")}</th>
+                <th scope="col">{t("common.labels.payment")}</th>
+                <th scope="col" className="num">{t("common.labels.total")}</th>
+                <th scope="col">{t("common.labels.status")}</th>
+                <th scope="col" className="text-right">{t("common.labels.actions")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.map((order) => (
+                <tr key={order.id}>
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => setDetailOrder(order)}
+                      className="font-semibold tabular-nums text-primary hover:underline"
+                    >
+                      {order.orderNumber}
+                    </button>
+                  </td>
+                  <td>
+                    <div className="flex items-center gap-2">
+                      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-foreground">
+                        {(order.customer?.name || order.table?.number || "W").toString().charAt(0).toUpperCase()}
+                      </span>
+                      <span className="min-w-0 truncate">
+                        {order.customer?.name ||
+                          (order.table?.number ? `${t("common.labels.table")} ${order.table.number}` : t("orders.walkIn"))}
+                      </span>
+                    </div>
+                  </td>
+                  <td className="tabular-nums text-xs">
+                    {order.table?.number ? `${t("common.labels.table")} ${order.table.number}` : "—"}
+                  </td>
+                  <td>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-medium">
+                      {t(`orders.types.${order.type}`)}
+                    </span>
+                  </td>
+                  <td className="num tabular-nums">{order.itemCount ?? order.items?.length ?? 0}</td>
+                  <td className="tabular-nums text-xs text-muted">
+                    {new Date(order.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  </td>
+                  <td className="text-xs">
+                    {order.payment?.method ? t(`orders.methods.${order.payment.method}`) : "—"}
+                  </td>
+                  <td className="num tabular-nums font-semibold">{money(Number(order.total || 0))}</td>
+                  <td>
+                    <span className={`status-badge ${statusBadgeClass[order.status] ?? ""}`}>
+                      {t(`orders.statuses.${order.status}`)}
+                    </span>
+                  </td>
+                  <td className="text-right">
+                    <div className="flex justify-end gap-1">
+                      <button
+                        type="button"
+                        aria-label={t("orders.details")}
+                        onClick={() => setDetailOrder(order)}
+                        className="grid size-8 place-items-center rounded-full text-muted hover:bg-secondary hover:text-foreground"
+                      >
+                        <Eye size={15} aria-hidden />
+                      </button>
+                      <Dropdown>
+                        <DropdownTrigger className="grid size-8 place-items-center rounded-full text-muted hover:bg-secondary hover:text-foreground">
+                          <MoreVertical size={15} aria-hidden />
+                        </DropdownTrigger>
+                        <DropdownContent label={t("common.labels.actions")}>
+                          {order.status !== "COMPLETED" && order.status !== "CANCELLED" ? (
+                            <DropdownItem
+                              id="pay"
+                              onClick={() => {
+                                setPayOrder(order);
+                                setPaymentKey(createUuid());
+                                setAmount(Number(order.total || 0));
+                                setInvoice(null);
+                              }}
+                            >
+                              {t("common.actions.pay")}
+                            </DropdownItem>
+                          ) : null}
+                          {order.status !== "COMPLETED" && order.status !== "CANCELLED" ? (
+                            <DropdownItem
+                              id="cancel"
+                              onClick={() => setCancelOrder(order)}
+                            >
+                              {t("orders.statuses.CANCELLED")}
+                            </DropdownItem>
+                          ) : null}
+                          {statuses.map((value) => (
+                            <DropdownItem
+                              key={value}
+                              id={value}
+                              onClick={() => requestStatusChange(order, value)}
+                            >
+                              {t(`orders.statuses.${value}`)}
+                            </DropdownItem>
+                          ))}
+                        </DropdownContent>
+                      </Dropdown>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {!listQuery.isLoading && !listQuery.isError && orders.length === 0 ? (
+          <div className="p-6 text-center text-sm text-muted">{t("orders.noOrders")}</div>
+        ) : null}
+        {total > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3 py-2.5">
+            <p className="text-xs text-muted tabular-nums">
+              {t("orders.showing", { from: fromRow, to: toRow, total })}
+            </p>
+            <div className="flex items-center gap-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+              >
+                {t("common.actions.previous")}
+              </Button>
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                const start = Math.max(1, Math.min(page - 2, totalPages - 4));
+                const n = start + i;
+                if (n > totalPages) return null;
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setPage(n)}
+                    className={
+                      n === page
+                        ? "grid size-8 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-contrast"
+                        : "grid size-8 place-items-center rounded-full border border-line text-xs text-muted hover:border-primary/40 hover:text-foreground"
+                    }
+                  >
+                    {n}
+                  </button>
+                );
+              })}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              >
+                {t("common.actions.next")}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {/* Detail dialog */}
+      <Dialog open={detailOrder !== null} onOpenChange={(open) => !open && setDetailOrder(null)}>
+        <DialogContent closeLabel={t("common.actions.close")}>
+          <DialogHeader>
+            <DialogTitle>{detailOrder?.orderNumber ?? t("orders.title")}</DialogTitle>
+          </DialogHeader>
+          {detailOrder ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`status-badge ${statusBadgeClass[detailOrder.status] ?? ""}`}>
+                  {t(`orders.statuses.${detailOrder.status}`)}
+                </span>
+                <span className="text-xs text-muted">
+                  {t(`orders.types.${detailOrder.type}`)}
+                  {detailOrder.table?.number ? ` · ${t("common.labels.table")} ${detailOrder.table.number}` : ""}
+                </span>
+              </div>
+              {detailOrder.items?.length ? (
+                <ul className="divide-y divide-line text-sm">
+                  {detailOrder.items.map((item) => (
+                    <li key={item.id} className="flex justify-between gap-3 py-1.5">
+                      <span className="min-w-0">
+                        {item.menuItem?.name} × {item.quantity}{" "}
+                        {item.variantName && `(${item.variantName})`}
+                      </span>
+                      <span className="shrink-0 font-medium tabular-nums">
+                        {money(Number(item.total || 0))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-muted">{t("common.states.empty")}</p>
+              )}
+              <div className="flex justify-between border-t border-line pt-3 text-sm">
+                <span className="text-muted">{t("common.labels.total")}</span>
+                <strong className="tabular-nums">{money(Number(detailOrder.total || 0))}</strong>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {detailOrder.status !== "COMPLETED" && detailOrder.status !== "CANCELLED" ? (
+                  <>
+                    <Button
+                      type="button"
+                      size="sm"
+                      onClick={() => {
+                        setPayOrder(detailOrder);
+                        setPaymentKey(createUuid());
+                        setAmount(Number(detailOrder.total || 0));
+                        setInvoice(null);
+                        setDetailOrder(null);
+                      }}
+                    >
+                      {t("common.actions.pay")}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setCancelOrder(detailOrder);
+                        setDetailOrder(null);
+                      }}
+                    >
+                      {t("orders.statuses.CANCELLED")}
+                    </Button>
+                  </>
+                ) : null}
+                <Select
+                  value={detailOrder.status}
+                  options={statuses.map((value) => ({ id: value, label: t(`orders.statuses.${value}`) }))}
+                  onChange={(value) => requestStatusChange(detailOrder, value)}
+                  aria-label={t("common.labels.status")}
+                />
+              </div>
+            </div>
+          ) : null}
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={payOrder !== null}
@@ -368,26 +617,20 @@ export default function OrdersPage() {
           </DialogHeader>
           <div className="rounded-[var(--radius-md)] border border-line bg-surface p-4 text-sm">
             <div className="flex justify-between gap-3">
-              <span className="muted">{t("common.labels.total")}</span>
+              <span className="text-muted">{t("common.labels.total")}</span>
               <span className="font-semibold tabular-nums">
                 {money(Number(payOrder?.total || 0))}
               </span>
             </div>
           </div>
           <Field label={t("common.labels.method")} htmlFor="payment-method">
-            <select
+            <Select
               id="payment-method"
-              className="control-input w-full min-w-0 w-full min-w-0"
               value={method}
+              options={methods.map((value) => ({ id: value, label: t(`orders.methods.${value}`) }))}
+              onChange={(value) => setMethod(value as PaymentMethod)}
               aria-label={t("common.labels.method")}
-              onChange={(event) => setMethod(event.target.value as PaymentMethod)}
-            >
-              {methods.map((value) => (
-                <option key={value} value={value}>
-                  {t(`orders.methods.${value}`)}
-                </option>
-              ))}
-            </select>
+            />
           </Field>
           <Field label={t("common.labels.amount")} htmlFor="payment-amount">
             <Input
@@ -410,7 +653,7 @@ export default function OrdersPage() {
             <div className="space-y-2 rounded-[var(--radius-md)] border border-line bg-surface p-4 text-sm">
               <div className="eyebrow">{t("orders.invoice")}</div>
               <div className="flex justify-between gap-2">
-                <span className="muted">{t("orders.invoice")}</span>
+                <span className="text-muted">{t("orders.invoice")}</span>
                 <span className="font-semibold tabular-nums">{invoice.invoiceNumber}</span>
               </div>
               <div className="flex flex-wrap gap-x-3 text-muted tabular-nums">
@@ -448,6 +691,39 @@ export default function OrdersPage() {
             : undefined
         }
       />
+    </div>
+  );
+}
+
+function KpiCard({
+  label,
+  value,
+  note,
+  tone,
+}: {
+  label: string;
+  value: string | number;
+  note: string;
+  tone: "primary" | "warning" | "success" | "info";
+}) {
+  const toneClass = {
+    primary: "bg-primary-light text-primary",
+    warning: "bg-warning-bg text-warning",
+    success: "bg-success-bg text-success",
+    info: "bg-info-bg text-info",
+  }[tone];
+  return (
+    <div className="panel p-4">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-caption font-medium text-muted">{label}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{value}</p>
+          <p className="mt-1 text-caption text-muted">{note}</p>
+        </div>
+        <span className={`grid size-9 shrink-0 place-items-center rounded-full ${toneClass}`}>
+          <span className="text-xs font-bold">•</span>
+        </span>
+      </div>
     </div>
   );
 }

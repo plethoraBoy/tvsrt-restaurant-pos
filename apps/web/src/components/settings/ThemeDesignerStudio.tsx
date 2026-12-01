@@ -1087,7 +1087,7 @@ function PropertyControl({
         typeof value === "string" && value.startsWith("#") ? (
           <input
             type="color"
-            className="theme-swatch mt-1 h-8 w-full"
+            className="mt-1 h-8 w-full cursor-pointer rounded-[var(--radius-sm)] border border-line bg-card p-0.5"
             aria-label={property.label}
             value={value}
             onChange={(event) => onChange(event.target.value)}
@@ -1174,7 +1174,7 @@ function GlobalFieldControl({
           <input
             id={inputId}
             type="color"
-            className="theme-swatch h-9 w-12 shrink-0"
+            className="theme-color-input h-9 w-12 shrink-0"
             aria-label={resolvedLabel}
             value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#2563eb"}
             onChange={(event) => onChange(field, event.target.value)}

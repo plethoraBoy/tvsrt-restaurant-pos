@@ -41,34 +41,29 @@ const PosCartLine = memo(function PosCartLine({
   const discountTooLarge = parseRupeesToMinor(discountValue) > grossMinor;
 
   return (
-    <article className="min-w-0 rounded-[var(--radius-md)] border border-line bg-card p-1.5 transition-colors hover:border-primary/40">
+    <article className="min-w-0 rounded-[var(--radius-md)] border border-line bg-card p-2.5 transition-colors hover:border-primary/30">
       <div className="flex min-w-0 items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h3 title={name} className="truncate text-xs font-semibold">
+        <div className="min-w-0 flex-1">
+          <h3 title={name} className="truncate text-sm font-medium text-foreground">
             {name}
           </h3>
-          {line.variantName && (
-            <span className="mt-0.5 block truncate text-caption text-muted">{line.variantName}</span>
-          )}
-          {line.addonNames.length > 0 && (
-            <span className="mt-0.5 block truncate text-caption text-muted">
-              {line.addonNames.join(", ")}
-            </span>
-          )}
-          {line.notes && (
-            <span className="mt-0.5 block truncate text-caption italic text-muted">{line.notes}</span>
+          {(line.variantName || line.addonNames.length > 0 || line.notes) && (
+            <p className="mt-0.5 truncate text-caption text-muted">
+              {[line.variantName, ...line.addonNames, line.notes].filter(Boolean).join(" · ")}
+            </p>
           )}
         </div>
         <button
           type="button"
-          className="btn-ghost size-11 shrink-0 p-0 text-danger hover:bg-danger-bg hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="btn-ghost -mr-1 -mt-1 grid size-8 shrink-0 place-items-center p-0 text-muted hover:text-danger"
           onClick={() => onRemove(line.key)}
           aria-label={t("pos.cart.removeLine", { name, defaultValue: "Remove {name}" })}
         >
-          <Trash2 size={16} aria-hidden />
+          <Trash2 size={14} aria-hidden />
         </button>
       </div>
-      <div className="mt-1.5 flex min-w-0 flex-wrap items-center justify-between gap-2">
+
+      <div className="mt-2 flex items-center justify-between gap-3">
         <PosQuantityStepper
           value={line.quantity}
           min={1}
@@ -78,14 +73,18 @@ const PosCartLine = memo(function PosCartLine({
           increaseLabel={t("pos.stepper.increase", { defaultValue: "Increase quantity" })}
           onChange={(next) => onQuantity(line.key, next - line.quantity)}
         />
-        <strong className="text-xs font-semibold tabular-nums" aria-live="polite">
-          {formatMinor(grossMinor - discountMinor, locale)}
-        </strong>
+        <div className="text-right">
+          <div className="text-sm font-semibold tabular-nums text-foreground" aria-live="polite">
+            {formatMinor(grossMinor - discountMinor, locale)}
+          </div>
+          {discountMinor > 0 && (
+            <div className="text-[11px] tabular-nums text-success">-{formatMinor(discountMinor, locale)}</div>
+          )}
+        </div>
       </div>
-      <label className="mt-1.5 flex min-w-0 items-center gap-2 rounded-[var(--radius-sm)] bg-surface px-2">
-        <span className="shrink-0 text-caption font-semibold text-muted">
-          {t("pos.cart.lineDiscount", { defaultValue: "Discount" })}
-        </span>
+
+      <label className="mt-2 flex items-center gap-2 text-caption text-muted">
+        <span className="shrink-0">{t("pos.cart.lineDiscount", { defaultValue: "Discount" })}</span>
         <input
           type="number"
           min="0"
@@ -101,22 +100,16 @@ const PosCartLine = memo(function PosCartLine({
           }}
           onBlur={() => setDiscountDraft(null)}
           aria-invalid={discountTooLarge}
-          aria-label={t("pos.cart.lineDiscountFor", {
-            name,
-            defaultValue: "Discount for {name}",
-          })}
+          aria-label={t("pos.cart.lineDiscountFor", { name, defaultValue: "Discount for {name}" })}
           className={cn(
-            "h-11 min-w-0 flex-1 bg-transparent text-right text-xs font-semibold tabular-nums text-foreground outline-none",
-            discountTooLarge && "text-danger",
+            "h-8 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-surface px-2 text-right text-xs tabular-nums text-foreground outline-none focus:border-primary",
+            discountTooLarge && "border-danger text-danger",
           )}
         />
       </label>
       {discountTooLarge && (
-        <p className="mt-1 text-caption font-medium text-danger" role="alert">
-          {t("pos.cart.discountTooLarge", {
-            max: minorToRupeeInput(grossMinor),
-            defaultValue: "Discount cannot exceed {max}",
-          })}
+        <p className="mt-1 text-caption text-danger" role="alert">
+          {t("pos.cart.discountTooLarge", { max: minorToRupeeInput(grossMinor), defaultValue: "Discount cannot exceed {max}" })}
         </p>
       )}
     </article>

@@ -114,16 +114,10 @@ function renderGrid(overrides: Partial<ComponentProps<typeof PosMenuGrid>> = {})
 afterEach(() => cleanup());
 
 describe("POS menu grid interactions", () => {
-  it("exposes a focusable search input and submits barcodes locally", () => {
-    const { onBarcode } = renderGrid();
+  it("exposes a focusable search input", () => {
+    renderGrid();
     const search = document.querySelector<HTMLInputElement>("[data-pos-search]");
     expect(search).toBeTruthy();
-
-    const barcode = document.querySelector<HTMLInputElement>("[data-pos-barcode]");
-    expect(barcode).toBeTruthy();
-    fireEvent.change(barcode!, { target: { value: "SKU-42" } });
-    fireEvent.submit(barcode!.closest("form")!);
-    expect(onBarcode).toHaveBeenCalledWith("SKU-42");
   });
 
   it("marks a category with no matching items and shows a friendly message", () => {

@@ -1,8 +1,7 @@
 "use client";
 
 import { formatMinor, type PosMenuItemView } from "@restaurant-pos/pos-core";
-import { Plus } from "lucide-react";
-import Image from "next/image";
+import { Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { memo } from "react";
 import { cn } from "@/lib/cn";
@@ -14,9 +13,8 @@ export interface PosMenuItemTileProps {
   count: number;
   largeControls: boolean;
   onActivate: (item: PosMenuItemView) => void;
+  onDecrement?: (item: PosMenuItemView) => void;
 }
-
-const TILE_IMAGE_SIZES = "(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw";
 
 /**
  * A single menu tile. Memoized because large menus re-render on every cart
@@ -29,123 +27,87 @@ const PosMenuItemTile = memo(function PosMenuItemTile({
   count,
   largeControls,
   onActivate,
+  onDecrement,
 }: PosMenuItemTileProps) {
   const t = useTranslations();
+  const addLabel = t("pos.item.add", { defaultValue: "Add item" });
   return (
-    <button
-      type="button"
-      disabled={!item.available}
-      onClick={() => onActivate(item)}
-      data-pos-action="quick-add"
-      aria-label={`${name}, ${formatMinor(item.priceMinor, locale)}, ${t("pos.item.add", { defaultValue: "Add item" })}`}
+    <div
       className={cn(
-        "pos-tile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50",
-        largeControls && "p-0.5",
+        "pos-tile flex min-w-0 flex-col gap-2 rounded-[var(--radius-md)] border border-line bg-card p-3",
+        !item.available && "opacity-60",
       )}
     >
-      {item.imageUrl ? (
-        <div
-          className={cn(
-            "theme-readable-media relative shrink-0 overflow-hidden bg-surface",
-            largeControls ? "h-20" : "h-12",
-          )}
-        >
-          {/* Arbitrary backend URLs: unoptimized avoids remote loader config. */}
-          <Image
-            src={item.imageUrl}
-            alt={name}
-            fill
-            sizes={TILE_IMAGE_SIZES}
-            loading="lazy"
-            unoptimized
-            className="size-full object-cover"
-          />
-          <div data-theme-media-content className="absolute left-2 top-2 z-10 flex flex-wrap gap-1">
-            {item.isBestseller && (
-              <span className="status-badge status-warning px-1.5 py-0 text-micro">
-                {t("pos.best", { defaultValue: "Bestseller" })}
-              </span>
-            )}
-            {!item.available && (
-              <span className="status-badge status-danger px-1.5 py-0 text-micro">
-                {t("pos.item.unavailable", { defaultValue: "Unavailable" })}
-              </span>
-            )}
-          </div>
-          {count > 0 && (
-            <span className="status-badge status-success absolute right-2 top-2 z-10 min-w-6 justify-center px-1.5 py-0 tabular-nums">
-              {count}
-            </span>
-          )}
-        </div>
-      ) : null}
-
-      <div className={cn("flex flex-1 flex-col gap-0.5", largeControls ? "p-2" : "p-1.5")}>
-        {!item.imageUrl && (item.isBestseller || !item.available || count > 0) ? (
-          <div className="flex flex-wrap gap-1">
-            {item.isBestseller && (
-              <span className="status-badge status-warning px-1.5 py-0 text-micro">
-                {t("pos.best", { defaultValue: "Bestseller" })}
-              </span>
-            )}
-            {!item.available && (
-              <span className="status-badge status-danger px-1.5 py-0 text-micro">
-                {t("pos.item.unavailable", { defaultValue: "Unavailable" })}
-              </span>
-            )}
-            {count > 0 && (
-              <span className="status-badge status-success min-w-6 justify-center px-1.5 py-0 tabular-nums">
-                {count}
-              </span>
-            )}
-          </div>
-        ) : null}
-        <div className="flex items-start gap-1.5">
+      <button
+        type="button"
+        disabled={!item.available}
+        onClick={() => onActivate(item)}
+        data-pos-action="quick-add"
+        aria-label={`${name}, ${formatMinor(item.priceMinor, locale)}, ${addLabel}`}
+        className="flex min-w-0 flex-col gap-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed"
+      >
+        <span className="flex items-center gap-1.5">
           <span
             className={cn(
-              "mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-xs border-[length:var(--border-width-strong)]",
+              "grid size-3 shrink-0 place-items-center rounded-[2px] border",
               item.isVeg ? "border-success text-success" : "border-danger text-danger",
             )}
-            aria-label={item.isVeg
-              ? t("pos.item.veg", { defaultValue: "Vegetarian" })
-              : t("pos.item.nonVeg", { defaultValue: "Non-vegetarian" })}
+            aria-label={
+              item.isVeg
+                ? t("pos.item.veg", { defaultValue: "Vegetarian" })
+                : t("pos.item.nonVeg", { defaultValue: "Non-vegetarian" })
+            }
           >
             <span className="size-1 rounded-full bg-current" />
           </span>
-          <h3
+          <span
             title={name}
             className={cn(
               "line-clamp-2 min-w-0 font-semibold leading-tight text-foreground",
-              largeControls ? "text-xs" : "text-[11px]",
-            )}
-          >
-            {name}
-          </h3>
-        </div>
-        {item.description && (
-          <p className="line-clamp-1 text-[10px] leading-snug text-muted">{item.description}</p>
-        )}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-          <strong
-            className={cn(
-              "font-semibold tabular-nums text-foreground",
               largeControls ? "text-sm" : "text-xs",
             )}
           >
-            {formatMinor(item.priceMinor, locale)}
-          </strong>
-          <span
-            aria-hidden
-            className={cn(
-              "grid shrink-0 place-items-center rounded-[var(--radius-sm)] bg-primary text-primary-contrast",
-              largeControls ? "size-9" : "size-7",
-            )}
-          >
-            <Plus size={largeControls ? 18 : 16} aria-hidden />
+            {name}
           </span>
-        </div>
+          {item.isBestseller && (
+            <span className="status-badge status-warning shrink-0 px-1 py-0 text-micro">
+              {t("pos.best", { defaultValue: "Bestseller" })}
+            </span>
+          )}
+          {!item.available && (
+            <span className="status-badge status-danger shrink-0 px-1 py-0 text-micro">
+              {t("pos.item.unavailable", { defaultValue: "Unavailable" })}
+            </span>
+          )}
+        </span>
+        <strong className={cn("tabular-nums text-foreground", largeControls ? "text-base" : "text-sm")}>
+          {formatMinor(item.priceMinor, locale)}
+        </strong>
+      </button>
+
+      <div className="flex items-center justify-end gap-2">
+        <span className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label={`${name} - 1`}
+            disabled={count === 0}
+            onClick={() => onDecrement?.(item)}
+            className="grid size-8 place-items-center rounded-full border border-line text-foreground transition-colors hover:border-primary disabled:opacity-30"
+          >
+            <Minus size={14} aria-hidden />
+          </button>
+          <span className="min-w-4 text-center text-xs font-semibold tabular-nums">{count}</span>
+          <button
+            type="button"
+            aria-label={`${name} + 1`}
+            onClick={() => onActivate(item)}
+            className="grid size-8 place-items-center rounded-full bg-primary text-primary-contrast transition-colors hover:brightness-110"
+          >
+            <Plus size={14} aria-hidden />
+          </button>
+        </span>
       </div>
-    </button>
+    </div>
   );
 });
 

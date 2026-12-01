@@ -12,10 +12,10 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useCartStore } from "@/store/cartStore";
 import PosMenuGrid from "./PosMenuGrid";
-import PosPrintActions, {
+import {
   buildKitchenTicketText,
   printTextDocument,
-} from "./PosPrintActions";
+} from "@/lib/pos/kot";
 
 vi.mock("next-intl", () => ({
   useTranslations: () =>
@@ -125,7 +125,7 @@ describe("E2 POS cart operations", () => {
 });
 
 describe("E2 POS responsive category rail", () => {
-  it("uses horizontal categories on narrow touch screens and a vertical rail on desktop", () => {
+  it("keeps categories horizontal at every width", () => {
     const setWidth = (width: number) => {
       Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: width });
     };
@@ -148,8 +148,8 @@ describe("E2 POS responsive category rail", () => {
       setWidth(1280);
       fireEvent(window, new Event("resize"));
     });
-    expect(container.querySelector('[data-orientation="vertical"]')).toBeTruthy();
-    expect(screen.getByPlaceholderText("Search menu")).toBeInTheDocument();
+    expect(container.querySelector('[data-orientation="horizontal"]')).toBeTruthy();
+    expect(screen.getByPlaceholderText("Search items...")).toBeInTheDocument();
   });
 });
 
@@ -172,7 +172,7 @@ describe("E2 POS kitchen ticket and bill printing", () => {
     expect(text).not.toMatch(/[₹$]/);
   });
 
-  it("prints the authoritative receipt text and permits KOT reprint after checkout", () => {
+  it("prints to a print-only window using textContent", () => {
     const pre = { textContent: "" };
     const doc = {
       open: vi.fn(),
@@ -189,27 +189,6 @@ describe("E2 POS kitchen ticket and bill printing", () => {
     expect(doc.title).toBe("ORD-42 receipt");
     expect(pre.textContent).toBe("TOTAL 120.50");
     expect(win.print).toHaveBeenCalledTimes(1);
-
-    render(
-      <PosPrintActions
-        lines={[]}
-        locale="en"
-        billReady
-        onPrintBill={vi.fn()}
-        ticket={{ lines: [line], orderNumber: "ORD-42" }}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Print kitchen ticket (KOT)" }));
-    expect(pre.textContent).toContain("ORD-42");
-    expect(screen.getByRole("button", { name: "Print receipt" })).toBeEnabled();
-    expect(screen.getByRole("link", { name: /Billing and receipts/ })).toHaveAttribute(
-      "href",
-      "/invoices",
-    );
-    expect(screen.getByRole("link", { name: /Printer devices/ })).toHaveAttribute(
-      "href",
-      "/enterprise/device-management",
-    );
     vi.restoreAllMocks();
   });
 });

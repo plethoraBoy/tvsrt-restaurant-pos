@@ -1,7 +1,7 @@
 "use client";
 
 import { localizedItemName } from "@restaurant-pos/pos-core";
-import { ClipboardList, Play, Trash2 } from "lucide-react";
+import { Play, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
@@ -44,9 +44,6 @@ export default function HeldDraftsPanel({
       {!hideHeader && (
         <header className="panel-header shrink-0 px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-md)] bg-accent text-primary">
-              <ClipboardList size={largeControls ? 18 : 16} aria-hidden />
-            </span>
             <h2 className="section-title text-sm">
               {t("pos.held.title", { defaultValue: "Held orders" })}
             </h2>

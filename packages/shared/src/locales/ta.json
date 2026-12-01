@@ -158,7 +158,8 @@
       "recordPayment": "கட்டணத்தைப் பதிவு செய்",
       "adjust": "சரிசெய்",
       "yes": "ஆம்",
-      "no": "இல்லை"
+      "no": "இல்லை",
+      "previous": "முந்தைய"
     },
     "fields": {
       "actions": "செயல்கள்"
@@ -216,7 +217,15 @@
       "active": "செயலில்",
       "inactive": "செயலற்றது",
       "contact": "தொடர்பு",
-      "monthlySalary": "மாத சம்பளம்"
+      "monthlySalary": "மாத சம்பளம்",
+      "customer": "Customer",
+      "type": "Type",
+      "payment": "Payment",
+      "actions": "Actions",
+      "today": "Today",
+      "last7Days": "Last 7 days",
+      "last30Days": "Last 30 days",
+      "allTime": "All time"
     },
     "noPermission": "இந்தத் திரையைப் பார்க்க உங்களுக்கு அனுமதி இல்லை.",
     "table": {
@@ -915,6 +924,16 @@
       "online": "ஆன்லைன்"
     },
     "cart": {
+      "orderedItems": "ஆர்டர் செய்யப்பட்டவை",
+      "paymentSummary": "கட்டண சுருக்கம்",
+      "totalPayable": "மொத்தம்",
+      "tableNumber": "மேசை #{number}",
+      "orderNumber": "ஆர்டர் #{number}",
+      "people": "{count} நபர்கள்",
+      "newOrder": "புதிய ஆர்டர்",
+      "details": "குறிப்புகள் மற்றும் கட்டணங்கள்",
+      "itemsCount": "{count} பொருட்கள்",
+      "saveAndPrintShort": "நிறுத்தி அச்சிடு",
       "title": "தற்போதைய ஆர்டர்",
       "empty": "ஆர்டரைத் தொடங்க பொருட்களைச் சேர்க்கவும்",
       "subtotal": "இடைத்தொகை",
@@ -945,7 +964,8 @@
       "lineDiscountFor": "{name} க்கான தள்ளுபடி",
       "discountTooLarge": "தள்ளுபடி {max} ஐ தாண்ட முடியாது",
       "clearConfirm": "இது இணைக்கப்பட்ட நிறுத்திய வரைவையும் நீக்கும்.",
-      "discountExceedsSubtotal": "தள்ளுபடி இடைத்தொகையை ({max}) தாண்ட முடியாது."
+      "discountExceedsSubtotal": "தள்ளுபடி இடைத்தொகையை ({max}) தாண்ட முடியாது.",
+      "printKot": "KOT அச்சிடு"
     },
     "checkout": {
       "title": "கட்டணம் செலுத்துதல்",
@@ -978,10 +998,12 @@
       "unavailable": "{code} தற்போது கிடைக்கவில்லை"
     },
     "menu": {
-      "loadMore": "மேலும் பொருட்கள்"
+      "loadMore": "மேலும் பொருட்கள்",
+      "title": "மெனு"
     },
     "setup": {
-      "title": "ஆர்டர் அமைப்பு"
+      "title": "ஆர்டர் அமைப்பு",
+      "subtitle": "ஆர்டர் வகை, மேசை மற்றும் வாடிக்கையாளரை தேர்வு செய்யவும்"
     },
     "stepper": {
       "decrease": "அளவைக் குறை",
@@ -1065,6 +1087,19 @@
         "offline": "இணையற்றது",
         "unavailable": "கண்டறியப்படவில்லை"
       }
+    },
+    "validation": {
+      "tableRequired": "உள்ளே உண்பதற்கு ஒரு மேசையைத் தேர்ந்தெடுக்கவும்"
+    },
+    "foodiesMenu": "Foodies Menu",
+    "orderLine": {
+      "title": "Order Line",
+      "all": "All",
+      "dineIn": "Dine In",
+      "waitList": "Wait List",
+      "takeAway": "Take Away",
+      "served": "Served",
+      "items": "Item: {quantity}x"
     }
   },
   "kitchen": {
@@ -1150,13 +1185,13 @@
     },
     "paymentTitle": "{orderNumber} கட்டணம்",
     "methods": {
+      "0": "குறிப்பிடப்படவில்லை",
       "CASH": "ரொக்கம்",
       "UPI": "UPI",
       "QR": "QR கட்டணம்",
       "CARD": "கார்டு",
       "ONLINE": "ஆன்லைன்",
-      "BANK_TRANSFER": "வங்கி மாற்றம்",
-      "0": "குறிப்பிடப்படவில்லை"
+      "BANK_TRANSFER": "வங்கி மாற்றம்"
     },
     "recordPayment": "கட்டணத்தைப் பதிவு செய்",
     "paymentRecorded": "கட்டணம் பதிவு செய்யப்பட்டது",
@@ -1165,7 +1200,11 @@
     "sgst": "SGST",
     "printReceipt": "ரசீதை அச்சிடு",
     "cancelTitle": "இந்த ஆர்டரை ரத்து செய்யவா?",
-    "cancelDescription": "ஆர்டர் ரத்து செய்யப்பட்டதாக குறிக்கப்படும். இதை மீண்டும் மாற்ற முடியாது."
+    "cancelDescription": "ஆர்டர் ரத்து செய்யப்பட்டதாக குறிக்கப்படும். இதை மீண்டும் மாற்ற முடியாது.",
+    "walkIn": "Walk-in",
+    "needsAttention": "Needs attention",
+    "completion": "completion",
+    "showing": "Showing {from} to {to} of {total} orders"
   },
   "menu": {
     "title": "மெனு மேலாண்மை",
@@ -1267,7 +1306,27 @@
       "orders": "{count} ஆர்டர்கள்",
       "total": "மொத்தம் {amount}",
       "addOrder": "ஆர்டர் சேர்",
-      "viewOrders": "ஆர்டர் விவரங்கள்"
+      "viewOrders": "ஆர்டர் விவரங்கள்",
+      "searchTable": "Table number",
+      "mergeSelected": "Merge selected",
+      "cancelSelection": "Cancel",
+      "stats": "{tables} tables · {seats} seats",
+      "legend": "Table status",
+      "selectHint": "Select a table",
+      "selectHintDetail": "Choose a table on the floor plan to see its current order.",
+      "currentOrder": "Current order",
+      "guests": "விருந்தினர்கள்",
+      "opened": "திறந்த நேரம்",
+      "elapsed": "கடந்த நேரம்",
+      "order": "ஆர்டர்",
+      "noOrders": "செயலில் ஆர்டர்கள் இல்லை",
+      "noOrdersHint": "இந்த மேசைக்கு POS-இல் பொருட்களைச் சேர்த்து ஆர்டரைத் தொடங்கவும்.",
+      "viewBill": "பில் பார்க்க",
+      "charge": "கட்டணம் வசூலி",
+      "billNotSettled": "பில் முடிக்கப்படவில்லை · {minutes}நி திறந்துள்ளது",
+      "billSettled": "பில் முடிக்கப்பட்டது",
+      "billSettledHint": "இந்த மேசையின் அனைத்து ஆர்டர்களும் செலுத்தப்பட்டன. புதிய பில்லுக்கு ஆர்டர் சேர்க்கவும்.",
+      "selectOrder": "{number} ஆர்டரைத் தேர்ந்தெடு"
     },
     "table": "மேசை {number}",
     "capacity": "கொள்ளளவு: {count}",
@@ -1352,7 +1411,10 @@
       "invalidTotal": "தனிப்பட்ட தொகைகள் ஆர்டர் மொத்தத்திற்குச் சமமாக இருக்க வேண்டும்.",
       "invalidPercentage": "சதவீதங்கள் 100 ஆக இருக்க வேண்டும்.",
       "invalidAmount": "செல்லுபடியாகும் பிரிவு தொகையை உள்ளிடவும்."
-    }
+    },
+    "rotate": "Rotate",
+    "deleteFloorWarning": "All tables on this floor will be removed. This cannot be undone.",
+    "seats": "{count} seats"
   },
   "billing": {
     "title": "பில் மற்றும் கட்டணங்கள்",

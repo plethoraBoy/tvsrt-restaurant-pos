@@ -207,7 +207,7 @@ export default function MobileAppPage() {
             </h2>
           </div>
           <div className="panel-body flex flex-col items-center gap-4 text-center">
-            <div className="rounded-[var(--radius-lg)] border border-line bg-white p-4">
+            <div className="rounded-[var(--radius-lg)] border border-line bg-card p-4">
               <QRCodeSVG
                 value={apkUrl}
                 size={192}

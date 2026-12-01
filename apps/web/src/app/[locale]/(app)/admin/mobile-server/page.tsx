@@ -222,7 +222,7 @@ export default function MobileServerPage() {
           {pairingPayload ? (
             <>
               <p className="text-label font-semibold text-foreground">{info?.url}</p>
-              <div className="rounded-[var(--radius-lg)] border border-line bg-white p-3">
+              <div className="rounded-[var(--radius-lg)] border border-line bg-card p-3">
                 <QRCodeSVG
                   value={pairingPayload}
                   size={200}

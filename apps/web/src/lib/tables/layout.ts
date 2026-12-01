@@ -31,6 +31,21 @@ export function positionKey(point: GridPoint): string {
   return `${point.posX}:${point.posY}`;
 }
 
+/**
+ * Legacy floors store grid cells (0-11); newer drags store pixels. Mixing both
+ * on one canvas misplaces tables, so callers pick a single coordinate system.
+ */
+export function isGridCoords(point: GridPoint): boolean {
+  return (
+    Number.isInteger(point.posX) &&
+    Number.isInteger(point.posY) &&
+    point.posX >= 0 &&
+    point.posY >= 0 &&
+    point.posX < GRID_COLUMNS &&
+    point.posY < GRID_ROWS
+  );
+}
+
 export function resolveDropPosition(
   origin: GridPoint,
   delta: { x: number; y: number },

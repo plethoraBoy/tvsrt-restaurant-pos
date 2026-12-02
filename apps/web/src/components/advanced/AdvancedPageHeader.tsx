@@ -17,7 +17,7 @@ export default function AdvancedPageHeader({
     <div className="page-header">
       <div>
         <h1 className="page-title">{title}</h1>
-        <p className="mt-1 text-sm text-muted">{subtitle}</p>
+        <p className="page-subtitle">{subtitle}</p>
       </div>
       {actions ? <div className="toolbar">{actions}</div> : null}
     </div>

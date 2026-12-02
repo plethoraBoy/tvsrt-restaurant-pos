@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -15,7 +15,6 @@ import {
 import { Search, X } from "lucide-react";
 import FloorPlanCanvas from "@/components/tables/FloorPlanCanvas";
 import { FloorLegend, FloorStats, FloorTabs } from "@/components/tables/FloorToolbar";
-import TableOrderCard from "@/components/tables/TableOrderCard";
 import { ErrorState, LoadingState } from "@/components/common/PageStates";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -62,6 +61,8 @@ export default function LiveTableView() {
   const [quantityOverrides, setQuantityOverrides] = useState<Record<string, number>>({});
 
   useEffect(() => {
+    // Switching tables clears the bill edits that belonged to the previous one.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDeselectedOrderIds(new Set());
     setQuantityOverrides({});
   }, [detailTableId]);
@@ -93,7 +94,10 @@ export default function LiveTableView() {
     ...queryOptionsFor("tables"),
   });
   const groups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data]);
-  const allTables = useMemo(() => floors.flatMap((floor) => floor.tables), [floors]);
+  const allTables = useMemo(() => {
+    const seen = new Set<string>();
+    return floors.flatMap((floor) => floor.tables).filter((table) => (seen.has(table.id) ? false : (seen.add(table.id), true)));
+  }, [floors]);
   const tableIds = useMemo(() => allTables.map((table) => table.id), [allTables]);
   const ordersQuery = useQuery({
     queryKey: queryKeys.tables.byTables(tableIds),
@@ -118,8 +122,10 @@ export default function LiveTableView() {
 
   const visibleTables = useMemo(() => {
     const query = search.trim().toLowerCase();
+    const seen = new Set<string>();
     return (activeFloor?.tables ?? [])
       .filter((table) => table.number.toLowerCase().includes(query))
+      .filter((table) => (seen.has(table.id) ? false : (seen.add(table.id), true)))
       .sort((a, b) => a.number.localeCompare(b.number, undefined, { numeric: true }));
   }, [activeFloor, search]);
 
@@ -131,7 +137,10 @@ export default function LiveTableView() {
   );
 
   const detailTable = allTables.find((table) => table.id === detailTableId);
-  const detailOrders = detailTableId ? (ordersByTable.get(detailTableId) ?? []) : [];
+  const detailOrders = useMemo(
+    () => (detailTableId ? (ordersByTable.get(detailTableId) ?? []) : []),
+    [detailTableId, ordersByTable],
+  );
   const detailOpenOrders = useMemo(() => {
     const seen = new Set<string>();
     return detailOrders.filter((order) => {
@@ -158,15 +167,13 @@ export default function LiveTableView() {
     return map;
   }, [detailOpenOrders, orderDetailQueries]);
 
-  const quantityFor = (orderId: string, itemId: string, original: number) =>
-    quantityOverrides[`${orderId}:${itemId}`] ?? Math.max(1, original);
-
-  const changeQuantity = (orderId: string, itemId: string, delta: number, original: number) =>
-    setQuantityOverrides((current) => {
-      const key = `${orderId}:${itemId}`;
-      const next = Math.max(1, (current[key] ?? Math.max(1, original)) + delta);
-      return { ...current, [key]: next };
-    });
+  // Stable identity: the bill memo below depends on it, and a fresh closure each
+  // render would either defeat memoisation or read a stale override map.
+  const quantityFor = useCallback(
+    (orderId: string, itemId: string, original: number) =>
+      quantityOverrides[`${orderId}:${itemId}`] ?? Math.max(1, original),
+    [quantityOverrides],
+  );
 
   const billOrders = useMemo(() => {
     const round = (value: number) => Math.round(value * 100) / 100;
@@ -193,7 +200,28 @@ export default function LiveTableView() {
             : order.itemCount,
         };
       });
-  }, [detailOpenOrders, deselectedOrderIds, orderItemsById, quantityOverrides]);
+  }, [detailOpenOrders, deselectedOrderIds, orderItemsById, quantityFor]);
+
+  const mergedBillItems = useMemo(() => {
+    const map = new Map<string, { key: string; name: string; variantName?: string; qty: number; amount: number }>();
+    for (const order of detailOpenOrders) {
+      if (deselectedOrderIds.has(order.id)) continue;
+      for (const item of orderItemsById.get(order.id) ?? []) {
+        const qty = quantityFor(order.id, item.id, item.quantity);
+        const amount = (Number(item.total || 0) / Math.max(1, item.quantity)) * qty;
+        const name = item.menuItem?.name ?? "—";
+        const key = `${name}::${item.variantName ?? ""}`;
+        const prev = map.get(key);
+        if (prev) {
+          prev.qty += qty;
+          prev.amount += amount;
+        } else {
+          map.set(key, { key, name, variantName: item.variantName ?? undefined, qty, amount });
+        }
+      }
+    }
+    return Array.from(map.values());
+  }, [detailOpenOrders, deselectedOrderIds, orderItemsById, quantityFor]);
 
   const detailBill = tableBillTotals(billOrders);
   const detailTotal = detailBill.total;
@@ -264,7 +292,7 @@ export default function LiveTableView() {
     <>
       <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted">{activeFloor?.name}</p>
+          <p className="text-[11px] font-medium text-muted">{activeFloor?.name}</p>
           <h2 className="mt-0.5 text-lg font-semibold text-foreground">
             {t("tables.table", { number: detailTable.number })}
           </h2>
@@ -312,24 +340,45 @@ export default function LiveTableView() {
             </p>
           </div>
         ) : (
-          detailOpenOrders.map((order) => (
-            <TableOrderCard
-              key={order.id}
-              order={order}
-              items={orderItemsById.get(order.id) ?? []}
-              selected={!deselectedOrderIds.has(order.id)}
-              onToggleSelected={() =>
-                setDeselectedOrderIds((current) => {
-                  const next = new Set(current);
-                  if (next.has(order.id)) next.delete(order.id);
-                  else next.add(order.id);
-                  return next;
-                })
-              }
-              getQuantity={(itemId, original) => quantityFor(order.id, itemId, original)}
-              onQuantityChange={(itemId, delta, original) => changeQuantity(order.id, itemId, delta, original)}
-            />
-          ))
+          <div className="rounded-[var(--radius-md)] border border-line bg-card">
+            <div className="flex flex-wrap gap-1.5 border-b border-line px-3 py-2">
+              {detailOpenOrders.map((order) => (
+                <label key={order.id} className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-2 py-1 text-[11px] text-muted">
+                  <input
+                    type="checkbox"
+                    checked={!deselectedOrderIds.has(order.id)}
+                    onChange={() =>
+                      setDeselectedOrderIds((current) => {
+                        const next = new Set(current);
+                        if (next.has(order.id)) next.delete(order.id);
+                        else next.add(order.id);
+                        return next;
+                      })
+                    }
+                    aria-label={t("tables.live.selectOrder", { defaultValue: "Select {number}", number: order.orderNumber })}
+                    className="size-3.5 shrink-0 accent-[var(--primary)]"
+                  />
+                  <span className="max-w-[8rem] truncate font-medium text-foreground">{order.orderNumber}</span>
+                </label>
+              ))}
+            </div>
+            {mergedBillItems.length > 0 ? (
+              <ul className="divide-y divide-line/60 px-3 py-1">
+                {mergedBillItems.map((item) => (
+                  <li key={item.key} className="flex items-center justify-between gap-3 py-2 text-sm">
+                    <span className="min-w-0">
+                      <span className="font-medium">{item.name}</span>
+                      {item.variantName ? <span className="block text-caption text-muted">{item.variantName}</span> : null}
+                      <span className="block text-[11px] text-muted">x{item.qty}</span>
+                    </span>
+                    <span className="shrink-0 tabular-nums text-foreground">{money(item.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="px-3 py-2 text-caption text-muted">{t("common.states.empty")}</p>
+            )}
+          </div>
         )}
       </div>
 

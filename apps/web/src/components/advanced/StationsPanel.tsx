@@ -91,73 +91,37 @@ export default function StationsPanel() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,var(--layout-table-detail-medium-width))_minmax(0,1fr)]">
-      <section className="panel h-fit">
-        <div className="panel-header">
-          <h2 className="section-title">
+      <section className="h-fit overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+        <div className="border-b border-line px-4 py-3 sm:px-5">
+          <h2 className="text-sm font-semibold text-foreground">
             {editingId ? tCommon("actions.edit") : tCommon("actions.add")}
           </h2>
         </div>
         {canManage ? (
-          <div className="panel-body space-y-4">
+          <div className="space-y-4 p-4 sm:p-5">
             <Field label={t("common.name")} htmlFor="station-name" error={errors.name}>
-              <Input
-                id="station-name"
-                value={form.name}
-                aria-invalid={Boolean(errors.name)}
-                onChange={(event) => setForm({ ...form, name: event.target.value })}
-              />
+              <Input id="station-name" value={form.name} aria-invalid={Boolean(errors.name)} onChange={(event) => setForm({ ...form, name: event.target.value })} />
             </Field>
             <Field label={t("common.code")} htmlFor="station-code" error={errors.code}>
-              <Input
-                id="station-code"
-                value={form.code}
-                aria-invalid={Boolean(errors.code)}
-                onChange={(event) => setForm({ ...form, code: event.target.value })}
-              />
+              <Input id="station-code" value={form.code} aria-invalid={Boolean(errors.code)} onChange={(event) => setForm({ ...form, code: event.target.value })} />
             </Field>
             <Field label={t("stations.sortOrder")} htmlFor="station-order">
-              <Input
-                id="station-order"
-                type="number"
-                className="tabular-nums"
-                value={String(form.sortOrder)}
-                onChange={(event) =>
-                  setForm({ ...form, sortOrder: Number(event.target.value) || 0 })
-                }
-              />
+              <Input id="station-order" type="number" className="tabular-nums" value={String(form.sortOrder)} onChange={(event) => setForm({ ...form, sortOrder: Number(event.target.value) || 0 })} />
             </Field>
-            <Switch
-              label={t("common.status")}
-              checked={form.active}
-              onCheckedChange={(active) => setForm({ ...form, active })}
-            />
-            <div className="toolbar border-t border-line pt-4">
-              <Button
-                type="button"
-                className="flex-1"
-                isPending={save.isPending}
-                disabled={invalid}
-                onClick={() => save.mutate()}
-              >
+            <Switch label={t("common.status")} checked={form.active} onCheckedChange={(active) => setForm({ ...form, active })} />
+            <div className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row">
+              <Button type="button" className="flex-1" isPending={save.isPending} disabled={invalid} onClick={() => save.mutate()}>
                 {tCommon("actions.save")}
               </Button>
               {editingId ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="flex-1"
-                  onClick={() => {
-                    setEditingId("");
-                    setForm({ ...EMPTY_STATION_FORM });
-                  }}
-                >
+                <Button type="button" variant="outline" className="flex-1" onClick={() => { setEditingId(""); setForm({ ...EMPTY_STATION_FORM }); }}>
                   {tCommon("actions.cancel")}
                 </Button>
               ) : null}
             </div>
           </div>
         ) : (
-          <div className="panel-body">
+          <div className="p-4 sm:p-5">
             <EmptyState label={tCommon("states.empty")} />
           </div>
         )}
@@ -170,46 +134,44 @@ export default function StationsPanel() {
           <EmptyState label={tCommon("states.empty")} />
         ) : null}
         {stations.length > 0 ? (
-          <Table>
-            <TableContent>
-              <TableHeader>
-                <TableRow>
-                  <TableColumn>{t("common.name")}</TableColumn>
-                  <TableColumn>{t("common.code")}</TableColumn>
-                  <TableColumn className="text-right">{t("stations.sortOrder")}</TableColumn>
-                  <TableColumn>{t("common.status")}</TableColumn>
-                  {canManage ? <TableColumn aria-label={tCommon("actions.edit")} /> : null}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {stations.map((station) => (
-                  <TableRow key={station.id}>
-                    <TableCell className="font-medium">{station.name}</TableCell>
-                    <TableCell>{station.code}</TableCell>
-                    <TableCell className="text-right tabular-nums">{station.sortOrder}</TableCell>
-                    <TableCell>
-                      <Badge tone={station.active ? "success" : "neutral"}>
-                        {station.active ? t("common.active") : t("common.inactive")}
-                      </Badge>
-                    </TableCell>
-                    {canManage ? (
-                      <TableCell className="text-right">
-                        <Button
-                          type="button"
-                          size="icon-sm"
-                          variant="ghost"
-                          aria-label={`${tCommon("actions.edit")} ${station.name}`}
-                          onClick={() => startEdit(station)}
-                        >
-                          <Pencil size={14} aria-hidden />
-                        </Button>
-                      </TableCell>
-                    ) : null}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </TableContent>
-          </Table>
+          <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+            <div className="overflow-x-auto">
+              <Table className="min-w-full">
+                <TableContent>
+                  <TableHeader className="bg-card">
+                    <TableRow>
+                      <TableColumn className="whitespace-nowrap">{t("common.name")}</TableColumn>
+                      <TableColumn className="whitespace-nowrap">{t("common.code")}</TableColumn>
+                      <TableColumn className="text-right whitespace-nowrap">{t("stations.sortOrder")}</TableColumn>
+                      <TableColumn className="whitespace-nowrap">{t("common.status")}</TableColumn>
+                      {canManage ? <TableColumn aria-label={tCommon("actions.edit")} /> : null}
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {stations.map((station) => (
+                      <TableRow key={station.id}>
+                        <TableCell className="font-medium text-foreground">{station.name}</TableCell>
+                        <TableCell className="tabular-nums text-muted">{station.code}</TableCell>
+                        <TableCell className="text-right tabular-nums">{station.sortOrder}</TableCell>
+                        <TableCell>
+                          <Badge tone={station.active ? "success" : "neutral"}>
+                            {station.active ? t("common.active") : t("common.inactive")}
+                          </Badge>
+                        </TableCell>
+                        {canManage ? (
+                          <TableCell className="text-right">
+                            <Button type="button" size="icon-sm" variant="ghost" aria-label={`${tCommon("actions.edit")} ${station.name}`} onClick={() => startEdit(station)}>
+                              <Pencil size={14} aria-hidden />
+                            </Button>
+                          </TableCell>
+                        ) : null}
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </TableContent>
+              </Table>
+            </div>
+          </div>
         ) : null}
       </section>
     </div>

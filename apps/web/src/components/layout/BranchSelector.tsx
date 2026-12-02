@@ -122,7 +122,7 @@ export default function BranchSelector({
         {content}
       </DropdownTrigger>
       <DropdownContent label={t("selectBranch")} className="w-64">
-        <p className="px-2 pb-1 text-micro font-semibold uppercase tracking-wider text-muted">
+        <p className="px-2 pb-1 text-micro font-semibold text-muted">
           {t("selectBranch")}
         </p>
         <DropdownItem

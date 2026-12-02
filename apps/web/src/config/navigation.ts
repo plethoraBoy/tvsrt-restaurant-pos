@@ -151,9 +151,19 @@ export interface NavEntry {
   action?: NavAction;
   /** Pinned to the header quick-action grid when the route has no hash. */
   quickAction?: boolean;
+  /** Visually promoted primary item (e.g. POS Terminal). */
+  prominent?: boolean;
+  /** Subgroup inside a section. Items without a group render before groups. */
+  groupId?: string;
   permission?: string;
   /** Additional search terms; use plain words, never translated UI copy. */
   keywords?: string[];
+}
+
+export interface NavGroup {
+  id: string;
+  labelKey: string;
+  itemIds: readonly NavKey[];
 }
 
 export interface NavSection {
@@ -161,6 +171,8 @@ export interface NavSection {
   labelKey: string;
   icon: LucideIcon;
   items: NavEntry[];
+  /** Optional subgroups rendered after ungrouped items. */
+  groups?: readonly NavGroup[];
 }
 
 export interface NavTarget {
@@ -230,9 +242,7 @@ const NAV_ICONS: Readonly<Record<string, LucideIcon>> = {
   // 01. Overview
   executiveDashboard: LayoutDashboard,
   branchDashboard: Store,
-  liveOperations: Activity,
   businessPerformance: ChartNoAxesCombined,
-  alertsNotifications: Bell,
   // 02. Service operations
   posTerminal: ShoppingCart,
   liveTableManagement: LayoutDashboard,
@@ -476,9 +486,7 @@ const QUICK_ACTION_KEYS: ReadonlySet<string> = new Set([
 const KEYWORD_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   executiveDashboard: ["home", "homepage", "main", "முகப்பு"],
   branchDashboard: ["outlet", "location"],
-  liveOperations: ["realtime", "current"],
   businessPerformance: ["kpi", "insights"],
-  alertsNotifications: ["alerts", "messages", "அறிவிப்புகள்"],
   posTerminal: ["billing", "checkout", "till", "register", "விற்பனை"],
   liveTableManagement: ["live tables", "table status", "நேரடி மேசைகள்"],
   orderManagement: ["history", "order history", "ஆர்டர்கள்"],
@@ -525,17 +533,215 @@ function keywordsFor(item: EnterpriseNavItem): string[] {
   ];
 }
 
+const SERVICE_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "floor-tables", labelKey: "navGroups.floorTables", itemIds: ["liveTableManagement", "tableManagement", "reservations", "waitlistManagement"] },
+  { id: "orders", labelKey: "navGroups.orders", itemIds: ["orderManagement", "pendingOrders", "orderTracking", "syncedDrafts"] },
+  { id: "fulfillment", labelKey: "navGroups.fulfillment", itemIds: ["takeawayManagement", "deliveryManagement"] },
+  { id: "after-sales", labelKey: "navGroups.afterSales", itemIds: ["returnsCancellations"] },
+];
+
+const SERVICE_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "prominent" | "groupId">>>> = {
+  posTerminal: { prominent: true },
+  liveTableManagement: { groupId: "floor-tables" },
+  tableManagement: { groupId: "floor-tables" },
+  reservations: { groupId: "floor-tables" },
+  waitlistManagement: { groupId: "floor-tables" },
+  orderManagement: { groupId: "orders" },
+  pendingOrders: { groupId: "orders" },
+  orderTracking: { groupId: "orders" },
+  syncedDrafts: { groupId: "orders" },
+  takeawayManagement: { groupId: "fulfillment" },
+  deliveryManagement: { groupId: "fulfillment" },
+  returnsCancellations: { groupId: "after-sales" },
+};
+
+const KITCHEN_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "live-kitchen", labelKey: "navGroups.liveKitchen", itemIds: ["kitchenDisplaySystem", "kitchenOrderQueue", "preparingOrders"] },
+  { id: "prep-stations", labelKey: "navGroups.prepAndStations", itemIds: ["kitchenStations", "recipeManagement", "ingredientManagement"] },
+  { id: "menu-control", labelKey: "navGroups.menuControl", itemIds: ["menuEngineering", "menuAvailability", "foodPreparationTiming"] },
+  { id: "quality-performance", labelKey: "navGroups.qualityPerformance", itemIds: ["kitchenPerformance", "foodQualityControl"] },
+];
+
+const KITCHEN_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "prominent" | "groupId">>>> = {
+  kitchenDisplaySystem: { groupId: "live-kitchen" },
+  kitchenOrderQueue: { groupId: "live-kitchen" },
+  preparingOrders: { groupId: "live-kitchen" },
+  kitchenStations: { groupId: "prep-stations" },
+  recipeManagement: { groupId: "prep-stations" },
+  ingredientManagement: { groupId: "prep-stations" },
+  menuEngineering: { groupId: "menu-control" },
+  menuAvailability: { groupId: "menu-control" },
+  foodPreparationTiming: { groupId: "menu-control" },
+  kitchenPerformance: { groupId: "quality-performance" },
+  foodQualityControl: { groupId: "quality-performance" },
+};
+
+const OVERVIEW_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "executive-view", labelKey: "navGroups.executiveView", itemIds: ["executiveDashboard", "branchDashboard"] },
+  { id: "performance", labelKey: "navGroups.performance", itemIds: ["businessPerformance"] },
+];
+const OVERVIEW_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  executiveDashboard: { groupId: "executive-view" }, branchDashboard: { groupId: "executive-view" }, businessPerformance: { groupId: "performance" },
+};
+
+const INVENTORY_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "stock", labelKey: "navGroups.stock", itemIds: ["inventoryDashboard", "stockManagement", "stockTransfers", "stockAdjustments", "physicalStockCounting", "inventoryValuation"] },
+  { id: "purchasing", labelKey: "navGroups.purchasing", itemIds: ["purchaseRequisitions", "purchaseOrders", "goodsReceiving", "supplierManagement", "supplierPayments"] },
+  { id: "tracking", labelKey: "navGroups.tracking", itemIds: ["batchManagement", "expiryTracking", "wastageManagement", "reorderManagement"] },
+];
+const INVENTORY_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  inventoryDashboard: { groupId: "stock" }, stockManagement: { groupId: "stock" }, stockTransfers: { groupId: "stock" }, stockAdjustments: { groupId: "stock" }, physicalStockCounting: { groupId: "stock" }, inventoryValuation: { groupId: "stock" },
+  purchaseRequisitions: { groupId: "purchasing" }, purchaseOrders: { groupId: "purchasing" }, goodsReceiving: { groupId: "purchasing" }, supplierManagement: { groupId: "purchasing" }, supplierPayments: { groupId: "purchasing" },
+  batchManagement: { groupId: "tracking" }, expiryTracking: { groupId: "tracking" }, wastageManagement: { groupId: "tracking" }, reorderManagement: { groupId: "tracking" },
+};
+
+const FINANCE_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "cash-day", labelKey: "navGroups.cashAndDay", itemIds: ["financialDashboard", "cashRegister", "cashDrawerManagement", "cashInOut", "dayClosing"] },
+  { id: "payables-receivables", labelKey: "navGroups.payablesReceivables", itemIds: ["expenseManagement", "accountsPayable", "accountsReceivable", "paymentManagement", "paymentReconciliation", "refundManagement"] },
+  { id: "tax-documents", labelKey: "navGroups.taxDocuments", itemIds: ["taxGstManagement", "invoiceManagement", "creditNotes"] },
+  { id: "profitability", labelKey: "navGroups.profitability", itemIds: ["profitLoss", "costManagement"] },
+];
+const FINANCE_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  financialDashboard: { groupId: "cash-day" }, cashRegister: { groupId: "cash-day" }, cashDrawerManagement: { groupId: "cash-day" }, cashInOut: { groupId: "cash-day" }, dayClosing: { groupId: "cash-day" },
+  expenseManagement: { groupId: "payables-receivables" }, accountsPayable: { groupId: "payables-receivables" }, accountsReceivable: { groupId: "payables-receivables" }, paymentManagement: { groupId: "payables-receivables" }, paymentReconciliation: { groupId: "payables-receivables" }, refundManagement: { groupId: "payables-receivables" },
+  taxGstManagement: { groupId: "tax-documents" }, invoiceManagement: { groupId: "tax-documents" }, creditNotes: { groupId: "tax-documents" },
+  profitLoss: { groupId: "profitability" }, costManagement: { groupId: "profitability" },
+};
+
+const CUSTOMER_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "customer-base", labelKey: "navGroups.customerBase", itemIds: ["customerCrm", "customerGroups", "customerSegmentation"] },
+  { id: "loyalty-rewards", labelKey: "navGroups.loyaltyRewards", itemIds: ["loyaltyPrograms", "membershipManagement", "rewardsCoupons", "giftCards"] },
+  { id: "engagement", labelKey: "navGroups.engagement", itemIds: ["campaignManagement", "customerFeedback", "complaintsManagement"] },
+];
+const CUSTOMER_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  customerCrm: { groupId: "customer-base" }, customerGroups: { groupId: "customer-base" }, customerSegmentation: { groupId: "customer-base" },
+  loyaltyPrograms: { groupId: "loyalty-rewards" }, membershipManagement: { groupId: "loyalty-rewards" }, rewardsCoupons: { groupId: "loyalty-rewards" }, giftCards: { groupId: "loyalty-rewards" },
+  campaignManagement: { groupId: "engagement" }, customerFeedback: { groupId: "engagement" }, complaintsManagement: { groupId: "engagement" },
+};
+
+const WORKFORCE_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "team", labelKey: "navGroups.team", itemIds: ["staffManagement", "userDirectory", "attendance", "shiftScheduling", "leaveManagement"] },
+  { id: "performance-pay", labelKey: "navGroups.performancePay", itemIds: ["payroll", "staffPerformance", "trainingCertification", "employeeActivity", "commissionManagement"] },
+];
+const WORKFORCE_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  staffManagement: { groupId: "team" }, userDirectory: { groupId: "team" }, attendance: { groupId: "team" }, shiftScheduling: { groupId: "team" }, leaveManagement: { groupId: "team" },
+  payroll: { groupId: "performance-pay" }, staffPerformance: { groupId: "performance-pay" }, trainingCertification: { groupId: "performance-pay" }, employeeActivity: { groupId: "performance-pay" }, commissionManagement: { groupId: "performance-pay" },
+};
+
+const MULTI_BRANCH_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "branch-setup", labelKey: "navGroups.branchSetup", itemIds: ["branchOverview", "branchConfiguration", "branchUsers"] },
+  { id: "branch-ops", labelKey: "navGroups.branchOps", itemIds: ["interBranchTransfers", "branchStockAllocation", "branchPricing", "branchTaxConfiguration"] },
+  { id: "branch-insights", labelKey: "navGroups.branchInsights", itemIds: ["branchPerformance", "branchComparison", "consolidatedReports"] },
+];
+const MULTI_BRANCH_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  branchOverview: { groupId: "branch-setup" }, branchConfiguration: { groupId: "branch-setup" }, branchUsers: { groupId: "branch-setup" },
+  interBranchTransfers: { groupId: "branch-ops" }, branchStockAllocation: { groupId: "branch-ops" }, branchPricing: { groupId: "branch-ops" }, branchTaxConfiguration: { groupId: "branch-ops" },
+  branchPerformance: { groupId: "branch-insights" }, branchComparison: { groupId: "branch-insights" }, consolidatedReports: { groupId: "branch-insights" },
+};
+
+const REPORTS_BI_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "core-reports", labelKey: "navGroups.coreReports", itemIds: ["executiveReports", "salesReports", "productReports", "financialReports", "inventoryReports", "purchaseReports"] },
+  { id: "people-ops-reports", labelKey: "navGroups.peopleOpsReports", itemIds: ["customerReports", "staffReports", "kitchenReports", "taxReports"] },
+  { id: "analysis-custom", labelKey: "navGroups.analysisCustom", itemIds: ["profitabilityAnalysis", "customReportBuilder", "scheduledReports"] },
+];
+const REPORTS_BI_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  executiveReports: { groupId: "core-reports" }, salesReports: { groupId: "core-reports" }, productReports: { groupId: "core-reports" }, financialReports: { groupId: "core-reports" }, inventoryReports: { groupId: "core-reports" }, purchaseReports: { groupId: "core-reports" },
+  customerReports: { groupId: "people-ops-reports" }, staffReports: { groupId: "people-ops-reports" }, kitchenReports: { groupId: "people-ops-reports" }, taxReports: { groupId: "people-ops-reports" },
+  profitabilityAnalysis: { groupId: "analysis-custom" }, customReportBuilder: { groupId: "analysis-custom" }, scheduledReports: { groupId: "analysis-custom" },
+};
+
+const AUDIT_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "activity-audit", labelKey: "navGroups.activityAudit", itemIds: ["auditDashboard", "activityExplorer", "createHistory", "updateHistory", "deleteHistory", "restoreHistory"] },
+  { id: "access-approvals", labelKey: "navGroups.accessApprovals", itemIds: ["loginSessionHistory", "accessControlHistory", "approvalHistory"] },
+  { id: "business-audit", labelKey: "navGroups.businessAudit", itemIds: ["financialAudit", "inventoryAudit", "configurationAudit", "securityEvents", "dataExportHistory"] },
+  { id: "compliance", labelKey: "navGroups.compliance", itemIds: ["recycleBin", "complianceReports"] },
+];
+const AUDIT_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  auditDashboard: { groupId: "activity-audit" }, activityExplorer: { groupId: "activity-audit" }, createHistory: { groupId: "activity-audit" }, updateHistory: { groupId: "activity-audit" }, deleteHistory: { groupId: "activity-audit" }, restoreHistory: { groupId: "activity-audit" },
+  loginSessionHistory: { groupId: "access-approvals" }, accessControlHistory: { groupId: "access-approvals" }, approvalHistory: { groupId: "access-approvals" },
+  financialAudit: { groupId: "business-audit" }, inventoryAudit: { groupId: "business-audit" }, configurationAudit: { groupId: "business-audit" }, securityEvents: { groupId: "business-audit" }, dataExportHistory: { groupId: "business-audit" },
+  recycleBin: { groupId: "compliance" }, complianceReports: { groupId: "compliance" },
+};
+
+const AUTOMATION_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "workflow-setup", labelKey: "navGroups.workflowSetup", itemIds: ["workflowDashboard", "workflowBuilder", "approvalWorkflows", "automationRules", "eventTriggers"] },
+  { id: "scheduling-alerts", labelKey: "navGroups.schedulingAlerts", itemIds: ["scheduledTasks", "notificationRules", "lowStockAutomation", "expiryAlerts", "orderEscalations", "dailyClosingAutomation"] },
+  { id: "runs-recovery", labelKey: "navGroups.runsRecovery", itemIds: ["backgroundJobs", "executionHistory", "failedJobRecovery"] },
+];
+const AUTOMATION_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  workflowDashboard: { groupId: "workflow-setup" }, workflowBuilder: { groupId: "workflow-setup" }, approvalWorkflows: { groupId: "workflow-setup" }, automationRules: { groupId: "workflow-setup" }, eventTriggers: { groupId: "workflow-setup" },
+  scheduledTasks: { groupId: "scheduling-alerts" }, notificationRules: { groupId: "scheduling-alerts" }, lowStockAutomation: { groupId: "scheduling-alerts" }, expiryAlerts: { groupId: "scheduling-alerts" }, orderEscalations: { groupId: "scheduling-alerts" }, dailyClosingAutomation: { groupId: "scheduling-alerts" },
+  backgroundJobs: { groupId: "runs-recovery" }, executionHistory: { groupId: "runs-recovery" }, failedJobRecovery: { groupId: "runs-recovery" },
+};
+
+const INTEGRATIONS_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "channels", labelKey: "navGroups.channels", itemIds: ["paymentGateways", "onlineOrdering", "deliveryPlatforms", "accountingIntegrations", "taxIntegrations"] },
+  { id: "messaging-api", labelKey: "navGroups.messagingApi", itemIds: ["emailSms", "whatsapp", "apiManagement", "webhooks", "externalSync"] },
+  { id: "monitoring", labelKey: "navGroups.monitoring", itemIds: ["integrationDashboard", "integrationLogs"] },
+];
+const INTEGRATIONS_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  paymentGateways: { groupId: "channels" }, onlineOrdering: { groupId: "channels" }, deliveryPlatforms: { groupId: "channels" }, accountingIntegrations: { groupId: "channels" }, taxIntegrations: { groupId: "channels" },
+  emailSms: { groupId: "messaging-api" }, whatsapp: { groupId: "messaging-api" }, apiManagement: { groupId: "messaging-api" }, webhooks: { groupId: "messaging-api" }, externalSync: { groupId: "messaging-api" },
+  integrationDashboard: { groupId: "monitoring" }, integrationLogs: { groupId: "monitoring" },
+};
+
+const SYSTEM_NAV_GROUPS: readonly NavGroup[] = [
+  { id: "org-access", labelKey: "navGroups.orgAccess", itemIds: ["organizationSettings", "businessSettings", "userManagement", "roleManagement", "permissionManagement", "approvalCenter", "subscriptionManagement"] },
+  { id: "app-experience", labelKey: "navGroups.appExperience", itemIds: ["applicationSettings", "themeAppearance", "localization", "themeProfiles", "mobileAppManagement", "desktopAppManagement", "websiteManagement"] },
+  { id: "infrastructure", labelKey: "navGroups.infrastructure", itemIds: ["backendApiManagement", "databaseManagement", "backupRecovery", "systemHealth", "errorMonitoring", "securityCenter", "dataRetention", "systemLogs", "deviceManagement"] },
+];
+const SYSTEM_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "groupId">>>> = {
+  organizationSettings: { groupId: "org-access" }, businessSettings: { groupId: "org-access" }, userManagement: { groupId: "org-access" }, roleManagement: { groupId: "org-access" }, permissionManagement: { groupId: "org-access" }, approvalCenter: { groupId: "org-access" }, subscriptionManagement: { groupId: "org-access" },
+  applicationSettings: { groupId: "app-experience" }, themeAppearance: { groupId: "app-experience" }, localization: { groupId: "app-experience" }, themeProfiles: { groupId: "app-experience" }, mobileAppManagement: { groupId: "app-experience" }, desktopAppManagement: { groupId: "app-experience" }, websiteManagement: { groupId: "app-experience" },
+  backendApiManagement: { groupId: "infrastructure" }, databaseManagement: { groupId: "infrastructure" }, backupRecovery: { groupId: "infrastructure" }, systemHealth: { groupId: "infrastructure" }, errorMonitoring: { groupId: "infrastructure" }, securityCenter: { groupId: "infrastructure" }, dataRetention: { groupId: "infrastructure" }, systemLogs: { groupId: "infrastructure" }, deviceManagement: { groupId: "infrastructure" },
+};
+
+const NAV_ENTRY_OVERRIDES: Readonly<Record<string, Partial<Pick<NavEntry, "prominent" | "groupId">>>> = {
+  ...OVERVIEW_ENTRY_OVERRIDES,
+  ...SERVICE_ENTRY_OVERRIDES,
+  ...KITCHEN_ENTRY_OVERRIDES,
+  ...INVENTORY_ENTRY_OVERRIDES,
+  ...FINANCE_ENTRY_OVERRIDES,
+  ...CUSTOMER_ENTRY_OVERRIDES,
+  ...WORKFORCE_ENTRY_OVERRIDES,
+  ...MULTI_BRANCH_ENTRY_OVERRIDES,
+  ...REPORTS_BI_ENTRY_OVERRIDES,
+  ...AUDIT_ENTRY_OVERRIDES,
+  ...AUTOMATION_ENTRY_OVERRIDES,
+  ...INTEGRATIONS_ENTRY_OVERRIDES,
+  ...SYSTEM_ENTRY_OVERRIDES,
+};
+
+const SECTION_GROUPS: Partial<Record<string, readonly NavGroup[]>> = {
+  overview: OVERVIEW_NAV_GROUPS,
+  serviceOperations: SERVICE_NAV_GROUPS,
+  kitchenOperations: KITCHEN_NAV_GROUPS,
+  inventoryProcurement: INVENTORY_NAV_GROUPS,
+  financeAccounting: FINANCE_NAV_GROUPS,
+  customerMarketing: CUSTOMER_NAV_GROUPS,
+  workforce: WORKFORCE_NAV_GROUPS,
+  multiBranch: MULTI_BRANCH_NAV_GROUPS,
+  reportsBi: REPORTS_BI_NAV_GROUPS,
+  auditGovernance: AUDIT_NAV_GROUPS,
+  automationWorkflows: AUTOMATION_NAV_GROUPS,
+  integrationsConnectivity: INTEGRATIONS_NAV_GROUPS,
+  systemAdministration: SYSTEM_NAV_GROUPS,
+};
+
 function navEntryFor(item: EnterpriseNavItem): NavEntry {
   const isAction = item.surface === "action";
   const hasRoute = Boolean(item.route);
   const quickAction =
     QUICK_ACTION_KEYS.has(item.key) && hasRoute && !item.route.includes("#");
+  const override = NAV_ENTRY_OVERRIDES[item.key];
   return {
     id: item.key as NavKey,
     labelKey: `nav.${item.key}`,
     icon: NAV_ICONS[item.key] ?? FALLBACK_NAV_ICON,
     ...(isAction ? { action: "notifications" as NavAction } : { to: item.route }),
     ...(quickAction ? { quickAction: true } : {}),
+    ...(override?.prominent ? { prominent: true } : {}),
+    ...(override?.groupId ? { groupId: override.groupId } : {}),
     ...(item.permission ? { permission: item.permission } : {}),
     keywords: keywordsFor(item),
   };
@@ -549,6 +755,7 @@ export const navigationSections: NavSection[] = ENTERPRISE_SECTIONS.map((section
   items: ENTERPRISE_NAV_ITEMS.filter(
     (item) => item.section === section.id && !DUPLICATE_NAV_KEYS.has(item.key),
   ).map(navEntryFor),
+  ...(SECTION_GROUPS[section.id]?.length ? { groups: SECTION_GROUPS[section.id] } : {}),
 }));
 
 /** Primary actions pinned to the mobile bottom bar. Everything else stays in More. */

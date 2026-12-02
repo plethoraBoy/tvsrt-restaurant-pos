@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { THEME_SCRIPT_FALLBACKS } from "@restaurant-pos/configuration";
 import type { Locale } from "@restaurant-pos/shared";
 import { hasLocale } from "next-intl";
@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import LocaleProvider from "@/components/providers/LocaleProvider";
+import ServiceWorkerRegister from "@/components/providers/ServiceWorkerRegister";
 import { routing } from "@/i18n/routing";
 import { COMPONENTS } from "@/lib/theme/componentRegistry";
 import "../globals.css";
@@ -97,6 +98,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+export const viewport: Viewport = {
+  themeColor: "#0B2B33",
+};
+
 export async function generateMetadata({
   params,
 }: LocaleLayoutProps): Promise<Metadata> {
@@ -110,6 +115,7 @@ export async function generateMetadata({
       template: `%s | ${t("title")}`,
     },
     description: t("description"),
+    appleWebApp: { capable: true, title: "Skyview POS", statusBarStyle: "default" },
   };
 }
 
@@ -129,6 +135,7 @@ export default async function LocaleLayout({
       </head>
       <body className="app-shell">
         <LocaleProvider initialLocale={locale as Locale}>{children}</LocaleProvider>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

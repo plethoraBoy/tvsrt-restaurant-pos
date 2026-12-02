@@ -190,49 +190,35 @@ export default function RecipesPanel() {
       {error ? <ErrorState label={tCommon("states.error")} /> : null}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,var(--layout-table-detail-min-width))_minmax(0,1fr)]">
-        <section className="panel h-fit">
-          <div className="panel-header">
-            <h2 className="section-title">{t("common.menuItem")}</h2>
+        <section className="h-fit overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+          <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
+            <h2 className="text-sm font-semibold text-foreground">{t("common.menuItem")}</h2>
             <Badge tone="info" className="tabular-nums">{recipes.length}</Badge>
           </div>
-          <div className="panel-body space-y-3">
+          <div className="space-y-3 p-4 sm:p-5">
             <Field label={t("common.menuItem")} htmlFor="recipe-menu-item">
-              <select
-                id="recipe-menu-item"
-                className="control-input w-full min-w-0"
-                value={selectedMenuItemId}
-                onChange={(event) => handleMenuItemChange(event.target.value)}
-              >
+              <select id="recipe-menu-item" className="control-input w-full min-w-0" value={selectedMenuItemId} onChange={(event) => handleMenuItemChange(event.target.value)}>
                 <option value="">{tCommon("actions.select")}</option>
                 {menuItems.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {menuItemName(item, locale)}
-                  </option>
+                  <option key={item.id} value={item.id}>{menuItemName(item, locale)}</option>
                 ))}
               </select>
             </Field>
-            {!loading && !error && recipes.length === 0 ? (
-              <EmptyState label={tCommon("states.empty")} />
-            ) : null}
+            {!loading && !error && recipes.length === 0 ? <EmptyState label={tCommon("states.empty")} /> : null}
             <ul className="divide-y divide-line text-sm">
               {recipes.map((recipe) => (
                 <li key={recipe.id}>
                   <button
                     type="button"
                     onClick={() => handleMenuItemChange(recipe.menuItemId)}
-                    className={`flex w-full items-center justify-between gap-2 py-2 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/30 ${
-                      recipe.id === selectedRecipeId ? "font-semibold text-primary" : "text-foreground"
+                    className={`flex w-full items-center justify-between gap-2 py-2.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/30 ${
+                      recipe.id === selectedRecipeId ? "font-semibold text-primary" : "text-foreground hover:text-primary"
                     }`}
                   >
                     <span className="truncate">
-                      {menuItemName(menuItems.find((item) => item.id === recipe.menuItemId), locale) ||
-                        toText(recipe.menuItem?.name) ||
-                        toText(recipe.name) ||
-                        recipe.menuItemId}
+                      {menuItemName(menuItems.find((item) => item.id === recipe.menuItemId), locale) || toText(recipe.menuItem?.name) || toText(recipe.name) || recipe.menuItemId}
                     </span>
-                    <Badge tone="neutral" className="tabular-nums">
-                      {recipeRows(recipe).length}
-                    </Badge>
+                    <Badge tone="neutral" className="tabular-nums">{recipeRows(recipe).length}</Badge>
                   </button>
                 </li>
               ))}
@@ -240,24 +226,18 @@ export default function RecipesPanel() {
           </div>
         </section>
 
-        <section className="panel">
-          <div className="panel-header">
-            <h2 className="section-title">
+        <section className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3 sm:px-5">
+            <h2 className="text-sm font-semibold text-foreground">
               {selectedRecipeId ? tCommon("actions.edit") : tCommon("actions.add")}
             </h2>
             {selectedRecipeId && canManage ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="danger-soft"
-                isPending={remove.isPending}
-                onClick={() => setPendingDelete(selectedRecipeId)}
-              >
+              <Button type="button" size="sm" variant="danger-soft" isPending={remove.isPending} onClick={() => setPendingDelete(selectedRecipeId)}>
                 <Trash2 size={14} aria-hidden /> {tCommon("actions.delete")}
               </Button>
             ) : null}
           </div>
-          <div className="panel-body space-y-4">
+          <div className="space-y-4 p-4 sm:p-5">
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label={tCommon("labels.name")} htmlFor="recipe-name">
                 <Input
@@ -278,18 +258,13 @@ export default function RecipesPanel() {
                 />
               </Field>
               <div className="flex items-end">
-                <div className="stat-card w-full">
-                  <div className="eyebrow">{t("recipes.cost")}</div>
-                  <div className="metric-value tabular-nums">
-                    {selectedRecipe && selectedRecipeId
-                      ? recipeCost(selectedRecipe, ingredients).toFixed(2)
-                      : draftCost.toFixed(2)}
+                <div className="w-full rounded-[var(--radius-md)] border border-line bg-surface px-4 py-3">
+                  <div className="text-xs font-medium uppercase tracking-[var(--tracking-label)] text-muted">{t("recipes.cost")}</div>
+                  <div className="mt-1 text-xl font-semibold tabular-nums text-foreground">
+                    {selectedRecipe && selectedRecipeId ? recipeCost(selectedRecipe, ingredients).toFixed(2) : draftCost.toFixed(2)}
                   </div>
-                  <div className="field-help tabular-nums">
-                    {t("recipes.margin")}:{" "}
-                    {selectedRecipe && selectedRecipeId
-                      ? `${recipeMargin(selectedRecipe, ingredients, selectedMenuItem?.price ?? 0).toFixed(1)}%`
-                      : `${draftMargin.toFixed(1)}%`}
+                  <div className="mt-1 text-xs tabular-nums text-muted">
+                    {t("recipes.margin")}: {selectedRecipe && selectedRecipeId ? `${recipeMargin(selectedRecipe, ingredients, selectedMenuItem?.price ?? 0).toFixed(1)}%` : `${draftMargin.toFixed(1)}%`}
                   </div>
                 </div>
               </div>
@@ -297,7 +272,7 @@ export default function RecipesPanel() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="section-title text-sm">{t("common.ingredient")}</h3>
+                <h3 className="text-sm font-semibold text-foreground">{t("common.ingredient")}</h3>
                 {canManage ? (
                   <Button
                     type="button"
@@ -374,7 +349,7 @@ export default function RecipesPanel() {
             </div>
 
             {canManage ? (
-              <div className="toolbar border-t border-line pt-4">
+              <div className="flex flex-col gap-2 border-t border-line pt-4 sm:flex-row">
                 <Button
                   type="button"
                   className="flex-1"

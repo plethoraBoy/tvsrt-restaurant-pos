@@ -5,6 +5,7 @@ import FloorCanvas from "./FloorCanvas";
 import OrderPanel from "./OrderPanel";
 import SeatsBar from "./SeatsBar";
 import { FLOORS } from "@/lib/live-tables/sample-data";
+import type { Floor, OrderItem } from "@/lib/live-tables/types";
 import { floorStats } from "@/lib/live-tables/utils";
 
 /** Minute clock. An external store keeps the tick out of effect setState, and
@@ -35,14 +36,32 @@ function subscribeClock(listener: () => void) {
 const readClock = () => clock;
 const readServerClock = () => 0;
 
+function mergeOrderItem(items: OrderItem[], incoming: OrderItem): OrderItem[] {
+  const idx = items.findIndex((item) => item.name.toLowerCase() === incoming.name.toLowerCase());
+  if (idx < 0) return [...items, incoming];
+  return items.map((item, i) => {
+    if (i !== idx) return item;
+    const unit = item.qty > 0 ? item.amount / item.qty : incoming.amount / Math.max(1, incoming.qty);
+    const qty = item.qty + incoming.qty;
+    return {
+      ...item,
+      qty,
+      amount: Math.round(unit * qty),
+      note: item.note ?? incoming.note,
+      state: item.state === "in pass" || incoming.state === "in pass" ? "in pass" : "served",
+    };
+  });
+}
+
 export default function LiveTables() {
+  const [floors, setFloors] = useState<Floor[]>(FLOORS);
   const [activeFloorId, setActiveFloorId] = useState(FLOORS[0].id);
   const [selectedTableId, setSelectedTableId] = useState<string | null>("T-04");
   const now = useSyncExternalStore(subscribeClock, readClock, readServerClock) || null;
 
   const floor = useMemo(
-    () => FLOORS.find((candidate) => candidate.id === activeFloorId) ?? FLOORS[0],
-    [activeFloorId],
+    () => floors.find((candidate) => candidate.id === activeFloorId) ?? floors[0],
+    [floors, activeFloorId],
   );
   const stats = useMemo(() => floorStats(floor), [floor]);
   const selectedTable = useMemo(
@@ -55,6 +74,21 @@ export default function LiveTables() {
     setSelectedTableId(null);
   };
 
+  const addItemToTable = (tableId: string, incoming: OrderItem) => {
+    setFloors((current) =>
+      current.map((f) => ({
+        ...f,
+        tables: f.tables.map((table) => {
+          if (table.id !== tableId) return table;
+          const order = table.order
+            ? { ...table.order, items: mergeOrderItem(table.order.items, incoming) }
+            : { number: 0, openedAt: new Date().toISOString(), items: [incoming] };
+          return { ...table, status: "seated" as const, order };
+        }),
+      })),
+    );
+  };
+
   return (
     <div className="min-h-full bg-live-background">
       <div className="mx-auto w-full rounded-[20px] bg-live-surface p-4 shadow-[0_18px_45px_-30px_rgba(17,24,39,0.45)] sm:p-6">
@@ -62,7 +96,7 @@ export default function LiveTables() {
           <section className="min-w-0" aria-label="Floor plan">
             <FloorCanvas
               floor={floor}
-              floors={FLOORS}
+              floors={floors}
               selectedTableId={selectedTableId}
               now={now}
               onSelectTable={setSelectedTableId}
@@ -74,6 +108,7 @@ export default function LiveTables() {
             table={selectedTable}
             now={now}
             onClose={() => setSelectedTableId(null)}
+            onAddItem={addItemToTable}
           />
         </div>
       </div>

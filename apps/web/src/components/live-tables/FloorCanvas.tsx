@@ -52,7 +52,7 @@ export default function FloorCanvas({
             <span
               key={`${label.text}-${label.x}-${label.y}`}
               style={{ left: label.x, top: label.y }}
-              className="absolute text-[11px] font-semibold uppercase tracking-[0.06em] text-live-muted"
+              className="absolute text-[11px] font-semibold text-live-muted"
             >
               {label.text}
             </span>

@@ -91,7 +91,7 @@ export default function TaxesPage() {
   };
 
   return (
-    <div className="mx-auto w-full space-y-5">
+    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5">
       <div className="page-header">
         <div>
           <h1 className="page-title">{nav("taxes")}</h1>

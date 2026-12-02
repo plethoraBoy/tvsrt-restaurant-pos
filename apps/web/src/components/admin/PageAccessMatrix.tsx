@@ -22,6 +22,7 @@ import {
 } from "@restaurant-pos/ui";
 import {
   PAGE_ACCESS_ACTIONS,
+  PAGE_ACCESS_PAGES,
   PAGE_ACCESS_SUBJECT_TYPES,
   permissionKeyForPage,
   type PageAccessAction,
@@ -140,6 +141,7 @@ export default function PageAccessMatrix() {
   });
 
   const matrix = matrixQuery.data;
+  const pages = useMemo(() => (matrix?.pages?.length ? matrix.pages : [...PAGE_ACCESS_PAGES]), [matrix?.pages]);
   const permissions = useMemo(() => matrix?.permissions ?? [], [matrix?.permissions]);
   const availableKeys = useMemo(() => permissions.map((permission) => permission.key), [permissions]);
 
@@ -163,13 +165,13 @@ export default function PageAccessMatrix() {
     const term = search.trim().toLowerCase();
     const result: Array<{ type: PageAccessSubjectType; subject: Subject; page: string }> = [];
     for (const item of subjects) {
-      for (const page of matrix.pages) {
+      for (const page of pages) {
         if (term && !page.toLowerCase().includes(term) && !subjectName(item.subject).toLowerCase().includes(term)) continue;
         result.push({ ...item, page });
       }
     }
     return result.slice(0, 250);
-  }, [matrix, subjects, search]);
+  }, [matrix, pages, subjects, search]);
 
   const targetSubject =
     subjects.find((item) => item.type === selectedSubject && item.subject.id === targetSubjectId) ??
@@ -178,12 +180,12 @@ export default function PageAccessMatrix() {
   const initialState = useMemo(() => {
     const map = new Map<string, CellState>();
     for (const grant of matrix?.grants ?? []) {
-      const action = actionForKey(grant.permissionKey, matrix?.pages ?? []);
+      const action = actionForKey(grant.permissionKey, pages);
       if (!action) continue;
       map.set(cellKey(grant.subjectType, grant.subjectId, grant.pageKey, action), grant.effect);
     }
     return map;
-  }, [matrix]);
+  }, [matrix, pages]);
 
   // Draft is reset explicitly on save/cancel/reset; the initial state is derived
   // from the server grants on every render, so a refetch never needs an effect.
@@ -316,7 +318,7 @@ export default function PageAccessMatrix() {
 
   const pageOptions = () => (
     <>
-      {matrix.pages.map((page) => <option key={page} value={page}>{page}</option>)}
+      {pages.map((page) => <option key={page} value={page}>{page}</option>)}
     </>
   );
 
@@ -544,7 +546,7 @@ export default function PageAccessMatrix() {
           <label className="block"><span className="field-label">{t("fields.page")}</span>
             <select className="control-input w-full" value={copyForm.pageKey} onChange={(event) => setCopyForm({ ...copyForm, pageKey: event.target.value })}>
               <option value="">{t("subjectTypes.all")}</option>
-              {matrix.pages.map((page) => <option key={page} value={page}>{page}</option>)}
+              {pages.map((page) => <option key={page} value={page}>{page}</option>)}
             </select>
           </label>
           <DialogActions

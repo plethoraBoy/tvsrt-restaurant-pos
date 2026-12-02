@@ -184,22 +184,20 @@ export const ENTERPRISE_NAV_ITEMS: readonly EnterpriseNavItem[] = [
   // 01. OVERVIEW
   define("executiveDashboard", "Executive Dashboard", "overview", "existing", "dashboard.view", { route: "/" }),
   define("branchDashboard", "Branch Dashboard", "overview", "report", "branches.view", { reportKind: "branch-performance", supportsDateRange: true }),
-  define("liveOperations", "Live Operations", "overview", "existing", "dashboard.view", { route: "/#live-operations" }),
   define("businessPerformance", "Business Performance", "overview", "existing", "reports.view", { route: "/analytics" }),
-  define("alertsNotifications", "Alerts & Notifications", "overview", "action", "", { route: "" }),
 
   // 02. SERVICE OPERATIONS
   define("posTerminal", "POS Terminal", "serviceOperations", "existing", "orders.view", { route: "/pos" }),
   define("liveTableManagement", "Live Tables", "serviceOperations", "existing", "tables.view", { route: "/tables/live" }),
-  define("orderManagement", "Order Management", "serviceOperations", "existing", "orders.view", { route: "/orders" }),
-  define("orderTracking", "Order Tracking", "serviceOperations", "report", "orders.view", { reportKind: "order-tracking", supportsDateRange: true }),
   define("tableManagement", "Table Management", "serviceOperations", "existing", "tables.view", { route: "/tables" }),
   define("reservations", "Reservations", "serviceOperations", "existing", "reservations.view", { route: "/reservations" }),
-  define("waitlistManagement", "Waitlist Management", "serviceOperations", "resource", "tables.view", { workflow: "waitlist" }),
-  define("takeawayManagement", "Takeaway Management", "serviceOperations", "report", "orders.view", { reportKind: "takeaway", supportsDateRange: true }),
-  define("deliveryManagement", "Delivery Management", "serviceOperations", "report", "orders.view", { reportKind: "delivery", supportsDateRange: true }),
+  define("waitlistManagement", "Waitlist", "serviceOperations", "resource", "tables.view", { workflow: "waitlist" }),
+  define("orderManagement", "Order Management", "serviceOperations", "existing", "orders.view", { route: "/orders" }),
   define("pendingOrders", "Pending Orders", "serviceOperations", "existing", "orders.view", { route: "/orders#PENDING" }),
+  define("orderTracking", "Order Tracking", "serviceOperations", "report", "orders.view", { reportKind: "order-tracking", supportsDateRange: true }),
   define("syncedDrafts", "Synced Drafts", "serviceOperations", "existing", "drafts.sync", { route: "/drafts" }),
+  define("takeawayManagement", "Takeaway Orders", "serviceOperations", "report", "orders.view", { reportKind: "takeaway", supportsDateRange: true }),
+  define("deliveryManagement", "Delivery Orders", "serviceOperations", "report", "orders.view", { reportKind: "delivery", supportsDateRange: true }),
   define("returnsCancellations", "Returns & Cancellations", "serviceOperations", "report", "payments.refund", { reportKind: "returns", supportsDateRange: true }),
 
   // 03. KITCHEN OPERATIONS

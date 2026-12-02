@@ -148,24 +148,26 @@ export function EnterpriseResourceWorkspace({ descriptor }: EnterpriseResourceWo
       }
     >
       {canView ? (
-        <section className="panel" data-testid="enterprise-resource-panel">
-          <div className="panel-header">
-            <h2 className="section-title">{descriptor.label}</h2>
-            <span className="tabular-nums text-xs text-muted" data-testid="enterprise-resource-total">
-              {total}
-            </span>
-          </div>
-          <div className="panel-body space-y-4">
+        <section className="space-y-4 sm:space-y-5" data-testid="enterprise-resource-panel">
+          <div className="rounded-[var(--radius-lg)] border border-line bg-card p-3 sm:p-4 md:p-5">
             <EnterpriseFilters descriptor={descriptor} value={filters} onChange={setFilters} />
+          </div>
 
-            {canShowTable ? (
-              <>
-                <Table data-testid="enterprise-resource-table">
+          {canShowTable ? (
+            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+                <h2 className="text-sm font-semibold text-foreground">{descriptor.label}</h2>
+                <span className="tabular-nums text-xs text-muted" data-testid="enterprise-resource-total">
+                  {total}
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <Table data-testid="enterprise-resource-table" className="min-w-full">
                   <TableContent>
-                    <TableHeader>
+                    <TableHeader className="sticky top-0 z-10 bg-card">
                       <TableRow>
                         {columns.map((column) => (
-                          <TableColumn key={column}>{humanizeColumn(column)}</TableColumn>
+                          <TableColumn key={column} className="whitespace-nowrap">{humanizeColumn(column)}</TableColumn>
                         ))}
                         <TableColumn className="text-right">{common("view")}</TableColumn>
                       </TableRow>
@@ -176,52 +178,27 @@ export function EnterpriseResourceWorkspace({ descriptor }: EnterpriseResourceWo
                         return (
                           <TableRow key={id} data-testid={`enterprise-resource-row-${id}`}>
                             {columns.map((column) => (
-                              <TableCell key={column} className="max-w-xs truncate">
+                              <TableCell key={column} className="max-w-xs truncate text-sm">
                                 {displayValue(record[column])}
                               </TableCell>
                             ))}
                             <TableCell>
-                              <div className="flex flex-wrap justify-end gap-1.5">
-                                <Button
-                                  type="button"
-                                  size="sm"
-                                  variant="ghost"
-                                  data-testid={`enterprise-row-view-${id}`}
-                                  onClick={() => setViewRecord(sanitizeRecord(record))}
-                                >
+                              <div className="flex flex-wrap justify-end gap-1 sm:gap-1.5">
+                                <Button type="button" size="sm" variant="ghost" data-testid={`enterprise-row-view-${id}`} onClick={() => setViewRecord(sanitizeRecord(record))}>
                                   <Eye size={14} aria-hidden /> {common("view")}
                                 </Button>
                                 {canEdit ? (
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    data-testid={`enterprise-row-edit-${id}`}
-                                    onClick={() => setEditor({ mode: "edit", record })}
-                                  >
+                                  <Button type="button" size="sm" variant="ghost" data-testid={`enterprise-row-edit-${id}`} onClick={() => setEditor({ mode: "edit", record })}>
                                     <Pencil size={14} aria-hidden /> {common("edit")}
                                   </Button>
                                 ) : null}
                                 {canDelete ? (
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    data-testid={`enterprise-row-delete-${id}`}
-                                    onClick={() => setPendingDelete(record)}
-                                  >
+                                  <Button type="button" size="sm" variant="ghost" data-testid={`enterprise-row-delete-${id}`} onClick={() => setPendingDelete(record)}>
                                     <Trash2 size={14} aria-hidden /> {common("delete")}
                                   </Button>
                                 ) : null}
                                 {canRestore ? (
-                                  <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="ghost"
-                                    data-testid={`enterprise-row-restore-${id}`}
-                                    disabled={restoreMutation.isPending}
-                                    onClick={() => restoreMutation.mutate(id)}
-                                  >
+                                  <Button type="button" size="sm" variant="ghost" data-testid={`enterprise-row-restore-${id}`} disabled={restoreMutation.isPending} onClick={() => restoreMutation.mutate(id)}>
                                     <RotateCcw size={14} aria-hidden /> {common("restore")}
                                   </Button>
                                 ) : null}
@@ -233,40 +210,26 @@ export function EnterpriseResourceWorkspace({ descriptor }: EnterpriseResourceWo
                     </TableBody>
                   </TableContent>
                 </Table>
+              </div>
 
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2"
-                  data-testid="enterprise-resource-pagination"
-                >
-                  <span className="text-xs tabular-nums text-muted" data-testid="enterprise-resource-page">
-                    {safePage} / {Math.max(1, Math.ceil(total / filters.pageSize))}
-                  </span>
-                  <div className="flex gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      data-testid="enterprise-resource-prev-page"
-                      disabled={safePage <= 1}
-                      onClick={() => setFilters((current) => ({ ...current, page: safePage - 1 }))}
-                    >
-                      <ChevronLeft size={14} aria-hidden /> {translatedLabel(common, "back", "Back")}
-                    </Button>
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      data-testid="enterprise-resource-next-page"
-                      disabled={safePage >= Math.max(1, Math.ceil(total / filters.pageSize))}
-                      onClick={() => setFilters((current) => ({ ...current, page: safePage + 1 }))}
-                    >
-                      {translatedLabel(common, "next", "Next")} <ChevronRight size={14} aria-hidden />
-                    </Button>
-                  </div>
+              <div
+                className="flex flex-col gap-2 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                data-testid="enterprise-resource-pagination"
+              >
+                <span className="text-xs tabular-nums text-muted" data-testid="enterprise-resource-page">
+                  {safePage} / {Math.max(1, Math.ceil(total / filters.pageSize))}
+                </span>
+                <div className="flex gap-2">
+                  <Button type="button" size="sm" variant="outline" data-testid="enterprise-resource-prev-page" disabled={safePage <= 1} onClick={() => setFilters((current) => ({ ...current, page: safePage - 1 }))}>
+                    <ChevronLeft size={14} aria-hidden /> {translatedLabel(common, "back", "Back")}
+                  </Button>
+                  <Button type="button" size="sm" variant="outline" data-testid="enterprise-resource-next-page" disabled={safePage >= Math.max(1, Math.ceil(total / filters.pageSize))} onClick={() => setFilters((current) => ({ ...current, page: safePage + 1 }))}>
+                    {translatedLabel(common, "next", "Next")} <ChevronRight size={14} aria-hidden />
+                  </Button>
                 </div>
-              </>
-            ) : null}
-          </div>
+              </div>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

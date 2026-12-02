@@ -7,11 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import {
   ArrowLeft,
-  ArrowRight,
-  ChartNoAxesCombined,
   CheckCircle2,
-  ClipboardList,
-  CookingPot,
   Eye,
   EyeOff,
   KeyRound,
@@ -20,7 +16,6 @@ import {
   LogIn,
   Mail,
   Send,
-  ShieldCheck,
 } from "lucide-react";
 import { Alert, Button, Field, Input, InputGroup } from "@restaurant-pos/ui";
 import {
@@ -192,154 +187,115 @@ export default function LoginPage() {
     setResetNotice("");
   };
 
-  const highlights = [
-    { icon: CookingPot, label: t("nav.pos"), tint: "bg-primary-light text-primary" },
-    { icon: ClipboardList, label: t("nav.orders"), tint: "bg-success-bg text-success" },
-    { icon: ChartNoAxesCombined, label: t("nav.reports"), tint: "bg-info-bg text-info" },
-  ];
-
   const isReset = resetStep !== null;
   const rememberLabel = locale.startsWith("ta")
     ? "என்னை நினைவில் கொள்ளவும்"
     : "Remember me";
 
-  const fieldShell = (invalid: boolean) =>
-    `flex h-12 items-center rounded-[var(--radius-md)] border bg-card transition-colors ${
-      invalid
-        ? "border-danger bg-danger-bg focus-within:border-danger focus-within:ring-2 focus-within:ring-danger/15"
-        : "border-border hover:border-primary focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
-    }`;
-
-  const fieldInput =
-    "h-12 border-0 bg-transparent text-sm font-medium text-foreground placeholder:text-muted focus:outline-none focus-visible:ring-0";
-
-  const iconButton =
-    "inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-muted outline-none transition-colors hover:bg-surface hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/30";
-
-  const primaryButton =
-    "h-11 w-full rounded-[var(--radius-md)] text-sm font-semibold text-primary-contrast transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary/25";
-
   return (
-    <div className="relative grid min-h-dvh place-items-center bg-background text-foreground">
-      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
-        <ThemeToggle />
-      </div>
-
-      <main className="relative mx-auto grid w-full max-w-[var(--layout-auth-max-width)] items-center gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:px-12 xl:px-16">
-        <section className="hidden flex-col lg:flex">
-          <div className="flex items-center gap-4">
+    <div className="min-h-dvh bg-background text-foreground">
+      <div className="grid min-h-dvh lg:grid-cols-[1fr_1fr]">
+        <section className="relative hidden border-r border-line bg-surface lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+          <div className="flex items-center gap-3">
             <BrandLogo
-              width={104}
+              width={132}
               loading="eager"
               alt={`${t("app.name")} — ${t("app.shell.tagline")}`}
             />
-            <div className="min-w-0">
-              <p className="text-base font-semibold tracking-tight text-foreground">{t("app.name")}</p>
-              <p className="text-xs font-medium text-muted">{t("app.shell.tagline")}</p>
+          </div>
+
+          <div className="max-w-xl py-12">
+            <div className="inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-[11px] font-semibold uppercase tracking-[var(--tracking-label)] text-muted">
+              {t("app.shell.tagline")}
+            </div>
+            <h2 className="mt-6 max-w-lg text-[2.75rem] font-semibold leading-[1.08] tracking-tight text-foreground xl:text-[3.25rem]">
+              {t("app.tagline")}
+            </h2>
+            <p className="mt-5 max-w-md text-base leading-7 text-muted">
+              {t("auth.subtitle")}
+            </p>
+
+            <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-xl)] border border-line bg-line sm:grid-cols-3">
+              {[
+                { label: t("nav.pos"), value: t("nav.orders") },
+                { label: t("nav.kitchen"), value: t("nav.tables") },
+                { label: t("nav.reports"), value: t("nav.inventory") },
+              ].map((item) => (
+                <div key={item.label} className="bg-card px-5 py-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[var(--tracking-label)] text-muted">{item.label}</p>
+                  <p className="mt-2 text-sm font-medium text-foreground">{item.value}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="mt-12 max-w-xl">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-caption font-semibold uppercase tracking-[var(--tracking-label)] text-muted">
-              <ShieldCheck size={13} aria-hidden />
-              {t("app.shell.tagline")}
-            </span>
-            <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-foreground xl:text-4xl">
-              {t("app.tagline")}
-            </h1>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-muted">{t("auth.subtitle")}</p>
-          </div>
-
-          <ul className="mt-10 grid gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-            {highlights.map(({ icon: Icon, label, tint }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 rounded-[var(--radius-lg)] border border-line bg-card p-3"
-              >
-                <span className={`grid size-9 shrink-0 place-items-center rounded-[var(--radius-md)] ${tint}`}>
-                  <Icon size={17} aria-hidden />
-                </span>
-                <span className="text-sm font-medium text-foreground">{label}</span>
-                <ArrowRight size={14} className="ml-auto shrink-0 text-muted" aria-hidden />
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex items-center gap-2 border-t border-line pt-4 text-xs font-medium text-muted">
-            <ShieldCheck size={14} className="text-primary" aria-hidden />
-            {t("app.name")}
+          <div className="flex items-center gap-3 text-sm text-muted">
+            <span className="inline-block size-2 rounded-full bg-primary" aria-hidden />
+            <span>{t("app.name")}</span>
           </div>
         </section>
 
-        <section role="main" className="w-full">
-          <div className="mx-auto w-full max-w-[var(--layout-auth-form-max-width)]">
-            <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <BrandLogo
-                width={92}
-                loading="eager"
-                alt={`${t("app.name")} — ${t("app.shell.tagline")}`}
-              />
-              <div className="min-w-0">
-                <p className="text-base font-semibold tracking-tight text-foreground">{t("app.name")}</p>
-                <p className="text-xs font-medium text-muted">{t("app.shell.tagline")}</p>
-              </div>
-            </div>
+        <div className="relative flex min-h-dvh flex-col">
+          <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
+            <ThemeToggle />
+          </div>
 
-            <header className="mb-6">
-              <p className="text-caption font-semibold uppercase tracking-[var(--tracking-label)] text-primary">
-                {isReset ? t("auth.resetPassword") : t("auth.signIn")}
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-foreground">
-                {isReset ? t("auth.resetTitle") : t("auth.title")}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                {isReset ? t("auth.resetSubtitle") : t("auth.subtitle")}
-              </p>
-            </header>
-
-            <div className="rounded-[var(--radius-lg)] border border-line bg-card shadow-card">
-              {resetStep === "done" ? (
-                <div className="p-6 sm:p-8">
-                  <div className="mb-5 grid size-12 place-items-center rounded-2xl bg-success-bg text-success">
-                    <CheckCircle2 size={24} aria-hidden />
-                  </div>
-                  <Alert
-                    role="status"
-                    tone="success"
-                    title={resetNotice || t("auth.resetDone")}
-                    className="rounded-2xl"
+          <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-8 lg:px-12 xl:px-16">
+            <div className="w-full max-w-[29rem]">
+              <div className="mb-10">
+                <div className="mb-10 flex items-center justify-between gap-4 lg:hidden">
+                  <BrandLogo
+                    width={112}
+                    loading="eager"
+                    alt={`${t("app.name")} — ${t("app.shell.tagline")}`}
                   />
-                  <Button type="button" onClick={backToLogin} className={`${primaryButton} mt-6`}>
-                    <LogIn size={17} aria-hidden />
-                    {t("auth.backToSignIn")}
-                  </Button>
                 </div>
-              ) : resetStep === "request" ? (
-                <form onSubmit={handleRequestSubmit(onRequestCode)} className="p-6 sm:p-8">
-                  <div className="space-y-5">
-                    <button
-                      type="button"
-                      onClick={backToLogin}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-bold text-muted transition hover:bg-surface hover:text-foreground"
-                    >
-                      <ArrowLeft size={14} aria-hidden />
-                      {t("auth.backToSignIn")}
-                    </button>
 
-                    {resetError ? (
-                      <Alert role="alert" tone="danger" title={resetError} className="rounded-2xl" />
-                    ) : null}
-                    {resetNotice ? (
-                      <Alert role="status" tone="success" title={resetNotice} className="rounded-2xl" />
-                    ) : null}
+                <p className="text-caption font-semibold uppercase tracking-[var(--tracking-label)] text-primary">
+                  {isReset ? t("auth.resetPassword") : t("auth.signIn")}
+                </p>
+                <h1 className="mt-3 text-[2rem] font-semibold leading-[1.15] tracking-tight text-foreground sm:text-[2.5rem]">
+                  {isReset ? t("auth.resetTitle") : t("auth.title")}
+                </h1>
+                <p className="mt-4 max-w-md text-sm leading-6 text-muted sm:text-base">
+                  {isReset ? t("auth.resetSubtitle") : t("auth.subtitle")}
+                </p>
+              </div>
+
+              <div className="rounded-[var(--radius-xl)] border border-line bg-card shadow-card">
+                <div className="h-1 w-full rounded-t-[var(--radius-xl)] bg-primary/80" aria-hidden />
+                <div className="p-6 sm:p-8">
+                {resetStep === "done" ? (
+                  <div className="space-y-6">
+                    <div className="grid size-12 place-items-center rounded-[var(--radius-lg)] bg-success-bg text-success">
+                      <CheckCircle2 size={22} aria-hidden />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold tracking-tight text-foreground">{t("auth.resetDone")}</h2>
+                      <p className="mt-2 text-sm leading-6 text-muted">{resetNotice || t("auth.resetDone")}</p>
+                    </div>
+                    <Button type="button" onClick={backToLogin} className="w-full">
+                      <LogIn size={16} aria-hidden />
+                      {t("auth.backToSignIn")}
+                    </Button>
+                  </div>
+                ) : resetStep === "request" ? (
+                  <form onSubmit={handleRequestSubmit(onRequestCode)} className="space-y-6">
+                    <div className="space-y-4">
+                      <Button type="button" variant="ghost" onClick={backToLogin} className="-ml-3 w-fit">
+                        <ArrowLeft size={16} aria-hidden />
+                        {t("auth.backToSignIn")}
+                      </Button>
+                      {resetError ? <Alert role="alert" tone="danger" title={resetError} /> : null}
+                      {resetNotice ? <Alert role="status" tone="success" title={resetNotice} /> : null}
+                    </div>
 
                     <Field
                       label={t("auth.email")}
                       htmlFor="reset-email"
                       error={requestErrors.email ? t(requestErrors.email.message || "validation.email.invalid") : undefined}
-                      className="gap-2"
                     >
-                      <InputGroup start={<Mail size={18} aria-hidden />} invalid={Boolean(requestErrors.email)} className={fieldShell(Boolean(requestErrors.email))}>
+                      <InputGroup start={<Mail size={16} aria-hidden />} invalid={Boolean(requestErrors.email)}>
                         <Input
                           {...registerRequest("email")}
                           id="reset-email"
@@ -348,57 +304,43 @@ export default function LoginPage() {
                           autoComplete="email"
                           autoCapitalize="none"
                           spellCheck={false}
-                          className={fieldInput}
+                          className="min-h-12"
                           invalid={Boolean(requestErrors.email)}
                         />
                       </InputGroup>
                     </Field>
 
-                    <Button type="submit" disabled={isRequesting} className={primaryButton}>
+                    <Button type="submit" disabled={isRequesting} loading={isRequesting} className="w-full min-h-12">
                       {isRequesting ? (
-                        <>
-                          <LoaderCircle size={17} className="animate-spin" aria-hidden />
-                          {t("auth.sendingCode")}
-                        </>
+                        t("auth.sendingCode")
                       ) : (
                         <>
-                          <Send size={17} aria-hidden />
+                          <Send size={16} aria-hidden />
                           {t("auth.sendCode")}
                         </>
                       )}
                     </Button>
-                  </div>
-                </form>
-              ) : resetStep === "verify" ? (
-                <form onSubmit={handleConfirmSubmit(onConfirmReset)} className="p-6 sm:p-8">
-                  <div className="space-y-5">
-                    <button
-                      type="button"
-                      onClick={backToLogin}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-bold text-muted transition hover:bg-surface hover:text-foreground"
-                    >
-                      <ArrowLeft size={14} aria-hidden />
-                      {t("auth.backToSignIn")}
-                    </button>
-
-                    {resetError ? (
-                      <Alert role="alert" tone="danger" title={resetError} className="rounded-2xl" />
-                    ) : null}
-                    {resetNotice ? (
-                      <Alert role="status" tone="success" title={resetNotice} className="rounded-2xl" />
-                    ) : null}
-
-                    <p className="rounded-xl border border-border/70 bg-surface/70 px-3 py-2.5 text-xs font-medium leading-5 text-muted">
-                      {t("auth.codeHint", { email: requestedEmail })}
-                    </p>
+                  </form>
+                ) : resetStep === "verify" ? (
+                  <form onSubmit={handleConfirmSubmit(onConfirmReset)} className="space-y-6">
+                    <div className="space-y-4">
+                      <Button type="button" variant="ghost" onClick={backToLogin} className="-ml-3 w-fit">
+                        <ArrowLeft size={16} aria-hidden />
+                        {t("auth.backToSignIn")}
+                      </Button>
+                      {resetError ? <Alert role="alert" tone="danger" title={resetError} /> : null}
+                      {resetNotice ? <Alert role="status" tone="success" title={resetNotice} /> : null}
+                      <p className="rounded-[var(--radius-md)] border border-line bg-surface px-4 py-3 text-sm leading-6 text-muted">
+                        {t("auth.codeHint", { email: requestedEmail })}
+                      </p>
+                    </div>
 
                     <Field
                       label={t("auth.code")}
                       htmlFor="reset-otp"
                       error={confirmErrors.otp ? t(confirmErrors.otp.message || "validation.otp.invalid") : undefined}
-                      className="gap-2"
                     >
-                      <InputGroup start={<KeyRound size={18} aria-hidden />} invalid={Boolean(confirmErrors.otp)} className={fieldShell(Boolean(confirmErrors.otp))}>
+                      <InputGroup start={<KeyRound size={16} aria-hidden />} invalid={Boolean(confirmErrors.otp)}>
                         <Input
                           {...registerConfirm("otp")}
                           id="reset-otp"
@@ -407,7 +349,7 @@ export default function LoginPage() {
                           autoComplete="one-time-code"
                           maxLength={6}
                           placeholder="123456"
-                          className={`${fieldInput} tracking-[var(--tracking-code)]`}
+                          className="min-h-12 tracking-[var(--tracking-code)]"
                           invalid={Boolean(confirmErrors.otp)}
                         />
                       </InputGroup>
@@ -417,23 +359,21 @@ export default function LoginPage() {
                       label={t("auth.newPassword")}
                       htmlFor="new-password"
                       error={confirmErrors.newPassword ? t(confirmErrors.newPassword.message || "validation.password.min") : undefined}
-                      className="gap-2"
                     >
                       <InputGroup
-                        start={<LockKeyhole size={18} aria-hidden />}
+                        start={<LockKeyhole size={16} aria-hidden />}
                         end={
                           <button
                             type="button"
                             onClick={() => setShowNewPassword((value) => !value)}
-                            className={iconButton}
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                             aria-label={showNewPassword ? t("auth.hidePassword") : t("auth.showPassword")}
                             aria-pressed={showNewPassword}
                           >
-                            {showNewPassword ? <EyeOff size={17} aria-hidden /> : <Eye size={17} aria-hidden />}
+                            {showNewPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
                           </button>
                         }
                         invalid={Boolean(confirmErrors.newPassword)}
-                        className={fieldShell(Boolean(confirmErrors.newPassword))}
                       >
                         <Input
                           {...registerConfirm("newPassword")}
@@ -441,54 +381,44 @@ export default function LoginPage() {
                           type={showNewPassword ? "text" : "password"}
                           placeholder="••••••••"
                           autoComplete="new-password"
-                          className={fieldInput}
+                          className="min-h-12"
                           invalid={Boolean(confirmErrors.newPassword)}
                         />
                       </InputGroup>
                     </Field>
 
-                    <Button type="submit" disabled={isConfirming} className={primaryButton}>
+                    <Button type="submit" disabled={isConfirming} loading={isConfirming} className="w-full min-h-12">
                       {isConfirming ? (
-                        <>
-                          <LoaderCircle size={17} className="animate-spin" aria-hidden />
-                          {t("auth.resetting")}
-                        </>
+                        t("auth.resetting")
                       ) : (
                         <>
-                          <CheckCircle2 size={17} aria-hidden />
+                          <CheckCircle2 size={16} aria-hidden />
                           {t("auth.resetPassword")}
                         </>
                       )}
                     </Button>
-                  </div>
-                </form>
-              ) : (
-                <form onSubmit={handleSubmit(onSubmit)} noValidate className="p-6 sm:p-8">
-                  <div className="space-y-5">
-                    {formError ? (
-                      <Alert role="alert" tone="danger" title={formError} className="rounded-2xl" />
-                    ) : null}
+                  </form>
+                ) : (
+                  <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+                    {formError ? <Alert role="alert" tone="danger" title={formError} /> : null}
 
                     <Field
                       label={t("auth.identifier")}
                       htmlFor="identifier"
                       required
-                      description={<span className="block h-4 leading-4" aria-hidden="true" />}
                       error={errors.identifier ? t(errors.identifier.message || "validation.identifier.required") : undefined}
-                      className="gap-2"
                     >
-                      <InputGroup start={<Mail size={18} aria-hidden />} invalid={Boolean(errors.identifier)} className={fieldShell(Boolean(errors.identifier))}>
+                      <InputGroup start={<Mail size={16} aria-hidden />} invalid={Boolean(errors.identifier)}>
                         <Input
                           {...register("identifier")}
                           id="identifier"
                           type="text"
                           required
-                          placeholder={t("auth.identifier")}
                           autoComplete="username"
                           autoCapitalize="none"
                           spellCheck={false}
                           aria-describedby={errors.identifier ? "identifier-error" : undefined}
-                          className={fieldInput}
+                          className="min-h-12"
                           invalid={Boolean(errors.identifier)}
                         />
                       </InputGroup>
@@ -498,25 +428,22 @@ export default function LoginPage() {
                       label={t("auth.password")}
                       htmlFor="password"
                       required
-                      description={<span className="block h-4 leading-4" aria-hidden="true" />}
                       error={errors.password ? t(errors.password.message || "validation.password.min") : undefined}
-                      className="gap-2"
                     >
                       <InputGroup
-                        start={<LockKeyhole size={18} aria-hidden />}
+                        start={<LockKeyhole size={16} aria-hidden />}
                         end={
                           <button
                             type="button"
                             onClick={() => setShowPassword((value) => !value)}
-                            className={iconButton}
+                            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-md)] text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                             aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
                             aria-pressed={showPassword}
                           >
-                            {showPassword ? <EyeOff size={17} aria-hidden /> : <Eye size={17} aria-hidden />}
+                            {showPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
                           </button>
                         }
                         invalid={Boolean(errors.password)}
-                        className={fieldShell(Boolean(errors.password))}
                       >
                         <Input
                           {...register("password")}
@@ -524,19 +451,18 @@ export default function LoginPage() {
                           type={showPassword ? "text" : "password"}
                           required
                           minLength={8}
-                          placeholder="••••••••"
                           autoComplete="current-password"
                           aria-describedby={errors.password ? "password-error" : undefined}
-                          className={fieldInput}
+                          className="min-h-12"
                           invalid={Boolean(errors.password)}
                         />
                       </InputGroup>
                     </Field>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <label
                         htmlFor="remember-me"
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-xs font-semibold text-muted"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-medium text-muted"
                       >
                         <input
                           id="remember-me"
@@ -546,81 +472,62 @@ export default function LoginPage() {
                             setRememberOverride(event.target.checked);
                             setRememberMe(event.target.checked);
                           }}
-                          className="size-4 accent-primary"
+                          className="size-4 rounded border-line accent-primary"
                         />
-                        {rememberLabel}
+                        <span>{rememberLabel}</span>
                       </label>
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => {
                           setResetStep("request");
                           setResetError("");
                           setResetNotice("");
                         }}
-                        className="inline-flex min-h-11 items-center rounded-full border border-border bg-background/60 px-3 text-xs font-bold text-primary transition hover:border-primary/40 hover:bg-primary/10"
+                        className="-mr-3 text-primary hover:text-primary"
                       >
                         {t("auth.forgotPassword")}
-                      </button>
+                      </Button>
                     </div>
 
-                    <Button
-                      type="submit"
-                      disabled={signInBusy}
-                      loading={signInBusy}
-                      className={primaryButton}
-                    >
-                      {signInBusy
-                        ? t("auth.signingIn")
-                        : (
-                          <>
-                            <LogIn size={17} aria-hidden />
-                            {t("auth.signIn")}
-                          </>
-                        )}
+                    <Button type="submit" disabled={signInBusy} loading={signInBusy} className="w-full min-h-12 text-[15px]">
+                      {signInBusy ? t("auth.signingIn") : t("auth.signIn")}
                     </Button>
-                  </div>
-                </form>
-              )}
-            </div>
+                  </form>
+                )}
+                </div>
+              </div>
 
-            <p className="mt-6 text-center text-xs font-medium text-muted">
-              © {new Date().getFullYear()} {t("app.name")}
-            </p>
-          </div>
-        </section>
-      </main>
+              <p className="mt-8 text-center text-xs text-muted">
+                © {new Date().getFullYear()} {t("app.name")}
+              </p>
+            </div>
+          </main>
+        </div>
+      </div>
 
       {signInBusy ? (
         <div
           role="status"
           aria-live="polite"
           aria-busy="true"
-          className="fixed inset-0 z-[var(--z-dialog,10000)] flex items-center justify-center bg-background/85 px-6 backdrop-blur-md motion-safe:animate-[loginOverlayIn_180ms_ease-out]"
+          className="fixed inset-0 z-[var(--z-dialog,10000)] flex items-center justify-center bg-background/90 px-6"
         >
-          <div className="flex w-full max-w-sm flex-col items-center text-center">
-            <div className="relative grid size-24 place-items-center">
-              <span
-                className="absolute inset-2 rounded-full bg-primary/10 blur-xl motion-safe:animate-pulse motion-reduce:animate-none"
-                aria-hidden="true"
-              />
-              <BrandMark
-                size={68}
-                surface="auto"
-                alt=""
-                loading="eager"
-                className="relative motion-safe:animate-pulse motion-reduce:animate-none"
-              />
-              <span
-                className="absolute inset-0 rounded-full border-[3px] border-primary/15 border-t-primary motion-safe:animate-spin motion-reduce:hidden"
-                aria-hidden="true"
-              />
+          <div className="flex w-full max-w-xs flex-col items-center gap-4 rounded-[var(--radius-xl)] border border-line bg-card p-6 text-center shadow-card">
+            <BrandMark
+              size={48}
+              surface="auto"
+              alt=""
+              loading="eager"
+            />
+            <LoaderCircle size={20} className="animate-spin text-primary motion-reduce:animate-none" aria-hidden />
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                {isSigningIn && !isSubmitting ? t("auth.openingWorkspace") : t("auth.signingIn")}
+              </p>
+              <p className="mt-1 text-xs text-muted">{t("auth.pleaseWait")}</p>
             </div>
-            <p className="mt-7 text-lg font-semibold tracking-tight text-foreground">
-              {isSigningIn && !isSubmitting
-                ? t("auth.openingWorkspace")
-                : t("auth.signingIn")}
-            </p>
-            <p className="mt-2 text-sm font-medium text-muted">{t("auth.pleaseWait")}</p>
           </div>
         </div>
       ) : null}

@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowRight, ArrowRightLeft, Pencil, Plus, Printer, Scissors, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { STORE_NAME } from "@/lib/live-tables/sample-data";
-import type { LiveTable } from "@/lib/live-tables/types";
+import type { LiveTable, OrderItem } from "@/lib/live-tables/types";
 import {
   elapsedMs,
   formatClock,
@@ -15,15 +16,25 @@ import {
 /** Standalone board: actions are wired to the console until the flows exist. */
 const act = (action: string) => () => console.log(`[live-tables] ${action}`);
 
+const QUICK_ITEMS: OrderItem[] = [
+  { name: "Chicken biryani", qty: 1, amount: 42000, state: "served" },
+  { name: "Village fried rice", qty: 1, amount: 22000, state: "served" },
+  { name: "Palm sugar latte", qty: 1, amount: 18000, state: "in pass" },
+  { name: "Iced sweet tea", qty: 1, amount: 5000, state: "served" },
+];
+
 export default function OrderPanel({
   table,
   now,
   onClose,
+  onAddItem,
 }: {
   table: LiveTable | null;
   now: number | null;
   onClose: () => void;
+  onAddItem?: (tableId: string, item: OrderItem) => void;
 }) {
+  const [showQuickAdd, setShowQuickAdd] = useState(false);
   const order = table?.order ?? null;
   const totals = order ? orderTotals(order) : null;
   const elapsed = order && now ? elapsedMs(order.openedAt, now) : null;
@@ -41,7 +52,7 @@ export default function OrderPanel({
     <aside className="flex h-full min-h-0 flex-col max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:max-h-[70vh] max-lg:overflow-y-auto max-lg:rounded-t-2xl max-lg:border-t max-lg:border-live-border max-lg:bg-live-surface max-lg:p-5 max-lg:shadow-[0_-18px_45px_-25px_rgba(17,24,39,0.45)] lg:border-l lg:border-live-border lg:pl-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-live-muted">
+          <p className="text-[10px] font-semibold text-live-muted">
             {STORE_NAME}
           </p>
           <h2 className="truncate text-2xl font-bold tracking-tight text-live-text">
@@ -82,7 +93,7 @@ export default function OrderPanel({
           { label: "Order", value: order?.number ?? "–" },
         ].map((meta) => (
           <div key={meta.label}>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-live-muted">
+            <p className="text-[9px] font-semibold text-live-muted">
               {meta.label}
             </p>
             <p className="truncate text-sm font-bold text-live-text">{meta.value}</p>
@@ -94,7 +105,7 @@ export default function OrderPanel({
 
       {order && totals ? (
         <>
-          <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-[9px] font-semibold uppercase tracking-[0.1em] text-live-muted">
+          <div className="grid grid-cols-[1fr_auto_auto] gap-3 pb-2 text-[9px] font-semibold text-live-muted">
             <span>Item</span>
             <span className="text-right">Qty</span>
             <span className="w-16 text-right">Amount</span>
@@ -130,14 +141,31 @@ export default function OrderPanel({
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={act("add item")}
-            className="mt-2 flex items-center gap-1 self-start text-[11px] font-semibold text-live-primary hover:underline"
-          >
-            <Plus size={12} aria-hidden />
-            Add item to this table
-          </button>
+          <div className="mt-2">
+            <button
+              type="button"
+              onClick={() => setShowQuickAdd((v) => !v)}
+              className="flex items-center gap-1 self-start text-[11px] font-semibold text-live-primary hover:underline"
+            >
+              <Plus size={12} aria-hidden />
+              Add item to this table
+            </button>
+            {showQuickAdd && onAddItem ? (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {QUICK_ITEMS.map((item) => (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => onAddItem(table.id, item)}
+                    className="rounded-lg border border-live-border px-2 py-2 text-left text-[11px] font-medium text-live-text transition-colors hover:bg-live-background"
+                  >
+                    <span className="block truncate">{item.name}</span>
+                    <span className="text-live-muted">Rp {money(item.amount)}</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
 
           <div className="mt-4 border-t border-dashed border-live-border pt-3">
             <div className="flex justify-between text-[11px] text-live-muted">
@@ -154,7 +182,7 @@ export default function OrderPanel({
             </div>
             <div className="mt-2 border-t border-live-border pt-2">
               <div className="flex items-end justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-live-muted">
+                <span className="text-[10px] font-semibold text-live-muted">
                   Total
                 </span>
                 <span className="text-2xl font-bold tracking-tight text-live-text">
@@ -165,7 +193,7 @@ export default function OrderPanel({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="-rotate-3 rounded border border-red-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-red-600">
+            <span className="-rotate-3 rounded border border-red-300 px-2 py-0.5 text-[10px] font-bold text-red-600">
               Unpaid
             </span>
             <span className="text-[11px] text-live-muted">

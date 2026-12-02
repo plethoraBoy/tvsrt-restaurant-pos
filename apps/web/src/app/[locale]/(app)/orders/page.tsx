@@ -5,7 +5,7 @@ import { createUuid } from "@restaurant-pos/business-logic";
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys, queryOptionsFor } from "@/lib/query/keys";
 import { useTranslations } from "next-intl";
-import { ChevronDown, CircleX, Eye, MoreVertical, Printer, Search } from "lucide-react";
+import { Eye, MoreVertical, Printer, Search } from "lucide-react";
 import {
   Button,
   Dialog,
@@ -19,11 +19,10 @@ import {
   Field,
   Input,
   Select,
-  Tooltip,
   useToast,
 } from "@restaurant-pos/ui";
 import api from "@/lib/api";
-import { useDateTime, useMoney } from "@/lib/format";
+import { useMoney } from "@/lib/format";
 import { useAuthStore } from "@/store/authStore";
 import { ConfirmationDialog } from "@/components/common/ConfirmationDialog";
 import { ErrorState, LoadingSkeleton } from "@/components/common/PageStates";
@@ -35,7 +34,6 @@ const statuses = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED", "COMPLE
 const methods = ["CASH", "UPI", "CARD", "QR", "ONLINE"] as const;
 const types = ["DINE_IN", "TAKEAWAY", "DELIVERY"] as const;
 
-type OrderStatus = (typeof statuses)[number];
 type PaymentMethod = (typeof methods)[number];
 
 interface OrderItemRecord {
@@ -75,15 +73,6 @@ interface StatsPayload {
   yesterday: { total: number; revenue: number };
 }
 
-function deckToneFor(status: string): "ready" | "pending" | "preparing" | "completed" | "cancelled" | "active" {
-  if (status === "READY") return "ready";
-  if (status === "PENDING") return "pending";
-  if (status === "PREPARING") return "preparing";
-  if (status === "COMPLETED") return "completed";
-  if (status === "CANCELLED") return "cancelled";
-  return "active";
-}
-
 const statusBadgeClass: Record<string, string> = {
   PENDING: "status-warning",
   ACCEPTED: "status-info",
@@ -105,7 +94,6 @@ export default function OrdersPage() {
   const { toast } = useToast();
   const apiError = useApiErrorMessage();
   const money = useMoney();
-  const formatDateTime = useDateTime();
   const queryClient = useQueryClient();
   const branchId = useAuthStore((state) => state.user?.branchId);
   const hash = useHash();
@@ -253,7 +241,7 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="page-header">
         <div className="min-w-0">
           <h1 className="page-title">{t("orders.title")}</h1>

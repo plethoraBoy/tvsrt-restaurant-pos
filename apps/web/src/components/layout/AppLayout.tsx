@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronsUpDown,
@@ -41,6 +42,7 @@ import api from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { isDesktopTerminalRequest } from "@/lib/desktopTerminal";
 import { isActiveTicket, parseKitchenTickets } from "@/lib/kitchen/tickets";
+import { getQueueSnapshot, subscribeQueue } from "@/lib/queueStore";
 import { connectSocket } from "@/lib/socket";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/store/authStore";
@@ -61,6 +63,7 @@ import {
   mobilePrimaryNavIds,
   navTarget,
   navigationSections,
+  type NavGroup,
   type NavEntry,
   type NavKey,
   type NavSection,
@@ -72,9 +75,12 @@ type VisibleNavItem = NavEntry & {
   visible: boolean;
 };
 
-type VisibleNavSection = Omit<NavSection, "items"> & {
+type VisibleNavGroup = NavGroup & { label: string };
+
+type VisibleNavSection = Omit<NavSection, "items" | "groups"> & {
   label: string;
   items: VisibleNavItem[];
+  groups?: readonly VisibleNavGroup[];
 };
 
 function subscribeNoop() {
@@ -158,7 +164,7 @@ function WorkspaceSwitcher() {
         {visual}
       </DropdownTrigger>
       <DropdownContent label={t("app.shell.selectBranch")} className="w-64">
-        <p className="px-2 pb-1 text-micro font-semibold uppercase tracking-wider text-muted">
+        <p className="px-2 pb-1 text-micro font-semibold text-muted">
           {t("app.shell.selectBranch")}
         </p>
         <DropdownItem icon={<Check size={14} aria-hidden />} onSelect={() => selectBranch(undefined)}>
@@ -212,6 +218,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(
     () => typeof window !== "undefined" && window.localStorage.getItem("sv-sidebar-collapsed") === "true",
   );
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => new Set());
   const [selectedSectionId, setSelectedSectionId] = useState<string>(() => {
     const active = findActiveNavEntry(
       navigationSections.flatMap((section) => section.items),
@@ -260,12 +267,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           .filter((item) => item.visible && can(item.permission))
           .sort((left, right) => left.order - right.order);
 
+        const groups = section.groups
+          ?.map((group) => ({ ...group, label: t(group.labelKey) }))
+          .filter((group) => group.itemIds.some((id) => items.some((item) => item.id === id)));
+
         return {
           id: section.id,
           labelKey: section.labelKey,
           icon: section.icon,
           label: t(section.labelKey),
           items,
+          ...(groups?.length ? { groups } : {}),
         };
       })
       .filter((section) => section.items.length > 0);
@@ -299,7 +311,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   const navItems = useMemo(() => visibleSections.flatMap((section) => section.items), [visibleSections]);
 
-  // Live counts for the navigation badges come from the same endpoints the
+  // Live counts for navigation badges come from the same endpoints/state the
   // destination screens use. A failed request simply leaves the badge empty.
   const liveCounts = useQuery({
     queryKey: ["shell", "live-counts", user?.branchId ?? ""],
@@ -311,20 +323,34 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         api.get("/kitchen/tickets").catch(() => ({ data: [] })),
       ]);
       const active = ["PENDING", "ACCEPTED", "PREPARING", "READY", "SERVED"];
+      const items = orders.data.items;
       return {
-        orders: orders.data.items.filter((order) => active.includes(order.status ?? "")).length,
+        orders: items.filter((order) => active.includes(order.status ?? "")).length,
+        pendingOrders: items.filter((order) => (order.status ?? "") === "PENDING").length,
         kitchen: parseKitchenTickets(tickets.data).filter(isActiveTicket).length,
       };
     },
     staleTime: 15_000,
     refetchInterval: 30_000,
   });
+  const reservationsQuery = useQuery({
+    queryKey: ["reservations"],
+    queryFn: async () => (await api.get<Array<{ status?: string }>>("/reservations")).data,
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+  });
+  const queueSnapshot = useSyncExternalStore(subscribeQueue, getQueueSnapshot, getQueueSnapshot);
   const navBadges = useMemo<Record<string, number>>(
     () => ({
       orderManagement: liveCounts.data?.orders ?? 0,
+      pendingOrders: liveCounts.data?.pendingOrders ?? 0,
       kitchenDisplaySystem: liveCounts.data?.kitchen ?? 0,
+      reservations: (reservationsQuery.data ?? []).filter((r) =>
+        ["BOOKED", "CONFIRMED"].includes((r.status ?? "").toUpperCase()),
+      ).length,
+      syncedDrafts: queueSnapshot.pending + queueSnapshot.conflict + queueSnapshot.failed,
     }),
-    [liveCounts.data],
+    [liveCounts.data, reservationsQuery.data, queueSnapshot.pending, queueSnapshot.conflict, queueSnapshot.failed],
   );
   const notificationCount = navBadges.orderManagement + navBadges.kitchenDisplaySystem;
 
@@ -333,10 +359,20 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     [navItems, pathname, hash],
   );
 
-
   useEffect(() => {
     if (activeEntry?.id) recordVisit(activeEntry.id);
   }, [activeEntry?.id, recordVisit]);
+
+  useEffect(() => {
+    if (!activeEntry?.groupId) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCollapsedGroups((prev) => {
+      if (!prev.has(activeEntry.groupId!)) return prev;
+      const next = new Set(prev);
+      next.delete(activeEntry.groupId!);
+      return next;
+    });
+  }, [activeEntry?.groupId]);
 
   const isActive = useCallback(
     (entry: NavEntry) => activeEntry?.id === entry.id,
@@ -398,7 +434,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         }}
         className={cn(
           "flex min-h-11 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] text-muted outline-none transition-colors hover:bg-[var(--sidebar-hover)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
-          active && "bg-[var(--sidebar-active)] font-semibold text-[var(--primary)]",
+          item.prominent && !active && "bg-[var(--sidebar-hover)]/40 font-semibold text-foreground",
+          active && "bg-[var(--sidebar-active)] font-semibold text-[var(--primary)] shadow-[inset_2px_0_0_var(--primary)]",
         )}
         data-active={active ? "true" : undefined}
         data-nav-entry={item.id}
@@ -506,34 +543,80 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             >
               {selectedSection ? (
                 <div className="sv-nav-section__items flex flex-col gap-0.5">
-                  {selectedSection.items.map((item) => {
-                    const Icon = item.icon;
-                    const active = isActive(item);
+                  {(() => {
+                    const groupedIds = new Set(selectedSection.groups?.flatMap((g) => g.itemIds) ?? []);
+                    const ungrouped = selectedSection.items.filter((item) => !groupedIds.has(item.id));
+                    const renderNavItem = (item: VisibleNavItem) => {
+                      const Icon = item.icon;
+                      const active = isActive(item);
+                      return (
+                        <Link
+                          key={`${item.id}-${item.to}`}
+                          href={item.to ?? "/"}
+                          onClick={() => {
+                            if (item.id) recordVisit(item.id);
+                          }}
+                          className={cn(
+                            "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
+                            item.prominent && !active && "bg-[var(--sidebar-hover)]/40 font-semibold text-[var(--deck-ink)]",
+                            active &&
+                              "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] shadow-[inset_2px_0_0_var(--primary)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
+                          )}
+                          data-active={active ? "true" : undefined}
+                          aria-current={active ? "page" : undefined}
+                          data-nav-entry={item.id}
+                          data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
+                        >
+                          <Icon size={16} aria-hidden />
+                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                          {navBadges[item.id] ? (
+                            <span className="sv-nav-badge">{navBadges[item.id]}</span>
+                          ) : null}
+                        </Link>
+                      );
+                    };
+
                     return (
-                      <Link
-                        key={`${item.id}-${item.to}`}
-                        href={item.to ?? "/"}
-                        onClick={() => {
-                          if (item.id) recordVisit(item.id);
-                        }}
-                        className={cn(
-                          "sv-nav-link flex min-h-9 items-center gap-2.5 rounded-[var(--radius-md)] px-2.5 text-[13px] font-medium text-[var(--deck-muted)] no-underline outline-none transition-[background-color,color] duration-150 ease-out hover:bg-[var(--sidebar-hover)] hover:text-[var(--deck-ink)] focus-visible:bg-[var(--sidebar-hover)] focus-visible:text-[var(--deck-ink)] motion-reduce:transition-none",
-                          active &&
-                            "sv-nav-link--active bg-[var(--sv-nav-active-bg)] font-semibold text-[var(--sv-nav-active-fg)] hover:bg-[var(--sv-nav-active-bg)] hover:text-[var(--sv-nav-active-fg)]",
-                        )}
-                        data-active={active ? "true" : undefined}
-                        aria-current={active ? "page" : undefined}
-                        data-nav-entry={item.id}
-                        data-testid={item.id === "themeAppearance" ? "theme-nav-entry" : undefined}
-                      >
-                        <Icon size={16} aria-hidden />
-                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                        {navBadges[item.id] ? (
-                          <span className="sv-nav-badge">{navBadges[item.id]}</span>
-                        ) : null}
-                      </Link>
+                      <>
+                        {ungrouped.map(renderNavItem)}
+                        {selectedSection.groups?.map((group) => {
+                          const groupItems = group.itemIds
+                            .map((id) => selectedSection.items.find((item) => item.id === id))
+                            .filter((item): item is VisibleNavItem => Boolean(item));
+                          if (groupItems.length === 0) return null;
+                          const hasActive = groupItems.some((item) => isActive(item));
+                          const collapsed = collapsedGroups.has(group.id) && !hasActive;
+                          return (
+                            <div key={group.id} className="mt-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCollapsedGroups((prev) => {
+                                    const next = new Set(prev);
+                                    if (next.has(group.id)) next.delete(group.id);
+                                    else next.add(group.id);
+                                    return next;
+                                  })
+                                }
+                                className="flex w-full items-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[10px] font-semibold text-[var(--deck-muted)] outline-none transition-colors hover:text-[var(--deck-ink)] focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                                aria-expanded={!collapsed}
+                              >
+                                <span className="min-w-0 flex-1 truncate text-left">{group.label}</span>
+                                <ChevronDown
+                                  size={12}
+                                  aria-hidden
+                                  className={cn("shrink-0 transition-transform", collapsed && "-rotate-90")}
+                                />
+                              </button>
+                              {!collapsed ? (
+                                <div className="mt-0.5 flex flex-col gap-0.5">{groupItems.map(renderNavItem)}</div>
+                              ) : null}
+                            </div>
+                          );
+                        })}
+                      </>
                     );
-                  })}
+                  })()}
                 </div>
               ) : null}
             </nav>
@@ -729,12 +812,30 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <DialogTitle className="text-base">{t("app.shell.primaryNavigation")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 pb-4">
-            {visibleSections.map((section) => (
-              <section key={section.id}>
-                <p className="px-2 text-[13px] font-medium text-muted">{section.label}</p>
-                <div className="mt-1 space-y-0.5">{section.items.map(renderDrawerItem)}</div>
-              </section>
-            ))}
+            {visibleSections.map((section) => {
+              const groupedIds = new Set(section.groups?.flatMap((g) => g.itemIds) ?? []);
+              const ungrouped = section.items.filter((item) => !groupedIds.has(item.id));
+              return (
+                <section key={section.id}>
+                  <p className="px-2 text-[13px] font-medium text-muted">{section.label}</p>
+                  <div className="mt-1 space-y-0.5">
+                    {ungrouped.map(renderDrawerItem)}
+                    {section.groups?.map((group) => {
+                      const groupItems = group.itemIds
+                        .map((id) => section.items.find((item) => item.id === id))
+                        .filter((item): item is VisibleNavItem => Boolean(item));
+                      if (groupItems.length === 0) return null;
+                      return (
+                        <div key={group.id} className="mt-2">
+                          <p className="px-2 pb-1 text-[12px] font-semibold text-muted">{group.label}</p>
+                          <div className="space-y-0.5">{groupItems.map(renderDrawerItem)}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
             {visibleSections.length === 0 ? (
               <p className="px-2 py-4 text-sm text-muted">{t("app.shell.noMatchingScreens")}</p>
             ) : null}

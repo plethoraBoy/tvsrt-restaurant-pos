@@ -864,56 +864,9 @@
   font-weight: 700;
 }
 
-.sv-action-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sv-action-tile {
-  display: flex;
-  min-height: 52px;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-  color: var(--foreground);
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color var(--motion-fast) var(--ease-out), background var(--motion-fast) var(--ease-out);
-}
-
-.sv-action-tile:hover {
-  border-color: var(--primary);
-  background: var(--primary-light);
-}
-
-.sv-action-tile__icon {
-  display: grid;
-  size: 32px;
-  flex: none;
-  place-items: center;
-  border-radius: var(--radius-sm);
-  background: var(--primary-light);
-  color: var(--primary);
-}
-
-.sv-action-tile__count {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sv-skeleton { animation: none; }
-  .sv-segmented__item,
-  .sv-action-tile { transition: none; }
+  .sv-segmented__item { transition: none; }
 }
 
 /* POS terminal: touch-first surfaces, no decorative gradients, one accent. */
@@ -942,7 +895,7 @@
 .pos-tile {
   min-height: 112px;
   border-radius: var(--radius-lg);
-  transition: border-color var(--motion-fast) var(--ease-out), transform var(--motion-base) var(--ease-spring);
+  transition: border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
 }
 
 .pos-tile:hover {
@@ -1218,5 +1171,110 @@
     flex: none;
     padding: 0;
     justify-content: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Page frame alignment — one width, one rhythm, one header metric per route.
+ *
+ * Four header implementations had drifted apart:
+ *   .page-header            padding-bottom calc(section-gap * .8), title 1.625rem
+ *   .deck-shell .page-header margin-bottom 16px, padding-bottom 14px, title 1.75rem
+ *   .sv-page-head           padding-bottom 20px, title 2rem
+ *   .deck-head              margin-bottom 16px, padding-bottom 14px, title 24px
+ * and .deck-wrap capped content at 1680px while every token-width page used
+ * --layout-content-max-width (100%), so pages did not line up with each other
+ * across navigation. These rules are unlayered, so they win over the
+ * @layer components definitions in tokens.css.
+ * ------------------------------------------------------------------------- */
+
+/* Content width: the deck pages must share the same measure as the rest. */
+.deck-wrap {
+  width: 100%;
+  max-width: var(--layout-content-max-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Vertical rhythm for page roots that carry no space-y utility of their own.
+   Tailwind's space-y-* is more specific, so pages that set it keep their value. */
+.deck-wrap > * + * {
+  margin-top: 1.25rem;
+}
+
+.page-header,
+.deck-shell .page-header,
+.sv-page-head,
+.deck-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-title,
+.deck-shell .page-title,
+.sv-page-title,
+.deck-title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: var(--theme-font-size-h1, 1.75rem);
+  font-weight: 650;
+  letter-spacing: var(--tracking-heading, -0.022em);
+  line-height: 1.2;
+}
+
+.page-subtitle,
+.sv-page-subtitle,
+.deck-description {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sv-eyebrow,
+.deck-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--deck-eyebrow-color, var(--primary));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Header actions are a plain toolbar: the deck bridge used to add a bottom
+   border and vertical padding, which drew a stray rule inside the header. */
+.toolbar,
+.deck-shell .toolbar,
+.deck-actions,
+.sv-dashboard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .page-header,
+  .deck-shell .page-header,
+  .sv-page-head,
+  .deck-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar,
+  .deck-shell .toolbar,
+  .deck-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
 }

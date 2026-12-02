@@ -119,18 +119,6 @@ export default function DashboardPage() {
     [kitchenTickets.data],
   );
 
-  const cards: Array<{ label: string; value: string | number }> = [
-    {
-      label: t("dashboard.cards.grossSales"),
-      value: money(dashboard.data?.totalSales ?? 0),
-    },
-    { label: t("dashboard.cards.orders"), value: dashboard.data?.totalOrders ?? 0 },
-    { label: t("dashboard.cards.averageOrder"), value: money(dashboard.data?.avgOrderValue ?? 0) },
-    { label: t("dashboard.cards.pending"), value: dashboard.data?.pending ?? 0 },
-    { label: t("dashboard.cards.completed"), value: dashboard.data?.completed ?? 0 },
-    { label: t("dashboard.cards.cancelled"), value: dashboard.data?.cancelled ?? 0 },
-  ];
-
   const comparison = compareSalesReports(sales.data, previousSales.data);
   const comparisonItems = [
     { label: t("reports.comparison.sales"), metric: comparison.sales, asMoney: true },
@@ -142,8 +130,6 @@ export default function DashboardPage() {
     const byId = new Map(
       navigationSections.flatMap((section) => section.items).map((entry) => [entry.id, entry]),
     );
-    // The stable dashboard card ids map to canonical catalog nav keys; looking
-    // them up by the legacy card id filtered every card out.
     const definitions: Array<{
       id: string;
       navId: NavKey;
@@ -188,8 +174,6 @@ export default function DashboardPage() {
 
   const channelSeries = useMemo(() => {
     const breakdown = sales.data?.paymentBreakdown;
-    // The Axum reports endpoint returns [{ method, total }]; older gateways
-    // returned { METHOD: total }. Normalize both before rendering labels.
     const entries: Array<[string, number]> = Array.isArray(breakdown)
       ? breakdown.map((row: { method?: string; total?: number | string }) => [
           String(row.method ?? "UNKNOWN"),
@@ -236,21 +220,26 @@ export default function DashboardPage() {
   const sparkValues = revenueSeries.map((point) => point.value);
 
   return (
-    <div className="sv-dashboard space-y-5">
-      <header className="sv-page-head">
+    <div className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-6">
+      <header className="flex flex-col gap-4 border-b border-line pb-5 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
-          <p className="sv-eyebrow">{t("dashboard.eyebrow", { defaultValue: "Overview" })}</p>
-          <h1 className="sv-page-title">{t("dashboard.title")}</h1>
-          <p className="sv-page-subtitle">{t("dashboard.subtitle")}</p>
+          <p className="text-caption font-semibold uppercase tracking-[var(--tracking-label)] text-primary">
+            {t("dashboard.eyebrow", { defaultValue: "Overview" })}
+          </p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{t("dashboard.title")}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{t("dashboard.subtitle")}</p>
         </div>
-        <div className="sv-dashboard-toolbar" role="group" aria-label={t("common.actions.filter")}>
-          <div className="sv-segmented" role="group" aria-label={t("reports.fields.dateRange")}>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("common.actions.filter")}>
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1" role="group" aria-label={t("reports.fields.dateRange")}>
             {datePresets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
-                className="sv-segmented__item"
-                data-selected={activePreset === preset.id ? "true" : undefined}
+                className={`min-h-9 rounded-[calc(var(--radius-md)-2px)] px-3 text-xs font-semibold transition-colors ${
+                  activePreset === preset.id
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted hover:text-foreground"
+                }`}
                 aria-pressed={activePreset === preset.id}
                 onClick={() => setFilters({ ...filters, ...defaultReportRange(preset.days) })}
               >
@@ -258,10 +247,10 @@ export default function DashboardPage() {
               </button>
             ))}
           </div>
-          <label className="sv-toolbar-field">
+          <label className="min-w-[10rem]">
             <span className="sr-only">{t("reports.fields.branch")}</span>
             <select
-              className="control-input"
+              className="control-input min-h-11"
               value={effectiveBranchId}
               disabled={branchLocked}
               onChange={(event) => {
@@ -275,10 +264,10 @@ export default function DashboardPage() {
               ))}
             </select>
           </label>
-          <label className="sv-toolbar-field">
+          <label className="min-w-[10rem]">
             <span className="sr-only">{t("reports.fields.category")}</span>
             <select
-              className="control-input"
+              className="control-input min-h-11"
               value={filters.categoryId}
               onChange={(event) => setFilters({ ...filters, categoryId: event.target.value })}
             >
@@ -288,14 +277,14 @@ export default function DashboardPage() {
               ))}
             </select>
           </label>
-          <span className="sv-toolbar-range tabular-nums">{filters.from} to {filters.to}</span>
+          <span className="px-1 text-xs text-muted tabular-nums">{filters.from} – {filters.to}</span>
         </div>
       </header>
 
       {dashboard.isLoading ? (
-        <div className="sv-bento" aria-hidden="true">
-          {[4, 2, 2, 2, 2, 8, 4, 4, 4, 4, 4, 12].map((span, index) => (
-            <div key={index} className="sv-skeleton" style={{ gridColumn: `span ${span}`, minHeight: index < 5 ? 132 : 200 }} />
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <div key={index} className="h-32 rounded-[var(--radius-lg)] border border-line bg-surface animate-pulse motion-reduce:animate-none" />
           ))}
         </div>
       ) : null}
@@ -310,221 +299,269 @@ export default function DashboardPage() {
       ) : null}
 
       {dashboard.data ? (
-        <div className="sv-bento">
-          <section className="sv-bento-card sv-bento-card--hero sv-span-4" aria-label={t("dashboard.cards.grossSales")}>
-            <div className="sv-card-top">
-              <span className="sv-card-label">{t("dashboard.cards.grossSales")}</span>
-              <DeltaChip delta={heroDelta} />
-            </div>
-            <p className="sv-metric tabular-nums">{money(dashboard.data.totalSales)}</p>
-            <Sparkline values={sparkValues} />
-            <p className="sv-card-note">{t("reports.comparison.previous")}: {money(comparison.sales.previous)}</p>
-          </section>
-
-          {[
-            { label: t("dashboard.cards.orders"), value: dashboard.data.totalOrders, icon: "orders" },
-            { label: t("dashboard.cards.averageOrder"), value: money(dashboard.data.avgOrderValue), icon: "avg" },
-            { label: t("dashboard.cards.pending"), value: dashboard.data.pending, icon: "pending" },
-            { label: t("dashboard.cards.completed"), value: dashboard.data.completed, icon: "completed" },
-          ].map((card) => (
-            <section key={card.label} className="sv-bento-card sv-span-2" aria-label={card.label}>
-              <div className="sv-card-top"><span className="sv-card-label">{card.label}</span></div>
-              <p className="sv-metric sv-metric--sm tabular-nums">{card.value}</p>
-              <span className="sv-card-accent" aria-hidden />
-            </section>
-          ))}
-
-          <section className="sv-bento-card sv-span-8" aria-label={t("reports.comparison.title")}>
-            <div className="sv-card-head">
-              <div>
-                <h2 className="sv-card-title">{t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}</h2>
-                <p className="sv-card-note">{t("dashboard.revenueNote", { defaultValue: "Daily sales for the selected range" })}</p>
+        <>
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label={t("dashboard.title")}>
+            <article className="rounded-[var(--radius-lg)] border border-line bg-card p-5 sm:col-span-2 xl:col-span-2">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium text-muted">{t("dashboard.cards.grossSales")}</p>
+                  <p className="mt-2 text-3xl font-semibold tracking-tight text-foreground tabular-nums">{money(dashboard.data.totalSales)}</p>
+                </div>
+                <DeltaChip delta={heroDelta} />
               </div>
-              <Badge tone="success">{formatComparisonDelta(heroDelta ?? 0)}</Badge>
-            </div>
-            <div className="h-56 w-full min-w-0">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={revenueSeries} margin={{ top: 8, right: 4, left: -16, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="svRevenue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.26} />
-                      <stop offset="100%" stopColor="var(--primary)" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="day" tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} width={56} />
-                  <Tooltip
-                    contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", color: "var(--foreground)" }}
-                    formatter={(value) => [money(Number(value)), t("dashboard.cards.grossSales")]}
-                  />
-                  <Area type="monotone" dataKey="value" stroke="var(--primary)" strokeWidth={2} fill="url(#svRevenue)" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
+              <div className="mt-4">
+                <Sparkline values={sparkValues} />
+              </div>
+              <p className="mt-3 text-xs text-muted">{t("reports.comparison.previous")}: <span className="tabular-nums text-foreground">{money(comparison.sales.previous)}</span></p>
+            </article>
+
+            {[
+              { label: t("dashboard.cards.orders"), value: dashboard.data.totalOrders },
+              { label: t("dashboard.cards.averageOrder"), value: money(dashboard.data.avgOrderValue) },
+              { label: t("dashboard.cards.pending"), value: dashboard.data.pending },
+              { label: t("dashboard.cards.completed"), value: dashboard.data.completed },
+            ].map((card) => (
+              <article key={card.label} className="rounded-[var(--radius-lg)] border border-line bg-card p-5">
+                <p className="text-sm font-medium text-muted">{card.label}</p>
+                <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground tabular-nums">{card.value}</p>
+              </article>
+            ))}
           </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}</h2>
-            </div>
-            {channelSeries.length ? (
-              <ul className="sv-channel-list">
-                {channelSeries.slice(0, 5).map((channel) => {
-                  const share = channelSeries.reduce((sum, entry) => sum + entry.value, 0) || 1;
-                  return (
-                    <li key={channel.key}>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="truncate capitalize">{t(`reports.channels.${channel.key}`, { defaultValue: channel.key })}</span>
-                        <span className="tabular-nums font-semibold">{money(channel.value)}</span>
-                      </div>
-                      <div className="sv-meter"><span style={{ width: `${Math.max(2, (channel.value / share) * 100)}%` }} /></div>
+          <div className="grid gap-4 xl:grid-cols-3">
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5 xl:col-span-2" aria-label={t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.revenue", { defaultValue: "Revenue over time" })}</h2>
+                  <p className="mt-1 text-sm text-muted">{t("dashboard.revenueNote", { defaultValue: "Daily sales for the selected range" })}</p>
+                </div>
+                <Badge tone={heroDelta !== null && heroDelta < 0 ? "danger" : "success"}>{formatComparisonDelta(heroDelta ?? 0)}</Badge>
+              </div>
+              <div className="mt-5 h-[260px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={revenueSeries} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="svRevenue" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.18} />
+                        <stop offset="100%" stopColor="var(--primary)" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="day" tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} />
+                    <YAxis tick={{ fontSize: 11, fill: "var(--muted)" }} tickLine={false} axisLine={false} width={52} />
+                    <Tooltip
+                      contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", color: "var(--foreground)" }}
+                      formatter={(value) => [money(Number(value)), t("dashboard.cards.grossSales")]}
+                    />
+                    <Area type="monotone" dataKey="value" stroke="var(--primary)" strokeWidth={2} fill="url(#svRevenue)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {comparisonItems.map((item) => (
+                  <div key={item.label} className="rounded-[var(--radius-md)] border border-line bg-surface px-4 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-muted">{item.label}</p>
+                      <DeltaChip delta={item.metric.delta} />
+                    </div>
+                    <p className="mt-2 text-lg font-semibold text-foreground tabular-nums">
+                      {item.asMoney ? money(item.metric.current) : item.metric.current}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}>
+              <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.channels", { defaultValue: "Orders by channel" })}</h2>
+              <p className="mt-1 text-sm text-muted">{t("reports.sections.paymentBreakdown")}</p>
+              {channelSeries.length ? (
+                <ul className="mt-5 space-y-4">
+                  {channelSeries.slice(0, 5).map((channel) => {
+                    const total = channelSeries.reduce((sum, entry) => sum + entry.value, 0) || 1;
+                    const pct = Math.max(2, (channel.value / total) * 100);
+                    return (
+                      <li key={channel.key}>
+                        <div className="flex items-center justify-between gap-3 text-sm">
+                          <span className="truncate text-foreground">{t.has(`reports.channels.${channel.key}`) ? t(`reports.channels.${channel.key}`) : channel.key}</span>
+                          <span className="font-medium tabular-nums text-foreground">{money(channel.value)}</span>
+                        </div>
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface">
+                          <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="mt-5"><EmptyState compact title={t("dashboard.empty")} /></div>
+              )}
+            </section>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.topProducts")}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.topProducts")}</h2>
+                <Button asChild variant="ghost" size="sm" className="-mr-2">
+                  <Link href="/menu">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
+                </Button>
+              </div>
+              {(dashboard.data.bestSellers ?? []).length ? (
+                <ol className="mt-4 space-y-3">
+                  {(dashboard.data.bestSellers ?? []).slice(0, 5).map((item, index) => (
+                    <li key={`${item.name}-${index}`} className="flex items-center gap-3 text-sm">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-surface text-xs font-semibold text-muted">{index + 1}</span>
+                      <span className="min-w-0 flex-1 truncate text-foreground">{item.name}</span>
+                      <span className="shrink-0 tabular-nums text-muted">{item.qty}×</span>
                     </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <EmptyState compact title={t("dashboard.empty")} />
-            )}
-          </section>
+                  ))}
+                </ol>
+              ) : (
+                <div className="mt-4"><EmptyState compact title={t("dashboard.empty")} /></div>
+              )}
+            </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("dashboard.sections.topProducts")}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.topProducts")}</h2>
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/menu">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
-              </Button>
-            </div>
-            {(dashboard.data.bestSellers ?? []).length ? (
-              <ol className="sv-rank-list">
-                {(dashboard.data.bestSellers ?? []).slice(0, 5).map((item, index) => (
-                  <li key={`${item.name}-${index}`}>
-                    <span className="sv-rank">{index + 1}</span>
-                    <span className="min-w-0 flex-1 truncate">{item.name}</span>
-                    <span className="tabular-nums font-semibold">{item.qty}x</span>
-                  </li>
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}</h2>
+                <Button asChild variant="ghost" size="sm" className="-mr-2">
+                  <Link href="/tables">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
+                </Button>
+              </div>
+              <div className="mt-4 grid grid-cols-8 gap-2" role="img" aria-label={`${tableStats.occupied} of ${tableStats.total} tables occupied`}>
+                {(tableFloors.data ?? []).flatMap((floor) => floor.tables ?? []).slice(0, 24).map((table) => (
+                  <span
+                    key={table.id}
+                    className={`aspect-square rounded-[var(--radius-sm)] border border-line ${
+                      table.status === "OCCUPIED" || table.status === "MERGED"
+                        ? "bg-primary/20"
+                        : table.status === "RESERVED"
+                          ? "bg-warning-bg"
+                          : table.status === "CLEANING"
+                            ? "bg-info-bg"
+                            : "bg-surface"
+                    }`}
+                    title={`${table.number} · ${table.status}`}
+                  />
                 ))}
-              </ol>
-            ) : (
-              <EmptyState compact title={t("dashboard.empty")} />
-            )}
-          </section>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
+                <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-primary/30" />{tableStats.occupied} {t("tables.statuses.OCCUPIED", { defaultValue: "occupied" })}</span>
+                <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-warning-bg border border-warning/20" />{tableStats.reserved} {t("tables.statuses.RESERVED", { defaultValue: "reserved" })}</span>
+                <span className="inline-flex items-center gap-2"><span className="size-2.5 rounded-full bg-info-bg border border-info/20" />{tableStats.cleaning} {t("tables.statuses.CLEANING", { defaultValue: "cleaning" })}</span>
+              </div>
+            </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.tables", { defaultValue: "Table occupancy" })}</h2>
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/tables">{t("common.actions.viewAll")}<ArrowUpRight size={14} aria-hidden /></Link>
-              </Button>
-            </div>
-            <div className="sv-heatmap" role="img" aria-label={`${tableStats.occupied} of ${tableStats.total} tables occupied`}>
-              {(tableFloors.data ?? []).flatMap((floor) => floor.tables ?? []).slice(0, 32).map((table) => (
-                <span key={table.id} className="sv-heat-cell" data-status={table.status} title={`${table.number} Â· ${table.status}`} />
-              ))}
-            </div>
-            <div className="sv-legend">
-              <span><i data-status="OCCUPIED" />{tableStats.occupied} {t("tables.statuses.OCCUPIED", { defaultValue: "occupied" })}</span>
-              <span><i data-status="RESERVED" />{tableStats.reserved} {t("tables.statuses.RESERVED", { defaultValue: "reserved" })}</span>
-              <span><i data-status="CLEANING" />{tableStats.cleaning} {t("tables.statuses.CLEANING", { defaultValue: "cleaning" })}</span>
-            </div>
-          </section>
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("kitchen.title")}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-foreground">{t("kitchen.title")}</h2>
+                <Badge tone={activeTickets.length ? "warning" : "success"}>{activeTickets.length}</Badge>
+              </div>
+              {activeTickets.length ? (
+                <ul className="mt-4 space-y-3">
+                  {activeTickets.slice(0, 5).map((ticket) => (
+                    <li key={ticket.id} className="flex items-center gap-3 text-sm">
+                      <span className={`size-2 shrink-0 rounded-full ${getStatusKey(ticket) === "ready" ? "bg-success" : "bg-warning"}`} aria-hidden />
+                      <span className="min-w-0 flex-1 truncate font-medium text-foreground">#{ticket.order?.orderNumber ?? ticket.orderId}</span>
+                      <span className="shrink-0 text-muted">{t(`kitchen.stations.${getStationKey(ticket.station)}`)}</span>
+                      <span className="shrink-0 tabular-nums text-muted">{formatTime(ticket.createdAt)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-4">
+                  <EmptyState
+                    compact
+                    title={t("kitchen.empty")}
+                    description={t("dashboard.emptyDescription", { defaultValue: "New tickets appear here as soon as an order is placed." })}
+                  />
+                </div>
+              )}
+            </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("kitchen.title")}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("kitchen.title")}</h2>
-              <Badge tone={activeTickets.length ? "warning" : "success"}>{activeTickets.length}</Badge>
-            </div>
-            {activeTickets.length ? (
-              <ul className="sv-queue-list">
-                {activeTickets.slice(0, 4).map((ticket) => (
-                  <li key={ticket.id}>
-                    <span className="sv-queue-dot" data-tone={getStatusKey(ticket)} aria-hidden />
-                    <span className="min-w-0 flex-1 truncate">#{ticket.order?.orderNumber ?? ticket.orderId}</span>
-                    <span className="text-muted">{t(`kitchen.stations.${getStationKey(ticket.station)}`)}</span>
-                    <span className="tabular-nums text-muted">{formatTime(ticket.createdAt)}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState
-                compact
-                title={t("kitchen.empty")}
-                description={t("dashboard.emptyDescription", { defaultValue: "New tickets appear here as soon as an order is placed." })}
-              />
-            )}
-          </section>
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.lowStock")}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.lowStock")}</h2>
+                <Package size={16} className="text-muted" aria-hidden />
+              </div>
+              {(dashboard.data.lowStock ?? []).length ? (
+                <ul className="mt-4 space-y-3">
+                  {(dashboard.data.lowStock ?? []).slice(0, 5).map((item, index) => (
+                    <li key={item.id ?? index} className="flex items-center gap-3 text-sm">
+                      <span className="min-w-0 flex-1 truncate text-foreground">{locale.startsWith("ta") && item.ingredient?.nameTa ? item.ingredient.nameTa : item.ingredient?.name ?? ""}</span>
+                      <Badge tone="danger" className="tabular-nums">{String(item.quantity)} {item.ingredient?.unit ?? ""}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-4"><EmptyState compact title={t("dashboard.none")} /></div>
+              )}
+            </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("dashboard.sections.lowStock")}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.lowStock")}</h2>
-              <span className="sv-card-icon" aria-hidden><Package size={16} /></span>
-            </div>
-            {(dashboard.data.lowStock ?? []).length ? (
-              <ul className="sv-rank-list">
-                {(dashboard.data.lowStock ?? []).slice(0, 5).map((item, index) => (
-                  <li key={item.id ?? index}>
-                    <span className="min-w-0 flex-1 truncate">{localizedName(item.ingredient)}</span>
-                    <Badge tone="danger" className="tabular-nums">{String(item.quantity)} {item.ingredient?.unit ?? ""}</Badge>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState compact title={t("dashboard.none")} />
-            )}
-          </section>
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}</h2>
+                <Badge tone="info">{staffOnShift.data?.filter((member) => member.active).length ?? "-"}</Badge>
+              </div>
+              {staffOnShift.data?.some((member) => member.active) ? (
+                <ul className="mt-4 space-y-3">
+                  {staffOnShift.data.filter((member) => member.active).slice(0, 5).map((member, index) => (
+                    <li key={member.id ?? index} className="flex items-center gap-3 text-sm">
+                      <span className="size-2 shrink-0 rounded-full bg-success" aria-hidden />
+                      <span className="min-w-0 flex-1 truncate text-foreground">{member.name}</span>
+                      <span className="shrink-0 text-muted">{member.role?.name ?? ""}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-4"><EmptyState compact title={t("dashboard.none")} /></div>
+              )}
+            </section>
 
-          <section className="sv-bento-card sv-span-4" aria-label={t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.staff", { defaultValue: "Staff on shift" })}</h2>
-              <Badge tone="info">{staffOnShift.data?.filter((member) => member.active).length ?? "-"}</Badge>
-            </div>
-            {staffOnShift.data?.some((member) => member.active) ? (
-              <ul className="sv-rank-list">
-                {staffOnShift.data.filter((member) => member.active).slice(0, 5).map((member, index) => (
-                  <li key={member.id ?? index}>
-                    <span className="sv-avatar-xs" aria-hidden>{member.name.slice(0, 1)}</span>
-                    <span className="min-w-0 flex-1 truncate">{member.name}</span>
-                    <span className="text-muted truncate">{member.role?.name ?? ""}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState compact title={t("dashboard.none")} />
-            )}
-          </section>
+            <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5 md:col-span-2 xl:col-span-1" aria-label={t("dashboard.allModules", { defaultValue: "All modules" })}>
+              <div>
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.allModules", { defaultValue: "All modules" })}</h2>
+                <p className="mt-1 text-sm text-muted">{t("dashboard.allModulesNote", { defaultValue: "Every screen you can open" })}</p>
+              </div>
+              {moduleCards.length ? (
+                <ul className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-2 xl:grid-cols-1">
+                  {moduleCards.map((card) => {
+                    const Icon = card.icon;
+                    return (
+                      <li key={card.id} className="min-w-0">
+                        <Link
+                          href={card.href}
+                          data-testid={`module-card-${card.id}`}
+                          className="flex min-h-11 items-center gap-3 rounded-[var(--radius-md)] border border-line px-3 py-2 text-foreground no-underline transition-colors hover:border-primary/40 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                        >
+                          <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-primary-light text-primary">
+                            <Icon size={16} aria-hidden />
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-sm font-medium">{card.label}</span>
+                          {card.count !== undefined ? (
+                            <span className="shrink-0 text-right">
+                              <span className="block text-sm font-semibold tabular-nums">{card.count}</span>
+                              {card.note ? <span className="block text-[11px] text-muted">{card.note}</span> : null}
+                            </span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <div className="mt-4"><EmptyState compact title={t("dashboard.none")} /></div>
+              )}
+            </section>
+          </div>
 
-          <section className="sv-bento-card sv-span-12" aria-label={t("app.shell.quickActions")}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("app.shell.quickActions")}</h2>
-              <span className="sv-card-note">{t("dashboard.quickNote", { defaultValue: "Jump straight into today's work" })}</span>
-            </div>
-            <ul className="sv-action-tiles">
-              {moduleCards.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <li key={card.id}>
-                    <Link
-                      href={card.href}
-                      data-testid={`module-card-${card.id}`}
-                      className="sv-action-tile"
-                    >
-                      <span className="sv-action-tile__icon"><Icon size={18} aria-hidden /></span>
-                      <span className="min-w-0 flex-1 truncate">{card.label}</span>
-                      {card.count !== undefined ? (
-                        <span className="sv-action-tile__count tabular-nums">
-                          {card.note ? `${card.note}: ` : ""}{card.count}
-                        </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          <section className="sv-bento-card sv-span-12" aria-label={t("dashboard.sections.transactions")}>
-            <div className="sv-card-head">
-              <h2 className="sv-card-title">{t("dashboard.sections.transactions")}</h2>
+          <section className="rounded-[var(--radius-lg)] border border-line bg-card p-5" aria-label={t("dashboard.sections.transactions")}>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-foreground">{t("dashboard.sections.transactions")}</h2>
+                <p className="mt-1 text-sm text-muted">{t("dashboard.subtitle")}</p>
+              </div>
             </div>
             <DataTable<DashboardReport["recent"][number]>
               data={dashboard.data.recent ?? []}
@@ -533,7 +570,7 @@ export default function DashboardPage() {
                   {
                     id: "orderNumber",
                     header: t("dashboard.table.orderNumber"),
-                    cell: (order) => <span className="font-semibold">{order.orderNumber}</span>,
+                    cell: (order) => <span className="font-medium text-foreground">{order.orderNumber}</span>,
                     value: (order) => order.orderNumber,
                     sortable: true,
                   },
@@ -547,7 +584,7 @@ export default function DashboardPage() {
                   {
                     id: "total",
                     header: t("dashboard.table.total"),
-                    cell: (order) => <span className="font-semibold tabular-nums">{money(Number(order.total))}</span>,
+                    cell: (order) => <span className="font-medium tabular-nums">{money(Number(order.total))}</span>,
                     value: (order) => Number(order.total),
                     sortable: true,
                     align: "right",
@@ -581,7 +618,7 @@ export default function DashboardPage() {
               }}
             />
           </section>
-        </div>
+        </>
       ) : null}
 
       <CustomSections />
@@ -592,19 +629,19 @@ export default function DashboardPage() {
 function DeltaChip({ delta }: { delta: number | null }) {
   const t = useTranslations();
   if (delta === null) {
-    return <span className="sv-delta sv-delta--neutral">{t("reports.labels.noComparison")}</span>;
+    return <span className="inline-flex items-center rounded-full bg-surface px-2 py-1 text-[11px] font-medium text-muted">{t("reports.labels.noComparison")}</span>;
   }
   const down = delta < 0;
   return (
-    <span className={down ? "sv-delta sv-delta--down" : "sv-delta sv-delta--up"}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold tabular-nums ${down ? "bg-danger-bg text-danger" : "bg-success-bg text-success"}`}>
       {down ? <TrendingDown size={12} aria-hidden /> : <TrendingUp size={12} aria-hidden />}
-      <span className="tabular-nums">{formatComparisonDelta(delta)}</span>
+      {formatComparisonDelta(delta)}
     </span>
   );
 }
 
 function Sparkline({ values }: { values: number[] }) {
-  if (values.length < 2) return <div className="sv-sparkline" aria-hidden />;
+  if (values.length < 2) return <div className="h-12" aria-hidden />;
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = max - min || 1;
@@ -612,7 +649,7 @@ function Sparkline({ values }: { values: number[] }) {
     .map((value, index) => `${(index / (values.length - 1)) * 100},${28 - ((value - min) / range) * 24}`)
     .join(" ");
   return (
-    <svg className="sv-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden>
+    <svg className="h-12 w-full" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden>
       <polyline points={points} fill="none" stroke="var(--primary)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
     </svg>
   );

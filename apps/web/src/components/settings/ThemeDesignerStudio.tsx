@@ -1824,7 +1824,7 @@ export default function ThemeDesignerStudio() {
                 const attributes = getThemePreviewAttributes(config, mode);
                 return (
                   <div key={mode} className="min-w-0">
-                    <p className="mb-1 text-micro font-semibold uppercase tracking-wide text-muted">
+                    <p className="mb-1 text-micro font-semibold text-muted">
                       {label(`studio.${mode}`)}
                     </p>
                     <div

@@ -52,7 +52,7 @@ function toneFor(order: OrderLineRecord): string {
   return "bg-[var(--success-bg)] text-[var(--success)]";
 }
 
-export default function PosOrderLine({ floors, now }: { floors: FloorRecord[]; now: number }) {
+export default function PosOrderLine({ floors }: { floors: FloorRecord[] }) {
   const t = useTranslations();
   const money = useMoney();
   const [filter, setFilter] = useState<Filter>("all");

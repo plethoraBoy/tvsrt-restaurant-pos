@@ -226,11 +226,26 @@ export function normalizeSummary(summary: unknown): EnterpriseSummaryCard[] {
 }
 
 export function normalizeReportResponse(payload: unknown, fallbackKey: string): EnterpriseReportResponse {
+  // Platform enterprise_report returns EnterpriseRecord[]; normalize into report rows.
+  if (Array.isArray(payload)) {
+    const rows = payload.filter(isRecord).map((item) => {
+      const record = item as EnterpriseRecord;
+      const nested = asRecord(record.payload);
+      const base: EnterpriseRecord = { id: record.id, name: record.name, status: record.status };
+      return sanitizeRecord(nested ? { ...base, ...nested } : record);
+    });
+    return { reportKey: fallbackKey, period: null, branchId: null, rows, summary: [] };
+  }
+
   const root = asRecord(payload) ?? {};
   const rawRows = root.rows ?? root.data ?? root.items ?? [];
   const rows = (Array.isArray(rawRows) ? rawRows : [])
     .filter(isRecord)
-    .map((row) => sanitizeRecord(row as EnterpriseRecord));
+    .map((row) => {
+      const record = row as EnterpriseRecord;
+      const nested = asRecord(record.payload);
+      return sanitizeRecord(nested && ("name" in record || "status" in record) ? { id: record.id, name: record.name, status: record.status, ...nested } : record);
+    });
   const branch = root.branchId ?? root.branch ?? null;
   return {
     reportKey: typeof root.reportKey === "string" ? root.reportKey : fallbackKey,

@@ -645,7 +645,7 @@ export default function PosTerminalEnhanced() {
 
       <div className="sv-pos-workspace grid min-h-0 min-w-0 flex-1 grid-cols-1 gap-3 overflow-x-hidden xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="sv-pos-main flex min-h-0 min-w-0 flex-col gap-3">
-          <PosOrderLine floors={floors.data ?? []} now={Date.now()} />
+          <PosOrderLine floors={floors.data ?? []} />
           <PosOrderSetupCard
             className="deck-panel h-auto"
             floors={floors.data ?? []}

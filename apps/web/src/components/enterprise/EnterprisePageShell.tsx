@@ -45,7 +45,7 @@ export function EnterprisePageShell({
 
   return (
     <div
-      className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-5"
+      className="mx-auto w-full max-w-[var(--layout-content-max-width)] space-y-4 sm:space-y-5"
       data-testid="enterprise-workspace"
       data-enterprise-key={descriptor.key}
       data-enterprise-surface={descriptor.surface}

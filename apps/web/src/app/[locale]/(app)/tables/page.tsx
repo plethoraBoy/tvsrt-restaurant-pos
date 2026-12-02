@@ -172,7 +172,7 @@ export default function TablesPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <DeckHead
         title={t("tables.title")}
         description={t("tables.subtitle")}

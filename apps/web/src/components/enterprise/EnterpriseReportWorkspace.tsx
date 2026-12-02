@@ -73,7 +73,7 @@ export function EnterpriseReportWorkspace({ descriptor }: EnterpriseReportWorksp
       error={reportQuery.isError}
       empty={!reportQuery.isLoading && !reportQuery.isError && rows.length === 0}
       actions={
-        <>
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             size="sm"
@@ -81,6 +81,7 @@ export function EnterpriseReportWorkspace({ descriptor }: EnterpriseReportWorksp
             data-testid="enterprise-report-export"
             disabled={!rows.length}
             onClick={() => downloadCsv(toCsv(rows, columns), `${descriptor.key}-report.csv`)}
+            className="w-full sm:w-auto"
           >
             <Download size={15} aria-hidden /> {common("exportCsv")}
           </Button>
@@ -93,65 +94,91 @@ export function EnterpriseReportWorkspace({ descriptor }: EnterpriseReportWorksp
             onClick={() => {
               if (typeof window !== "undefined") window.print();
             }}
+            className="w-full sm:w-auto"
           >
             <Printer size={15} aria-hidden /> {common("print")}
           </Button>
-        </>
+        </div>
       }
     >
       {canView ? (
-        <section className="space-y-4" data-testid="enterprise-report-panel">
-          <EnterpriseFilters descriptor={descriptor} value={filters} onChange={setFilters} />
+        <section className="space-y-4 sm:space-y-5" data-testid="enterprise-report-panel">
+          <div className="rounded-[var(--radius-lg)] border border-line bg-card p-3 sm:p-4 md:p-5">
+            <EnterpriseFilters descriptor={descriptor} value={filters} onChange={setFilters} />
+          </div>
 
           {report ? (
-            <div className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="enterprise-report-context">
-              <Badge tone="info" data-testid="enterprise-report-key">
+            <div
+              className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 text-xs text-muted"
+              data-testid="enterprise-report-context"
+            >
+              <Badge tone="info" data-testid="enterprise-report-key" className="w-fit">
                 {report.reportKey}
               </Badge>
-              <span data-testid="enterprise-report-period">
+              <span
+                className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1"
+                data-testid="enterprise-report-period"
+              >
                 {reports("fields.from")}: {displayValue(period)}
               </span>
-              <span data-testid="enterprise-report-branch">
-                {reports("fields.branch")}:{' '}
-                {report.branchId ?? translatedLabel(common, "allBranches", "All branches")}
+              <span
+                className="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1"
+                data-testid="enterprise-report-branch"
+              >
+                {reports("fields.branch")}: {report.branchId ?? translatedLabel(common, "allBranches", "All branches")}
               </span>
             </div>
           ) : null}
 
           {report?.summary.length ? (
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4" data-testid="enterprise-report-summary">
+            <div
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
+              data-testid="enterprise-report-summary"
+            >
               {report.summary.map((card, index) => (
-                <div key={`${card.label}-${index}`} className="card min-w-0 p-4" data-testid={`enterprise-report-summary-${index}`}>
-                  <p className="eyebrow truncate">{card.label}</p>
-                  <p className="mt-2 truncate text-xl font-semibold tabular-nums text-foreground">{card.value}</p>
-                </div>
+                <article
+                  key={`${card.label}-${index}`}
+                  className="rounded-[var(--radius-lg)] border border-line bg-card p-4 sm:p-5"
+                  data-testid={`enterprise-report-summary-${index}`}
+                >
+                  <p className="text-sm font-medium text-muted">{card.label}</p>
+                  <p className="mt-2 text-xl font-semibold tracking-tight text-foreground tabular-nums sm:mt-3 sm:text-2xl">
+                    {card.value}
+                  </p>
+                </article>
               ))}
             </div>
           ) : null}
 
           {!reportQuery.isLoading && !reportQuery.isError && rows.length ? (
-            <Table data-testid="enterprise-report-table">
-              <TableContent>
-                <TableHeader>
-                  <TableRow>
-                    {columns.map((column) => (
-                      <TableColumn key={column}>{humanizeColumn(column)}</TableColumn>
-                    ))}
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {rows.map((row, index) => (
-                    <TableRow key={String(row.id ?? index)} data-testid={`enterprise-report-row-${index}`}>
-                      {columns.map((column) => (
-                        <TableCell key={column} className="max-w-xs truncate">
-                          {displayValue(row[column])}
-                        </TableCell>
+            <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-card">
+              <div className="overflow-x-auto -mx-px">
+                <Table data-testid="enterprise-report-table" className="min-w-full">
+                  <TableContent>
+                    <TableHeader className="sticky top-0 z-10 bg-card">
+                      <TableRow>
+                        {columns.map((column) => (
+                          <TableColumn key={column} className="whitespace-nowrap">
+                            {humanizeColumn(column)}
+                          </TableColumn>
+                        ))}
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {rows.map((row, index) => (
+                        <TableRow key={String(row.id ?? index)} data-testid={`enterprise-report-row-${index}`}>
+                          {columns.map((column) => (
+                            <TableCell key={column} className="max-w-xs truncate text-sm text-foreground">
+                              {displayValue(row[column])}
+                            </TableCell>
+                          ))}
+                        </TableRow>
                       ))}
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </TableContent>
-            </Table>
+                    </TableBody>
+                  </TableContent>
+                </Table>
+              </div>
+            </div>
           ) : null}
         </section>
       ) : null}

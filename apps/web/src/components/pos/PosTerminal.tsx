@@ -149,7 +149,7 @@ export default function PosTerminal() {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="truncate text-lg font-semibold tracking-tight">{t("pos.title")}</h1>
-              <span className="status-badge status-success gap-1.5 px-2 py-0.5 text-micro font-semibold uppercase tracking-wide">
+              <span className="status-badge status-success gap-1.5 px-2 py-0.5 text-micro font-semibold">
                 <CircleDot size={12} aria-hidden /> {t("kitchen.connection.live")}
               </span>
             </div>
@@ -160,7 +160,7 @@ export default function PosTerminal() {
         <div className="flex items-center gap-2">
           <div className="hidden min-w-[var(--layout-pos-badge-min-width-sm)] flex-col items-end rounded-[var(--radius-md)] border border-sidebar-border bg-sidebar-active px-3 py-1.5 lg:flex">
             <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">{activeCount}</strong>
-            <span className="text-micro font-semibold uppercase tracking-wide text-sidebar-muted">
+            <span className="text-micro font-semibold text-sidebar-muted">
               {t("common.labels.items")}
             </span>
           </div>
@@ -168,7 +168,7 @@ export default function PosTerminal() {
             <strong className="text-base font-semibold tabular-nums text-sidebar-foreground">
               {formatMinor(totals?.totalMinor ?? 0, locale)}
             </strong>
-            <span className="text-micro font-semibold uppercase tracking-wide text-sidebar-muted">
+            <span className="text-micro font-semibold text-sidebar-muted">
               {t("pos.cart.grandTotal")}
             </span>
           </div>

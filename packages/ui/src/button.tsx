@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -10,7 +12,7 @@ import { cn } from "./cn";
  * interaction states stay in sync. Theme-builder overrides remain token driven.
  */
 export const buttonVariants = cva(
-  "ui-button inline-flex shrink-0 items-center justify-center gap-[var(--button-icon-gap)] whitespace-nowrap rounded-[var(--button-primary-radius)] text-[length:var(--button-font-size)] font-semibold leading-none outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--button-primary-focus-ring)] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[pending=true]:pointer-events-none data-[pending=true]:opacity-[var(--button-loading-opacity,0.7)]",
+  "ui-button relative inline-flex shrink-0 items-center justify-center gap-[var(--button-icon-gap)] whitespace-nowrap rounded-[var(--button-primary-radius)] text-[length:var(--button-font-size)] font-semibold leading-none outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--button-primary-focus-ring)] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[pending=true]:pointer-events-none data-[pending=true]:opacity-[var(--button-loading-opacity,0.7)]",
   {
     variants: {
       variant: {
@@ -157,6 +159,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className
     );
 
+    const [ripples, setRipples] = React.useState<Array<{ id: number; x: number; y: number; size: number }>>([]);
+    const rippleId = React.useRef(0);
+    const handleRipple = React.useCallback((event: React.PointerEvent<HTMLElement>) => {
+      if (pending || disabled) return;
+      if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      const target = event.currentTarget;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+      const id = rippleId.current++;
+      setRipples((prev) => [...prev, { id, x, y, size }]);
+      window.setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 600);
+    }, [disabled, pending]);
+
+    const { onPointerDown: propsOnPointerDown, ...restProps } = props as typeof props & { onPointerDown?: React.PointerEventHandler<HTMLElement> };
+
     const sharedProps = {
       "aria-busy": pending || undefined,
       "aria-disabled": disabled || pending || undefined,
@@ -166,10 +185,32 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       "data-icon-only": iconOnly || undefined,
       "data-variant": variant ?? "primary",
       "data-size": size ?? (iconOnly ? "icon" : "md"),
+      onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+        handleRipple(e);
+        propsOnPointerDown?.(e);
+      },
     } as const;
 
+    const rippleEl = ripples.length > 0 ? (
+      <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+        {ripples.map((r) => (
+          <span
+            key={r.id}
+            className="absolute rounded-full bg-current opacity-20"
+            style={{
+              left: r.x,
+              top: r.y,
+              width: r.size,
+              height: r.size,
+              animation: "ui-button-ripple 600ms ease-out forwards",
+            }}
+          />
+        ))}
+      </span>
+    ) : null;
+
     const mainButton = asChild && !showSplit ? (
-      <Slot ref={ref} className={mainClassName} {...sharedProps} {...props}>
+      <Slot ref={ref} className={mainClassName} {...sharedProps} {...(restProps as Record<string, unknown>)}>
         {children}
       </Slot>
     ) : (
@@ -178,7 +219,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         className={mainClassName}
         disabled={disabled || pending}
         {...sharedProps}
-        {...props}
+        {...(restProps as Record<string, unknown>)}
       >
         {pending ? (
           <>
@@ -188,6 +229,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           children
         )}
+        {rippleEl}
       </button>
     );
 

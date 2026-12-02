@@ -12,7 +12,7 @@ export default function ThemeDesignerPage() {
   const locale = useLocale();
 
   return (
-    <div className="mx-auto w-full max-w-[var(--layout-workspace-designer-max-width)] space-y-4">
+    <div className="mx-auto w-full max-w-[var(--layout-workspace-designer-max-width)] space-y-5">
       <header className="page-header">
         <div>
           <h1 className="page-title">{t("nav.themeDesigner")}</h1>

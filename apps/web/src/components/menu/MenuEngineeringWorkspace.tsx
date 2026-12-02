@@ -21,7 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@restaurant-pos/ui";
-import { Download, FileSpreadsheet, Filter, Plus, RotateCcw } from "lucide-react";
+import { FileSpreadsheet, Filter, Plus, RotateCcw } from "lucide-react";
 import * as XLSX from "xlsx";
 import { EnterprisePageShell } from "@/components/enterprise/EnterprisePageShell";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -159,7 +159,7 @@ export function MenuEngineeringWorkspace({ descriptor }: { descriptor: Enterpris
     retry: false,
   });
 
-  const categories = categoriesQuery.data ?? [];
+  const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
   const categoryName = useMemo(
     () => new Map(categories.map((category) => [category.id, category.name])),
     [categories],
@@ -198,7 +198,7 @@ export function MenuEngineeringWorkspace({ descriptor }: { descriptor: Enterpris
       setFormError(null);
       invalidate();
     },
-    onError: (error: unknown) => setFormError(label("saveFailed", "Could not save the menu item.")),
+    onError: () => setFormError(label("saveFailed", "Could not save the menu item.")),
   });
 
   const importMutation = useMutation({

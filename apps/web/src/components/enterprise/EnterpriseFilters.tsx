@@ -152,7 +152,7 @@ export function EnterpriseFilters({ descriptor, value, onChange, disabled = fals
         </>
       ) : null}
 
-      <div className="flex flex-col justify-end gap-2 sm:flex-row">
+      <div className="flex flex-col justify-end gap-2 sm:flex-row sm:items-end">
         <Button type="submit" variant="outline" data-testid="enterprise-filter-apply" disabled={disabled}>
           {common("filter")}
         </Button>
